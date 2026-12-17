@@ -41,3 +41,8 @@ export const fontFaces = () =>
     .join('');
 // The two licence texts, to travel inside the one file as a comment.
 export const fontLicences = () => [read(path.join(dir, 'OFL.txt'), 'utf8'), read(path.join(dir, 'Apache-2.0.txt'), 'utf8')].join('\n\n');
+// For the page's loader, before the game's code runs: every face in the
+// page is decoded first, so even a sheet painted as a module loads is
+// written in its hand. inkwell() in src/handwriting.js waits again, for
+// builds made without this line.
+export const fontWait = 'await Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)));';
