@@ -1,4 +1,16 @@
-import { address, world, floors, floorIndex, stairDirection, flightIndex, elevation } from './geography.js';
+import {
+  address,
+  world,
+  floors,
+  floorIndex,
+  building,
+  plans,
+  entrances,
+  backWall,
+  onFlight,
+  flightIndex,
+  elevation,
+} from './geography.js';
 
 const small = 0.07;
 
@@ -144,16 +156,40 @@ function smooth(fits, path, h) {
 }
 
 // Route by floor and by address. Only change floors along a real flight.
-export function stairsPath(room, level) {
-  const dir = stairDirection(room.i, room.left);
+
+export function entryPaths({ i, left }, level) {
+  const id = building(i, left);
+  const { entry, street } = plans[id];
+  const doors = level
+    ? entrances[id][level - 1]
+    : [{ u: entry, depth: street ? 0 : backWall, closed: false }];
+  return doors.map(({ u, depth, side, closed }) => {
+    const point = (dist) => [
+      ...world(i, left, u + (side || 0) * dist, depth + (side ? 0 : level ? -dist : dist)),
+      floors[level],
+    ];
+    return { outside: point(-0.45), inside: point(0.46), closed };
+  });
+}
+
+export function stairsPath({ i, left }, level) {
+  const { dir, entry, start, end, hall, near, far, turn } = plans[building(i, left)];
+  const bottom = floors[level],
+    top = floors[level + 1],
+    mid = (top + bottom) / 2;
+  const foot = dir * (start - 0.62),
+    head = dir * (end + 0.59);
+  const last = turn ? foot : head;
+  const at = (u, d, feet) => [...world(i, left, u, d), feet];
   return [
-    [0, 8.68],
-    [-4.15, 8.68],
-    [-4.15, 10.26],
-    [4.15, 10.26],
-    [4.15, 8.68],
-    [0, 8.68],
-  ].map(([u, d], j) => [...world(room.i, room.left, dir * u, d), floors[level + Number(j >= 3)]]);
+    at(level ? 0 : entry, hall, bottom),
+    at(foot, hall, bottom),
+    at(foot, near, bottom),
+    ...(turn ? [at(head, near, mid), at(head, far, mid)] : []),
+    at(last, far, top),
+    at(last, hall, top),
+    at(0, hall, top),
+  ];
 }
 export function route(fits, x, z, feet, h, spot) {
   const goal = [spot[1], spot[2], elevation(spot[1], spot[2], spot.floor ?? 0)];
@@ -166,11 +202,14 @@ export function route(fits, x, z, feet, h, spot) {
   let level = floorIndex(feet);
   const target = floorIndex(goal[2]),
     to = same ? target : 0;
-  if (a.depth > 9.54) {
+  if (onFlight(a)) {
     const flight = flightIndex(a, feet),
       goingUp = to > flight;
     const path = stairsPath(a, flight);
-    ends.push(...(goingUp ? path.slice(3) : path.slice(0, 3).reverse()));
+    const p = plans[building(a.i, a.left)];
+    const bending = p.turn && a.u * p.dir >= p.end;
+    const leg = bending ? 3 : p.turn && a.depth >= p.divide + p.lane ? 4 : 2;
+    ends.push(...(goingUp ? path.slice(leg + 1) : path.slice(0, leg + 1).reverse()));
     level = flight + Number(goingUp);
   }
   while (level > to) ends.push(...stairsPath(a, --level).reverse());

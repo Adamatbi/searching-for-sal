@@ -1,3 +1,6 @@
+import { flatWashroom } from './homes/washroom.js';
+import { galleyDetails, headboard } from './homes/supper.js';
+import { second } from './homes/editions.js';
 import { box, wall, add, plane, pole, ring, line, group, pi, ball, canvas } from './render.js';
 import { brass, iron, cream, label, glow, green } from './block.js';
 import { volume } from './reading.js';
@@ -89,6 +92,7 @@ function galley(id, s, accent) {
     ring(s * 0.141, 0.496, 0.23, 0.176, 0.033, cream, half);
   });
   const tubX = (4.85 - 0.51) * s;
+  flatWashroom((mid - 0.623) * s, tubX, s, accent, second[id]);
   // Exposed copper riser and ceramic cross handles above the bath.
   line(tubX, 0.47, -7.77, tubX, 2.211, -7.77, 0.014, tin);
   line(tubX, 2.211, -7.77, tubX, 2.211, -7.458, 0.014, tin);
@@ -131,6 +135,8 @@ function galley(id, s, accent) {
     ball(x, y + 0.041, z + 0.81, 0.023, 0.024, 0.018, accent);
   }
   const g = (len - 0.719) / 4;
+  galleyDetails(id, s, edge, z, g);
+  headboard(id, second[id], accent);
   for (let j = 0; j < 4; j++) {
     const x = s * (edge + (j + 0.5) * g);
     wall(x, 0.452, z + 0.398, g - 0.012, 0.894, 0.608, c, 'wood');
@@ -248,7 +254,15 @@ export function flat(id, accent, plaster) {
   } else {
     wall(x, 0.514, -4.811, 2.564, 1.023, 0.296, oak, 'wood');
     for (let k = 0; k < 19; k++)
-      volume((id + k) % 22, x - 0.978 + 0.106 * k, 1.026, -4.667, 0.101, 0.254 + 0.05 * Math.sin(k), 0.22);
+      volume(
+        108 + (id === 4 ? 19 : 0) + k,
+        x - 0.978 + 0.106 * k,
+        1.026,
+        -4.667,
+        0.101,
+        0.254 + 0.05 * Math.sin(k),
+        0.22,
+      );
   }
   newel(-s * 1.633, -7.037, id);
   const a = id % 4 === 2 || id === 4;

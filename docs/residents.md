@@ -2,6 +2,21 @@
 
 The block has eight addresses. The notes below include spoilers. The building numbers in the tables are internal IDs. Add 44 to get the number on the street. The addresses alternate sides of the block, starting at its southern end.
 
+## The portraits
+
+Each neighbor has a two-page story. Follow the names below or run `node docs/portraits.mjs` to make a local reading copy at `.local/portraits.html`. The notes and objects in the rooms come from the stories. Only a few lines from each manuscript travel with the game.
+
+| Hudson Street | Floor 2 | Floor 3 | Floor 4 |
+| --- | --- | --- | --- |
+| 44 | [Ruth Ellison](people/ruth.md) | [Mina](people/architect.md) · [Theo](people/theo.md) | [Ken](people/ken.md) · [Zoe](people/zoe.md) |
+| 45 | [Lou Byrne](people/lou.md) | [Joe Park](people/joe.md) · [Lou Park](people/littlelou.md) · [Robin Park](people/robin.md) · [Sun Park](people/sun.md) | [Mrs Park](people/park.md) |
+| 46 | [Iris Mora](people/iris.md) | [Imani](people/imani.md) · [Jules](people/jules.md) | [Fern Dalton](people/fern.md) |
+| 47 | [Sol Bell](people/sol.md) | [Bea](people/bea.md) · [Otis](people/otis.md) | [Vera](people/vera.md) |
+| 48 | [Mina Adler](people/mina.md) | [Ari](people/ari.md) · [Luis](people/luis.md) | [Celeste](people/celeste.md) |
+| 49 | [June Lee](people/june.md) | [Kay](people/kay.md) · [Rosie](people/rosie.md) | [Hal](people/hal.md) · [Mel](people/mel.md) |
+| 50 | [Artie North](people/artie.md) | [Gia](people/gia.md) · [Gita](people/gita.md) | [Dee Ruiz](people/dee.md) |
+| 51 | [Ed Vega](people/ed.md) | [Sol](people/lights.md) · [Nina](people/nina.md) | [Asha](people/asha.md) |
+
 ## Above the shops
 
 For the first residential floor I worked backward from a postcard sent by Sal. Each place also has a little project in the space under a desk. The maker has borrowed forms and materials from their day job.
@@ -36,10 +51,10 @@ A bookshop reservation under the name Min connects Lenox Books to the grocer. Mi
 
 ## How the floor plans shaped the rooms
 
-Each floor has roughly 10 by 8 metres between the shopfront and the stair hall. The four existing street windows and the single rear entrance are fixed. These are original layouts adapted to that footprint. The references below supplied spatial relationships, and no plan images are packed into the game.
+Each floor has roughly 10 by 8 metres between the shopfront and the stair hall. Four windows face the street. The [entrance and stair plans](plans.md) show which households share a landing. These are original layouts adapted to that footprint. The references below supplied spatial relationships, and no plan images are packed into the game.
 
 - The [NYU Vilcek Hall plans on page 2](https://med.nyu.edu/sites/default/files/student-vilcek-hall-info-sheet.pdf#page=2) place two private rooms across the window wall, with a common room by the entrance. This arrangement gives the student households two equally bright work spaces. A movable partition line and different sleeping arrangements adapt the same idea for the Parks and the residents of Pier Nine.
-- The separate studios follow [Eve on East 13th Street, plan 3BN–6BN](https://eve.nyc/assets/files/3BN-6BN.pdf#page=1). Each studio has a linear kitchen opposite a bath, opening into a combined living and sleeping room on the window side. Two handed versions share a short entrance vestibule. The open wardrobe replaces the walk-in closet in the reference.
+- The separate studios follow [Eve on East 13th Street, plan 3BN–6BN](https://eve.nyc/assets/files/3BN-6BN.pdf#page=1). Each studio has a linear kitchen opposite a bath, opening into a combined living and sleeping room on the window side. Hal and Mel have facing doors off a short vestibule. The other studios open directly onto the landing. The open wardrobe replaces the walk-in closet in the reference.
 - The one-bedroom homes follow [NYC Housing Preservation and Development's unit diagrams, section 4.5, especially 1-c and 1-d](https://www.nyc.gov/assets/hpd/downloads/pdfs/services/hpd-design-guidelines-for-new-construction-2026.pdf#page=35). Sleeping and living spaces sit side by side, with a bathroom and kitchen at the rear. A full-height wall creates a private bedroom. In the five lofts the boundaries depend on the work. Fern uses a trellis, Celeste a folding screen and Dee a short wall for shelter from the window light. Vera keeps a clear sightline to the flags and Asha puts the bed behind a wall beside her telescope.
 - The [Orchard on Allen layouts](https://www.orchardonallen.com/floorplans) show how a flexible entry or living space can accommodate work and entertaining. The lofts use this flexibility for a plant nursery, changing area, darkroom, chart collection or telescope. The largest installations face the main room, with a clear route to the landing.
 

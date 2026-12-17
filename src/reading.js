@@ -24,10 +24,140 @@ export const library = [
   ['The New York Trilogy', 'Paul Auster', 0x274450],
   ['Passing', 'Nella Larsen', 0x60342b],
   ['Washington Square', 'Henry James', 0x4a502c],
+  ['Another Country', 'James Baldwin'],
+  ['The Bell Jar', 'Sylvia Plath'],
+  ['Austerlitz', 'W. G. Sebald'],
+  ['The Group', 'Mary McCarthy'],
+  ['My Ántonia', 'Willa Cather'],
+  ['The Assistant', 'Bernard Malamud'],
+  ['The Transit of Venus', 'Shirley Hazzard'],
+  ['Netherland', 'Joseph O’Neill'],
+  ['Open City', 'Teju Cole'],
+  ['A Visit from the Goon Squad', 'Jennifer Egan'],
+  ['The Flamethrowers', 'Rachel Kushner'],
+  ['The Best of Everything', 'Rona Jaffe'],
+  ['The Custom of the Country', 'Edith Wharton'],
+  ['The Beautiful and Damned', 'F. Scott Fitzgerald'],
 ];
-// This is also used at full size by the bookseller.
+// The nine working volumes at each desk are locally bound notebooks,
+// contact sheets and reference works. No other household owns the set.
+const desks = [
+  [
+    'Ellison • Bijou',
+    'Cue sheets',
+    'Matinées',
+    'Nitrate stock',
+    'Night exteriors',
+    'Music rights',
+    'Lost & found',
+    'The late show',
+    'Marquee letters',
+    'Sixteen millimetre',
+  ],
+  [
+    'Byrne • Pier 46',
+    'Splices',
+    'The ebb tide',
+    'Catboats',
+    'Working sails',
+    'Soundings',
+    'Oak frames',
+    'Riverside piers',
+    'Wind diary',
+    'Rigging details',
+  ],
+  [
+    'Iris Mora',
+    'Cab studies',
+    'Grinding pigments',
+    'Light in rain',
+    'Talking portraits',
+    'Market vendors',
+    'Blue hour',
+    'Painted doors',
+    'Lost likenesses',
+    'Winter salon',
+  ],
+  [
+    'Bell • workshop',
+    'The escapement',
+    'Spring sizes',
+    'Quartz',
+    'Railway time',
+    'Longcase clocks',
+    'Regulator tests',
+    'A day on Mars',
+    'Striking trains',
+    'Unclaimed watches',
+  ],
+  [
+    'Adler • patterns',
+    'Satin linings',
+    'Collars',
+    'Bias cutting',
+    'Summer frocks',
+    'Wedding coats',
+    'Embroidery',
+    'Wool blends',
+    'Stage wear',
+    'Buttons & clasps',
+  ],
+  [
+    'June Lee',
+    'Voicings',
+    'Trio book',
+    'Night Owl sets',
+    'Overtime',
+    'On the road',
+    'Ballads',
+    'The first take',
+    'Two left hands',
+    'Wedding requests',
+  ],
+  [
+    'A. North • drafts',
+    'Last words',
+    'A corner table',
+    'Cab fare',
+    'The borrowed pen',
+    'Dancing on air',
+    'Street names',
+    'Closing time',
+    'Chapter seven',
+    'Final corrections',
+  ],
+  [
+    'Vega • Rail',
+    'Last departures',
+    'Night work',
+    'The river tunnel',
+    'Blind curves',
+    'Old Penn Station',
+    'Lantern signals',
+    'Dining cars',
+    'Concourse clocks',
+    'Track diagrams',
+  ],
+];
+for (const [author, ...titles] of desks) for (const title of titles) library.push([title, author]);
+for (const [author, list] of [
+  [
+    'Iris • field books',
+    'Alizarin|Cadmium|Ochres|Soapstone|Ultramarine|Shell white|Lake red|Broken colour|North windows|Sunday sittings|Still life|The Hudson|Painted steel|Gold leaf|Oil grounds|Brushwork|The figure|Self portraits|Wet pavements',
+  ],
+  [
+    'Adler • swatches',
+    'Harris tweed|Velvet|Shantung|Moire|Flannel|Lace|Grosgrain|Seersucker|Linen|Crepe|Chambray|Duck|Organdy|Taffeta|Velour|Twill|Corduroy|Chiffon|Damask',
+  ],
+]) {
+  for (const title of list.split('|')) library.push([title, author]);
+}
+const cloths = [
+  0x384139, 0x9b462f, 0x21454a, 0xbe8f4a, 0x342b34, 0x9d3332, 0x355870, 0x6e7343, 0x4e343a, 0x233747,
+  0x7e5242,
+];
 export function volume(index, x, base, z, w, h, d) {
-  const [title, author, cloth] = library[index];
+  const [title, author, cloth = cloths[(index * 7) % cloths.length]] = library[index];
   const id = 'binding' + index;
   if (!textures[id])
     canvas(id, 128, 640, (c, W, H) => {
@@ -36,7 +166,15 @@ export function volume(index, x, base, z, w, h, d) {
       c.fillStyle = '#ffe4a5';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
-      c.font = (index % 3 ? 'bold ' : 'italic ') + (title.length > 19 ? '40' : '45') + 'px Georgia';
+      c.font =
+        (index % 3 ? 'bold ' : 'italic ') +
+        (title.length > 19 ? '40' : '45') +
+        (index >= 14 && index % 4 < 2 ? 'px Arial' : 'px Georgia');
+      if (index >= 14 && index % 3 === 1) {
+        c.fillStyle = '#f7e5ba';
+        c.fillRect(68, 8, H - 136, W - 16);
+        c.fillStyle = '#271a16';
+      }
       if (index === 12) {
         c.font = 'bold 30px Georgia';
         c.fillText('From the Mixed-Up Files', H / 2, W * 0.216, H * 0.754);

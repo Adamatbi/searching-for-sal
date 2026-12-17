@@ -1,3 +1,5 @@
+import { stops, slot, end } from './conduit.js';
+import { fixture, lampTable, interiorLight, adapt } from './illumination.js';
 import { floors, roof } from './geography.js';
 import { cameraPass } from './photography.js';
 import * as T from 'three';
@@ -20,9 +22,48 @@ export const textures = {},
   image = {};
 export function canvas(name, w, h, paint, repeat = false) {
   const c = document.createElement('canvas');
-  c.width = w;
-  c.height = h;
-  paint(c.getContext('2d'), w, h);
+  // Keep each drawing in its own design coordinates. Limit the *area*
+  // so wide lettering stays crisp without allocating a poster-sized map.
+  const mask = /^(ao[0-9]|detailAO)/.test(name);
+  const exact = mask || ['grain', 'shellStripe', 'menu'].includes(name);
+  const scale = exact
+    ? 1
+    : Math.min(
+        1,
+        Math.sqrt(
+          (name.startsWith('floor-')
+            ? 310000
+            : name.startsWith('binding')
+              ? 17500
+              : name.startsWith('edition')
+                ? 29500
+                : name.startsWith('note-')
+                  ? 22900
+                  : w / h > 4
+                    ? 54000
+                    : 37000) /
+            (w * h),
+        ),
+      );
+  c.width = Math.round(w * scale);
+  c.height = Math.round(h * scale);
+  const ctx = c.getContext('2d', { willReadFrequently: mask });
+  ctx.scale(c.width / w, c.height / h);
+  paint(ctx, w, h);
+  if (mask) {
+    // AO has no chroma. Release the RGBA scratch canvas and upload just R8.
+    const bytes = new Uint8Array(w * h);
+    for (let y = 0; y < h; y += 128) {
+      const strip = ctx.getImageData(0, y, w, Math.min(h - y, 128)).data;
+      for (let i = 0; i < strip.length; i += 4) bytes[w * y + (i >> 2)] = strip[i];
+    }
+    c.width = c.height = 1;
+    const m = new T.DataTexture(bytes, w, h, T.RedFormat);
+    m.flipY = true;
+    m.minFilter = m.magFilter = T.LinearFilter;
+    m.needsUpdate = true;
+    return (textures[name] = m);
+  }
   return texture(name, c, repeat);
 }
 function texture(name, img, repeat = false) {
@@ -149,8 +190,17 @@ function windClocks(time) {
 const frame = new T.Matrix4(),
   q = new T.Quaternion(),
   euler = new T.Euler();
+const placement = new T.Matrix4(),
+  size = V(),
+  center = V(),
+  local = new T.Matrix4(),
+  tint = new T.Color();
 function matrix(x, y, z, rx, ry, rz, w = 1, h = 1, d = 1) {
-  return new T.Matrix4().compose(V(x, y, z), q.setFromEuler(euler.set(rx, ry, rz, 'YXZ')), V(w, h, d));
+  return placement.compose(
+    center.set(x, y, z),
+    q.setFromEuler(euler.set(rx, ry, rz, 'YXZ')),
+    size.set(w, h, d),
+  );
 }
 export function group(x, y, z, yaw, fn, scale = 1) {
   const prior = frame.clone();
@@ -173,11 +223,45 @@ export function solid(x, y, z, w, h, d) {
   solids.push(b);
 }
 export function add(kind, x, y, z, w, h, d, col, map = 'white', rx = 0, ry = 0, rz = 0, mode = 'lit') {
-  const m = frame.clone().multiply(matrix(x, y, z, rx, ry, rz, w, h, d));
+  const m = local.multiplyMatrices(frame, matrix(x, y, z, rx, ry, rz, w, h, d));
+  // Cap wall heads and door lintels inside the slab above. A flush head otherwise
+  // competes with the parquet for exactly the same depth on the GPU.
+  const e = m.elements;
+  if (mode === 'glow') fixture(e);
+  if (
+    kind === 'box' &&
+    e[5] > 0.5 &&
+    Math.abs(e[1]) + Math.abs(e[9]) < 1e-5 &&
+    floors.some((y) => Math.abs(e[13] + e[5] * 0.5 - y) < 0.002)
+  ) {
+    e[5] -= 0.024;
+    e[13] -= 0.012;
+  }
+  if (
+    (kind === 'plane' || kind === 'box') &&
+    Math.abs(e[13]) < 0.06 &&
+    Math.abs(e[0]) + Math.abs(e[2]) > 7.8 &&
+    (e[12] < -7 || e[12] > 19) &&
+    (map === 'wood' || map.startsWith('floor-'))
+  )
+    mode = 'slab';
   const id = [kind, map, mode, current?.index, motion ? 1 : 0].join(':');
-  if (!batches.has(id)) batches.set(id, { kind, map, mode, items: [], room: current });
-  const rgb = new T.Color(col).convertLinearToSRGB();
-  batches.get(id).items.push([m, rgb, motion]);
+  // Pack static transforms immediately. Retaining a Matrix4, Color and
+  // three arrays per prop until the last room is built doubles peak memory.
+  let batch = batches.get(id);
+  if (!batch) {
+    batch = { kind, map, mode, count: 0, pages: [], drivers: motion ? [] : null, room: current };
+    batches.set(id, batch);
+  }
+  const slot = batch.count++ % 32;
+  if (!slot) batch.pages.push(new Float32Array(32 * 19));
+  const page = batch.pages.at(-1);
+  m.toArray(page, slot * 19);
+  tint
+    .set(col)
+    .convertLinearToSRGB()
+    .toArray(page, slot * 19 + 16);
+  if (motion) batch.drivers.push(motion);
 }
 export const box = (x, y, z, w, h, d, c, map, ry = 0, rx = 0, rz = 0, mode) =>
   add('box', x, y, z, w, h, d, c, map, rx, ry, rz, mode);
@@ -201,8 +285,8 @@ export function ring(x, y, z, r, t, c, rx = 0, ry = 0) {
   shapes[id] ??= new T.TorusGeometry(1, t / r, 6, 32);
   add(id, x, y, z, r, r, r, c, 'white', rx, ry);
 }
-const shadowSize = 3072,
-  shadow = new T.WebGLRenderTarget(shadowSize, shadowSize);
+const shadowSize = 2560,
+  shadow = new T.WebGLRenderTarget(shadowSize, shadowSize, { format: T.RedFormat });
 shadow.depthTexture = new T.DepthTexture(shadowSize, shadowSize, T.UnsignedIntType);
 const sun = V(0.355, 0.358, -1).normalize(),
   sunEye = new T.OrthographicCamera(-23, 23, 21, -21, 1, 102);
@@ -213,6 +297,8 @@ sunEye.position
 sunEye.lookAt(1, 1, -3);
 sunEye.updateMatrixWorld();
 const common = {
+  lamps: { value: null },
+  exposure: { value: 1 },
   mirror: { value: false },
   wetImage: { value: null },
   streetscape: { value: null },
@@ -260,7 +346,8 @@ varying vec2 U;
 uniform vec3 sun;
 uniform mat4 sunMatrix;
 uniform sampler2D diffuseTex,shadowMapTex,grain,aoTex,upperAO,thirdAO,fourthAO,detailAO;
-uniform float tiling,time;
+uniform float tiling,time,exposure;
+uniform highp sampler2D lamps;
 uniform bool baking;
 uniform bool mirror;
 uniform sampler2D wetImage;
@@ -281,13 +368,19 @@ float shadowAt(vec3 p){
 }
 void main(){
  if(mirror&&P.y<.026)discard;
+ #ifdef SLAB
+  float d=max(-4.-P.x,P.x-15.35);
+  int k=2*int(clamp(floor((17.-P.z)/10.),0.,3.))+int(P.x>10.);
+  float holes[8]=float[8](${stops.join(',')});
+  if(d>${slot} && d<${end} && abs(P.z-holes[k])<.020)discard;
+ #endif
  #ifdef SIGN
  if(gl_FrontFacing==mirror)discard;
  #endif
  #if defined(CITY)||defined(LEDGE)||defined(VITRINE)
  if(baking)discard;
  #endif
- vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
+ vec3 n=normalize(N);if(gl_FrontFacing==mirror)n=-n;
  vec3 a=abs(n);
  vec2 xy=a.y>.72 ? P.xz : a.x>a.z? vec2(-P.z,P.y) : P.xy;
  vec4 tex=texture2D(diffuseTex,tiling>0.?xy*tiling:U);
@@ -358,6 +451,18 @@ void main(){
    vec3 gradient=r1*dFdx(relief)+r2*dFdy(relief);
    n=normalize(n-clamp(gradient*(sign(area)/max(abs(area),1.e-10)),vec3(-.45),vec3(.45))*(1.-smoothstep(5.,9.,dist)));
  }
+ // Two more octaves appear below finger scale. Sample in world space
+ // and let the texture footprint filter the weave as the player moves.
+ if(dist<.19){
+  float close=1.-smoothstep(.027,.19,dist);
+  vec2 fiber=tiling>.6 && tiling<.7 ? vec2(.2,2.5):vec2(1.);
+  vec3 grain1=texture2D(grain,xy*fiber*61.).rgb;
+  vec3 grain2=texture2D(grain,xy*236.).rgb;
+  float pit=smoothstep(.708,.86,.67*grain1.b+.33*grain2.r);
+  float tooth=dot(grain2-.5,vec3(.23,.18,.23));
+  albedo*=1.+close*((grain1.b-.5)*.29+tooth-.39*pit);
+  n=normalize(n+close*(grain2-.5)*.24);
+ }
  float shade=shadowAt(P+n*.012);
  float direct=max(0.,dot(n,sun));
  float groundY=(P.x>1.65&&P.x<9.65)?-.12:0.;
@@ -382,37 +487,16 @@ void main(){
  float upstairs=step(4.08,P.y);
  float height=P.y-deck*upstairs;
  float inside=smoothstep(-.54,.91,depth)*(1.-smoothstep(13.42,13.58,P.y));
+ // The edge of the street shadow map is open sky. Deep inside a
+ // building outside that map only the windows admit direct sunlight.
+ shade*=1.-inside*smoothstep(.45,2.1,depth);
  vec3 amb=mix(vec3(.35,.25,.22),vec3(.685,.735,.83),up);
  amb*=1.-.19*nearFloor*(1.-up);
- amb=mix(amb,vec3(.41,.315,.275)+vec3(.134,.129,.125)*up,inside);
+ amb=mix(amb,vec3(.146,.119,.112)+vec3(.137,.154,.185)*up,inside);
  if(groundY<-.1 && P.y<.24){amb=max(amb,vec3(.51,.466,.449));ao=max(ao,.57);}
  vec3 warm=vec3(1.,.656,.338);
  float lamp=0.;
- if(inside>0.){
-  vec3 pos=vec3(depth,height,abs(localZ));
-  vec3 face=vec3(n.x*sign(P.x),n.y,n.z*sign(localZ));
-  for(int i=0;i<2;i++){
-   vec3 v=pos-vec3(mix(2.+float(i)*3.7,3.,upstairs),2.65-.55*upstairs,2.4);
-   lamp+=(1.57-upstairs*.61)/(.89+dot(v,v))*(.342+.66*max(0.,dot(face,-normalize(v))));
-  }
-  vec3 v=pos-vec3(9.04,2.54,3.*step(1.5,pos.z));
-  lamp+=1.62/(1.+dot(v,v));
-  lamp+=.35*exp(-max(0.,depth)*.665);
-  lamp*=inside;
-  if(depth>9.54)lamp+=.23;
-  // Light spilling through the sash windows cools off in the plaster
-  // reveals. Leave room for the warm lamp pools further back.
-  if(height>=0. && depth<8. && upstairs>.5){
-    float toWindow=abs(mod(localZ+2.5,2.5)-1.25);
-    float lit=exp(-depth*.42)*(.52+.48*exp(-3.*toWindow*toWindow));
-    vec3 bounce=vec3(.44,.454,.506)*lit*(.53+.47*max(0.,face.x*-1.));
-    amb+=inside*bounce;
-    float edge=min(4.91-abs(localZ),min(7.91-depth,depth));
-    float vertical=1.-a.y;
-    ao*=1.-inside*(.22*exp(-max(.0,edge)*5.)*(1.-vertical)+.195*vertical*exp(-min(height,abs(height-3.))*3.));
-    lamp*=.82+.15*smoothstep(.5,1.3,height);
-  }
- }
+ ${interiorLight}
  float micro=0.;
  vec3 m=P-vec3(-11.31,.155,4.46);
  micro+=.044/(.011+dot(m,m));
@@ -424,9 +508,10 @@ void main(){
   m=P-vec3(-11.71,.106,4.46+(float(i)-.5)*.82);
   micro+=.014*(.4+.6*max(0.,dot(n,-normalize(m))))/(.004+dot(m,m));
  }
- amb+=warm*(lamp+micro*1.3);
+ amb+=warm*(lamp+micro*.79);
  amb+=vec3(.11,.075,.042)*nearFloor*max(0.,1.-dist*.4);
  vec3 irradiance=amb+vec3(1.29,.99,.59)*shade*(.08+.92*direct);
+ bool burrow=P.y<.24 && P.x< -11.04 && P.x> -11.98 && abs(P.z-4.46)<1.52;
  float spec=pow(max(0.,dot(n,normalize(sun-dir))),28.)*shade;
  #ifdef LEAF
   irradiance=vec3(.65,.55,.45)+vec3(.67,.57,.35)*shade;
@@ -456,13 +541,26 @@ void main(){
   if(length(vec2(abs(taxi.x)-.225,taxi.y+.087))<.073)picture=vec3(.09);
   gl_FragColor=vec4(picture*(.972+.027*cos(time*30.)),1.);return;
  #endif
+ #ifdef FIRE
+  vec2 flow=U*vec2(1.18,.46)-vec2(.03,.75)*time;
+  float gust=texture2D(grain,flow*.47).r;
+  float v=U.x+.061*(gust-.5)+.018*sin(15.*U.y+5.*time);
+  float tongue=texture2D(grain,vec2(v*1.8,U.y*.36-time*.85)).b;
+  float intensity=.84*gust+.47*tongue+.28*abs(sin(v*21.))-.91*U.y-.28;
+  intensity-=pow(abs(2.*v-1.),3.)*.76;
+  if(intensity<.06)discard;
+  vec3 flame=mix(vec3(.86,.14,.019),vec3(1.,.77,.12),smoothstep(.04,.44,intensity));
+  gl_FragColor=vec4(mix(flame,vec3(1.,1.,.82),smoothstep(.35,.68,intensity)),1.);return;
+ #endif
  #ifdef VITRINE
   float rim=pow(1.-abs(dot(dir,n)),3.);
-  float alpha=.08+.32*rim+.05*g.r;
+  float street=1.-smoothstep(-.08,.3,max(-cameraPosition.x-4.,cameraPosition.x-15.35));
+  float alpha=mix(.057+.28*rim,.53+.32*rim,street)+.052*g.r;
+  vec3 normal=normalize(n+.004*(g-.5));
   vec3 reflected=mix(vec3(.915,.647,.378),vec3(.453,.607,.693),smoothstep(-.1,.66,dir.y));
   float blinds=step(.53,fract((P.z+dir.z*13.)*.311))*step(.44,fract((P.y+dir.y*14.)*.4));
-  if(captured)reflected=mix(reflected,textureLod(streetscape,reflect(dir,n),1.7).rgb,.836);
-  gl_FragColor=vec4(reflected*(1.-.15*blinds),alpha);
+  if(captured)reflected=mix(reflected,textureLod(streetscape,reflect(dir,normal),.61).rgb,.97);
+  gl_FragColor=vec4(reflected*(1.08-.12*blinds),alpha);
   return;
  #endif
  col=albedo*irradiance*mix(.32,1.,ao)+spec*vec3(.27,.205,.14);
@@ -494,11 +592,26 @@ void main(){
    col=col*(.79+.32*surroundings)+surroundings*surroundings*(.15+.46*fresnel);
   }
  #endif
+ #ifndef GLOW
+  col*=mix(1.,burrow?.56:.716,inside);
+  if(P.y<-.0001 && depth>6.95 && depth<7.85){
+    float band=fract((P.z+.083)*3.);
+    float shine=exp(-abs(band-.5)*6.);
+    float edge=smoothstep(-.15,-.109,P.y);
+    vec3 bounce=mix(vec3(.128,.106,.11),vec3(.37,.211,.106),shine);
+    col=albedo*(bounce+vec3(.197,.155,.136)*edge)*(.76+.39*g.g);
+  }
+ #endif
  float fog=1.-exp(-.006*max(0.,dist-5.));
  col=mix(col,vec3(1.,.77,.57),fog);
  #endif
  col+=vec3(1.,.62,.24)*pow(align,19.)*.15*smoothstep(0.,14.,dist);
 
+ col*=exposure;
+ #if !defined(CITY) && !defined(LEDGE) && !defined(GLOW)
+  // Preserve detail in the plaster close to a fixture.
+  if(depth>.18 && P.y>0.)col=min(col,.73)+.27*(1.-exp(-max(col-.73,0.)/.27));
+ #endif
  gl_FragColor=vec4(col,1.);
 }`;
 export function material(map, mode = 'lit') {
@@ -518,6 +631,7 @@ export function material(map, mode = 'lit') {
 }
 export function finish() {
   common.grain.value = textures.grain;
+  common.lamps.value = lampTable();
   // Dense ambient occlusion is needed only in the two smallest rooms.
   common.detailAO.value = canvas('detailAO', 2048, 1024, (c, w, h) => {
     c.fillStyle = '#fff';
@@ -566,20 +680,24 @@ export function finish() {
   common.thirdAO.value = floorShadows(floors[2], 1024);
   common.fourthAO.value = floorShadows(floors[3], 1024);
   const mats = new Map();
-  for (const { kind, map, mode, items, room } of batches.values()) {
+  for (const { kind, map, mode, count, pages, drivers, room } of batches.values()) {
     const key = map + mode;
     if (!mats.has(key)) mats.set(key, material(map, mode));
-    const m = new T.InstancedMesh(shapes[kind], mats.get(key), items.length);
+    const m = new T.InstancedMesh(shapes[kind], mats.get(key), count);
     if (!room && mode !== 'ground' && kind !== 'pebble' && mode !== 'vitrine') m.layers.enable(1);
     if (room) room.meshes.push(m);
-    items.forEach(([tr, c, driver], i) => {
-      if (driver) {
-        driver.parts.push([m, i, tr]);
+    for (let i = 0; i < count; i++) {
+      const page = pages[i >> 5],
+        k = (i % 32) * 19;
+      local.fromArray(page, k);
+      if (drivers) {
+        drivers[i].parts.push([m, i, local.clone()]);
         m.frustumCulled = false;
       }
-      m.setMatrixAt(i, tr);
-      m.setColorAt(i, c);
-    });
+      m.setMatrixAt(i, local);
+      m.setColorAt(i, tint.fromArray(page, k + 16));
+    }
+    pages.length = 0;
     m.computeBoundingSphere();
     scene.add(m);
   }
@@ -607,13 +725,13 @@ export function reflections() {
 // A reduced-resolution planar pass is shared by all wet patches. The projection
 // stays registered while the observer walks, turns and changes height.
 const photograph = cameraPass(renderer, eye, sun, shadow, common.sunMatrix.value);
-let lastReflection = -1;
+
 const wet = new T.WebGLRenderTarget(512, 320);
-const previous = new T.Matrix4(),
-  frustum = new T.Frustum(),
+const frustum = new T.Frustum(),
   viewProj = new T.Matrix4();
 export function draw(t) {
   common.time.value = t;
+  common.exposure.value = adapt(eye.position);
   windClocks(t);
   renderer.getDrawingBufferSize(common.resolution.value);
   eye.updateMatrixWorld();
@@ -630,14 +748,7 @@ export function draw(t) {
       ((!sameSide || roomX < 0.2) && frustum.intersectsBox(s.front));
     for (const m of s.meshes) m.visible = visible;
   }
-  if (
-    eye.position.y > 0.25 &&
-    camera.x > -10.8 &&
-    camera.x < 22.15 &&
-    (!eye.matrixWorld.equals(previous) || t - lastReflection > 0.18)
-  ) {
-    lastReflection = t;
-    previous.copy(eye.matrixWorld);
+  if (eye.position.y > 0.25 && camera.x > -10.8 && camera.x < 22.15) {
     common.wetImage.value = null;
     common.mirror.value = true;
     eye.layers.set(1);

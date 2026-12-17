@@ -1,9 +1,11 @@
 // A character is assembled in millimetres. Each independently animated joint
 // gets a single mesh, including its trims, laces, strands and buttons.
 import * as T from 'three';
-import { scene, eye, material, textures } from './render.js';
+import { scene, eye, material, textures, solids } from './render.js';
 
-import { writer, phone, reader, typePage, paperMesh, writingTime } from './sidewalk.js';
+import { cigaretteSmoke } from './smoke.js';
+import { errand } from './errands.js';
+import { writer, manny, phone, reader, typePage, paperMesh, writingTime } from './sidewalk.js';
 export { furnishSidewalk } from './sidewalk.js';
 const actors = [],
   neighbors = [];
@@ -26,7 +28,7 @@ class Brush {
     this.p.push(x, y, z);
     this.c.push(...tint(col, s));
     this.t.push(u, v);
-    this.style.push(mode, alpha);
+    this.style.push(mode, Math.round(alpha * 255));
   }
   // Make a closed ring from the previous two contours, including the seam.
   band(n) {
@@ -105,15 +107,36 @@ class Brush {
   }
   mesh(parent, m, x = 0, y = 0, z = 0) {
     let geo = new T.BufferGeometry();
-    for (const [name, a, n] of [
-      ['position', this.p, 3],
-      ['color', this.c, 3],
-      ['uv', this.t, 2],
-      ['kind', this.style, 2],
-    ])
-      geo.setAttribute(name, new T.Float32BufferAttribute(a, n));
+    // Keep CPU positions for picking Sal. All the other channels are packed.
+    geo.setAttribute('position', new T.Float32BufferAttribute(this.p, 3));
+    geo.setAttribute(
+      'color',
+      new T.Uint8BufferAttribute(
+        this.c.map((v) => Math.round(min(255, v * 255))),
+        3,
+        true,
+      ),
+    );
+    geo.setAttribute(
+      'uv',
+      new T.Uint16BufferAttribute(
+        this.t.map((v) => Math.round(clamp(v, 0, 1) * 65535)),
+        2,
+        true,
+      ),
+    );
+    geo.setAttribute('kind', new T.Uint8BufferAttribute(this.style, 2));
     geo.setIndex(this.i);
     geo.computeVertexNormals();
+    const normals = geo.attributes.normal.array;
+    geo.setAttribute(
+      'normal',
+      new T.Int8BufferAttribute(
+        normals.map((v) => Math.round(v * 127)),
+        3,
+        true,
+      ),
+    );
     const mesh = new T.Mesh(geo, m);
     mesh.position.set(x, y, z);
     mesh.layers.enable(1);
@@ -142,6 +165,7 @@ function cloth(isSal) {
   m.fragmentShader = `
   varying vec3 local,world,norm,pigment;
   varying vec2 coord,style;
+  uniform float time;
   uniform sampler2D grain,portrait,shadowMapTex;
   uniform vec3 sun;
   uniform mat4 sunMatrix;
@@ -166,10 +190,35 @@ function cloth(isSal) {
       seam*=1.-smoothstep(.04,.34,deriv);
       col*=1.-.36*max(seam.x,seam.y);
     }
-    if(style.x>1.5&&style.x<2.5){
+    if(abs(style.x-2.)<.5 || style.x>4.5){
       // Facial albedo follows the mesh over the brow, nose and jaw.
       vec4 face=texture2D(portrait,coord);
-      col=mix(col,face.rgb,face.a*style.y);
+      if(style.x>4.5){
+        vec3 other=texture2D(portrait,coord+vec2(.33333,.5)).rgb;
+        face.rgb=mix(face.rgb,other,.44)*vec3(.87,.79,.73);
+        // Salt and pepper whiskers follow the jaw and stay flush against it.
+        float x=abs(local.x);
+        float upper=1.-smoothstep(5.,9.,abs(local.y+54.+x*.14));
+        float cheeks=smoothstep(-4.,4.,-local.y+max(0.,x-18.)*.86-75.);
+        float beard=max(upper*(1.-smoothstep(26.,35.,x)),cheeks);
+        vec2 strand=vec2(local.x*.014,local.y*.0021);
+        float gray=texture2D(grain,strand).g;
+        face.rgb=mix(face.rgb,vec3(.48,.446,.409)*(.62+.7*gray),beard*.87);
+      }
+
+      float blink=exp(-pow(abs((fract(time/4.76+floor(coord.x*3.)*.37+floor(coord.y*2.)*.73)-.47)*47.),2.));
+      vec2 d=vec2(abs(local.x)-31.,local.y);
+      float lid=1.-smoothstep(.5,1.,length(d/vec2(18.,7.)));
+      face.rgb=mix(face.rgb,pigment*(.81-.36*exp(-pow(abs(d.y+2.),2.))),blink*lid);
+      face.rgb+=.34*(1.-smoothstep(.1,1.65,length(d-vec2(1.,1.))))*(1.-blink);
+      col=mix(col,face.rgb,face.a*style.y/255.);
+    }else if(style.x>3.5) {
+      col*=.88+.28*texture2D(grain,coord*vec2(1.7,.08)).g;
+    }else if(style.x>2.5||abs(style.x-1.)<.5){
+      // Filter the warp and weft as a garment recedes.
+      vec2 weave=uv*vec2(5.2,6.3);
+      vec2 stitch=sin(weave)*(1.-smoothstep(.2,2.8,fwidth(weave)));
+      col*=1.+.057*(stitch.x+stitch.y)+.143*(thread.b-.5);
     }
     float nap=style.x>2.5?.18:.085;
     col*=1.+(thread.r-.5)*nap+(thread.g-.5)*nap+(tooth-.5)*.086;
@@ -188,91 +237,159 @@ function cloth(isSal) {
     float sheen=pow(1.-max(dot(n,v),0.),3.);
     vec3 warm=vec3(1.,.74,.48);
     col*=amb+warm*(key*.21+sky*max(lit,0.)*.86);
-    col+=warm*(.15*sky+.04)*sheen;
+    col+=warm*(.22*sky+.079)*sheen;
+    float rim=pow(max(0.,dot(n,normalize(sun+v))),22.);
+    col+=sky*warm*rim*.085;
+    col*=mix(.69,1.,smoothstep(0.,.23,world.y));
     col=mix(col,vec3(.89,.71,.53),smoothstep(4.,45.,length(world-cameraPosition))*.38);
     gl_FragColor=vec4(col,1.);
   }`;
   return m;
 }
-// The x origin bisects the eyes, y=0 crosses both pupils, and the nose points
-// in +z. A contour through the mandible and cranium shapes each section.
+function cubic(a, b, c, d, t) {
+  const v = 0.5 * (c - a),
+    w = 0.5 * (d - b);
+  return ((2 * (b - c) + v + w) * t + 3 * (c - b) - 2 * v - w) * t + v * t + b;
+}
+// Coordinates in millimetres, pupils centred on y=0 and nose facing +Z.
+// Vary the skull, nose and jaw independently. Bias samples toward the face
+// and take smaller vertical steps through the eyelids, nostrils and lips.
 function portrait(b, id, skin, hair) {
   const sal = id === 6,
-    woman = [0, 3, 5].includes(id);
+    woman = [0, 3, 5].includes(id),
+    manny = id === 7;
+  const width = [0.94, 1.04, 1.03, 1.04, 0.98, 0.95, 1.115, 1.015][id];
+  const nose = [0.94, 1.22, 1.12, 1.1, 1.03, 0.95, 1.2, 0.96][id];
+  const lip = [-68, -64, -64, -69, -66, -73, -65, -64][id];
   const sections = [
-    [-118, 18, 22, 57],
-    [-113, 32, 41, 43],
-    [-98, 48, 61, 25],
-    [-80, 63, 76, 7],
-    [-52, 70, 89, -6],
-    [-28, 76, 94, -9],
-    [0, 76, 97, -13],
-    [42, 79, 99, -13],
-    [68, 71, 91, -15],
-    [91, 51, 70, -18],
-    [105, 25, 37, -19],
-    [110, 0.1, 0.1, -20],
+    [-118, 9, 14, 59],
+    [-115, 24, 29, 51],
+    [-106, 39, 47, 36],
+    [-89, 57, 71, 12],
+    [-69, 65, 84, -2],
+    [-46, 72, 91, -9],
+    [-26, 76, 94, -11],
+    [-5, 75, 97, -14],
+    [14, 76, 99, -14],
+    [37, 78, 100, -15],
+    [66, 72, 94, -18],
+    [90, 55, 76, -22],
+    [104, 32, 43, -22],
+    [112, 0.1, 0.1, -22],
   ];
-  const n = 56;
-  for (let k = 0; k <= 44; k++) {
-    const y = -118 + (228 * k) / 44;
+  const n = 72;
+  for (let k = 0; k <= 60; k++) {
+    const y = k < 10 ? -118 + 3.9 * k : k < 46 ? -79 + (k - 10) * 2.75 : 20 + ((k - 46) * 92) / 14;
     const i = sections.findIndex((s, j) => j && s[0] >= y);
     const a = sections[i - 1],
       d = sections[i];
-    const fetch = (j) => a[j] + ((d[j] - a[j]) * (y - a[0])) / (d[0] - a[0]);
-    const width = fetch(1) * (woman ? 0.94 : 1) * (sal ? 1.125 : 1);
+    const f = (y - a[0]) / (d[0] - a[0]);
+    const sample = (j) =>
+      cubic(sections[max(i - 2, 0)][j], a[j], d[j], sections[min(i + 1, sections.length - 1)][j], f);
+    const taper = 1 - 0.09 * T.MathUtils.smoothstep(y, 46, 92);
+    const w = sample(1) * width * taper,
+      depth = sample(2) * taper,
+      offset = sample(3);
     for (let j = 0; j < n; j++) {
-      const phi = (j * 2 * PI) / n,
+      const angle = (2 * PI * j) / n,
+        phi = angle - 0.55 * sin(angle),
         front = cos(phi),
-        x = width * sin(phi);
-      const u = abs(x),
-        nose = (sal ? 31 : 25) * bell(y + 33, 16) * bell(x, 15);
-      const ridge = 14 * bell(y + 12, 27) * bell(x, 10);
-      const cheek = 10 * bell(y + 29, 18) * bell(u - 37, 18);
-      const socket = -9 * bell(y, 11) * bell(u - 31, 18);
-      const brow = 7 * bell(y - 15, 10) * bell(u - 32, 22);
-      const lip = 7 * bell(y + 65, 11) * bell(x, 24);
-      const chin = 5 * bell(y + 99, 16) * bell(x, 28);
-      const stache = sal ? 10 * bell(y + 55, 14) * bell(x, 44) : 0;
+        x = w * sin(phi),
+        u = abs(x);
+      const orbit = bell(u - 31, 18),
+        pupil = bell(u - 31, 12);
+      const socket = orbit * (-10 * bell(y, 13) + 6 * bell(y - 15, 10) - 1.8 * bell(y + 13, 4));
+      const eyelid = pupil * (5 * bell(y, 6) - 2 * bell(y - 6, 1.9) + 1.3 * bell(y + 5, 3));
+      const septum =
+        (sal ? 28 : 23) * bell(y + 34, 12) * bell(x, 11 * nose) + 15 * bell(y + 14, 26) * bell(x, 9 * nose);
+      const nostril = bell(u - 12 * nose, 6.6) * (11 * bell(y + 38, 7) - 5 * bell(y + 42, 3));
+      const cheeks = 12 * bell(y + 26, 19) * bell(u - 39, 18) - 3.4 * bell(y + 57, 27) * bell(u - 48, 15);
+      const delta = y - lip + 0.006 * x * x;
+      const lips =
+        bell(x, 23) *
+        (4 * bell(delta, 18) + 5 * bell(delta - 4, 3.5) + 5 * bell(delta + 4, 4) - 1.7 * bell(delta, 2));
+      const philtrum = bell(y + 53, 9) * (2.6 * bell(u - 5, 4) - 1.7 * bell(x, 4));
+      const chin = 6 * bell(y + 98, 13) * bell(x, 24);
+      const whiskers = (sal || manny || id === 2 ? 9 : 0) * bell(y + 55, 11) * bell(x, 31);
       const z =
-        fetch(3) +
-        front * fetch(2) +
-        max(0, front) * (nose + ridge + cheek + socket + brow + lip + chin + stache);
-      const px = sal ? (174 + 0.445 * x - 0.105 * y) / 384 : ((id % 3) * 512 + 256 + 2.18 * x) / 1536;
-      const py = sal ? (56 - 0.474 * y - 0.091 * x) / 765 : ((id < 3 ? 0 : 512) + 197 - y * 2.34) / 1024;
-      const weight = (clamp((front - 0.24) * 2.88, 0, 1) * clamp((sal ? 53 : 86) - y, 0, 16)) / 16;
-      const beard = [1, 4].includes(id) && y < -47 && z > -12;
-      b.v(x, y, z, beard ? hair : skin, 0.95, 2, px, 1 - py, weight);
+        offset +
+        front * depth +
+        max(0, front) * (septum + nostril + cheeks + socket + eyelid + lips + chin + philtrum + whiskers);
+      const tile = manny ? 4 : id;
+      const px = sal ? (173 + 0.42 * x - 0.083 * y) / 384 : ((tile % 3) * 512 + 256 + 2.22 * x) / 1536;
+      const py = sal ? (56 - 0.452 * y - 0.071 * x) / 765 : ((tile < 3 ? 0 : 512) + 197 - y * 2.33) / 1024;
+      const weight =
+        T.MathUtils.smoothstep(front, 0.17, 0.61) * T.MathUtils.smoothstep((sal ? 50 : 85) - y, 0, 16);
+      const beard = [1, 4, 7].includes(id) && y < -48 + max(0, u - 48) * 1.42 && z > 0;
+      b.v(x, y, z, beard ? hair : skin, 0.98, manny ? 5 : 2, px, 1 - py, weight);
     }
     if (k) b.band(n);
   }
+  // A raised helix around a recessed concha, lobule and tragus.
   for (const s of [-1, 1]) {
-    const x = s * (woman ? 68 : sal ? 82 : 74);
-    b.ell(x, -19, -9, 15, 30, 13, skin, -s * 0.16);
-    b.ell(x + s * 7, -17, -1, 8, 17, 6, 0x8e4e35);
-    b.ell(x + s * 6, -27, 1, 7, 10, 7, skin);
-    if (woman) b.ell(x + s * 6, -46, 0, 4, 5, 3, brass);
+    const x = s * 74 * width;
+    b.ell(x, -18, -10, 12, 29, 16, skin, -s * 0.15, 16);
+    b.ell(x + s * 9, -17, -7, 4.1, 18, 10, id === 1 ? 0x653222 : 0x934d38, -s * 0.14);
+    for (let k = 0; k < 16; k++) {
+      const p = (t) => [x + s * (7 + 5 * cos(t)), -17 + 25 * cos(t), -9 + 13 * sin(t) - 4 * cos(t)];
+      b.tube(p((k * PI) / 8), p(((k + 1) * PI) / 8), 3.6, skin, 3.6, 5);
+    }
+    b.ell(x + s * 12, -16, -9, 3.8, 11, 5, skin, -s * 0.21);
+    b.ell(x + s * 9, -26, 2, 5, 7, 6, skin);
+    if (woman) b.ell(x + s * 5, -42, -2, 4, 5, 3, brass);
+    if (manny || id === 0) {
+      const p = (t) => [s * (34 + 25 * cos(t)), 17 * sin(t) - 4, 93 - 11 * cos(t)];
+      for (let j = 0; j < 24; j++)
+        b.tube(p((PI * j) / 12), p((PI * (j + 1)) / 12), 1.65, manny ? ink : brass);
+      b.tube([s * 59, 0, 82], [s * 77, 0, 5], 2, ink);
+      b.tube([0, 2, 104], [s * 10, 0, 104], 1.8, brass);
+    }
   }
-  // Scalp and hair meet the temples along a sloping hairline.
-  for (let k = 0; k <= 11; k++) {
-    for (let j = 0; j < 36; j++) {
-      const a = (j * PI) / 18,
-        f = cos(a),
-        t = k / 11;
+  // Sweep the part over the crown. Directional texture follows each lock.
+  const locks = 64;
+  for (let k = 0; k <= 16; k++) {
+    for (let j = 0; j < locks; j++) {
+      const a = (2 * PI * j) / locks,
+        t = k / 16,
+        f = cos(a);
       const root =
-        -68 + (0.5 + 0.5 * f) * 123 + 8 * max(0, f) - 18 * bell(f, 0.29) - 10 * bell(sin(a - 0.4), 0.3);
-      const y = root * (1 - t) + 119 * t;
-      const r = sqrt(max(0.0001, 1 - ((y - 2) / 117) ** 2));
+        -70 +
+        125 * (0.5 + 0.5 * f) +
+        6 * max(0, f) -
+        17 * bell(f, 0.32) -
+        8 * bell(sin(a - 0.4), 0.21) +
+        3 * sin(9 * a);
+      const y = root + (122 - root) * sin((t * PI) / 2);
+      const r = sqrt(max(0, 1 - ((y - 3) / 119) ** 2));
+      const sweep = a + 0.27 * t * sin(1 + id) + 0.043 * sin(13 * t + id);
+      const ridge = 1 + 0.017 * sin(19 * a + 2 * t) + 0.021 * sin(8 * a + id);
       b.v(
-        sin(a) * (sal ? 92 : 89) * r,
+        sin(sweep) * (id === 1 || id === 4 || manny ? 81 : 90) * width * r * ridge,
         y,
-        -21 + f * (f > 0 ? 127 : 112) * r,
+        -20 + cos(sweep) * (f > 0 ? 120 : 113) * r * ridge,
         hair,
-        0.99 + 0.07 * sin(j * 3.5),
-        3,
+        0.94 + 0.095 * sin(j * 3.5) + 0.08 * sin(j * 0.84),
+        4,
+        j / locks,
+        t,
       );
     }
-    if (k) b.band(36);
+    if (k) b.band(locks);
+  }
+  if (woman) {
+    // Swept baby hairs break up the hairline over the temples.
+    for (const side of [-1, 1])
+      for (let i = 0; i < 13; i++) {
+        const u = i * 0.034;
+        b.tube(
+          [side * (66 + 4 * sin(i)), 36 + 13 * cos(i), 47 - 43 * u],
+          [side * (69 + 3 * cos(i)), -14 - 19 * sin(i * 2.7), 13 - 25 * u],
+          2.7,
+          hair,
+          0.34,
+          5,
+        );
+      }
   }
   if ([0, 5].includes(id)) {
     b.loft(
@@ -300,7 +417,7 @@ function portrait(b, id, skin, hair) {
 }
 function hat(b, id) {
   const flat = id === 6;
-  if (id === 4) {
+  if (id === 4 || id === 7) {
     b.loft(
       [
         [22, 83, 99, 0, -8],
@@ -309,7 +426,7 @@ function hat(b, id) {
         [144, 42, 37, 0, -21],
         [146, 1, 1],
       ],
-      0x373430,
+      id === 7 ? 0x692e26 : 0x373430,
       3,
       24,
       1,
@@ -321,7 +438,7 @@ function hat(b, id) {
         [46, 91, 109, 0, -12],
         [50, 86, 103, 0, -13],
       ],
-      0x55423b,
+      id === 7 ? 0x884233 : 0x55423b,
       3,
       36,
       1.6,
@@ -491,63 +608,60 @@ function hands(b, sign, skin, y) {
   for (let j = 0; j < 4; j++) {
     const z = j * 18 - 27,
       len = [52, 68, 75, 66][j];
-    b.tube([0, y - 23, z], [-sign * 8, y - 27 - len * 0.54, z], 11, skin, 9);
-    b.tube([-sign * 8, y - 27 - len * 0.54, z], [-sign * 22, y - 25 - len, z + 2], 9, skin, 7);
-    b.ell(-sign * 22, y - 25 - len, z + 2, 7, 9, 7, skin, 0, 8);
+    const curl = 11 + 6 * (3 - j);
+    const end = y - 25 - len;
+    b.loft(
+      [
+        [end - 7, 3, 3, -sign * curl, z + 3],
+        [end, 7.4, 7, -sign * curl, z + 2],
+        [end + 12, 7.3, 7.8, -sign * (curl - 6), z + 1],
+        [end + 16, 8.6, 8.2, -sign * (curl - 8), z + 1],
+        [end + 23, 8, 8, -sign * (curl - 10), z],
+        [y - 27 - len * 0.52, 9.5, 9, -sign * 7, z],
+        [y - 29, 10.5, 10, 0, z],
+        [y - 18, 11, 10, 1, z],
+      ],
+      skin,
+      0,
+      10,
+    );
+    b.ell(sign * (10 - curl), end + 3, z + 2, 1.8, 6.5, 5, 0xeab097, -0.41 * sign, 8);
+    b.ell(11 * sign, y - 26, z, 7, 13, 8, skin, 0, 8);
   }
   b.ell(-sign * 10, y + 4, 34, 14, 27, 20, skin, -0.35 * sign);
   b.tube([-sign * 7, y + 3, 37], [-sign * 31, y - 30, 49], 15, skin, 10);
   b.ell(-sign * 31, y - 30, 49, 10, 12, 10, skin, 0, 8);
 }
-// The cup shares the wrist's transform. Its axis follows the thumb.
-function coffee(b, sign) {
-  const first = b.p.length;
-  b.loft(
-    [
-      [-71, 26, 26],
-      [-62, 30, 30],
-      [57, 42, 42],
-    ],
-    0x305481,
-    3,
-    24,
-  );
-  b.loft(
-    [
-      [53, 44, 44],
-      [59, 44, 44],
-      [63, 40, 40],
-      [71, 39, 39],
-    ],
-    cream,
-    0,
-    24,
-  );
-  b.loft(
-    [
-      [-58, 32, 32],
-      [-52, 32, 32],
-    ],
-    cream,
-  );
-  b.loft(
-    [
-      [38, 41, 41],
-      [44, 41, 41],
-    ],
-    cream,
-  );
-  b.ell(-sign * 34, -7, 1, 2, 24, 15, 0xe6bb63);
-  for (let i = first; i < b.p.length; i += 3) {
-    const [x, y, z] = b.p.slice(i, i + 3);
-    b.p[i] = -x - sign * 47;
-    b.p[i + 1] = -54 + z;
-    b.p[i + 2] = y;
+// The index and middle fingers pinch a paper cylinder above the filter.
+function cigarette(b, skin) {
+  b.ell(21, 23, 1, 32, 52, 21, skin, -0.63, 16);
+  b.ell(13, 47, -9, 19, 32, 19, skin, -0.13, 14);
+  for (let j = 0; j < 4; j++) {
+    const y = 66 - j * 17;
+    const knuckle = [48, y, 2],
+      joint = [83 - j * 4, y + 19, -3],
+      tip = [115 - j * 5, y + 20 - j * 3, j < 2 ? -17 : -35];
+    if (j >= 2) {
+      tip[0] -= 18;
+      tip[1] -= 8;
+    }
+    b.tube(knuckle, joint, 11, skin, 9, 10);
+    b.ell(...joint, 9.3, 9.3, 9.3, skin, 0, 10);
+    b.tube(joint, tip, 9, skin, 7.8, 10);
+    b.ell(...tip, 8, 8, 8, skin, 0, 10);
+    b.ell(tip[0] + 1, tip[1] + 1, tip[2] + 6, 6, 5.2, 2, 0xb47a55, 0, 10);
   }
+  b.tube([12, 51, -13], [62, 57, -38], 14, skin, 10, 10);
+  b.ell(62, 57, -38, 11, 10, 10, skin);
+  b.tube([101, 76, -45], [96, 76, -25], 4.2, 0xd39850, 4.2, 12);
+  b.tube([96, 76, -25], [81, 76, 35], 4.2, 0xfff2db, 4.2, 12);
+  b.tube([81, 76, 35], [80, 76, 39], 4.3, 0xff6218, 4.3, 12);
+  b.ell(80, 76, 40, 4.2, 4.2, 4.2, 0x8d7974, 0, 10);
 }
 function groceries(b) {
   // Folded kraft-paper bag, bread, greens and a few apples.
   const kraft = 0xa67749;
+  const start = b.p.length;
   b.loft(
     [
       [1014, 103, 78, 0, 285],
@@ -571,9 +685,16 @@ function groceries(b) {
     1,
   );
   b.ell(0, 1202, 293, 116, 5, 94, 0x473421);
-  b.ell(-86, 1288, 284, 47, 209, 47, 0xcf8b49, 0.23, 18);
+  // Folded corners give kraft paper a square cross section.
+  for (let i = start; i < b.p.length; i += 3) {
+    const z0 = b.p[i + 1] < 1077 ? 285 : 293;
+    b.p[i] *= 1.23 - 0.23 * (b.p[i] / 118) ** 2;
+    const d = b.p[i + 2] - z0;
+    b.p[i + 2] = z0 + d * (1.23 - 0.23 * (d / 96) ** 2);
+  }
+  b.ell(-62, 1288, 284, 42, 209, 44, 0xcf8b49, 0.31, 20);
   for (let j = 0; j < 4; j++) {
-    b.ell(-76 - j * 11, 1257 + j * 51, 324 - j * 2, 33, 8, 8, 0xeeb379, -0.33, 10);
+    b.ell(-53 - j * 15, 1257 + j * 51, 322 - j * 2, 26, 7, 6, 0xeeb379, -0.29, 12);
   }
   b.ell(-4, 1198, 334, 34, 36, 38, 0x97401c);
   b.ell(37, 1199, 284, 34, 34, 37, 0xa0af4c);
@@ -631,12 +752,21 @@ function sleeve(upper, lower, id, sign, skin, shirt) {
   } else {
     upper.loft(
       [
-        [-330, 55, 58],
-        [-293, 63, 70],
+        [-339, 32, 37],
+        [-324, 54, 57],
+        [-298, 62, 67],
+        [-268, 66, 69, 0, 2, 0.83],
+        [-251, 67, 73, -sign * 2, -5],
+        [-240, 62, 67, sign * 3, -4, 0.73],
+        [-225, 66, 71],
         [-170, 69, 75],
+        [-88, 72, 82],
         [-49, 74, 84],
-        [15, 58, 68],
-        [55, 16, 11, -sign * 26],
+        [-6, 69, 77],
+        [15, 63, 66, -sign * 3],
+        [37, 47, 50, -sign * 11],
+        [52, 31, 33, -sign * 20],
+        [58, 10, 14, -sign * 27],
       ],
       shirt,
       3,
@@ -648,6 +778,10 @@ function sleeve(upper, lower, id, sign, skin, shirt) {
         [-263, 44, 49],
         [-218, 45, 50],
         [-173, 50, 55],
+        [-136, 56, 61],
+        [-115, 52, 57, -2, 3, 0.79],
+        [-98, 59, 64, 2, 0, 0.97],
+        [-86, 54, 61, 0, 0, 0.83],
         [-75, 56, 64],
         [-46, 64, 72, 0, 0, 0.73],
         [-22, 61, 73],
@@ -670,7 +804,34 @@ function sleeve(upper, lower, id, sign, skin, shirt) {
       3,
     );
   }
-  if (sal || id > 2) hands(lower, sign, skin, -279);
+  if (!sal) {
+    lower.loft(
+      [
+        [-232, 49, 54],
+        [-229, 51, 55],
+        [-224, 51, 55],
+      ],
+      shirt,
+      3,
+      22,
+    );
+    lower.ell(sign * 49, -244, 1, 4, 6, 6, id === 1 || id === 2 ? brass : ink);
+    if ((id === 4 || id === 5) && sign < 0) {
+      lower.loft(
+        [
+          [-264, 49, 54],
+          [-231, 51, 56],
+        ],
+        ink,
+        3,
+      );
+      lower.ell(-48, -247, 0, 9, 23, 23, id === 4 ? brass : 0xd5c4ad);
+      lower.ell(-54, -247, 0, 5, 18, 18, ink);
+      lower.tube([-60, -247, 0], [-60, -252, 12], 1.6, cream);
+      lower.tube([-60, -247, 0], [-60, -238, -1], 1.3, cream);
+    }
+  }
+  if (sal || (id > 2 && id < 7)) hands(lower, sign, skin, -279);
   if (sal && sign === 1) {
     lower.loft(
       [
@@ -714,7 +875,7 @@ function jacket(b, id, skin, shirt) {
     [1508, 64, 65],
   ];
   if (!sal) {
-    const hem = [927, 894, 894, 874, 907, 933][id];
+    const hem = [927, 894, 894, 874, 907, 933, 0, 894][id];
     cut.splice(0, 4, [hem, 223, 160], [hem + 17, 223, 159], [max(978, hem + 47), 201, 142]);
   }
   b.loft(
@@ -736,7 +897,7 @@ function jacket(b, id, skin, shirt) {
     );
     b.ell(0, 970, 142, 38, 21, 8, brass);
     b.ell(0, 970, 146, 26, 14, 7, ink);
-    b.flap(0xdec6a0, [-55, 1514, 99], [0, 1422, 162], [55, 1514, 99], [0, 1501, 106]);
+    b.flap(0xa46a48, [-48, 1517, 72], [0, 1447, 136], [48, 1517, 72], [0, 1508, 81]);
     b.loft(
       [
         [1479, 81, 90],
@@ -780,6 +941,38 @@ function jacket(b, id, skin, shirt) {
   } else {
     if (id === 3) groceries(b);
     const hem = cut[0][0];
+    // Edge binding, button placket, welt pockets and folded lapel stitching.
+    // Follow the coat radii so seated poses can lean without losing buttons.
+    const binding = [0x8b5d3e, 0x253c56, 0x422e27, 0x46492c, 0x191b1c, 0xd48771, 0, 0x27382d][id];
+    const path = cut.slice(0, -4);
+    const zip = id === 5 || id === 7;
+    for (let i = 1; i < path.length; i++) {
+      const [y0, , z0] = path[i - 1],
+        [y1, , z1] = path[i];
+      b.tube([10, y0, z0 + 5], [10, y1, z1 + 5], zip ? 3 : 1.7, binding);
+      if (zip) b.tube([15, y0, z0 + 5], [15, y1, z1 + 5], 1.25, brass);
+    }
+    if (zip) {
+      b.tube([11, 1349, 152], [9, 1324, 161], 3, brass);
+      b.ell(11, 1323, 161, 5, 7, 3, brass);
+    }
+    for (const s of [-1, 1]) {
+      const a = [s * 69 * w, 1011, 140],
+        c = [s * 151 * w, 1128, 87];
+      b.tube(a, c, 8, binding, 7, 10);
+      b.flap(shirt, a, c, [s * 166 * w, 1111, 79], [s * 82 * w, 993, 137]);
+      b.tube([s * 80 * w, 1000, 141], [s * 160 * w, 1114, 85], 1.7, binding);
+      if (!woman) {
+        b.tube([s * 5, 1327, 160], [s * 119, 1416, 119], 2.3, binding);
+        b.tube([s * 121, 1416, 119], [s * 63, 1514, 84], 2, binding);
+      }
+    }
+    if (id === 1 || id === 7) {
+      b.flap(binding, [44, 1289, 137], [44, 1194, 136], [96, 1176, 120], [144, 1204, 91], [144, 1291, 92]);
+      b.flap(shirt, [42, 1294, 141], [42, 1264, 141], [89, 1253, 129], [147, 1264, 94], [147, 1294, 96]);
+      b.tube([42, 1294, 142], [147, 1294, 97], 2.2, binding);
+      b.ell(91, 1266, 133, 5.4, 5.4, 3.5, brass);
+    }
     if (!woman) {
       const knit = id === 1 ? 0x394453 : id === 2 ? 0x6a3b23 : 0x544539;
       b.loft(
@@ -794,17 +987,26 @@ function jacket(b, id, skin, shirt) {
         28,
         2,
       );
-      b.flap(knit, [-51, 1499, 118], [0, 1341, 161], [51, 1499, 118], [0, 1509, 100]);
+      b.flap(
+        knit,
+        [-57, 1499, 84],
+        [-33, 1423, 138],
+        [0, 1341, 151],
+        [33, 1423, 138],
+        [57, 1499, 84],
+        [0, 1499, 95],
+      );
       for (let s of [-1, 1]) {
         b.flap(shirt, [s * 3, 1326, 160], [s * 121, 1416, 119], [s * 63, 1514, 84], [s * 31, 1436, 142]);
         b.flap(shirt, [s * 121, 1416, 119], [s * 63, 1514, 84], [s * 134, 1436, 86]);
       }
     }
-    for (let i = 0; i < 6; i++) {
-      let y = hem + 53 + ((1299 - hem) * i) / 6,
-        z = y < 960 ? 164 : y < 1140 ? 140 : 134;
-      b.ell(2, y, z, 8, 8, 6, ink);
-    }
+    if (!zip)
+      for (let i = 0; i < 6; i++) {
+        let y = hem + 53 + ((1299 - hem) * i) / 6,
+          z = y < 960 ? 164 : y < 1140 ? 140 : 134;
+        b.ell(2, y, z, 8, 8, 6, ink);
+      }
     if (id === 4) {
       for (let s of [-1, 1]) {
         b.tube([s * 130, 1485, 58], [s * 125, 1401, 123], 19, leather);
@@ -875,6 +1077,7 @@ const looks = [
   [0xd69872, 0x442f24, 0x28272a, 0x242223, 2.68],
   [0xe3ae87, 0x261b18, 0x802b2e, 0x4a6a88, 0.66],
   [0xc28458, 0x51463e, 0xffbe22, 0x262431, 0],
+  [0xbd8560, 0x817669, 0x394c3f, 0x394764, PI],
 ];
 const shared = [];
 function joint(parent, x, y, z) {
@@ -1040,8 +1243,8 @@ function reach(first, second, tip, pole, a, b) {
 }
 function legs(body, mat, id, pants) {
   const leg = [];
-  const radius = [0.86, 0.99, 1.02, 0.88, 1, 0.85][id],
-    suede = [leather, 0xcfbe9a, 0x513128, ink, 0xb8956f, 0xc8bab1][id];
+  const radius = [0.86, 0.99, 1.02, 0.88, 1, 0.85, 1, 1.03][id],
+    suede = [leather, 0xcfbe9a, 0x513128, ink, 0xb8956f, 0xc8bab1, ink, 0x52382c][id];
   for (let s of [-1, 1]) {
     const upper = new Brush(),
       lower = new Brush(),
@@ -1191,16 +1394,8 @@ function wrists(arm, body, mat, id, s, skin) {
         b.p[k + 1] += 66;
         b.p[k + 2] -= 19;
       }
-    } else hands(b, s, skin, -37);
-    if (id === 1 && s === -1) {
-      // Close his fingers around the side of the cup.
-      for (let i = 0; i < b.p.length; i += 3) {
-        const d = clamp((-b.p[i + 1] - 89) / 37, 0, 1);
-        b.p[i] += d * d * 31;
-        b.p[i + 1] += d * d * 13;
-      }
-      coffee(b, s);
-    }
+    } else if (id === 1) cigarette(b, skin);
+    else hands(b, s, skin, -37);
   }
   arm.hand = b.mesh(body, mat);
   if (arm.tips) for (const digit of arm.tips) arm.hand.add(digit);
@@ -1249,29 +1444,73 @@ function write(r, t) {
   if (eye.position.distanceToSquared(r.target.position) < 32) typePage(t);
 }
 function breakTime(r, t) {
-  const u = t % 13.1,
-    sip = bell(u - 5.6, 1.02),
-    check = bell(u - 10, 1.87),
-    hip = 839;
+  const u = t % 14.7;
+  const drag = T.MathUtils.smoothstep(u, 0.45, 1.53) * (1 - T.MathUtils.smoothstep(u, 3.3, 4.28));
+  const exhale = bell(u - 4.29, 1.1);
+  const check = bell(u - 9.6, 1.39);
+  const hip = 867;
   r.spine.position.set(0, hip, 0);
-  r.spine.rotation.x = -0.155 + 0.015 * sin(t * 2);
+  r.spine.rotation.x = -0.071 + 0.014 * sin(t * 2);
   r.head.rotation.set(
-    0.47 - 0.49 * sip - 0.27 * check,
-    0.231 * (1 - sip) - 0.23 * sip - 0.82 * check,
-    0.054 * sin(t * 1.1),
+    0.35 - 0.294 * drag - 0.34 * exhale - 0.19 * check,
+    0.193 * (1 - drag) - 0.39 * exhale - 0.77 * check,
+    0.025 * sin(t * 1.1),
   );
-  for (const side of r.leg) feet(r, side, hip, 86, side.s > 0 ? 259 : 51);
+  for (const side of r.leg) feet(r, side, hip, 86, side.s > 0 ? 191 : 51);
   for (const a of r.arms) {
     if (a.sign === 1) {
-      const y = 1229 + 21 * cos(t * 0.918) - 110 * sip - 64 * check;
+      const y = 1229 + 21 * cos(t * 0.918) - 112 * drag - 94 * check;
       a.device.position.set(103, y + 42, 301);
       a.device.rotation.set(0.688, -0.164, -0.147, 'YXZ');
       const palm = V(44, -66, 19).applyQuaternion(a.device.quaternion).add(a.device.position);
       aim(r, a, palm.x, palm.y, palm.z, 0.688, -0.164, -0.147);
     } else {
-      aim(r, a, -171 + 112 * sip, 1168 + 284 * sip, 242 - 212 * sip, -1.52 - 0.66 * sip, 0.11 + 0.09 * sip);
+      // Work from the lips back to the wrist so the filter stays seated
+      // through the inhale, including when the head subtly nods.
+      const mouth = V(-6, -64, 93)
+        .applyQuaternion(r.head.quaternion)
+        .add(r.head.position)
+        .add(r.torso.position)
+        .applyQuaternion(r.spine.quaternion)
+        .add(r.spine.position);
+      const wrist = V(-302 + 28 * sin(t), 1032 + 29 * sin(t * 1.4), 245).lerp(
+        mouth.clone().sub(V(101, 76, -45)),
+        drag,
+      );
+      wrist.z += 71 * sin(PI * drag);
+      aim(r, a, wrist.x, wrist.y, wrist.z, 0.2 * (1 - drag), -0.42 * (1 - drag), -0.95 * (1 - drag));
+      const tip = V(80, 76, 40).applyQuaternion(a.hand.quaternion).add(wrist);
+      r.smoke(t, tip, mouth, u > 3.59 && u < 4.74);
     }
   }
+}
+function puzzle(r, t) {
+  const delta = eye.position.clone().sub(r.target.position);
+  const near = 1 - T.MathUtils.smoothstep(delta.length(), 2, 3.1);
+  r.attention =
+    (r.attention || 0) + (near - (r.attention || 0)) * (1 - Math.exp(-5 * clamp(t - r.last, 0, 0.25)));
+  r.last = t;
+  const lift = r.attention,
+    hip = 532;
+  r.spine.position.set(0, hip, 0);
+  r.spine.rotation.set(0.219 - 0.165 * lift + 0.011 * sin(t * 1.88), 0.01 * sin(t), 0);
+  r.head.rotation.set(
+    0.39 * (1 - lift) -
+      lift * clamp(Math.atan2(delta.y - 1.26, Math.hypot(delta.x, delta.z)), -0.61, 0.49) +
+      0.04 * sin(1.61 * t),
+    -0.13 * cos(t * 1.2) * (1 - lift) + lift * clamp(Math.atan2(-delta.x, -delta.z), -1.05, 1.05),
+    0.048 * lift,
+  );
+  const h = 931 - 97 * lift + 6 * sin(t * 1.65);
+  r.paper.position.set(0, h, 498);
+  r.paper.rotation.set(0.68 + 0.19 * lift, 0, 0.025 * sin(t * 1.28));
+  for (const arm of r.arms) {
+    const edge = V(arm.sign * 228, -57, -86)
+      .applyQuaternion(r.paper.quaternion)
+      .add(r.paper.position);
+    aim(r, arm, edge.x, edge.y - 40, edge.z - 71, -2.08, -arm.sign * 0.19);
+  }
+  for (const side of r.leg) feet(r, side, hip, 86, side.s === 1 ? 355 : 518);
 }
 function read(r, t) {
   const turn = bell((t % 11) - 8.5, 0.91),
@@ -1290,88 +1529,122 @@ function read(r, t) {
   for (const side of r.leg) feet(r, side, hip, 86, side.s * 128);
 }
 
-// Turn back before the pavement closures. Leave the eastern loading bay
-// clear for the camera cases. Integrate distance at the foot's walking speed.
-const northTurn = -21.33,
-  southTurn = 14.337;
-const radius = 0.447,
-  straight = southTurn - northTurn,
-  round = PI * radius,
-  lap = 2 * (straight + round);
-function route(r, t) {
-  const east = r.id === 3;
-  const center = east ? 13.982 : -0.354;
-  const d = r.distance % lap;
-  const around = d >= straight + round;
-  const q = d % (straight + round);
-  const side = around ? -1 : 1;
-  const bend = clamp((q - straight) / radius, 0, PI);
-  const z = (around ? southTurn : northTurn) + side * (min(q, straight) + radius * sin(bend));
-  let x = center + side * radius * cos(bend);
-  // Keep the pedestrian line clear of the racks and the bicycle.
-  if (!east) {
-    x -= 0.303 * bell(z - 3.48, 1.35) + 0.428 * bell(z + 14.25, 1.8);
-    if (around) x += 0.61 * bell(z - 1.28, 1.03);
-  } else if (around) x += 0.61 * bell(z + 0.86, 2.23);
-  const away = eye.position.x < x ? 1 : -1;
-  const close = abs(eye.position.x - x);
-  const near = max(0, 0.587 - close) * bell(z - eye.position.z, 0.99);
-  const shift = eye.position.y < 2.12 ? away * near : 0;
+// Moving and stationary poses blend over the last step. A glance leads
+// the shoulders. Hands keep their own jobs while listening or waiting.
+function walk(r, t) {
+  const { x, z, heading, drive, action, gesture, stop, meters } = errand(r.id, t + r.start);
   const dt = clamp(t - r.last, 0, 0.1);
   r.last = t;
+  const dx = x - eye.position.x;
+  const shift =
+    eye.position.y < 2.12
+      ? Math.sign(dx) * max(0, 0.59 - abs(dx)) * bell(z - eye.position.z, 0.92) * drive
+      : 0;
   r.offset += (shift - r.offset) * (1 - Math.exp(-dt * 5));
-  r.body.rotation.y = (around ? PI : 0) - bend + 0.026 * sin(t * 0.73);
-  r.target.position.x = east
-    ? clamp(x + r.offset, 13.914, 14.789)
-    : clamp(x + r.offset, -1.037, 0.017 + 0.411 * (1 - bell(z - 3.53, 2.14)));
-  r.target.position.z = z;
-}
-function walk(r, t) {
-  const period = [1.13, 1.04, 0.98][r.id - 3];
-  const step = [1.049, 1.106, 1.063][r.id - 3];
-  const phase = t / period;
+  // Only step aside if there is space clear of the tree wells and racks.
+  let next = x + r.offset;
+  if (abs(r.offset) > 0.001 && blocked(next, z)) next = x;
+  r.target.position.set(next, 0, z);
+  r.body.rotation.y = heading;
+  const step = [1.069, 1.224, 1.64][r.id - 3];
+  const phase = meters / ((step * r.target.scale.y) / 1.75);
   const k = phase * PI * 2;
-  r.distance = r.start + ((step * r.target.scale.y) / 1.75) * phase;
-  route(r, t);
-  const hip = 870 - 26 * cos(2 * k - 0.31);
-  r.spine.position.set(17 * sin(k), hip, 0);
-  r.spine.rotation.set(0.074 + 0.012 * sin(2 * k), 0.088 * sin(k), 0.022 * cos(k));
+  const run = r.id === 5 ? drive : 0;
+  const look = gesture === 'window' ? action : 0;
+  const checking = gesture === 'watch' ? action : 0;
+  const wave = gesture === 'wave' ? action : 0;
+  const hail = gesture === 'taxi' ? action * (0.65 + 0.35 * cos(stop * 1.04)) : 0;
+  const stretch = gesture === 'stretch' ? action : 0;
+  const nod = gesture === 'nod' ? action : 0;
+  const hip = 878 - drive * (15 + 29 * cos(2 * k - 0.31)) - run * 24 + 2 * sin(2 * t);
+  r.spine.position.set(17 * sin(k) * drive + 13 * action, hip, 0);
+  r.spine.rotation.set(
+    0.022 + 0.046 * drive + 0.095 * run + 0.115 * look + 0.09 * checking + 0.012 * sin(2 * t),
+    0.071 * sin(k) * drive + 0.13 * checking + 0.07 * nod,
+    0.025 * cos(k) * drive + 0.17 * stretch * sin(t * 1.9),
+  );
   r.head.rotation.set(
-    0.013 + 0.031 * sin(k * 2 + 0.46),
-    -0.194 * sin(t * 0.88) + 0.398 * bell((t % 17) - 11, 1.44),
-    -0.019 * cos(k),
+    0.021 +
+      0.034 * sin(k * 2 + 0.46) * drive +
+      0.42 * checking +
+      0.125 * look * cos(0.71 * t) +
+      0.133 * nod * sin(t * 4.3) +
+      0.14 * wave -
+      0.107 * run,
+    -0.139 * sin(t * 0.88) +
+      0.237 * look * sin(1.33 * t) -
+      0.35 * checking +
+      0.467 * action * (gesture === 'traffic' || gesture === 'taxi') * sin(0.77 * t),
+    -0.019 * cos(k) * drive + 0.087 * look,
   );
   for (const side of r.leg) {
     const p = (phase + (side.s < 0 ? 0.5 : 0)) % 1;
-    const u = clamp((p - 0.592) / 0.408, 0, 1);
-    let z = (0.296 - p) * step * 1000;
-    if (u > 0) z += 1000 * step * u * u * (3 - 2 * u);
-    feet(r, side, hip, 86 + 101 * sin(PI * u), z, 0.497 * sin(2 * PI * u));
+    const ground = 0.592 - 0.136 * run;
+    const u = clamp((p - ground) / (1 - ground), 0, 1);
+    const z = drive * (ground / 2 - p + u * u * (3 - 2 * u)) * step * 1000 + (1 - drive) * side.s * 69;
+    feet(
+      r,
+      side,
+      hip,
+      86 + (101 + 93 * run) * sin(PI * u) * drive,
+      z,
+      (0.47 + 0.33 * run) * sin(2 * PI * u) * drive,
+    );
     side.shade.position.z = z + 39;
-    side.shade.material.opacity = 0.86 - 0.64 * sin(PI * u);
+    side.shade.material.opacity = 0.86 - 0.64 * sin(PI * u) * drive;
   }
   for (const { sign, shoulder, elbow } of r.arms) {
     if (r.id === 3) {
       shoulder.rotation.set(-0.063, -sign * 0.286, sign * 0.099, 'ZXY');
-      elbow.rotation.x = -1.39 - 0.012 * cos(k * 2);
+      elbow.rotation.x = -1.39 - 0.049 * sin(t * 0.88) - 0.012 * cos(k * 2) * drive;
     } else {
-      const swing = sign * cos(k - 0.275);
-      shoulder.rotation.set(0.108 + 0.33 * swing, 0, sign * 0.091);
-      elbow.rotation.x = -0.333 + 0.159 * swing;
+      const swing = sign * cos(k - 0.275) * drive;
+      const lift = sign < 0 ? wave + hail : 0;
+      const watch = sign < 0 ? checking : 0;
+      shoulder.rotation.set(
+        0.11 + 0.33 * swing + 0.43 * run - lift * 1.38 - 0.24 * watch - 1.86 * stretch,
+        0.71 * watch,
+        sign * (0.091 + 0.41 * lift + 0.68 * stretch),
+        'ZXY',
+      );
+      elbow.rotation.set(
+        -0.333 + 0.159 * swing - 1.03 * run - lift * 1.18 - 1.73 * watch - 0.43 * stretch,
+        0,
+        lift * (0.36 + 0.21 * sin(t * 6)),
+      );
     }
   }
+}
+let sidewalkFixtures;
+function blocked(x, z) {
+  sidewalkFixtures ??= solids.filter(
+    ({ min, max }) => min.x < 15.6 && max.x > -4.3 && min.y < 1.74 && max.y > 0.002,
+  );
+  return sidewalkFixtures.some(
+    ({ min, max }) => x > min.x - 0.249 && x < max.x + 0.249 && z > min.z - 0.249 && z < max.z + 0.249,
+  );
 }
 function animateNeighbor(r, t) {
   if (r.id === 0) write(r, t);
   else if (r.id === 1) breakTime(r, t);
   else if (r.id === 2) read(r, t);
+  else if (r.id === 7) puzzle(r, t);
   else walk(r, t);
 }
 function neighbor(id, x, z, height, yaw, start) {
   const [skin, hair, shirt, pants] = looks[id];
   const mat = (shared[0] ??= cloth(false));
   const target = new T.Group();
-  target.name = ['Writer', 'Coffee break', 'Evening edition', 'Shopping', 'Commuter', 'Runner'][id];
+  target.name = [
+    'Writer',
+    'Smoke break',
+    'Evening edition',
+    'Shopping',
+    'Commuter',
+    'Runner',
+    'Sal',
+    'Manny Ortiz',
+  ][id];
   scene.add(target);
   target.position.set(x, 0, z);
   target.scale.setScalar(height);
@@ -1397,7 +1670,7 @@ function neighbor(id, x, z, height, yaw, start) {
   const head = joint(torso, 0, 1643, 19);
   const face = new Brush();
   portrait(face, id, skin, hair);
-  if (id === 1 || id === 4) hat(face, id);
+  if (id === 1 || id === 4 || id === 7) hat(face, id);
   face.mesh(head, mat);
   const arms = [];
   for (const sign of [-1, 1]) {
@@ -1407,7 +1680,7 @@ function neighbor(id, x, z, height, yaw, start) {
     const shoulder = upper.mesh(torso, mat, sign * 205 * w, 1432, 0);
     const elbow = lower.mesh(shoulder, mat, 0, -298, 0);
     const arm = { shoulder, elbow, sign };
-    if (id < 3) wrists(arm, body, mat, id, sign, skin);
+    if (id < 3 || id === 7) wrists(arm, body, mat, id, sign, skin);
     arms.push(arm);
   }
   shadow(body, 0, id === 0 ? 286 : 0, 1083, 620);
@@ -1416,19 +1689,21 @@ function neighbor(id, x, z, height, yaw, start) {
     side.shade = body.children.at(-1);
   }
   const r = { id, target, body, leg, spine, torso, head, arms, start, offset: 0, last: 0 };
-  if (id === 2) {
-    r.paper = paperMesh();
+  if (id === 2 || id === 7) {
+    r.paper = paperMesh(id === 7);
     body.add(r.paper);
   }
+  if (id === 1) r.smoke = cigaretteSmoke(body);
   animateNeighbor(r, 0);
-  if (id < 3) for (const side of leg) side.shade.position.z = side.foot.position.z + 41;
+  if (id < 3 || id === 7) for (const side of leg) side.shade.position.z = side.foot.position.z + 41;
   neighbors.push(r);
 }
 export function spawnNeighbors() {
   neighbor(0, ...writer, 1.75, 0);
   neighbor(1, ...phone, 1.796, PI / 2);
   neighbor(2, ...reader, 1.751, -1.29);
-  neighbor(3, 0, 0, 1.659, 0, 25.2);
-  neighbor(4, 0, 0, 1.807, 0, 8.42);
-  neighbor(5, 0, 0, 1.677, 0, 49.9);
+  neighbor(3, 0, 0, 1.659, 0, 6.7);
+  neighbor(4, 0, 0, 1.807, 0, 19.3);
+  neighbor(5, 0, 0, 1.677, 0, 1.9);
+  neighbor(7, ...manny, 1.759, PI);
 }

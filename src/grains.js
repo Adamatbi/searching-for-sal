@@ -110,7 +110,68 @@ export function streetScale() {
       }
     }
   }
+  // A second grid is only 25 cm across. At 8 mm individual cotton
+  // fibres, salt flakes and grit have silhouettes and can cast contact shade.
+  const firstFine = layers.length;
+  const fibre = batch(shapes.box, 1400),
+    crystal = batch(shapes.pebble, 1250);
+  const close = layers.splice(firstFine);
+  let prev;
+  function grit(p, feet) {
+    const visible = p.y - feet < 0.038 && (feet >= 0 || (p.x > 1.66 && p.x < 9.64));
+    for (const mesh of close) mesh.visible = visible;
+    if (!visible) return;
+    const ix = Math.floor(p.x * 20),
+      iz = Math.floor(p.z * 20);
+    const floor = floors[floorIndex(feet)];
+    const cell = ix + 2048 * iz + 2000000 * floor;
+    if (prev === cell) return;
+    prev = cell;
+    for (const mesh of close) mesh.count = 0;
+    for (let i = ix - 2; i <= ix + 2; i++)
+      for (let j = iz - 2; j <= iz + 2; j++) {
+        seed = (Math.imul(i + 9601, 31543) ^ Math.imul(j - 8521, 773545) ^ Math.floor(floor * 1034)) >>> 0;
+        for (let k = 0; k < 38; k++) {
+          const x = (i + rng()) * 0.05,
+            z = (j + rng()) * 0.05,
+            y = elevation(x, z, floor);
+          const r = 0.000041 + 0.00043 * rng() ** 4;
+          if (k % 11 === 0) {
+            const a = rng() * pi * 2,
+              t = pick([0xa16a44, 0x684841, 0x8d9ca3, 0xe4bf81]),
+              curl = rng() - 0.5;
+            let X = x,
+              Z = z;
+            for (let l = 0; l < 8; l++) {
+              const angle = a + curl * l,
+                dx = 0.00036 * Math.cos(angle),
+                dz = -0.00036 * Math.sin(angle);
+              fibre(X + dx * 0.5, y + 0.000031, Z + dz * 0.5, 0.000381, 0.000048, 0.000067, t, angle);
+              X += dx;
+              Z += dz;
+            }
+          } else
+            crystal(
+              x,
+              y + r * 0.21,
+              z,
+              r * 1.36,
+              r * 0.708,
+              r * 0.982,
+              k % 5 ? pick(shades) : 0xf5deae,
+              rng() * pi,
+              0,
+              rng() - 0.5,
+            );
+        }
+      }
+    for (const mesh of close) {
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.instanceColor.needsUpdate = true;
+    }
+  }
   return (feet) => {
+    grit(eye.position, feet);
     const p = eye.position,
       active = p.y - feet < 0.56;
     for (const mesh of layers) mesh.visible = active;

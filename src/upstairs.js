@@ -1,3 +1,5 @@
+import { second, artFor } from './homes/editions.js';
+import { ruth } from './homes/ruth.js';
 import { printArt, keepsakes } from './keepsakes.js';
 import { workroom, underDesk, studios, flat } from './flats.js';
 import { volume } from './reading.js';
@@ -23,7 +25,7 @@ import {
 } from './render.js';
 import { glow, label, cream, brass, iron, green, red } from './block.js';
 import { world, top, floors, building as index, floorIndex } from './geography.js';
-import { stairsPath } from './route.js';
+import { stairsPath, entryPaths } from './route.js';
 import { stairs } from './landings.js';
 import { section } from './render.js';
 import { suites, suiteName, suiteHide } from './suites.js';
@@ -368,13 +370,17 @@ export function apartment(i, left) {
   section(i, left, 'stairs', () => stairs(i, left, id));
   for (let j = 1; j < floors.length; j++) {
     let [description, u, d] = j === 1 ? [name + '’s workbench', ...underDesk(id)] : suiteHide(id, j - 1);
-    const way = [];
+    const doorways = entryPaths({ i, left }, j);
+    const door = doorways.find((e) => !e.closed) ?? doorways[0];
+    const ground = entryPaths({ i, left }, 0)[0];
+    const way = [ground.outside, ground.inside];
     for (let l = 0; l < j; l++) way.push(...stairsPath({ i, left }, l));
     const spot = [
       'Floor ' + (j + 1) + ' • ' + description,
       ...world(i, left, u, d),
       ...way,
-      [...world(i, left, 0, 7.58), floors[j]],
+      door.outside,
+      door.inside,
     ];
     spot.floor = floors[j];
     upstairsHides.push(spot);
@@ -402,6 +408,7 @@ export function apartment(i, left) {
     const [, , , , , , sx, sz, sy, scale] = studios[id];
     flat(id, accent, plaster);
     keepsakes(id, accent);
+    if (id === 0) ruth();
     const offset = id === 4 || id === 5 ? 0.62 : 0.54;
     plane(
       sx + Math.sin(sy) * offset,
@@ -435,7 +442,7 @@ export function apartment(i, left) {
       miniature(id);
       group(-3.21, 0.875, -1.277, pi, () => {
         for (let k = 0; k < 9; k++)
-          volume((id * 3 + k) % 22, (k - 4) * 0.076, 0, 0.126, 0.074, 0.265 + 0.034 * Math.sin(2 * k), 0.213);
+          volume(36 + id * 9 + k, (k - 4) * 0.076, 0, 0.126, 0.074, 0.265 + 0.034 * Math.sin(2 * k), 0.213);
       });
       for (let j = 0; j < 6; j++)
         plane(
@@ -445,7 +452,7 @@ export function apartment(i, left) {
           0.33,
           0.423,
           cream,
-          'print' + ((id + j) % 8),
+          id && j === 5 ? artFor(second[id], 1) : 'print' + ((id + j) % 8),
           j * 0.21,
           -pi / 2,
         );
@@ -453,7 +460,7 @@ export function apartment(i, left) {
     if ([1, 4, 5].includes(id))
       for (let j = 0; j < 2; j++) {
         let v = -3.01 + j;
-        plane(4.844, 1.78, v, 0.754, 0.974, cream, 'print' + ((id + j) % 8), -pi / 2);
+        plane(4.844, 1.78, v, 0.754, 0.974, cream, artFor(second[id], j ? 2 : 0), -pi / 2);
         for (let a of [-1, 1]) box(4.816, 1.78 + a * 0.5, v, 0.05, 0.037, 0.823, brass);
       }
     group(

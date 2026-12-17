@@ -107,6 +107,7 @@ function stories() {
 }
 export function furnishSidewalk() {
   stories();
+  puzzleCorner();
   group(writer[0], 0, writer[1], 0, () => {
     chair();
     group(0.103, 0, 1.39, pi + 0.32, chair);
@@ -141,7 +142,7 @@ export function furnishSidewalk() {
   solid(phone[0] - 0.034, 0.85, phone[1], 0.43, 1.7, 0.39);
   solid(reader[0], 0.87, reader[1], 0.338, 1.74, 0.432);
 }
-export function paperMesh() {
+export function paperMesh(chess = false) {
   const paper = new T.Group();
   for (let sign of [-1, 1]) {
     const sheet = new T.Mesh(
@@ -161,7 +162,7 @@ export function paperMesh() {
     const inner = sheet.clone();
     inner.geometry = sheet.geometry.clone();
     inner.material = new T.MeshBasicMaterial({
-      map: textures.eveningPaper,
+      map: chess ? textures.chessPage : textures.eveningPaper,
       side: T.BackSide,
       color: 0xcbbf9e,
     });
@@ -170,4 +171,119 @@ export function paperMesh() {
     paper.add(inner);
   }
   return paper;
+}
+
+// Manny sets out his puzzle here while the light lasts. Players hesitate
+// at the opening between the two barriers, even if they could squeeze past.
+export const manny = [-1.21, 16.44];
+let saidHello = false;
+export function greetManny(x, z) {
+  const d = Math.abs(x - manny[0]);
+  if (d > 2.5 || z < 13.3) saidHello = false;
+  if (!saidHello && d < 1.04 && z > 15.27) {
+    saidHello = true;
+    return '“White to move,” Manny says. You make awkward eye contact and stop short of stepping over his things.';
+  }
+}
+function puzzleCorner() {
+  canvas('mannyNote', 448, 244, (c, w, h) => {
+    c.fillStyle = '#c89964';
+    c.fillRect(0, 0, w, h);
+    c.textAlign = 'center';
+    c.fillStyle = '#292225';
+    c.rotate(-0.025);
+    c.font = 'italic bold 40px Georgia';
+    c.fillText('Sleeping outside.', w / 2 - 6, 66);
+    c.font = 'bold 31px Arial';
+    c.fillText('Know of a room for rent?', w / 2 - 3, 120);
+    c.fillText('Please ask for Manny.', w / 2 - 3, 165);
+    c.fillStyle = '#573528';
+    c.font = 'italic 26px Georgia';
+    c.fillText('Thank you, neighbors.', w / 2 - 4, 218);
+  });
+  canvas('chessPage', 512, 356, (c, w, h) => {
+    c.fillStyle = '#efe5ca';
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = '#2a2925';
+    c.textAlign = 'center';
+    c.font = 'bold 28px Georgia';
+    c.fillText('Chess by the Pier', 128, 40);
+    c.font = '18px Georgia';
+    c.fillText('White to move • Mate in one', 128, 73);
+    for (let i = 0; i < 8; i++)
+      for (let j = 0; j < 8; j++) {
+        c.fillStyle = (i + j) % 2 ? '#776e5e' : '#ffeac9';
+        c.fillRect(16 + i * 28, 94 + j * 28, 28, 28);
+      }
+    // Re8# against the castled king, with no escape through its pawns.
+    c.font = '27px Georgia';
+    c.fillStyle = '#201f19';
+    for (const [x, y, p] of [
+      [6, 0, '♚'],
+      [5, 1, '♟'],
+      [6, 1, '♟'],
+      [7, 1, '♟'],
+      [4, 6, '♖'],
+      [6, 7, '♔'],
+    ])
+      c.fillText(p, 30 + x * 28, 118 + y * 28);
+    c.fillRect(255, 10, 1, 335);
+    c.font = 'bold 23px Georgia';
+    c.fillText('The Sunday Walk', 383, 40);
+    c.font = '14px Georgia';
+    [
+      'At eight the paths in the park',
+      'belong to the dog walkers. By',
+      'nine, the tables by the river',
+      'have all been claimed.',
+      '',
+      'Manny Ortiz brings a spare set.',
+      'White has two bishops and one',
+      'bottle cap for a missing knight.',
+      'The cap came from a ginger ale',
+      'shared in a rain delay last May.',
+      '',
+      '“My grandfather played every',
+      'Sunday on these very tables,”',
+      'he tells me. “He never let me',
+      'win. I wish he’d been around',
+      'the first time I did.”',
+    ].forEach((text, i) => c.fillText(text, 383, 65 + i * 16, 222));
+  });
+  group(manny[0], 0, manny[1], pi, () => {
+    solid(0, 0.9, -0.305, 1.925, 1.82, 0.36);
+    solid(0, 0.725, 0.19, 0.55, 1.45, 0.79);
+    const crate = 0x3a4c59;
+    box(0, 0.408, 0, 0.42, 0.042, 0.39, crate);
+    for (const a of [-1, 1]) {
+      for (const f of [-1, 1]) box(a * 0.187, 0.207, f * 0.164, 0.05, 0.414, 0.05, crate);
+      for (let j = 0; j < 6; j++) box(0, 0.045 + 0.063 * j, a * 0.175, 0.417, 0.019, 0.031, crate);
+      for (let j = 0; j < 5; j++) box(0.069 * j - 0.138, 0.207, a * 0.18, 0.021, 0.412, 0.028, crate);
+    }
+    // Sage canvas duffel, rolled quilt, leather compression straps.
+    const sage = 0x8d8c61;
+    box(-0.536, 0.151, 0.023, 0.49, 0.294, 0.351, sage);
+    solid(-0.536, 0.234, 0.023, 0.5, 0.48, 0.36);
+    for (let j = 0; j < 4; j++)
+      line(
+        -0.794 - j * 0.001,
+        0.389,
+        0.024,
+        -0.276 + j * 0.001,
+        0.389,
+        0.024,
+        0.123 - j * 0.017,
+        j % 2 ? 0x936342 : 0xa6774a,
+      );
+    for (const x of [-0.682, -0.391]) {
+      line(x, 0.389, 0.024, x + 0.031, 0.389, 0.024, 0.128, 0x563522);
+      box(x + 0.013, 0.161, 0.199, 0.031, 0.317, 0.014, 0x563522);
+      box(x + 0.013, 0.206, 0.211, 0.044, 0.05, 0.011, 0xd2ae6e);
+    }
+    group(0.59, 0.16, 0.179, -0.095, () => {
+      box(0, 0, 0, 0.528, 0.299, 0.015, 0x81583d, 'white', 0, -0.211);
+      plane(0, 0, 0.01, 0.522, 0.287, 0xfff7ee, 'mannyNote', 0, -0.211, 0, 'sign');
+      solid(0, 0, 0, 0.52, 0.312, 0.096);
+    });
+  });
 }

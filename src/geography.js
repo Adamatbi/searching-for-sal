@@ -18,24 +18,81 @@ export function world(i, left, u, depth) {
   return [left ? -4 - depth : 15.35 + depth, 2 - 10 * i + (left ? -u : u)];
 }
 export const building = (i, left) => 2 * (i + 1) + Number(!left);
-export const stairDirection = (i, left) => [1, -1, 1, 1, -1, 1, -1, -1][building(i, left)];
 export const floorIndex = (y) => (y < top / 2 ? 0 : y < 5.675 ? 1 : y < 8.825 ? 2 : 3);
-// Flights overlap in plan. Follow the nearest runner continuously, never
-// reassigning the walker by rounding their height midway up a staircase.
-function ramp(j, u) {
-  const rise = floors[j + 1] - floors[j];
-  return floors[j] + Math.max(0, Math.min(rise, (rise * (u + 3.44)) / 6.88 + 0.088));
+
+// The stair section, doorway solids and directions all read the same survey.
+// 'start' and 'end' measure along the direction of ascent, from the building
+// centre. A return stair folds back over a half landing in a second lane.
+function plan(street, entry, dir, start, end, divide, turn) {
+  const lane = (10.92 - divide) / (turn ? 2 : 1);
+  return {
+    street, entry, dir, start, end, divide, turn, lane,
+    hall: (8 + divide) / 2,
+    near: divide + lane / 2,
+    far: 10.92 - lane / 2,
+  };
 }
-export function flightIndex(room, from) {
-  const u = room.u * stairDirection(room.i, room.left);
+export const plans = [
+  plan(-1, -4.01,  1, -3.51,  3.16, 9.44, false), // 44  Side B
+  plan( 1,  4.03, -1, -3.36,  0.18, 9.12, true),  // 45  Tiny Town
+  plan( 0,  0.73, -1, -3.06,  3.56, 9.65, false), // 46  Hudson Market
+  plan( 0, -0.82,  1, -2.42,  0.94, 9.06, true),  // 47  Luca's
+  plan( 0, -3.18, -1, -1.88,  1.85, 9.19, true),  // 48  Village Coffee
+  plan( 1,  4.08, -1, -3.49,  2.82, 9.32, false), // 49  Night Owl
+  plan(-1, -4.07,  1, -3.18,  0.89, 9.15, true),  // 50  Lenox Books
+  plan( 0, -1.17,  1, -2.97,  3.24, 9.73, false), // 51  Brass & Bell
+];
+export const stairDirection = (i, left) => plans[building(i, left)].dir;
+export const frontPost = 3.48;
+export const backWall = 7.94;
+export const studioLobby = 0.825;
+const door = (u, closed, depth = backWall, side = 0) => ({ u, closed, depth, side });
+// Flats are ordered left to right as seen from the street. Some doors are
+// recessed, and two turn ninety degrees into a common vestibule at no. 49.
+export const entrances = [
+  [[door(-0.64, true)], [door(-0.27, false, 7.57), door(1.54, true)], [door(-1.61, true), door(1.4, false)]],
+  [[door(-0.59, false, 7.58)], [door(1.53, false)], [door(-0.36, true)]],
+  [[door(0.79, true, 7.61)], [door(-0.85, false), door(1.83, true, 7.52)], [door(1.61, false)]],
+  [[door(-1.01, true)], [door(-0.4, false, 7.42)], [door(-0.74, false)]],
+  [[door(-0.87, false)], [door(1.31, true, 7.36)], [door(0.48, true)]],
+  [[door(0.49, true, 7.6)], [door(-0.32, true), door(1.47, false)], [
+    door(-studioLobby, true, 7.16, -1), door(studioLobby, false, 7.16, 1),
+  ]],
+  [[door(0.83, true)], [door(-0.15, false)], [door(-0.93, true, 7.47)]],
+  [[door(0.95, false, 7.49)], [door(1.48, false, 7.28)], [door(-0.32, true)]],
+];
+export function inHall({i, left, u, depth}, feet) {
+  if (depth >= backWall) return true;
+  if (depth <= 0) return false;
+  const id = building(i, left);
+  if (feet < top) return u * plans[id].street > frontPost;
+  return entrances[id][floorIndex(feet) - 1].some((e) =>
+    e.side ? Math.abs(u) < studioLobby && depth > 6.4 : Math.abs(u - e.u) < 0.56 && depth > e.depth,
+  );
+}
+
+export function onFlight(room, p = plans[building(room.i, room.left)]) {
+  const v = room.u * p.dir;
+  return room.depth > p.divide && v >= p.start && v <= p.end + (p.turn ? 1.19 : 0);
+}
+// Flights overlap in plan. Stay with the closest runner, even on the
+// half landing where rounding feet to the nearest floor would jump a level.
+function ramp(j, room, p) {
+  const rise = floors[j + 1] - floors[j];
+  const t = Math.min(1, Math.max(0, (room.u * p.dir - p.start) / (p.end - p.start)));
+  const fraction = !p.turn ? t : room.depth < p.divide + p.lane ? t / 2 : 1 - t / 2;
+  return floors[j] + rise * fraction;
+}
+export function flightIndex(room, from, p = plans[building(room.i, room.left)]) {
   let flight = 0;
   for (let j = 1; j < floors.length - 1; j++)
-    if (Math.abs(from - ramp(j, u)) < Math.abs(from - ramp(flight, u))) flight = j;
+    if (Math.abs(from - ramp(j, room, p)) < Math.abs(from - ramp(flight, room, p))) flight = j;
   return flight;
 }
 export function elevation(x, z, from = 0) {
   if (x >= -4 && x <= 15.35) return gardenHeight(x, z) ?? (x > 1.66 && x < 9.64 ? -0.12 : 0);
   const room = address(x, z);
-  if (room.depth > 9.54) return ramp(flightIndex(room, from), room.u * stairDirection(room.i, room.left));
+  const p = plans[building(room.i, room.left)];
+  if (onFlight(room, p)) return ramp(flightIndex(room, from, p), room, p);
   return floors[floorIndex(from)];
 }

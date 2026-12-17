@@ -1,3 +1,6 @@
+import { below, underfoot, station, track, invert, tunnelGuide } from './conduit.js';
+import { underways } from './underways.js';
+import { greetManny } from './sidewalk.js';
 import { furnishSidewalk } from './characters.js';
 import { pigeons } from './pigeons.js';
 import { streetScale } from './grains.js';
@@ -7,7 +10,7 @@ import { block } from './block.js';
 import { shops } from './shops.js';
 import { street, streetHides } from './street.js';
 import { route, clear } from './route.js';
-import { address, elevation, world, floors, floorIndex, stairDirection } from './geography.js';
+import { address, elevation, world, floors, floorIndex, inHall } from './geography.js';
 import { apartmentName, upstairsHides } from './upstairs.js';
 import { storeInfo, shopHides } from './interiors.js';
 import { atmosphere } from './skyline.js';
@@ -20,7 +23,7 @@ const $ = (s) => document.querySelector(s),
   menu = $('#panel'),
   audio = soundscape();
 const modes = ['Easy', 'Medium', 'Hard'],
-  heights = [1.75, 0.34, 0.07],
+  heights = [1.75, 0.34, 0.07, 0.008],
   sizes = [1.73, 0.316, 0.064];
 const rules = [
   'Sal is life-size. Explore the street and all eight shops.',
@@ -117,8 +120,7 @@ function indexBlock() {
       }
   for (const spot of upstairsHides) {
     const { i, left } = address(spot[1], spot[2]);
-    const { door, name } = storeInfo(i, left);
-    spot.splice(3, 0, world(i, left, door, -0.7), world(i, left, door, 1), world(i, left, 0, 6.78));
+    const { name } = storeInfo(i, left);
     spot[0] = spot[0] + ' above ' + name;
   }
   hides.forEach((a, d) => a.push(...shopHides[d]));
@@ -144,9 +146,9 @@ function reset() {
   directions = null;
 }
 function syncSize() {
-  $('#minus').disabled = size === 2;
+  $('#minus').disabled = size === heights.length - 1;
   $('#plus').disabled = size === 0;
-  $('#ratio').textContent = ['1.75 m', '34 cm', '7 cm'][size];
+  $('#ratio').textContent = ['1.75 m', '34 cm', '7 cm', '8 mm'][size];
   audio.depth(size);
 }
 function newRound(d, forced) {
@@ -172,9 +174,13 @@ function newRound(d, forced) {
 }
 // World units are metres. The player is a vertical capsule approximated by a
 // footprint and a height interval. Resolve the two axes separately to slide.
+function footing(x, z, from, h) {
+  return underfoot(x, z, from, h) ?? elevation(x, z, from);
+}
 function fits(x, z, h, from = 0) {
   const r = 0.157 * h,
-    y = elevation(x, z, from);
+    y = footing(x, z, from, h);
+  if (!Number.isFinite(y)) return false;
   if (Math.abs(y - from) > 0.161) return false;
   const nearby = cells.get(Math.floor(x) * 128 + Math.floor(z));
   if (!nearby) return true;
@@ -194,10 +200,15 @@ function fits(x, z, h, from = 0) {
 }
 function resizeBody(step) {
   if (!ready || won || paused) return;
-  const n = clamp(size + step, 0, 2);
+  const n = clamp(size + step, 0, heights.length - 1);
   if (n === size) return;
   if (!fits(eye.position.x, eye.position.z, heights[n], feet)) {
-    notify('There’s no room to grow here. Step into the open first.', 2400);
+    notify(
+      step < 0
+        ? 'There’s no room to grow here. Step into the open first.'
+        : 'Step clear of the vent before shrinking.',
+      2400,
+    );
     return;
   }
   size = n;
@@ -217,7 +228,7 @@ function move(dt) {
     h = heights[size],
     cm = Math.max(stature, h);
   if (stature < h && !fits(p.x, p.z, h, feet)) {
-    size = Math.min(2, size + 1);
+    size = Math.min(heights.length - 1, size + 1);
     syncSize();
     return;
   }
@@ -230,8 +241,15 @@ function move(dt) {
   const forward = +keys.has('KeyW') - keys.has('KeyS') + joyZ;
   const moving = !!(strafe || forward);
   if (moving) {
-    const speed =
-      Math.min(3.17, 0.224 + 1.65 * stature) * (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2 : 1);
+    let speed =
+      Math.min(3.17, 0.224 * Math.min(1, stature / 0.07) + 1.65 * stature) *
+      (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2 : 1);
+    // The long copper runs carry a tailwind between stations.
+    if (feet === invert) {
+      const { offset, d } = station(p.x, p.z);
+      if (Math.abs(d - track) < 0.022) speed *= 2 + 30 * T.MathUtils.smoothstep(offset, 0.13, 0.68);
+      else speed *= 1.65;
+    }
     const dist = (dt * speed) / Math.max(1, Math.hypot(strafe, forward));
     const n = Math.ceil((speed * dt) / (0.091 * cm));
     const x = ((Math.cos(yaw) * strafe - Math.sin(yaw) * forward) * dist) / n;
@@ -245,24 +263,27 @@ function move(dt) {
     for (let i = 0; i < n; i++) {
       if (away(p.x + x, p.z) && fits(p.x + x, p.z, cm, feet)) {
         p.x += x;
-        feet = elevation(p.x, p.z, feet);
+        feet = footing(p.x, p.z, feet, cm);
       }
       if (away(p.x, p.z + z) && fits(p.x, p.z + z, cm, feet)) {
         p.z += z;
-        feet = elevation(p.x, p.z, feet);
+        feet = footing(p.x, p.z, feet, cm);
       }
     }
+    const greeting = greetManny(p.x, p.z);
+    if (greeting) notify(greeting, 4800);
     stride += (dist * 6.6) / stature;
     playing = true;
   }
   const bob = moving && !reduced ? 0.009 * Math.sin(stride) : 0;
   p.y = feet + stature * (0.923 + bob);
-  eye.near = Math.min(0.029, stature * 0.039);
+  eye.near = Math.min(0.078, stature * 0.113);
   eye.updateProjectionMatrix();
   const { depth, i, left, u } = address(p.x, p.z);
-  const name =
-    depth > 7.96
-      ? 'Back stairs'
+  const name = below(p.x, feet)
+    ? 'Pneumatic post'
+    : inHall({ depth, i, left, u }, feet)
+      ? 'Stair hall'
       : depth > 0
         ? feet > 3
           ? apartmentName(i, left, u, depth, feet)
@@ -301,6 +322,15 @@ function updateGuide() {
     here = [p.x, p.z, feet],
     h = heights[size],
     now = performance.now();
+  if (below(p.x, feet)) {
+    const [x, z] = tunnelGuide(p.x, p.z);
+    const angle = Math.atan2(x - p.x, p.z - z) + yaw;
+    $('#guide').textContent =
+      ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'][((Math.round((angle * 4) / Math.PI) % 8) + 8) % 8] +
+      '  Up to the shop';
+    directions = null;
+    return;
+  }
   const goal = [spot[1], spot[2], elevation(spot[1], spot[2], spot.floor ?? 0)];
   const stale = directions && now - lastRouteCheck > 560;
   if (stale) lastRouteCheck = now;
@@ -331,7 +361,7 @@ function updateGuide() {
 const ray = new T.Raycaster(),
   hit = new T.Vector3();
 function tag(u = 0, v = 0) {
-  if (won || paused || !ready) return false;
+  if (won || paused || !ready || below(eye.position.x, feet)) return false;
   playing = true;
   eye.updateMatrixWorld();
   sal.updateMatrixWorld();
@@ -367,17 +397,21 @@ function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
 }
 function frame(now) {
-  const dt = Math.min(0.075, (now - last) * 0.001);
+  const dt = clamp((now - last) * 0.001, 0, 0.075);
   if (!paused && !document.hidden) {
-    if (playing && !won) seconds += Math.min(0.25, (now - last) * 0.001);
+    if (playing && !won) seconds += clamp((now - last) * 0.001, 0, 0.25);
     const value = time();
     if ($('#timer span').textContent !== value) $('#timer span').textContent = value;
     if (!won) {
       move(dt);
       updateGuide();
     } else if (now > celebrateUntil) show('win');
-    if (streetMotion) clock += dt;
-    characterTime += dt;
+    // Simulated street time and perceived time separate as you shrink.
+    // Keep movement, the search timer and Sal's response in real seconds.
+    const rate = 0.064 + 0.936 * Math.sqrt(stature / heights[0]);
+    if (streetMotion) clock += dt * rate;
+    characterTime += dt * (won ? 1 : rate);
+    audio.listen(eye.position, feet, rate, yaw);
     updateDetails(feet);
     updateStreet(clock, characterTime, streetMotion);
     draw(clock);
@@ -447,7 +481,7 @@ function show(which) {
     content.innerHTML =
       '<h2>Searching for Sal</h2><p>Find the cabbie in the yellow checks and flat cap. ' +
       rules[difficulty] +
-      '</p><p><strong>WASD</strong> to walk, Shift to run. Click to capture the mouse, Esc to release it. You can also drag or use the arrow keys to look.</p><p><strong>Q</strong> shrinks you. <strong>E</strong> makes you grow. Try slipping under a closed door or looking beneath a parked car.</p><p>Match Sal’s size or go smaller. Click Sal or aim the dot at him and press <strong>F</strong>. Press H for a clue and again for directions. Press V to hide or show the interface, R to return to the street and M for sound.</p><p>On touchscreens, steer with the left pad, swipe to look and tap Sal to tag him.</p>' +
+      '</p><p><strong>WASD</strong> to walk, Shift to run. Click to capture the mouse, Esc to release it. You can also drag or use the arrow keys to look.</p><p><strong>Q</strong> shrinks you. <strong>E</strong> makes you grow. Time slows as you shrink. At 8 mm, look for gaps around ovens and baseboards.</p><p>Match Sal’s size or go smaller. Click Sal or aim the dot at him and press <strong>F</strong>. Press H for a clue and again for directions. Press V to hide or show the interface, R to return to the street and M for sound.</p><p>On touchscreens, steer with the left pad, swipe to look and tap Sal to tag him.</p>' +
       primary('play', 'Resume');
   } else {
     content.innerHTML =
@@ -493,10 +527,18 @@ menu.onclick = (e) => {
 $('#close').onclick = resume;
 $('#menu').onclick = () => show('menu');
 $('#level').onclick = () => show('level');
-$('#minus').onclick = () => resizeBody(1);
+$('#minus').onclick = () => {
+  unlock();
+  resizeBody(1);
+};
 $('#plus').onclick = () => resizeBody(-1);
 $('#hint').onclick = hint;
+let heard = false;
+function unlock() {
+  if (!heard) $('#audio').click();
+}
 $('#audio').onclick = function () {
+  heard = true;
   const active = audio.toggle();
   this.title = active ? 'Mute sound' : 'Enable sound';
   this.setAttribute('aria-label', this.title);
@@ -517,6 +559,7 @@ document.onvisibilitychange = () => {
 };
 addEventListener('keydown', (e) => {
   if (!ready || won || e.metaKey || e.ctrlKey || e.altKey || paused) return;
+  if (/^(Key[WASDQEFH]|Arrow)/.test(e.code)) unlock();
   keys.add(e.code);
   if (e.repeat) return;
   if (e.code === 'KeyV') document.body.classList.toggle('unframed');
@@ -542,6 +585,7 @@ view.onwheel = (e) => {
 let drag = null;
 view.onpointerdown = (e) => {
   if (!ready || paused || won || e.button !== 0 || document.pointerLockElement) return;
+  unlock();
   playing = true;
   view.setPointerCapture(e.pointerId);
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, n: 0 };
@@ -588,6 +632,7 @@ function steer(e) {
   $('#stick div').style.transform = 'translate(' + joyX * 29 + 'px,' + -joyZ * 29 + 'px)';
 }
 stick.onpointerdown = (e) => {
+  unlock();
   stick.setPointerCapture(e.pointerId);
   steer(e);
 };
@@ -607,6 +652,7 @@ async function init() {
   litter();
   pigeons();
   furnishSidewalk();
+  underways();
   indexBlock();
   finish();
   atmosphere();

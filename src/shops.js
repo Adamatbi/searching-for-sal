@@ -1,3 +1,4 @@
+import { shopBack } from './landings.js';
 import { volume } from './reading.js';
 import { bouquet } from './flowers.js';
 import { section } from './render.js';
@@ -240,8 +241,7 @@ function shelf(x, z, yaw) {
 }
 function market() {
   box(-8, -0.05, 2, 8, 0.1, 10, 0xffdeaf, 'wood');
-  for (const s of [-1, 1]) wall(-11.94, 2, 2 + 2.785 * s, 0.12, 4, 4.43, 0xc29e82, 'brick');
-  wall(-11.94, 3.25, 2, 0.12, 1.5, 1.15, 0xc29e82, 'brick');
+  group(-4, 0, 2, pi / 2, () => shopBack(2, 0xc29e82, 4));
   box(-8, 3.962, 2, 8, 0.222, 10, 0x836855, 'wood');
   for (const z of [-2.94, 6.94]) wall(-8, 2, z, 8, 4, 0.19, 0xb77553, 'brick');
   for (let i = 0; i < 3; i++) {

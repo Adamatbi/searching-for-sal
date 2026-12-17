@@ -363,13 +363,17 @@ function grass(i) {
     }
   }
 }
+const blossoms = new Map();
 function flowers(x, z, count, tint) {
+  const centers = [];
+  blossoms.set(x, centers);
   for (let i = 0; i < count; i++) {
     const a = i * 2.4,
       r = 0.078 * Math.sqrt(i / count);
     const u = x + Math.sin(a) * r,
       v = z + Math.cos(a) * r,
       h = rand(0.043, 0.14);
+    centers.push([u, h + 0.012, v]);
     stem([x + (u - x) * 0.74, soil, z + (v - z) * 0.74], [u, h, v], 0.00148, moss);
     for (let j = 0; j < 6; j++) {
       const theta = (tau * j) / 6;
@@ -554,35 +558,95 @@ function beetle(x, y, z, yaw) {
   });
 }
 function nectar(x, z) {
-  // The insects loop above the blossoms on slightly different orbits.
-  animateParts(
-    x,
-    0.144,
-    z,
-    (m, t) => m.makeRotationY(t * 1.47).setPosition(0, 0.009 * Math.sin(6 * t), 0),
-    () => {
-      const a = x + 0.045;
-      seed(a, 0.144, z, 0.014, 0.014, 0.032, 0xf8ac22);
-      for (let j of [-1, 1]) {
-        add('nut', a, 0.144, z + 0.005 * j, 0.014, 0.004, 0.014, iron, 'white', pi / 2);
-        add(
-          'seed',
-          a + 0.011 * j,
-          0.15,
-          z + 0.006,
-          0.02,
-          0.002,
-          0.015,
-          0xeddcb7,
-          'white',
-          0,
-          j * 0.7,
-          j * 0.4,
-        );
+  // Co-ordinates come from the actual stamens. A bee rises, backs off,
+  // changes bearing, overshoots a little, then settles and feeds.
+  const flowers = blossoms.get(x);
+  const path = [0, 5, 1, 7, 4, 8, 2].map((i) => flowers[i]);
+  const offset = Math.abs(path[1][1]) * 137;
+  const M = new T.Matrix4(),
+    R = M.clone(),
+    W = M.clone();
+  let last, stroke;
+  function fly(m, t, side = 0) {
+    if (last !== t) {
+      last = t;
+      const tick = (t + offset) / 1.79;
+      const k = Math.floor(tick) % path.length,
+        v = tick % 1;
+      const [a, b, c] = path[k],
+        [A, B, C] = path[(k + 1) % path.length];
+      const p = T.MathUtils.smoothstep(v, 0.321, 0.923),
+        lift = T.MathUtils.smoothstep(v, 0.21, 0.51) * (1 - T.MathUtils.smoothstep(v, 0.71, 1));
+      const angle = Math.atan2(a - A, c - C);
+      const turn = Math.atan2(path[(k + 6) % 7][0] - a, path[(k + 6) % 7][2] - c);
+      const bearing =
+        turn +
+        Math.atan2(Math.sin(angle - turn), Math.cos(angle - turn)) * T.MathUtils.smoothstep(v, 0.12, 0.48);
+      const rise = Math.max(b, B) + 0.036 + 0.012 * Math.sin(k * 5);
+      const y = b + (B - b) * p;
+      M.makeRotationY(bearing).multiply(R.makeRotationX(-0.239 * (1 - lift) + 0.095 * Math.sin(t * 18)));
+      M.setPosition(
+        a + (A - a) * p + 0.006 * lift * Math.sin(t * 16),
+        y + (rise - y) * lift + 0.001 * Math.sin(t * 14),
+        c + (C - c) * p + 0.008 * lift * Math.cos(t * 13),
+      );
+      stroke = 0.486 + (0.1 + 0.887 * lift) * Math.sin(t * 236);
+    }
+    m.copy(M);
+    if (side) m.multiply(W.makeRotationZ(stroke * side));
+  }
+  animateParts(0, 0, 0, fly, () => {
+    seed(0, 0, 0.006, 0.011, 0.011, 0.017, 0xe39519);
+    for (let k = 0; k < 3; k++)
+      add(
+        'nut',
+        0,
+        0,
+        0.003 + 0.0038 * k,
+        0.0115 - 0.00061 * k,
+        0.00186,
+        0.0115 - 0.00061 * k,
+        iron,
+        'white',
+        pi / 2,
+      );
+    seed(0, 0.0004, -0.003, 0.011, 0.012, 0.011, 0x9a611d);
+    seed(0, 0, -0.009, 0.009, 0.009, 0.007, iron);
+    for (const s of [-1, 1]) {
+      seed(s * 0.0037, 0.001, -0.0103, 0.003, 0.005, 0.004, 0x141213);
+      stem([s * 0.001, 0.002, -0.01], [s * 0.004, 0.006, -0.015], 0.00038, iron);
+      for (let k = 0; k < 3; k++) {
+        const z = 0.004 * k - 0.006;
+        stem([0, 0, z], [s * 0.006, -0.003, z], 0.00056, iron);
+        stem([s * 0.006, -0.003, z], [s * 0.004, -0.007, z + 0.003], 0.00043, iron);
       }
-      seed(a, 0.144, z - 0.015, 0.011, 0.013, 0.012, iron);
-    },
-  );
+      seed(s * 0.0056, -0.004, 0.004, 0.003, 0.003, 0.004, 0xffb61e);
+    }
+  });
+  for (const s of [-1, 1])
+    animateParts(
+      0,
+      0,
+      0,
+      (m, t) => fly(m, t, s),
+      () => {
+        for (let j = 0; j < 2; j++)
+          add(
+            'seed',
+            s * (0.008 - 0.002 * j),
+            0.003,
+            0.005 * j,
+            0.016 - j * 0.004,
+            0.00053,
+            0.006,
+            0xf2dfb4,
+            'white',
+            0,
+            -s * (0.29 + j * 0.42),
+          );
+        stem([0, 0.0035, -0.003], [s * 0.014, 0.0035, 0.002], 0.00021, 0xaf8861);
+      },
+    );
 }
 function pot() {
   add('cap', 0, 0.061, 0, 0.158, 0.12, 0.158, 0xab5a33, 'white', pi);

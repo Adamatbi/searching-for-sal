@@ -59,6 +59,7 @@ function crosstown(lane) {
 function barricade(a, b, y, z, colour, n, film) {
   const width = (b - a) / n;
   for (let k = 0; k < n; k++) {
+    if (film && a < 0 && k === 1) continue;
     const x = a + (k + 0.5) * width;
     group(x, y, z, film ? pi : 0, () => {
       const paint = film ? 0x213b46 : k % 2 ? 0xd5cdc1 : colour;

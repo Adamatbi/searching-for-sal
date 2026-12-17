@@ -1,3 +1,5 @@
+import { building, plans, frontPost } from './geography.js';
+import { lobby } from './landings.js';
 import { ends } from './ends.js';
 import { trim } from './trim.js';
 import { apartmentArt, apartment } from './upstairs.js';
@@ -300,9 +302,12 @@ function retail(i, left) {
       label('number', '46', '#193a30', cream, 'Georgia', 1.4),
     );
   } else {
+    const id = building(i, left);
+    const { street } = plans[id];
+    if (street) section(i, left, 'shop', () => lobby(id));
     for (const [a, b] of [
-      [-4.5, door - 0.875],
-      [door + 0.875, 4.5],
+      [street < 0 ? -frontPost : -4.5, door - 0.875],
+      [door + 0.875, street > 0 ? frontPost : 4.5],
     ]) {
       const x = (a + b) * 0.5,
         w = b - a;

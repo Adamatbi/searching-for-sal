@@ -1,3 +1,4 @@
+import { shopBack } from './landings.js';
 import { shopLife } from './shop-life.js';
 import { volume } from './reading.js';
 // Each ground floor is built in metres, facing the street (+Z). Keep an aisle
@@ -19,7 +20,7 @@ import {
   pi,
 } from './render.js';
 import { steam, glow, cream, label } from './block.js';
-import { world } from './geography.js';
+import { building, world } from './geography.js';
 
 const walnut = 0x956349,
   oak = 0xf6c080,
@@ -91,7 +92,7 @@ include(2, [
 ]);
 include(3, [
   ['In the reading corner at Lenox Books', 2.76, -4.56],
-  ['Beside the library ladder', -3.21, -5.47],
+  ['Beside the library ladder', -2.035, -5.47],
   ['In the paper village beneath the book table', 2.24, -1.827, [[2.24, -1.17]]],
 ]);
 include(4, [
@@ -204,6 +205,7 @@ function wallArt(x, y, z, w, h, tex, rot = 0) {
 function makePrints() {
   if (textures['press0']) return;
   travelPosters();
+  shapes.ovenDome = new T.SphereGeometry(0.5, 32, 12, 0, 2 * pi, 0, pi / 2);
   shapes.jewel = new T.SphereGeometry(0.5, 7, 5);
   shapes.round = new T.CylinderGeometry(0.5, 0.5, 1, 19);
   shapes.slim = new T.CylinderGeometry(0.5, 0.5, 1, 7);
@@ -286,11 +288,12 @@ function floorArt(kind) {
               c.strokeStyle = '#6c6657';
               c.lineWidth = 2;
               c.strokeRect(i + 5, j + 5, 38, 38);
+              c.save();
               c.translate(i + 24, j + 24);
               c.rotate(pi / 4);
               c.fillStyle = '#326064';
               c.fillRect(-9, -9, 18, 18);
-              c.setTransform(1, 0, 0, 1, 0, 0);
+              c.restore();
             }
           }
       for (let i = 0; i < 40000; i++) {
@@ -300,9 +303,9 @@ function floorArt(kind) {
     });
   return name;
 }
-function shell(n) {
-  wall(0, 3.23, -7.94, 1.154, 1.46, 0.12, walnut, 'wood');
+function shell(n, id) {
   const accent = [navy, pine, 0x39675a, 0x653224, 0x477879, 0x9a3725, 0x543244, 0x513121][n];
+  shopBack(id, accent);
   const floor = n === 5 ? 'check' : n === 2 ? 'azulejo' : n === 3 || n === 7 ? 'oak' : null;
   if (floor) plane(0, 0, -3.965, 9.88, 7.94, 0xffffff, floorArt(floor), 0, -pi / 2);
   else box(0, -0.041, -3.965, 9.88, 0.082, 7.94, n === 6 ? 0xb87364 : 0xeec79d, 'wood');
@@ -317,16 +320,12 @@ function shell(n) {
       n === 4 ? 0xeac892 : 0xb7a188,
       n === 4 ? 'stone' : 'brick',
     );
-    wall(s * 2.7575, 1.98, -7.94, 4.365, 3.96, 0.12, accent);
     box(s * 4.842, 0.552, -3.995, 0.064, 1.104, 7.85, accent);
-    box(s * 2.737, 0.552, -7.858, 4.324, 1.104, 0.047, walnut, 'wood');
     for (const y of [0.084, 1.113, 3.35]) {
       box(s * 4.808, y, -3.97, 0.151, 0.096, 7.846, walnut, 'wood');
-      box(s * 2.763, y, -7.79, 4.272, 0.096, 0.095, walnut, 'wood');
     }
     for (let i = 0; i < 20; i++)
       box(s * 4.804, 0.584, -0.248 - i * 0.389, 0.04, 0.897, 0.027, walnut, 'wood');
-    box(s * 0.62, 1.24, -7.842, 0.066, 2.48, 0.056, walnut, 'wood');
   }
   for (let j = 0; j < 7; j++) box(0, 3.69, -0.33 - 1.195 * j, 9.79, 0.18, 0.134, walnut, 'wood');
   for (const s of [-1, 1]) box(s * 2.41, 3.572, -4, 0.134, 0.065, 7.78, ironColor);
@@ -337,7 +336,7 @@ export function interior(i, left) {
   if (!specs[n]?.[3]) return;
   makePrints();
   seed = 107 + n * 1281;
-  shell(n);
+  shell(n, building(i, left));
   specs[n][3]();
   finishRoom(n);
   shopLife(i, left);
@@ -377,7 +376,7 @@ function speaker(x, y, z, s = 1) {
 }
 function records() {
   for (const a of [-1, 1])
-    group(a * 4.67, 0, -3.95, (-a * pi) / 2, () => {
+    group(a < 0 ? -3.265 : 4.67, 0, -3.95, (-a * pi) / 2, () => {
       for (let j = 0; j < 4; j++) {
         rail(0, 0.57 + 0.734 * j, 0, 7.37, 0.24);
         for (let k = 0; k < 13; k++) {
@@ -607,9 +606,9 @@ function coffee() {
       ),
     );
   });
-  box(-3, 1.78, -7.719, 2.47, 1.767, 0.097, greenPaint);
+  box(-1.152, 1.78, -7.719, 2.47, 1.767, 0.097, greenPaint);
   print(
-    -3,
+    -1.152,
     1.78,
     -7.666,
     2.306,
@@ -646,10 +645,10 @@ function stacks(x, y, z, count) {
 }
 function books() {
   for (const [x, z, r, n] of [
-    [-4.56, -3.991, pi / 2, 6],
+    [-3.126, -3.991, pi / 2, 6],
     [4.56, -4.372, -pi / 2, 5],
     [2.68, -7.525, 0, 3],
-    [-2.669, -7.525, 0, 3],
+    [-1.794, -7.525, 0, 2],
   ])
     group(x, 0, z, r, () => {
       const w = n * 1.091;
@@ -665,7 +664,7 @@ function books() {
           if ((k === 2 || k === 3) && j === 0 && n === 6) {
             for (let t = 0; t < 11; t++)
               volume(
-                (k - 2) * 11 + t,
+                14 + (k - 2) * 11 + t,
                 end - 0.956 + t * 0.09,
                 h + 0.032,
                 0.245,
@@ -745,11 +744,11 @@ function books() {
     );
   });
   for (const s of [-1, 1])
-    box(-3.919, 1.42, -3.792 + s * 0.335, 0.079, 2.99, 0.065, oak, 'wood', 0, 0, 0.269);
+    box(-2.482, 1.42, -3.792 + s * 0.335, 0.079, 2.99, 0.065, oak, 'wood', 0, 0, 0.269);
   for (let k = 0; k < 9; k++)
-    box(-3.552 - k * 0.089, 0.131 + k * 0.321, -3.792, 0.139, 0.048, 0.66, oak, 'wood');
-  solid(-3.886, 1.39, -3.792, 0.776, 2.81, 0.743);
-  for (let i = 0; i < 3; i++) stacks(-3.821, 0.001, -1.1 - i * 0.328, i + 3);
+    box(-2.117 - k * 0.089, 0.131 + k * 0.321, -3.792, 0.139, 0.048, 0.66, oak, 'wood');
+  solid(-2.451, 1.39, -3.792, 0.776, 2.81, 0.743);
+  for (let i = 0; i < 3; i++) stacks(-2.387, 0.001, -1.1 - i * 0.328, i + 3);
   solid(2.872, 0.281, -6.027, 1.4, 0.562, 1.11);
   solid(2.872, 0.817, -6.495, 1.4, 0.928, 0.231);
   legs(2.872, -6.027, 1.178, 0.97, 0.214, ebony, 0.11);
@@ -856,7 +855,7 @@ function toys() {
       });
   });
   // Wooden Ferris wheel with two outer rims, spokes, little gondolas.
-  group(2.982, 0.006, -5.89, -0.34, () => {
+  group(1.91, 0.006, -5.89, -0.34, () => {
     solid(0, 1.116, 0, 2.83, 2.493, 0.75);
     for (const s of [-1, 1]) {
       for (const a of [-1, 1])
@@ -914,7 +913,7 @@ function toys() {
   });
   for (const [x, z, a] of [
     [-4.516, -5.955, pi / 2],
-    [4.479, -2.051, -pi / 2],
+    [3.126, -2.051, -pi / 2],
     [-2.649, -7.464, 0],
   ])
     group(x, 0, z, a, () => {
@@ -1010,8 +1009,9 @@ function pizza() {
   }
   group(-4.27, 0, -5.909, pi / 2, () => {
     wall(0, 0.574, 0, 2.445, 1.148, 1.024, 0xd7845d, 'brick');
-    box(0, 1.182, 0.078, 2.612, 0.118, 1.172, 0xd3a07c, 'stone');
-    dot(0, 1.262, 0, 2.516, 2.079, 1.568, 0xc47d53);
+    box(0, 1.182, 0.266, 2.612, 0.118, 1.55, 0xd3a07c, 'stone');
+    box(0, 1.253, 0.051, 2.436, 0.036, 1.238, 0xba6e4b, 'brick');
+    add('ovenDome', 0, 1.262, 0.087, 2.516, 2.079, 1.412, 0xc47d53, 'brick');
     box(0, 1.59, 0.837, 1.692, 0.667, 0.048, 0x1c1311);
     for (let j = 0; j <= 14; j++) {
       const a = (j * pi) / 14;
@@ -1029,24 +1029,23 @@ function pizza() {
         a,
       );
     }
-    for (let j = 0; j < 16; j++) {
-      const t = rand(0.074, 0.333);
-      add(
-        'twig',
-        rand(-0.666, 0.656),
-        1.299 + t / 2,
-        0.889,
-        0.115,
-        t,
-        0.084,
-        j % 2 ? 0xff6511 : 0xffb830,
-        'white',
+    for (let j = 0; j < 6; j++) {
+      box(
+        -0.57 + 0.235 * j,
+        1.288,
+        0.937,
+        0.279,
+        0.071,
+        0.101,
+        j % 2 ? 0x392117 : 0x64331c,
+        'wood',
+        j * 0.21,
         0,
-        0,
-        rand(-0.3, 0.3),
-        'glow',
+        0.1 * Math.cos(j),
       );
     }
+    plane(0, 1.584, 0.883, 1.626, 0.644, 0xffffff, 'white', 0, 0, 0, 'fire');
+    plane(0, 1.486, 0.97, 1.332, 0.412, 0xffffff, 'white', 0, 0, 0, 'fire');
     glow(0, 1.381, 0.937, 2.089, 0.763);
     cylinder(0, 2.901, 0.055, 0.341, 1.821, ebony);
     for (let j = 0; j < 4; j++) cylinder(0, 2.333 + j * 0.339, 0.055, 0.363, 0.045, copper);
@@ -1154,17 +1153,17 @@ function jazz() {
     type('THE NIGHT OWL|Live jazz   •   every night', '#160f1f', '#ffd994', 3.41),
     pi / 2,
   );
-  wall(2.991, 0.536, -4.243, 0.776, 1.072, 4.335, 0xca8c54, 'wood');
-  box(2.991, 1.111, -4.243, 0.899, 0.078, 4.42, walnut, 'wood');
+  wall(2.293, 0.536, -4.243, 0.776, 1.072, 4.335, 0xca8c54, 'wood');
+  box(2.293, 1.111, -4.243, 0.899, 0.078, 4.42, walnut, 'wood');
   for (let j = 0; j < 4; j++) {
     const z = -2.726 - j * 1.034;
-    bottle(2.924, 1.154, z, 0.873, pine);
-    cylinder(2.038, 0.386, z, 0.051, 0.772, ink);
-    cylinder(2.038, 0.037, z, 0.225, 0.044, gilt);
-    cylinder(2.038, 0.767, z, 0.252, 0.122, oxblood);
-    solid(2.038, 0.421, z, 0.361, 0.841, 0.363);
+    bottle(2.226, 1.154, z, 0.873, pine);
+    cylinder(1.34, 0.386, z, 0.051, 0.772, ink);
+    cylinder(1.34, 0.037, z, 0.225, 0.044, gilt);
+    cylinder(1.34, 0.767, z, 0.252, 0.122, oxblood);
+    solid(1.34, 0.421, z, 0.361, 0.841, 0.363);
   }
-  group(4.556, 0, -4.3, -pi / 2, () => {
+  group(3.207, 0, -4.3, -pi / 2, () => {
     for (let i = 0; i < 4; i++) {
       rail(0, 1.034 + i * 0.431, 0.037, 4.77, 0.295);
       for (let k = 0; k < 21; k++)
@@ -1177,7 +1176,7 @@ function jazz() {
         );
     }
   });
-  lamp(2.983, 1.15, -6.159, oxblood);
+  lamp(2.285, 1.15, -6.159, oxblood);
   speaker(-1.982, 0.434, -2.437, 0.83);
   solid(-1.982, 1.008, -2.437, 0.527, 1.13, 0.435);
   for (const x of [-2.235, -1.73]) wall(x, 0.218, -2.437, 0.049, 0.436, 0.474, walnut, 'wood');
@@ -1188,29 +1187,95 @@ function jazz() {
   box(-1.987, 0.259, -2.529, 0.496, 0.008, 0.012, gilt);
   for (let i = 0; i < 9; i++) bulb(-2.196 + i * 0.054, 0.249, -2.529, 0.017, i % 2 ? 0xf43622 : 0xffc74d);
   print(-1.987, 0.329, -2.617, 0.384, 0.086, type('THE    NIGHT    OWL', '#1b1919', '#ffeec1', 4.4));
-  wallArt(2.729, 2.102, -7.711, 1.269, 1.652, 'press3');
+  wallArt(2.481, 2.102, -7.711, 1.269, 1.652, 'press3');
 }
 
 // Brass & Bell. Each movement has individually set hands. The clockwork
 // planets are arranged around a tiny brass sun underneath the repair bench.
-function clock(x, y, z, r) {
+function clock(x, y, z, r, kind = 0) {
+  const face = ['romanDial', 'tram', 'starburst', 'kitchen', 'diver', 'deco', 'blackforest'][kind];
+  if (kind === 1) {
+    box(x, y, z - 0.02, r * 2.14, r * 2.14, 0.112, greenDial);
+    for (const s of [-1, 1]) box(x, y + r * 1.032 * s, z + 0.041, r * 2.2, 0.035, 0.025, pewter);
+  } else if (kind === 2) {
+    for (let k = 0; k < 24; k++) {
+      const a = (pi * k) / 12;
+      add(
+        'twig',
+        x + 1.39 * r * Math.sin(a),
+        y + 1.39 * r * Math.cos(a),
+        z,
+        0.051,
+        r * (k % 2 ? 0.84 : 1.23),
+        0.052,
+        k % 3 ? gilt : walnut,
+        'white',
+        0,
+        0,
+        -a,
+        'metal',
+      );
+    }
+  } else if (kind === 3) {
+    disc(x, y, z, r * 1.14, 0.096, redDial);
+    for (const s of [-1, 1]) dot(x + s * 0.79 * r, y + r * 0.84, z, 0.141, 0.132, 0.136, redDial);
+  } else if (kind === 4) {
+    disc(x, y, z, r * 1.17, 0.081, copper);
+    for (let j = 0; j < 8; j++)
+      disc(
+        x + r * 1.079 * Math.sin((j * pi) / 4),
+        y + r * 1.079 * Math.cos((j * pi) / 4),
+        z + 0.056,
+        0.016,
+        0.021,
+        gilt,
+      );
+  } else if (kind === 5) {
+    for (let j = 1; j <= 5; j++)
+      box(
+        x,
+        y,
+        z - 0.06 + j * 0.014,
+        r * (3.66 - j * 0.245),
+        r * (0.48 + j * 0.374),
+        0.048,
+        j % 2 ? walnut : gilt,
+        'wood',
+      );
+  } else if (kind === 6) {
+    box(x, y + 0.035, z - 0.042, r * 2.25, r * 2.94, 0.131, oak, 'wood');
+    roof(x, y + 1.76 * r, z - 0.053, r * 3.21, walnut);
+    for (const k of [-1, 1]) {
+      rod(x + 0.088 * k, y - r * 1.49, z, 0.006, 0.189 + k * 0.042, gilt);
+      dot(x + 0.088 * k, y - r * 1.49 - 0.0945 - k * 0.021, z, 0.056, 0.116, 0.056, walnut);
+    }
+    disc(x, y + r * 1.245, z + 0.036, 0.046, 0.031, ink);
+    dot(x, y + r * 1.245, z + 0.089, 0.063, 0.059, 0.079, creamColor);
+  }
   disc(x, y, z, r, 0.081, gilt);
   disc(x, y, z + 0.047, r * 0.94, 0.022, ebony);
-  print(x, y, z + 0.062, 1.782 * r, 1.782 * r, 'romanDial');
+  print(x, y, z + 0.062, 1.782 * r, 1.782 * r, face);
   for (const d of [0.41, 0.68]) {
     const a = rand(0, pi * 2);
-    box(
-      x - r * d * 0.5 * Math.sin(a),
-      y + r * d * 0.5 * Math.cos(a),
-      z + 0.071 + d * 0.009,
-      0.037 * r,
-      d * r,
-      0.007,
-      ink,
-      'white',
-      0,
-      0,
-      a,
+    animateParts(
+      x,
+      y,
+      z,
+      (m, t) => m.makeRotationZ((-t * pi) / (d > 0.6 ? 1800 : 21600)),
+      () =>
+        box(
+          x - r * d * 0.5 * Math.sin(a),
+          y + r * d * 0.5 * Math.cos(a),
+          z + 0.071 + d * 0.009,
+          0.046 * r,
+          d * r,
+          0.007,
+          [2, 4, 5].includes(kind) ? porcelain : ink,
+          'white',
+          0,
+          0,
+          a,
+        ),
     );
   }
   animateParts(
@@ -1224,7 +1289,41 @@ function clock(x, y, z, r) {
   );
   disc(x, y, z + 0.094, 0.054 * r, 0.044, gilt);
 }
+const redDial = 0xbd4330,
+  greenDial = 0x3c7170;
 function clocks() {
+  for (const [j, [key, paper, ink, name]] of [
+    ['tram', '#efeada', '#173937', 'IND • 1932'],
+    ['starburst', '#362923', '#ffcf60', 'Solar'],
+    ['kitchen', '#fff3c7', '#b12517', 'Minute Maidens'],
+    ['diver', '#173a51', '#d7eddd', 'NORTH RIVER'],
+    ['deco', '#14211e', '#ffcb72', 'MERCURY'],
+    ['blackforest', '#edd39d', '#4f271a', 'Wald'],
+  ].entries())
+    canvas(key, 300, 300, (c) => {
+      c.translate(150, 150);
+      c.fillStyle = paper;
+      c.beginPath();
+      c.arc(0, 0, 149, 0, pi * 2);
+      c.fill();
+      c.fillStyle = ink;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.font = j === 2 ? 'italic bold 33px Georgia' : 'bold 27px Arial';
+      for (let k = 0; k < 60; k++) {
+        c.fillRect(k % 5 ? -1 : -4, -144, k % 5 ? 2 : 8, k % 5 ? 6 : j === 1 ? 32 : 15);
+        if (k % 5 === 0 && j !== 1 && (j % 2 === 0 || k % 15 === 0)) {
+          c.save();
+          c.translate(0, -106);
+          c.rotate((-k * pi) / 30);
+          c.fillText(k / 5 || 12, 0, 0);
+          c.restore();
+        }
+        c.rotate(pi / 30);
+      }
+      c.font = 'bold 16px Georgia';
+      c.fillText(name, 0, 54, 144);
+    });
   canvas('romanDial', 384, 384, (c, w, h) => {
     c.translate(192, 192);
     c.fillStyle = '#f3ddac';
@@ -1266,16 +1365,25 @@ function clocks() {
         },
       );
       glass(0, 0.963, 0.368, 0.527, 1.022);
-      clock(0, 1.893, 0.301, 0.339);
+      clock(0, 1.893, 0.301, 0.303, [0, 4, 0, 1, 0][i]);
       roof(0, 2.411, 0, 0.855, walnut);
     });
   group(-4.682, 0, -3.997, pi / 2, () => {
     for (let i = 0; i < 7; i++)
-      for (let j = 0; j < 3; j++) clock(-2.974 + i * 0.979, 0.843 + j * 0.907, 0.022, rand(0.281, 0.43));
+      for (let j = 0; j < 3; j++) {
+        const k = (i + 3 * j) % 7;
+        clock(
+          -2.974 + i * 0.979,
+          0.843 + j * 0.907,
+          0.092,
+          rand(0.89, 1) * [0.39, 0.356, 0.226, 0.336, 0.334, 0.268, 0.187][k],
+          k,
+        );
+      }
   });
   table(-2.532, -2.103, 2.621, 1.151, 0.937);
   lamp(-3.481, 0.937, -2.215, pine);
-  clock(-2.974, 1.192, -2.276, 0.233);
+  clock(-2.974, 1.192, -2.276, 0.21, 3);
   for (let i = 0; i < 6; i++) {
     const a = rand(-1, 1);
     metal(-2.181 + i * 0.13, 0.95, -2.08, 0.017, 0.016, 0.426, gilt, a);
@@ -1739,10 +1847,10 @@ function finishingTouches(n) {
       });
       break;
     case 3:
-      palm(-2.846, -1.052, 0.83, pine, 1);
-      palm(-3.823, -6.347, 0.719, 0xa35c48);
-      for (const x of [-3.078, -2.737, -2.382]) stacks(x, 0.003, -1.973, Math.floor(rand(3, 9)));
-      newspaper(-3.109, 0.006, -2.603, -0.641);
+      palm(-1.32, -1.052, 0.83, pine, 1);
+      palm(-2.38, -6.347, 0.719, 0xa35c48);
+      for (const x of [-1.641, -1.306, -0.944]) stacks(x, 0.003, -1.973, Math.floor(rand(3, 9)));
+      newspaper(-1.676, 0.006, -2.603, -0.641);
       break;
     case 4:
       wallArt(
@@ -1790,9 +1898,9 @@ function finishingTouches(n) {
       newspaper(1.969, 0.814, -1.079, 0.11, 0.384);
       for (let i = 0; i < 4; i++) {
         const z = -2.585 - i * 1.067;
-        add('cap', 2.723, 1.287, z, 0.127, 0.126, 0.127, milk, 'white', pi);
-        rod(2.723, 1.21, z, 0.008, 0.11, gilt);
-        cylinder(2.723, 1.161, z, 0.059, 0.014, gilt);
+        add('cap', 2.025, 1.287, z, 0.127, 0.126, 0.127, milk, 'white', pi);
+        rod(2.025, 1.21, z, 0.008, 0.11, gilt);
+        cylinder(2.025, 1.161, z, 0.059, 0.014, gilt);
       }
       break;
     case 7:

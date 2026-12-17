@@ -35,7 +35,7 @@ const lighting =
   float occ=0.;
   if(-p.z<26.){
     vec3 n=normalize(cross(tangent(vec2(pixel.x,0.),p),tangent(vec2(0.,pixel.y),p)));
-    float radius=clamp(-p.z*.116,.016,.69);
+    float radius=clamp(-p.z*.116,.0008,.69);
     vec2 stepUV=radius/(-p.z*extent);
     float a=noise*6.2831853;
     vec2 disk=vec2(cos(a),sin(a));
@@ -95,7 +95,7 @@ const develop =
  }
 `;
 export function cameraPass(renderer, eye, sun, shadow, sunMatrix) {
-  const image = new T.WebGLRenderTarget(1, 1, { samples: 4 });
+  const image = new T.WebGLRenderTarget(1, 1, { samples: 2 });
   image.depthTexture = new T.DepthTexture(1, 1, T.UnsignedIntType);
   const light = new T.WebGLRenderTarget(1, 1, { depthBuffer: false });
   const quad = new T.PlaneGeometry(2, 2),

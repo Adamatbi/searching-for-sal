@@ -1,6 +1,12 @@
+import { suiteWashroom } from './homes/washroom.js';
+import { linen } from './homes/linen.js';
+import { diningWall } from './homes/dining.js';
+import { pantry, rack, sharedMeal } from './homes/supper.js';
+import { household, upper, artFor, keepsake } from './homes/editions.js';
 // Full floors use metres, +Z towards Hudson Street and the windows.
 // Entries are grouped by building. See docs/residents.md for the design notes.
 import * as T from 'three';
+import { studioLobby } from './geography.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { add, box, wall, solid, plane, group, shapes, canvas, textures, pi, animateParts } from './render.js';
 
@@ -44,7 +50,7 @@ const get = (id, level) => homes[2 * id + level - 1];
 export function suiteName(id, level, u, depth) {
   const [plan, name, , left, , right] = get(id, level);
   if (plan === studios)
-    return Math.abs(u) < 0.77 && depth > 6.32 ? name : (u < 0 ? left : right) + '’s studio';
+    return id === 5 && Math.abs(u) < studioLobby && depth > 6.4 ? name : (u < 0 ? left : right) + '’s studio';
   if ((plan === shared || plan === twins) && depth < frontDepth(id))
     return (u < 0 ? left : right) + '’s room';
   return name;
@@ -166,6 +172,7 @@ function assets() {
   blade.setIndex(triangles);
   blade.computeVertexNormals();
   shapes.bead = new T.SphereGeometry(0.5, 8, 5);
+  shapes.appliance = new RoundedBoxGeometry(1, 1, 1, 2, 0.047);
   shapes.quilt = new RoundedBoxGeometry(1, 1, 1, 1, 0.155);
   shapes.loop = new T.TorusGeometry(1, 0.14, 5, 16);
   canvas('mosaic', 384, 384, (c, w, h) => {
@@ -350,6 +357,14 @@ function bath(s, c) {
   add('bead', sink, 2.131, -7.644, 0.503, 0.129, 0.127, 0xfff6dc, 'white', 0, 0, 0, 'glow');
   // WC, towel rail and folded washcloth.
   const seat = s * 3.593;
+  suiteWashroom(
+    sink,
+    tub,
+    seat,
+    s,
+    c,
+    homes[residence][0] === studios ? household(residence, s) : upper[residence],
+  );
   solid(seat, 0.344, -7.342, 0.442, 0.688, 0.697);
   pad(seat, 0.557, -7.6, 0.441, 0.461, 0.212, porcelain);
   round(seat, 0.294, -7.26, 0.456, 0.317, 0.579, porcelain);
@@ -364,15 +379,17 @@ function kitchen(width, accent, n) {
   // the run and changing the joinery distinguishes the different buildings.
   const w = width / 5,
     k = n % 2 ? -1 : 1;
+  group(w * k * 0.5, 0, 0, 0, () => rack(n, width * 0.79));
   for (let j = -2; j <= 2; j++) {
     const x = j * w * k;
     if (j === -2) {
       solid(x, 1, 0, w, 2, 0.635);
+      box(x, 0.993, -0.028, w - 0.036, 1.955, 0.618, 0x535555);
       for (const [y, h] of [
         [0.732, 1.424],
         [1.719, 0.498],
       ]) {
-        pad(x, y, 0, w - 0.024, h, 0.666, n % 3 === 1 ? enamel : steel);
+        add('appliance', x, y, 0, w - 0.024, h, 0.666, n % 3 === 1 ? enamel : steel);
         rod(x - w * 0.339, y, 0.36, 0.017, h * 0.387, ink);
       }
       for (let i = 0; i < 3; i++) {
@@ -433,6 +450,7 @@ function kitchen(width, accent, n) {
     }
   }
 }
+let residence;
 function bed(x, z, s, w, c, n, bunk = false) {
   group(x, 0, z, -s * half, () => {
     supports(0, 0, w, 2.134, 0.321);
@@ -462,7 +480,8 @@ function bed(x, z, s, w, c, n, bunk = false) {
       for (let j = 0; j < 6; j++) box(0, 0.176 + 0.279 * j, 1.053, w, 0.041, 0.044, birch, 'wood');
       for (const a of sides) box(a * w * 0.5, 1.984, 0, 0.053, 0.064, 2.052, birch, 'wood');
     }
-    picture(0, bunk ? 2.506 : 1.837, -1.119, 0, 'print' + (n % 8), 0.516, 0.631);
+    linen(residence, s, w, bunk);
+    picture(0, bunk ? 2.506 : 1.837, -1.119, 0, artFor(household(residence, s).at(-1), 1), 0.516, 0.631);
   });
 }
 function sideboard(x, z, r, c, n) {
@@ -496,6 +515,7 @@ function stool(x, z, c) {
 }
 function meal(x, z, n, w = 1.23) {
   const col = homes[n][2];
+  sharedMeal(n, x, z);
   worktop(x, z, w, 0.802, 0.786);
   for (const t of sides) {
     stool(x + 0.009, z + t * 0.708, col);
@@ -809,18 +829,23 @@ function workshop(n, s, c, title) {
       lamp(-0.542, 0.801, -0.114, c);
       books(0.421, 0.803, -0.153, 4);
     }
-    for (let i = 0; i < 3; i++)
-      plane(
-        0.437 - i * 0.046,
-        0.804 + 0.002 * i,
-        0.209,
-        0.153,
-        0.201,
-        enamel,
-        sketch(title, c),
-        0.19 * i,
-        -half,
-      );
+    const residents = household(n, s);
+    residents.forEach((key, j) =>
+      group(j ? 0.514 : -0.526, 0.802, 0.155, j ? 0.16 : -0.081, () => keepsake(key, 0, 0, 0), 0.87),
+    );
+    if (residents.length === 1)
+      for (let i = 0; i < 3; i++)
+        plane(
+          0.437 - i * 0.046,
+          0.804 + 0.002 * i,
+          0.209,
+          0.153,
+          0.201,
+          enamel,
+          sketch(title, c),
+          0.19 * i,
+          -half,
+        );
     box(0, 0.012, -0.05, 0.738, 0.021, 0.459, walnut, 'wood');
     group(0, 0.024, -0.05, 0, () => project(title, c, true), 0.583);
     for (const a of sides) {
@@ -919,17 +944,16 @@ function upright(x, z, r, c) {
   });
 }
 function studio(n, s) {
-  const [, , , a, t, b, u] = homes[n],
+  const [, , , , t, , u] = homes[n],
     title = s < 0 ? t : u;
   const c = s < 0 ? homes[n][2] : [navy, scarlet, tea, rose][Math.floor(n / 2) % 4];
   bath(s, c);
-  partition(0.771 * s, -7.139, half, 1.487, 0xe1ccb2, -0.047);
-  partition(0.386 * s, -6.397, 0, 0.772, 0xe1ccb2);
+
   group(0.426 * s, 0, -4.57, s * half, () => kitchen(3.016, c, n + s));
   workshop(n, s, c, title);
   bed(s * 3.633, -1.632, s, 1.283, c, n + (s > 0 ? 1 : 0));
   runner(s * 2.611, -3.804, 2.683, 2.222, n + (s > 0 ? 3 : 0));
-  picture(s * 4.801, 1.895, -3.625, -s * half, sketch(title, c), 0.814, 1.036);
+  picture(s * 4.801, 1.895, -3.625, -s * half, artFor(household(n, s)[0]), 0.814, 1.036);
   coatRack(s * 4.491, -4.651, -s * half, c, 1.105);
   if (n === 1 && s === -1) {
     upright(-4.402, -3.092, half, c);
@@ -941,20 +965,6 @@ function studio(n, s) {
     rod(s * 2.948, 0.721, -3.637, 0.137, 0.025, porcelain);
   }
   hanging(s * 2.46, -3.29, c);
-  // Flat numbers face the vestibule from the return of the dividing wall.
-  const key = 'tenant' + (s < 0 ? a : b);
-  if (!textures[key])
-    canvas(key, 276, 93, (g, w, h) => {
-      g.fillStyle = '#273331';
-      g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#fbe5ba';
-      g.strokeRect(7, 7, w - 14, h - 14);
-      g.fillStyle = '#fbe5ba';
-      g.font = 'bold 44px Georgia';
-      g.textAlign = 'center';
-      g.fillText(s < 0 ? a : b, w / 2, 61, w - 38);
-    });
-  plane(s * 0.37, 1.491, -6.466, 0.329, 0.109, 0xffffff, key, pi, 0, 0, 'label');
 }
 function twoBedrooms(id, n) {
   const [plan, , c, , lt, , rt] = homes[n],
@@ -981,7 +991,7 @@ function twoBedrooms(id, n) {
     runner(1.854 * s, -2.674, 1.875, 1.263, n + (s > 0 ? 3 : 0));
     if ((id + (s > 0 ? 1 : 0)) % 2 === 0) sideboard(3.221 * s, -d + 0.332, 0, hue, n);
     else coatRack(3.499 * s, -d + 0.341, 0, hue);
-    picture(split + s * 0.088, 1.728, -2.028, s * half, sketch(title, hue), 0.927, 1.17);
+    picture(split + s * 0.088, 1.728, -2.028, s * half, artFor(household(n, s)[0]), 0.927, 1.17);
     hanging(2.458 * s, -2.314, hue);
   }
   // Pinboard on the hall side belongs to both bedrooms.
@@ -1026,7 +1036,7 @@ function twoBedrooms(id, n) {
             0.236,
             0.303,
             paper,
-            'print' + (4 + i + j),
+            artFor(upper[n][(i + 1) % upper[n].length], j + 1),
             0,
             0,
             0.061 * i,
@@ -1047,6 +1057,8 @@ function twoBedrooms(id, n) {
     roller(0.276, 0.812, 0.142, 0.438, c);
     books(-0.337, 0.816, 0.146, 6);
   });
+  pantry(n);
+  diningWall(n, d);
   meal(-2.267, -5.592, n);
   if (id === 7) {
     // Portable dance barre and long studio mirror.
@@ -1057,7 +1069,7 @@ function twoBedrooms(id, n) {
   } else if (id === 1) {
     sideboard(3.638, -5.091, 0, c, n);
     for (let i = 0; i < 4; i++)
-      picture(2.957 + i * 0.463, 1.918 + (i % 2) * 0.203, -5.328, 0, 'print' + i, 0.367, 0.467);
+      picture(2.957 + i * 0.463, 1.918 + (i % 2) * 0.203, -5.328, 0, artFor(upper[n][i]), 0.367, 0.467);
   } else {
     archive(3.655, -5.111, 0, n, rt);
   }
@@ -1076,7 +1088,7 @@ function gallery(n, c, title) {
     partition(-1.323, -2.225, half, 4.45, 0xe7ccb2, 0.965);
     partition(-3.085, -4.45, 0, 3.533, 0xe7ccb2);
     sideboard(-3.174, -3.944, 0, c, n);
-    picture(-3.182, 1.875, -4.351, 0, sketch(title, c), 0.917, 1.174);
+    picture(-3.182, 1.875, -4.351, 0, artFor(upper[n][0]), 0.917, 1.174);
     for (let j = 0; j < 3; j++) {
       const x = -4.103 + j * 0.957;
       picture(
@@ -1084,7 +1096,7 @@ function gallery(n, c, title) {
         1.704 + (j % 2) * 0.241,
         -4.541,
         pi,
-        j % 2 ? sketch(title, c) : 'print' + ((n + j + 1) % 8),
+        j % 2 ? sketch(title, c) : artFor(upper[n][0], j),
         0.678,
         0.847,
       );
@@ -1132,23 +1144,29 @@ function gallery(n, c, title) {
       1.812,
       -1.751 - 0.908 * i,
       -half,
-      i === 1 ? sketch(title, c) : 'print' + ((i + n) % 8),
+      i === 1
+        ? sketch(title, c)
+        : artFor(upper[n][i === 0 ? 0 : upper[n].length - 1], i === 2 && upper[n].length === 1 ? 2 : 0),
       0.711,
       0.951,
     );
   hanging(2.345, -3.297, brass);
   if (n === 8) upright(-0.83, -1.537, half, c);
   else archive(-1.004, -1.646, half, n, title);
-  sideboard(1.375, -7.492, 0, c, n);
+  if (n !== 8) sideboard(1.375, -7.492, 0, c, n);
   feature(n, c);
 }
 export function suites(id, level) {
   const n = id * 2 + level - 1,
     [plan, , c, , title] = homes[n];
+  residence = n;
   seed = 89597 + n * 992;
   assets();
   if (plan === studios) {
-    partition(0, -3.176, half, 6.399, 0xe2d3b9);
+    // Hal and Mel enter through facing doors in an inset lobby. The other
+    // two studio pairs each have a private door off the main gallery.
+    const length = id === 5 ? 6.4 : 7.94;
+    partition(0, -length / 2, half, length, 0xe2d3b9);
     for (const s of sides) studio(n, s);
     return;
   }
@@ -1159,7 +1177,7 @@ export function suites(id, level) {
   );
   if (plan === shared || plan === twins) twoBedrooms(id, n);
   else gallery(n, c, title);
-  if (plan === shared || plan === twins) {
+  if (id === 3 && plan === twins) {
     picture(1.373, 2.492, -7.791, 0, 'print' + ((n + 2) % 8), 0.443, 0.565);
     coatRack(1.369, -7.458, 0, c, 1.187);
   }
@@ -1271,7 +1289,7 @@ function feature(n, c) {
       for (let j = 0; j < 3; j++) {
         const X = 3.162 + j * 0.517;
         box(X, 0.933, -4.896, 0.411, 0.062, 0.381, ink);
-        plane(X, 0.968, -4.891, 0.267, 0.316, 0xaca89a, 'print' + (4 + j), 0.09 * j, -half);
+        plane(X, 0.968, -4.891, 0.267, 0.316, 0xaca89a, artFor('dee', j + 1), 0.09 * j, -half);
       }
       for (let j = 0; j < 2; j++) {
         const y = 2.411 - j * 0.559;
@@ -1285,7 +1303,7 @@ function feature(n, c) {
             0.328,
             0.444,
             0xd7c2ae,
-            'print' + ((k + j * 5) % 8),
+            artFor('dee', (k + j * 5) % 8),
             0,
             0,
             0.093 * Math.cos(k),
@@ -1458,14 +1476,14 @@ function penthouse(n, c, title) {
       partition(3.525, -2.931, 0, 2.706, 0x4b4041);
       partition(2.18, -4.168, half, 2.484, 0x4b4041, 0.36);
       for (let j = 0; j < 4; j++)
-        picture(2.685 + j * 0.572, 1.673, -2.841, 0, 'print' + (j + 2), 0.452, 0.625);
+        picture(2.685 + j * 0.572, 1.673, -2.841, 0, artFor(upper[n][0], j), 0.452, 0.625);
       floorcloth(-0.035, -3.894, 2.981, 1.486, 'deck', 0xafa4c2, 0.029);
       for (let i = 0; i < 3; i++) {
-        picture(2.087, 1.644, -3.173 - 0.221 * i, -half, 'print' + i, 0.169, 0.257);
+        picture(2.087, 1.644, -3.173 - 0.221 * i, -half, artFor(upper[n][0], i + 3), 0.169, 0.257);
       }
       bed(-3.679, -1.801, -1, 1.643, 0xa58d78, n);
       partition(-3.713, -3.564, 0, 2.343, 0x9b8574);
-      picture(-3.742, 1.653, -3.662, pi, sketch(title, c), 1.262, 1.025);
+      picture(-3.742, 1.653, -3.662, pi, artFor(upper[n][0]), 1.262, 1.025);
       coatRack(-2.116, -1.792, half, c);
       club(4.122, -1.229, -2.169, 0xac5c3c);
       pedestal(2.996, -1.427, 0.512, 0.298, walnut);
@@ -1566,7 +1584,7 @@ function conservatory(c) {
   solid(3.59, 0.61, -2.684, 2.374, 1.22, 0.061);
   for (let x = 2.441; x < 4.8; x += 0.39) box(x, 1.482, -2.684, 0.024, 2.962, 0.023, tea);
   for (let j = 0; j < 5; j++) box(3.59, 1.253 + j * 0.386, -2.684, 2.413, 0.031, 0.027, tea);
-  sideboard(1.407, -7.482, 0, c, 5);
+  sideboard(-0.147, -7.482, 0, c, 5);
   floorcloth(-2.556, -4.785, 3.447, 3.122, 'jute', 0xffefc4);
   pedestal(-2.482, -4.914, 0.781, 0.546, enamel);
   for (let a of sides) club(-2.49 + a * 1.187, -4.722, -a * 1.659, a === 1 ? tea : 0xb27641);

@@ -1,3 +1,4 @@
+import { second, artFor, keepsake } from './homes/editions.js';
 import { workroom, studios } from './flats.js';
 // The tenants know one another. Each has received a different handwritten
 // postcard from Sal and left work in progress along the old party wall.
@@ -223,7 +224,7 @@ function entry(id, accent) {
     for (let s of [0, 1]) {
       let x = 0.613 + s * 0.421;
       box(x, 1.708, -0.061, 0.389, 0.471, 0.061, cream);
-      plane(x, 1.709, -0.028, 0.342, 0.402, paper, 'print' + ((id + 3 + s) % 8));
+      plane(x, 1.709, -0.028, 0.342, 0.402, paper, id ? artFor(second[id], s) : 'print' + (3 + s));
       face(x, 1.953, -0.02, 0.027, 0.067, red);
     }
     box(0, 1.116, 0.069, 2.45, 0.079, 0.343, oak, 'wood');
@@ -458,6 +459,7 @@ export function dress(id, accent, plaster) {
   const plantX = [0.28, 0.27, 0.31, 1.76, -0.49, 0.48, 0.62, 1.8][id];
   pot(plantX, 0.001, -0.66, 0.87 + id * 0.068, id);
   workroom(id, () => {
+    if (id) keepsake(second[id], -1.832, 0.875, -1.981, -0.175);
     stack(-3.49, 0.874, -1.92, id, 4 + (id % 4));
     group(-2.243, 0.875, -1.978, 0.32, () => {
       pole(0, 0.071, 0, 0.059, 0.142, accent);

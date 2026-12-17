@@ -1,6 +1,65 @@
+import { stops } from './conduit.js';
+import { textures } from './render.js';
+import { stairsPath, entryPaths } from './route.js';
 // Appended only by "node build.mjs --test". Tests use the real geometry,
 // collision checks, camera transform and tag ray rather than a mocked room.
 window.probe = {
+  stats() {
+    const images = Object.values(textures).map((t) => t.image);
+    return {
+      backingBytes: images.reduce((n, img) => n + (img.data ? 0 : img.width * img.height * 4), 0),
+      ...renderer.info.memory,
+      clock,
+    };
+  },
+  tubes() {
+    const bad = [];
+    for (const [id, z] of stops.entries()) {
+      const loc = (d) => (id % 2 ? 15.35 + d : -4 - d),
+        h = 0.008;
+      let y = 0;
+      const step = (x, z) => {
+        if (!fits(x, z, h, y)) {
+          bad.push([id, x, z, y]);
+          return false;
+        }
+        y = footing(x, z, y, h);
+        return true;
+      };
+      for (let j = 0; j <= 410; j++) if (!step(loc(track - 0.41 + 0.001 * j), z)) break;
+      if (y !== invert || fits(loc(track), z, 0.07, y)) bad.push(id + ' ramp down');
+      if (id < 6) for (let t = z; t > stops[id + 2]; t -= 0.003) if (!step(loc(track), t)) break;
+      for (let j = 0; j <= 410; j++) if (!step(loc(track - 0.001 * j), id < 6 ? stops[id + 2] : z)) break;
+      if (y !== 0) bad.push(id + ' ramp up');
+    }
+    return bad;
+  },
+  thresholds() {
+    // At 46 Hudson the lintel projection used to intersect the floor
+    // exactly. Cover every door, including recessed and perpendicular ones.
+    const failures = [];
+    const drawn = scene.children.filter((o) => o.isInstancedMesh && o.geometry.type === 'BoxGeometry');
+    for (let i = -1; i <= 2; i++)
+      for (const left of [true, false])
+        for (let j = 0; j < 3; j++) {
+          for (const { inside: a, outside: b } of entryPaths({ i, left }, j)) {
+            if (!j && address(a[0], a[1]).depth < 1) continue;
+            const x = (a[0] + b[0]) / 2,
+              z = (a[1] + b[1]) / 2;
+            const ray = new T.Raycaster(
+              new T.Vector3(x, floors[j + 1] + 0.009, z),
+              new T.Vector3(0, -1, 0),
+              0.00897,
+              0.00903,
+            );
+            const contacts = ray.intersectObjects(drawn, false).filter((hit) => hit.face.normal.y > 0);
+            // The seam between triangles of the same face counts once.
+            const n = new Set(contacts.map((hit) => hit.object.uuid + '/' + hit.instanceId)).size;
+            if (n !== 1) failures.push(['door head', x, z, j, n]);
+          }
+        }
+    return failures;
+  },
   state() {
     return { xyz: eye.position.toArray(), size, stature, yaw, pitch, won, spot: spot[0], guide };
   },
@@ -9,7 +68,7 @@ window.probe = {
     stature = heights[n];
     yaw = a;
     pitch = b;
-    feet = elevation(x, z, level);
+    feet = footing(x, z, level, stature);
     eye.position.set(x, feet + stature * 0.923, z);
     look(0, 0);
     syncSize();
@@ -53,12 +112,12 @@ window.probe = {
         const { door, name } = storeInfo(i, left);
         const [x, z] = world(i, left, door, -1.22);
         this.at(x, z, left ? Math.PI / 2 : -Math.PI / 2, 0, 2);
-        const [u, v] = world(i, left, 0, 8.42);
+        const [u, v] = world(i, left, 0, 8.18);
         const testRay = new T.Raycaster(
           new T.Vector3(u, 0.58, v),
           new T.Vector3(left ? -1 : 1, 0, 0),
-          0.86,
-          1.25,
+          0.55,
+          1.7,
         );
         const drawn = scene.children.filter(
           (o) => o.isInstancedMesh && o.visible && o.geometry.type === 'BoxGeometry',
@@ -72,42 +131,35 @@ window.probe = {
     for (let i = -1; i <= 2; i++)
       for (const left of [true, false]) {
         const name = storeInfo(i, left).name;
-        const [x, z] = world(i, left, 0, 8.62);
-        const regular = route(fits, -0.474, 9.43, 0, heights[0], [name, x, z]);
-        if (!regular || !clear(fits, [...world(i, left, 0, 6.98), 0], [x, z, 0], heights[0]))
-          failures.push(name + ' rear entrance');
+        const room = { i, left };
+        const first = stairsPath(room, 0)[0];
+        const regular = route(fits, -0.474, 9.43, 0, heights[0], [name, ...first]);
         let start = [-0.474, 9.43, 0];
-        for (let p of [...(regular || []), [x, z, 0]]) {
+        for (const p of [...(regular || []), first]) {
           if (!clear(fits, start, p, heights[0])) failures.push(name + ' main aisle');
           start = p;
         }
-        const dir = stairDirection(i, left);
-        const way = [
-          [0, 8.62],
-          [-4.15, 8.62],
-          [-4.15, 10.26],
-          [4.15, 10.26],
-          [4.15, 8.62],
-          [0, 8.62],
-        ];
-        for (let j = 1; j < floors.length; j++) {
-          const stairs = way.map(([u, d], k) => [...world(i, left, u * dir, d), floors[k < 3 ? j - 1 : j]]);
-          for (let k = 1; k < stairs.length; k++)
+        for (let j = 0; j < floors.length; j++) {
+          if (j) {
+            const stairs = stairsPath(room, j - 1);
+            for (let k = 1; k < stairs.length; k++)
+              for (const h of heights) {
+                const a = stairs[k - 1],
+                  b = stairs[k];
+                if (!clear(fits, a, b, h) || !clear(fits, b, a, h))
+                  failures.push(name + ' stairs ' + [j, k, h]);
+              }
+          }
+          for (const { inside, outside, closed } of entryPaths(room, j)) {
             for (const h of heights) {
-              const a = stairs[k - 1],
-                b = stairs[k];
-              if (!clear(fits, a, b, h) || !clear(fits, b, a, h))
-                failures.push(name + ' floor ' + j + ' stairs ' + k + ' h=' + h);
+              const pass = !closed || h <= 0.07;
+              if (clear(fits, inside, outside, h) !== pass || clear(fits, outside, inside, h) !== pass)
+                failures.push(name + ' door ' + [j, h]);
             }
-          const end = [...world(i, left, 0, 7.42), floors[j]];
-          if (
-            !clear(fits, stairs.at(-1), end, 0.07) ||
-            !clear(fits, end, stairs.at(-1), 0.07) ||
-            (j === 1 && clear(fits, stairs.at(-1), end, 0.34))
-          )
-            failures.push(name + ' door ' + j);
-          const back = route(fits, ...end, heights[0], ['street', -0.474, 9.43]);
-          if (!back) failures.push(name + ' outbound route ' + j);
+            if (!j && !clear(fits, inside, first, 1.75)) failures.push(name + ' entrance landing');
+            if (!route(fits, ...inside, heights[0], ['street', -0.474, 9.43]))
+              failures.push(name + ' outbound ' + j);
+          }
         }
       }
     const deck = [0.673, -0.605, elevation(0.673, -0.605)];
@@ -210,11 +262,34 @@ window.probe = {
     return report;
   },
 };
+if (location.search === '?budget')
+  gameReady.then(() => {
+    const out = document.createElement('pre');
+    out.style.cssText = 'position:fixed;top:18%;left:2%;padding:15px;background:#171717dc;color:white';
+    document.body.append(out);
+    const sample = () => {
+      const counts = { ...window.budget(), images: probe.stats().backingBytes };
+      let total = 0;
+      const rows = Object.entries(counts).map(([k, n]) => {
+        total += n || 0;
+        return k.padEnd(12) + (n ? (n / 1e6).toFixed(1) + ' MB' : 'unavailable');
+      });
+      out.textContent = rows.join('\\n') + '\\nTracked     ' + (total / 1e6).toFixed(1) + ' MB';
+    };
+    sample();
+    setInterval(sample, 750);
+  });
 if (location.search === '?check')
   gameReady.then(() => {
     const summary = window.probe.check();
     const failures = summary.filter((s) => !s.reachable || !s.free || !s.route);
-    failures.push(...window.probe.rooms(), ...window.probe.hallViews(), ...window.probe.street());
+    failures.push(
+      ...window.probe.thresholds(),
+      ...window.probe.tubes(),
+      ...window.probe.rooms(),
+      ...window.probe.hallViews(),
+      ...window.probe.street(),
+    );
     console.table(summary);
     const out = document.createElement('pre');
     out.style.cssText =
@@ -222,6 +297,6 @@ if (location.search === '?check')
     out.textContent = failures.length
       ? JSON.stringify(failures, null, 2)
       : summary.length +
-        ' hiding spots passed collision, route and tag checks. All eight shop routes and stair hall views, 24 stair flights, garden bridge, closures and walker paths passed.';
+        ' hiding spots passed collision, route and tag checks. All eight shop routes and stair hall views, 24 stair flights, 29 apartment doorways, floor seams, eight pipe stops, garden bridge, closures and walker paths passed.';
     document.body.append(out);
   });
