@@ -7,3 +7,10 @@ node_modules/
 tools/claude/.chrome-profile/
 tools/*/.chrome-profile/
 **/.chrome-profile/
+
+# Rebuilt by the review tools on every run.
+tools/claude/out/bundle.js
+tools/claude/out/review.html
+tools/claude/out/chrome.pid
+# Working pictures. A picture a ticket cites goes in tools/claude/shots/<name>/.
+tools/claude/shots/tmp/
