@@ -33,6 +33,7 @@
 - [ ] it should be possible to zoom in by double pressing left mouse or two finger trackpad click, then easy to make out text left on notes scattered around
 - [ ] notes should not have printed, but handwritten text
 - [ ] there's a horizontal opening in the wall of the staircase spanning the width of the staircase that makes the outside visible. this would be structurally unsound to say the least! [](./image/crack-in-staircase-wall.jpeg)
+- [ ] the staircases are really thin narrow. should be wider
 
 ### [ ] from the roof it's possible to see a grey void drop out, and additionally all the adjacent blocks are way simpler
 
