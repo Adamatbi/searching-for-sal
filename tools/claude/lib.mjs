@@ -3,7 +3,7 @@
 // scripts can connect, shoot and disconnect without rebuilding the world.
 import puppeteer from 'puppeteer-core';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync, readFileSync, rmdirSync, rmSync, statSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -37,7 +37,7 @@ if (!mac && existsSync('/opt/lavapipe/use-lavapipe.sh'))
   process.env.CHROMIUM_WEBGL_RENDERER = process.env.CLAUDE_WEBGL_RENDERER || 'lavapipe-patched';
 // How long to wait for the world to be built. Seconds on a Mac, minutes here.
 export const patience = mac ? 180000 : 900000;
-const PORT = Number(process.env.CLAUDE_CDP_PORT || 9333);
+let PORT = Number(process.env.CLAUDE_CDP_PORT || 9333);
 // The browser's own profile: caches and local history, never project
 // content. It is ignored by git (see .gitignore) and rebuilt on demand.
 const PROFILE = process.env.CLAUDE_CHROME_PROFILE || path.join(here, '.chrome-profile');
@@ -52,7 +52,118 @@ async function alive() {
   }
 }
 
+// Browser slots. Off a Mac, several checkouts of this repository (git
+// worktrees, one for each agent at work) can share one machine. A browser
+// with the world loaded takes about 3 GB, so they share a fixed number of
+// slots, each with its own debugging port. A checkout keeps its slot while
+// one of its tools is running or ran in the last five minutes. After that
+// the slot, and the browser in it, is given to whoever is waiting. Set
+// CLAUDE_CDP_PORT to go without slots.
+const slotsDir = process.env.CLAUDE_BROWSER_SLOTS || '/tmp/claude-browsers';
+const slotCount = Number(process.env.CLAUDE_BROWSERS || 4);
+const idleFor = 5 * 60000;
+const slotted = !mac && !process.env.CLAUDE_CDP_PORT;
+const slotFile = (k) => path.join(slotsDir, k + '.json');
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+function readSlot(k) {
+  try {
+    return JSON.parse(readFileSync(slotFile(k), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+function running(pid) {
+  if (!(pid > 1)) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+// One checkout at a time reads and writes the slots. A lock left by a tool
+// that died is taken after twenty seconds.
+async function locked(work) {
+  mkdirSync(slotsDir, { recursive: true });
+  const lock = path.join(slotsDir, 'lock');
+  for (;;) {
+    try {
+      mkdirSync(lock);
+      break;
+    } catch {
+      try {
+        if (Date.now() - statSync(lock).mtimeMs > 20000) rmdirSync(lock);
+      } catch {}
+      await pause(60 + Math.random() * 80);
+    }
+  }
+  try {
+    return work();
+  } finally {
+    try {
+      rmdirSync(lock);
+    } catch {}
+  }
+}
+let slot = -1;
+let beat = null;
+const mine = () => {
+  for (let k = 0; k < slotCount; k++) if (readSlot(k)?.owner === root) return k;
+  return -1;
+};
+function touchSlot(more) {
+  const s = slot >= 0 && readSlot(slot);
+  if (s && s.owner === root) writeFileSync(slotFile(slot), JSON.stringify({ ...s, ...more, used: Date.now() }));
+}
+async function claimSlot() {
+  if (!slotted) return;
+  for (let round = 0; ; round++) {
+    const got = await locked(() => {
+      let free = -1,
+        idle = -1,
+        oldest = Infinity;
+      for (let k = 0; k < slotCount; k++) {
+        const s = readSlot(k);
+        if (s?.owner === root) return { k };
+        // A slot is free when nobody holds it, or its browser has gone
+        // and its holder has not been back for a minute.
+        if (!s || (!running(s.pid) && Date.now() - s.used > 60000)) free = free < 0 ? k : free;
+        else if (Date.now() - s.used > idleFor && s.used < oldest) (idle = k), (oldest = s.used);
+      }
+      const k = free >= 0 ? free : idle;
+      if (k < 0) return null;
+      const evicted = readSlot(k)?.pid;
+      writeFileSync(slotFile(k), JSON.stringify({ owner: root, pid: 0, used: Date.now() }));
+      return { k, evicted };
+    });
+    if (got) {
+      slot = got.k;
+      PORT = 9333 + slot;
+      if (running(got.evicted)) {
+        try {
+          process.kill(got.evicted);
+        } catch {}
+        for (let k = 0; k < 80 && (await alive()); k++) {
+          if (k === 40)
+            try {
+              process.kill(got.evicted, 'SIGKILL');
+            } catch {}
+          await pause(150);
+        }
+      }
+      touchSlot();
+      // While this tool runs, its slot is in use.
+      if (!beat) (beat = setInterval(touchSlot, 30000)), beat.unref();
+      return;
+    }
+    if (round % 6 === 0) console.error('[claude] all', slotCount, 'browser slots are in use; waiting for one');
+    if (round > 360) throw Error('No browser slot came free in an hour');
+    await pause(10000);
+  }
+}
+
 export async function startChrome({ width = 1600, height = 900 } = {}) {
+  await claimSlot();
   if (await alive()) return;
   const args = [
     '--headless=new',
@@ -81,6 +192,7 @@ export async function startChrome({ width = 1600, height = 900 } = {}) {
   const child = spawn(CHROME, args, { detached: true, stdio: 'ignore' });
   child.unref();
   writeFileSync(path.join(outDir, 'chrome.pid'), String(child.pid));
+  touchSlot({ pid: child.pid });
   for (let k = 0; k < 100; k++) {
     if (await alive()) return;
     await new Promise((r) => setTimeout(r, 150));
@@ -109,23 +221,35 @@ export async function until(page, test, timeout = patience) {
     await new Promise((r) => setTimeout(r, 500));
   }
 }
-// Stop the browser this tool started and wait for its port to close.
-export async function stopChrome() {
+// Stop the browser this checkout started and wait for its port to close.
+// Its slot is given up too, unless keep is set (a reload starts a new
+// browser in the same slot).
+export async function stopChrome({ keep = false } = {}) {
+  if (slotted) {
+    slot = await locked(mine);
+    if (slot < 0) return false;
+    PORT = 9333 + slot;
+  }
+  const held = slotted ? readSlot(slot).pid : 0;
   const pidFile = path.join(outDir, 'chrome.pid');
-  if (!existsSync(pidFile)) return false;
-  const pid = Number(readFileSync(pidFile, 'utf8'));
+  const pid = held || (existsSync(pidFile) ? Number(readFileSync(pidFile, 'utf8')) : 0);
+  const release = () => {
+    if (slotted && !keep) rmSync(slotFile(slot), { force: true }), (slot = -1);
+  };
+  if (!running(pid)) return release(), false;
   try {
     process.kill(pid);
   } catch {
-    return false;
+    return release(), false;
   }
   for (let k = 0; k < 80 && (await alive()); k++) {
     if (k === 40)
       try {
         process.kill(pid, 'SIGKILL');
       } catch {}
-    await new Promise((r) => setTimeout(r, 150));
+    await pause(150);
   }
+  release();
   return true;
 }
 
@@ -139,7 +263,7 @@ export async function gamePage(browser, { reload = false, width = 1600, height =
   // caller keeps its handle, which is pointed at the new browser.
   if (page && reload && !mac) {
     await browser.disconnect().catch(() => {});
-    await stopChrome();
+    await stopChrome({ keep: true });
     const next = await connect();
     for (const method of ['disconnect', 'pages', 'newPage', 'close']) browser[method] = (...a) => next[method](...a);
     page = null;

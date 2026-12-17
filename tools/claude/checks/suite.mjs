@@ -1,8 +1,11 @@
 // Runs the project's own ?check suite on the test build and prints its verdict.
 //   node build.mjs --test && node tools/claude/checks/suite.mjs
 import path from 'node:path';
-import { connect, root, until, patience } from '../lib.mjs';
+import { connect, root, until, patience, stopChrome } from '../lib.mjs';
 import { pathToFileURL } from 'node:url';
+// Off a Mac the check has the browser to itself: a second world beside the
+// review build would take the machine's memory.
+if (process.platform !== 'darwin') await stopChrome({ keep: true });
 const browser = await connect();
 const page = await browser.newPage();
 const errors = [];
