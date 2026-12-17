@@ -1,8 +1,15 @@
+import { pigeons } from './pigeons.js';
+import { streetScale } from './grains.js';
 import * as T from 'three';
-import { scene, eye, renderer, preload, finish, draw, solids, V } from './render.js';
-import { block } from './block.js';
+import { scene, eye, renderer, preload, finish, draw, solids, solid, reflections } from './render.js';
+import { block, citizens } from './block.js';
 import { shops } from './shops.js';
-import { street } from './street.js';
+import { street, streetHides } from './street.js';
+import { route, clear } from './route.js';
+import { address, elevation, world, top } from './geography.js';
+import { apartmentName, upstairsHides } from './upstairs.js';
+import { storeInfo, shopHides } from './interiors.js';
+import { atmosphere } from './skyline.js';
 import { animateStreet, person, litter } from './life.js';
 import { soundscape } from './sound.js';
 import { icon } from './icons.js';
@@ -15,7 +22,7 @@ const modes = ['Easy', 'Medium', 'Hard'],
   heights = [1.75, 0.34, 0.07],
   sizes = [1.73, 0.316, 0.064];
 const rules = [
-  'Sal is life-size. Explore the street and the market.',
+  'Sal is life-size. Explore the street and all eight shops.',
   'Sal is 32 cm tall. Check around furniture and street corners.',
   'Sal is only 6 cm tall. Shrink to slip inside small spaces.',
 ];
@@ -33,7 +40,7 @@ const hides = [
     ['Across from the market', 12.06, 4.83],
     ['By the newsstand', 13.54, -2.52],
     ['Near the corner of Perry Street', -0.03, -14.25],
-    ['Beside the red sedan', 8.12, 8.14],
+    ['Beside the red coupe', 8.12, 8.14],
   ],
   [
     ['Under a café table', -2.21, -4.65, [-1.02, -4.66]],
@@ -47,10 +54,7 @@ const hides = [
   ],
   [
     ['Inside the mouse hole under the deli counter', -9.01, 3.37, door, inside, hole, enter],
-    ['Inside the mouse hole, next to the matchbox', -8.69, 2.92, door, inside, hole, enter],
-    ['Inside the mouse hole, by the books', -8.89, 3.79, door, inside, hole, enter],
     ['In the café planter, among mushrooms', -3.045, -6.57, [-2.25, -6.5]],
-    ['Inside the planter at Village Coffee', -2.935, -6.85, [-2.25, -6.5]],
     ['Under the newspaper rack across the street', 13.26, -0.91, [12.33, -1]],
     ['Under the first taxi, near the engine', 3.45, -3.35, [2.02, -3.43]],
     ['Under the coffee table by the corner', -1.75, -11.58, [-1.12, -11.58]],
@@ -62,20 +66,24 @@ let sal,
   difficulty = 0,
   size = 0,
   stature = 1.75,
-  yaw = 0.24,
-  pitch = -0.018;
+  yaw = 0.239,
+  pitch = 0.024;
 let paused = false,
   won = false,
   ready = false,
   playing = false,
   seconds = 0,
   hints = 0,
-  waypoint = 3,
+  directions,
+  lastRouteCheck = 0,
   guide = false,
   notification;
 let updateStreet,
+  updateDetails,
   last = 0,
   clock = 0,
+  characterTime = 0,
+  streetMotion = true,
   stride = 0,
   quality = 1,
   slow = 0;
@@ -85,7 +93,26 @@ const keys = new Set(),
   clamp = (x, l, h) => Math.min(h, Math.max(l, x));
 const time = () => [(seconds / 60) | 0, seconds % 60 | 0].map((n) => String(n).padStart(2, '0')).join(':');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const floor = (x) => (x > 1.66 && x < 9.64 ? -0.12 : 0);
+let feet = 0,
+  celebrateUntil = 0;
+const cells = new Map();
+function indexBlock() {
+  for (const b of solids)
+    for (let x = Math.floor(b.min.x - 0.31); x <= Math.floor(b.max.x + 0.31); x++)
+      for (let z = Math.floor(b.min.z - 0.31); z <= Math.floor(b.max.z + 0.31); z++) {
+        const key = x * 128 + z;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(b);
+      }
+  for (const spot of upstairsHides) {
+    const { i, left } = address(spot[1], spot[2]);
+    const { door, name } = storeInfo(i, left);
+    spot.splice(3, 0, world(i, left, door, -0.7), world(i, left, door, 1), world(i, left, 0, 6.78));
+    spot[0] = spot[0] + ' above ' + name;
+  }
+  hides.forEach((a, d) => a.push(...shopHides[d]));
+  hides[2].push(...streetHides, ...upstairsHides);
+}
 function notify(text, ms = 4000) {
   clearTimeout(notification);
   $('#note').textContent = text;
@@ -93,15 +120,16 @@ function notify(text, ms = 4000) {
   notification = setTimeout(() => ($('#note').hidden = true), ms);
 }
 function reset() {
-  yaw = 0.24;
-  pitch = -0.018;
+  feet = 0;
+  yaw = 0.239;
+  pitch = 0.024;
   stature = heights[0];
   size = 0;
   clearKeys();
-  eye.position.set(0.32, 1.621, 9.29);
+  eye.position.set(-0.474, 1.621, 9.43);
   eye.rotation.set(pitch, yaw, 0, 'YXZ');
   syncSize();
-  waypoint = 3;
+  directions = null;
 }
 function syncSize() {
   $('#minus').disabled = size === 2;
@@ -115,6 +143,7 @@ function newRound(d, forced) {
   difficulty = d;
   hints = seconds = 0;
   guide = playing = won = false;
+  document.body.classList.remove('unframed');
   $('#timer span').textContent = '00:00';
   $('#mode').textContent = modes[d];
   $('#guide').hidden = true;
@@ -124,22 +153,21 @@ function newRound(d, forced) {
   $('#note').hidden = true;
   const [, x, z] = spot,
     h = sizes[d];
-  sal.position.set(x, h / 2 + floor(x), z);
-  sal.scale.set(h * 0.502, h, 1);
-  sal.shade.position.set(x, floor(x) + 0.003, z);
-  sal.shade.scale.set(h * 0.68, h * 0.36, 1);
+  sal.place(x, elevation(x, z, spot.upper ? top : 0), z, h);
   reset();
   resume();
   if (d) notify(rules[d]);
 }
 // World units are metres. The player is a vertical capsule approximated by a
 // footprint and a height interval. Resolve the two axes separately to slide.
-function fits(x, z, h) {
+function fits(x, z, h, from = 0) {
   const r = 0.157 * h,
-    y = floor(x);
-  if (z < -16.9 + r || z > 14.2 - r || x > 15.15 - r || x < -11.17 + r) return false;
-  if (x < -3.98 - r && !(z < 6.98 - r && z > -2.95 + r)) return false;
-  for (const { min, max } of solids) {
+    y = elevation(x, z, from);
+  if (Math.abs(y - from) > 0.161 || z < -22.99 + r || z > 16.99 - r || x > 26.27 - r || x < -14.92 + r)
+    return false;
+  const nearby = cells.get(Math.floor(x) * 128 + Math.floor(z));
+  if (!nearby) return true;
+  for (const { min, max } of nearby) {
     if (
       x <= min.x - r ||
       x >= max.x + r ||
@@ -157,11 +185,12 @@ function resizeBody(step) {
   if (!ready || won || paused) return;
   const n = clamp(size + step, 0, 2);
   if (n === size) return;
-  if (!fits(eye.position.x, eye.position.z, heights[n])) {
+  if (!fits(eye.position.x, eye.position.z, heights[n], feet)) {
     notify('There’s no room to grow here. Step into the open first.', 2400);
     return;
   }
   size = n;
+  directions = null;
   syncSize();
   playing = true;
   audio.travel(step < 0);
@@ -176,7 +205,7 @@ function move(dt) {
   const p = eye.position,
     h = heights[size],
     cm = Math.max(stature, h);
-  if (stature < h && !fits(p.x, p.z, h)) {
+  if (stature < h && !fits(p.x, p.z, h, feet)) {
     size = Math.min(2, size + 1);
     syncSize();
     return;
@@ -196,32 +225,53 @@ function move(dt) {
     const n = Math.ceil((speed * dt) / (0.091 * cm));
     const x = ((Math.cos(yaw) * strafe - Math.sin(yaw) * forward) * dist) / n;
     const z = ((-Math.sin(yaw) * strafe - Math.cos(yaw) * forward) * dist) / n;
+    const anchor = sal.position,
+      clearance = 0.157 * cm + 0.114 * sal.scale.y;
+    const away = (x, z) =>
+      Math.abs(feet - anchor.y + sal.scale.y * 0.5) > 0.2 ||
+      Math.hypot(x - anchor.x, z - anchor.z) > clearance ||
+      Math.hypot(x - anchor.x, z - anchor.z) > Math.hypot(p.x - anchor.x, p.z - anchor.z);
     for (let i = 0; i < n; i++) {
-      if (fits(p.x + x, p.z, cm)) p.x += x;
-      if (fits(p.x, p.z + z, cm)) p.z += z;
+      if (away(p.x + x, p.z) && fits(p.x + x, p.z, cm, feet)) {
+        p.x += x;
+        feet = elevation(p.x, p.z, feet);
+      }
+      if (away(p.x, p.z + z) && fits(p.x, p.z + z, cm, feet)) {
+        p.z += z;
+        feet = elevation(p.x, p.z, feet);
+      }
     }
     stride += (dist * 6.6) / stature;
     playing = true;
   }
   const bob = moving && !reduced ? 0.009 * Math.sin(stride) : 0;
-  p.y = floor(p.x) + stature * (0.923 + bob);
+  p.y = feet + stature * (0.923 + bob);
   eye.near = Math.min(0.029, stature * 0.039);
   eye.updateProjectionMatrix();
+  const { depth, i, left } = address(p.x, p.z);
   const name =
-    p.x < -8.48 && p.x > -9.284 && p.z > 1.8 && p.z < 5 && p.y < 0.3
-      ? 'Mouse House'
-      : p.x < -4
-        ? 'Hudson Market'
-        : p.x < -1 && p.z < -3 && p.z > -13
-          ? 'Village Coffee'
-          : p.x > 12 && Math.abs(p.z + 1) < 2
-            ? 'Newsstand'
-            : 'Hudson Street';
+    depth > 7.96
+      ? 'Back stairs'
+      : depth > 0
+        ? feet > 3
+          ? apartmentName(i, left)
+          : storeInfo(i, left).name
+        : p.x > 12 && Math.abs(p.z + 1) < 2
+          ? 'Newsstand'
+          : 'Hudson Street';
   if ($('h1').textContent !== name) $('h1').textContent = name;
 }
 function hint() {
   if (!ready || won || paused) return;
   playing = true;
+  document.body.classList.remove('unframed');
+  if (guide) {
+    $('#guide').hidden = true;
+    guide = false;
+    directions = null;
+    $('#note').hidden = true;
+    return;
+  }
   hints++;
   if (hints === 1) notify(spot[0] + '. ' + (difficulty === 2 ? 'Try shrinking to 7 cm.' : ''));
   else {
@@ -229,28 +279,41 @@ function hint() {
     $('#guide').hidden = false;
     notify(
       hints === 2
-        ? 'Follow the gold arrow. ' + spot[0] + '.'
+        ? spot[0] + '. Tap Hint again to hide the arrow.'
         : 'The marker leads to Sal. Look up or down and press F to tag him.',
     );
   }
 }
 function updateGuide() {
   if (!guide) return;
-  const p = eye.position;
-  while (waypoint < spot.length) {
-    const [x, z] = spot[waypoint];
-    if (Math.hypot(x - p.x, z - p.z) > (waypoint === spot.length - 1 && difficulty === 2 ? 0.19 : 0.68))
-      break;
-    waypoint++;
+  const p = eye.position,
+    here = [p.x, p.z, feet],
+    h = heights[size],
+    now = performance.now();
+  const goal = [spot[1], spot[2], elevation(spot[1], spot[2], spot.upper ? top : 0)];
+  const stale = directions && now - lastRouteCheck > 560;
+  if (stale) lastRouteCheck = now;
+  if (!directions || (stale && !clear(fits, here, directions[0], heights[2]))) {
+    directions = route(fits, p.x, p.z, feet, h, spot) || spot.slice(3);
+    directions.push(goal);
+    lastRouteCheck = now;
   }
-  const [x, z] = spot[waypoint] || [spot[1], spot[2]],
+  while (directions.length > 1) {
+    const [x, z, y = 0] = directions[0];
+    if (Math.abs(feet - y) > 0.32 || Math.hypot(x - p.x, z - p.z) > Math.max(0.056, h * 0.21)) break;
+    if (!clear(fits, here, directions[1], heights[2])) break;
+    directions.shift();
+  }
+  const [x, z] = directions[0],
+    final = directions.length === 1,
     d = Math.hypot(x - p.x, z - p.z);
   const angle = Math.atan2(x - p.x, p.z - z) + yaw;
   const arrow = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'][
     ((Math.round((angle * 4) / Math.PI) % 8) + 8) % 8
   ];
-  const label =
-    difficulty > size && d < 1.3 ? 'Shrink with Q' : waypoint >= spot.length ? 'Sal' : 'This way';
+  const shrink =
+    (final && size < difficulty && d < 1.3) || (size < 2 && !clear(fits, here, directions[0], h));
+  const label = shrink ? 'Shrink' : final ? 'Sal' : 'This way';
   const text = arrow + '  ' + label + '  ·  ' + (d < 1 ? Math.round(d * 100) + ' cm' : d.toFixed(1) + ' m');
   if ($('#guide').textContent !== text) $('#guide').textContent = text;
 }
@@ -263,12 +326,11 @@ function tag(u = 0, v = 0) {
   sal.updateMatrixWorld();
   ray.setFromCamera(new T.Vector2(u, v), eye);
   const impact = ray.intersectObject(sal, false)[0];
-  if (!impact || !sal.visible) return false;
+  if (!impact || !sal.visible || Math.abs(feet - (spot.upper ? top : 0)) > 0.5) return false;
   // The same physical walls that block the player block a tag, even if
   // the aim ray happens to intersect Sal behind them.
   for (const b of solids)
-    if (ray.ray.intersectBox(b, hit) && hit.distanceTo(eye.position) < impact.distance - 0.005)
-      return false;
+    if (ray.ray.intersectBox(b, hit) && hit.distanceTo(eye.position) < impact.distance - 0.005) return false;
   if (impact.distance > sizes[difficulty] * 8.6 + 0.37) {
     notify('Get a little closer to tag Sal.', 1800);
     return true;
@@ -278,8 +340,11 @@ function tag(u = 0, v = 0) {
     return true;
   }
   won = true;
+  $('#note').hidden = $('#guide').hidden = true;
   audio.win();
-  show('win');
+  sal.celebrate();
+  clearKeys();
+  celebrateUntil = performance.now() + 1420;
   return true;
 }
 function resize() {
@@ -293,13 +358,17 @@ function resize() {
 function frame(now) {
   const dt = Math.min(0.075, (now - last) * 0.001);
   if (!paused && !document.hidden) {
-    if (playing) seconds += Math.min(0.25, (now - last) * 0.001);
+    if (playing && !won) seconds += Math.min(0.25, (now - last) * 0.001);
     const value = time();
     if ($('#timer span').textContent !== value) $('#timer span').textContent = value;
-    move(dt);
-    updateGuide();
-    if (!reduced) clock += dt;
-    updateStreet(clock);
+    if (!won) {
+      move(dt);
+      updateGuide();
+    } else if (now > celebrateUntil) show('win');
+    if (streetMotion) clock += dt;
+    characterTime += dt;
+    updateDetails(feet);
+    updateStreet(clock, characterTime, streetMotion);
     draw(clock);
     // Resolution reduction only after sustained slow frames, not during shader startup.
     if (playing && quality > 0.64) {
@@ -327,7 +396,7 @@ function resume() {
   last = performance.now();
 }
 function show(which) {
-  if (!ready) return;
+  if (!ready || (won && which !== 'win')) return;
   paused = true;
   clearKeys();
   if (document.pointerLockElement) document.exitPointerLock();
@@ -344,6 +413,7 @@ function show(which) {
       row('new', 'New hiding spot', 'shuffle') +
       row('level', 'Difficulty · ' + modes[difficulty], 'levels') +
       row('home', 'Return to the start', 'back') +
+      row('motion', 'Street motion · ' + (streetMotion ? 'On' : 'Off'), 'clock') +
       row('help', 'How to play', 'question');
   } else if (which === 'level') {
     content.innerHTML =
@@ -366,7 +436,7 @@ function show(which) {
     content.innerHTML =
       '<h2>Searching for Sal</h2><p>Find the cabbie in the yellow checks and flat cap. ' +
       rules[difficulty] +
-      '</p><p><strong>WASD</strong> to walk, Shift to run. Click to capture the mouse, Esc to release it. You can also drag or use the arrow keys to look.</p><p><strong>Q</strong> shrinks you. <strong>E</strong> makes you grow. Try the tiny hole under the deli counter.</p><p>Match Sal’s size or go smaller. Click Sal or aim the dot at him and press <strong>F</strong>. Press H twice for directions, R to return here and M for sound.</p><p>On touchscreens, steer with the left pad, swipe to look and tap Sal to tag him.</p>' +
+      '</p><p><strong>WASD</strong> to walk, Shift to run. Click to capture the mouse, Esc to release it. You can also drag or use the arrow keys to look.</p><p><strong>Q</strong> shrinks you. <strong>E</strong> makes you grow. Try slipping under a closed door or looking beneath a parked car.</p><p>Match Sal’s size or go smaller. Click Sal or aim the dot at him and press <strong>F</strong>. Press H for a clue and again for directions. Press V to hide or show the interface, R to return to the street and M for sound.</p><p>On touchscreens, steer with the left pad, swipe to look and tap Sal to tag him.</p>' +
       primary('play', 'Resume');
   } else {
     content.innerHTML =
@@ -399,7 +469,11 @@ menu.onclick = (e) => {
   const a = e.target.closest('[data-do]')?.dataset.do;
   if (a === 'play') resume();
   else if (a === 'new') newRound(difficulty);
-  else if (a === 'home') {
+  else if (a === 'motion') {
+    streetMotion = !streetMotion;
+    show('menu');
+    $('#content [data-do="motion"]').focus();
+  } else if (a === 'home') {
     reset();
     resume();
   } else if (a === 'help' || a === 'level') show(a);
@@ -431,9 +505,10 @@ document.onvisibilitychange = () => {
   audio.pause(document.hidden || paused);
 };
 addEventListener('keydown', (e) => {
-  if (!ready || e.metaKey || e.ctrlKey || e.altKey || paused) return;
+  if (!ready || won || e.metaKey || e.ctrlKey || e.altKey || paused) return;
   keys.add(e.code);
   if (e.repeat) return;
+  if (e.code === 'KeyV') document.body.classList.toggle('unframed');
   if (e.code === 'KeyQ') resizeBody(1);
   if (e.code === 'KeyE') resizeBody(-1);
   if (e.code === 'KeyF' && !tag()) notify('Aim the center dot at Sal to tag him.', 1600);
@@ -455,13 +530,14 @@ view.onwheel = (e) => {
 };
 let drag = null;
 view.onpointerdown = (e) => {
-  if (!ready || paused || e.button !== 0 || document.pointerLockElement) return;
+  if (!ready || paused || won || e.button !== 0 || document.pointerLockElement) return;
   playing = true;
   view.setPointerCapture(e.pointerId);
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, n: 0 };
 };
 document.onmousemove = (e) => {
-  if (document.pointerLockElement === view && !paused) look(e.movementX * 0.0023, e.movementY * 0.0023);
+  if (document.pointerLockElement === view && !paused && !won)
+    look(e.movementX * 0.0023, e.movementY * 0.0023);
 };
 view.onpointermove = (e) => {
   if (!drag || drag.id !== e.pointerId || paused) return;
@@ -518,16 +594,22 @@ async function init() {
   shops();
   street();
   litter();
+  pigeons();
+  for (const [, x, z, h] of citizens) solid(x, h / 2, z, 0.388, h, 0.328);
+  indexBlock();
   finish();
+  atmosphere();
+  reflections();
   updateStreet = animateStreet();
+  updateDetails = streetScale();
+  updateDetails(0);
   sal = person('sal', 1.73, 0, 0, 0);
   ready = true;
   resize();
   newRound(0);
   draw(0);
   $('#loading').remove();
-  if (matchMedia('(pointer:coarse)').matches)
-    notify('Left pad to walk · Swipe to look · Tap Sal to tag him');
+  if (matchMedia('(pointer:coarse)').matches) notify('Left pad to walk · Swipe to look · Tap Sal to tag him');
   else if (innerWidth < 980) notify('WASD to walk · Q/E to change size · F to tag Sal');
   last = performance.now();
   requestAnimationFrame(frame);

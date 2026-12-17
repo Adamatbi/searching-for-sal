@@ -1,3 +1,4 @@
+import { cameraPass } from './photography.js';
 import * as T from 'three';
 export const V = (...a) => new T.Vector3(...a),
   pi = Math.PI;
@@ -8,9 +9,9 @@ export function rand(a = 0, b = 1) {
 }
 export const pick = (a) => a[Math.floor(rand(0, a.length))];
 export const scene = new T.Scene(),
-  eye = new T.PerspectiveCamera(66, 1, 0.02, 230);
+  eye = new T.PerspectiveCamera(66, 1, 0.02, 460);
 export const renderer = new T.WebGLRenderer({
-  antialias: true,
+  antialias: false,
   powerPreference: 'high-performance',
   canvas: document.querySelector('#view'),
 });
@@ -82,11 +83,31 @@ export async function preload() {
     true,
   );
 }
-export function crop(name, parent, x, y, w, h) {
-  const img = image[parent];
-  return canvas(name, w, h, (c) => c.drawImage(img, x, y, w, h, 0, 0, w, h));
+
+const batches = new Map(),
+  sections = [];
+let current = null;
+// Batch opaque geometry by room, so whole rooms can be dropped outside the
+// field of view without turning individual pieces of furniture into draw calls.
+export function section(i, left, level, build) {
+  const previous = current;
+  const x = left ? -4 : 15.35,
+    z = 2 - i * 10;
+  current = {
+    index: sections.length,
+    meshes: [],
+    x,
+    z,
+    level,
+    front: new T.Box3(
+      V(x - 0.2, level === 'home' ? 4 : 0, z - 5),
+      V(x + 0.2, level === 'home' ? 7 : 4, z + 5),
+    ),
+  };
+  sections.push(current);
+  build();
+  current = previous;
 }
-const batches = new Map();
 export const shapes = {
   box: new T.BoxGeometry(),
   plane: new T.PlaneGeometry(),
@@ -96,6 +117,31 @@ export const shapes = {
   twig: new T.CylinderGeometry(0.32, 0.5, 1, 7),
   cap: new T.CylinderGeometry(0.32, 0.5, 1, 20),
 };
+// A moving subassembly retains its original local frame. Update only the
+// matrices of moving parts, even when several mechanisms share a mesh.
+const mechanisms = [];
+let motion;
+export function animateParts(x, y, z, pose, build) {
+  const pivot = frame.clone().multiply(new T.Matrix4().makeTranslation(x, y, z));
+  const prior = motion;
+  motion = { pivot, inverse: pivot.clone().invert(), parts: [], pose, origin: point(x, y, z) };
+  mechanisms.push(motion);
+  build();
+  motion = prior;
+}
+const change = new T.Matrix4(),
+  transform = new T.Matrix4();
+function windClocks(time) {
+  for (const { pivot, inverse, parts, pose, origin } of mechanisms) {
+    if (origin.distanceToSquared(eye.position) > 484) continue;
+    pose(change.identity(), time);
+    change.premultiply(pivot).multiply(inverse);
+    for (const [mesh, i, base] of parts) {
+      mesh.setMatrixAt(i, transform.multiplyMatrices(change, base));
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+}
 const frame = new T.Matrix4(),
   q = new T.Quaternion(),
   euler = new T.Euler();
@@ -124,10 +170,10 @@ export function solid(x, y, z, w, h, d) {
 }
 export function add(kind, x, y, z, w, h, d, col, map = 'white', rx = 0, ry = 0, rz = 0, mode = 'lit') {
   const m = frame.clone().multiply(matrix(x, y, z, rx, ry, rz, w, h, d));
-  const id = [kind, map, mode].join(':');
-  if (!batches.has(id)) batches.set(id, { kind, map, mode, items: [] });
+  const id = [kind, map, mode, current?.index, motion ? 1 : 0].join(':');
+  if (!batches.has(id)) batches.set(id, { kind, map, mode, items: [], room: current });
   const rgb = new T.Color(col).convertLinearToSRGB();
-  batches.get(id).items.push([m, rgb]);
+  batches.get(id).items.push([m, rgb, motion]);
 }
 export const box = (x, y, z, w, h, d, c, map, ry = 0, rx = 0, rz = 0, mode) =>
   add('box', x, y, z, w, h, d, c, map, rx, ry, rz, mode);
@@ -137,8 +183,7 @@ export function wall(x, y, z, w, h, d, c, map) {
 }
 export const pole = (x, y, z, r, h, c, map, mode) =>
   add('pole', x, y, z, r * 2, h, r * 2, c, map, 0, 0, 0, mode);
-export const ball = (x, y, z, w, h, d, c, map, mode) =>
-  add('ball', x, y, z, w, h, d, c, map, 0, 0, 0, mode);
+export const ball = (x, y, z, w, h, d, c, map, mode) => add('ball', x, y, z, w, h, d, c, map, 0, 0, 0, mode);
 export const plane = (x, y, z, w, h, c, map, ry = 0, rx = 0, rz = 0, mode) =>
   add('plane', x, y, z, w, h, 1, c, map, rx, ry, rz, mode);
 export function line(x, y, z, X, Y, Z, r, col, kind = 'pole', map = 'white') {
@@ -155,7 +200,7 @@ export function ring(x, y, z, r, t, c, rx = 0, ry = 0) {
 const shadowSize = 3072,
   shadow = new T.WebGLRenderTarget(shadowSize, shadowSize);
 shadow.depthTexture = new T.DepthTexture(shadowSize, shadowSize, T.UnsignedIntType);
-const sun = V(0.45, 0.395, -1).normalize(),
+const sun = V(0.355, 0.358, -1).normalize(),
   sunEye = new T.OrthographicCamera(-23, 23, 21, -21, 1, 102);
 sunEye.position
   .copy(sun)
@@ -166,6 +211,8 @@ sunEye.updateMatrixWorld();
 const common = {
   mirror: { value: false },
   wetImage: { value: null },
+  streetscape: { value: null },
+  captured: { value: false },
   resolution: { value: new T.Vector2() },
   sun: { value: sun },
   sunMatrix: {
@@ -174,6 +221,7 @@ const common = {
   shadowMapTex: { value: null },
   grain: { value: null },
   aoTex: { value: null },
+  upperAO: { value: null },
   detailAO: { value: null },
   baking: { value: false },
   time: { value: 0 },
@@ -205,11 +253,13 @@ varying vec3 P,N,C;
 varying vec2 U;
 uniform vec3 sun;
 uniform mat4 sunMatrix;
-uniform sampler2D diffuseTex,shadowMapTex,grain,aoTex,detailAO;
+uniform sampler2D diffuseTex,shadowMapTex,grain,aoTex,upperAO,detailAO;
 uniform float tiling,time;
 uniform bool baking;
 uniform bool mirror;
 uniform sampler2D wetImage;
+uniform samplerCube streetscape;
+uniform bool captured;
 uniform vec2 resolution;
 float shadowAt(vec3 p){
  vec3 uvw=(sunMatrix*vec4(p,1.)).xyz*.5+.5;
@@ -225,6 +275,12 @@ float shadowAt(vec3 p){
 }
 void main(){
  if(mirror&&P.y<.026)discard;
+ #ifdef SIGN
+ if(gl_FrontFacing==mirror)discard;
+ #endif
+ #if defined(CITY)||defined(LEDGE)||defined(VITRINE)
+ if(baking)discard;
+ #endif
  vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;
  vec3 a=abs(n);
  vec2 xy=a.y>.72 ? P.xz : a.x>a.z? vec2(-P.z,P.y) : P.xy;
@@ -236,8 +292,28 @@ void main(){
  float align=max(0.,dot(dir,sun));
  vec3 albedo=tex.rgb*C;
  vec3 col=albedo;
- #ifdef SKY
-  col=mix(albedo,vec3(.5843,.7176,.8078),smoothstep(.79,1.,U.y));
+ #if defined(CITY)||defined(LEDGE)
+  // A floor grid across each face, softened towards the horizon.
+  vec2 bays=xy*vec2(.524,.318);
+  vec2 st=fract(bays);
+  float state=fract(52.8*fract(dot(floor(bays)+floor(P.xz*.053),vec2(.06711,.00584))));
+  vec3 pane=mix(vec3(.095,.132,.167),vec3(.53,.57,.61),.64*state+.36*st.y);
+  pane=mix(pane,vec3(1.,.767,.44),step(.876,state));
+  col=albedo*(.54+.085*n.x+.08*max(0.,n.z)+.47*max(0.,dot(sun,n)));
+  #ifdef CITY
+    float edge=min(.32,fwidth(bays.y)*.77+.008);
+    float window=(1.-smoothstep(.258-edge,.258+edge,abs(st.x-.5)))*(1.-smoothstep(.293-edge,.293+edge,abs(st.y-.48)));
+    col*=.84+.16*smoothstep(.024,.06,st.y);
+    col=mix(col,pane*vec3(.97,.815,.7),window*step(a.y,.5));
+    col+=.044*step(st.x,.13)*step(a.y,.5);
+    col*=.89+.15*texture2D(grain,xy*.25).r;
+    col*=1.-.35*window*(step(abs(st.x-.5),.024)+step(abs(st.y-.48),.014));
+    col*=1.-.34*step(st.y,.21)*step(.14,st.y)*step(abs(st.x-.5),.281);
+  #endif
+  float veil=1.-exp(-.0053*max(0.,dist-16.));
+  vec3 air=mix(vec3(.989,.706,.505),vec3(.665,.646,.72),smoothstep(.04,.38,dir.y));
+  col=mix(col,air,veil);
+  col+=vec3(1.,.57,.21)*pow(align,75.)*.19;
  #else
  vec3 g=texture2D(grain,xy*.33).rgb;
  float detail=texture2D(grain,xy*4.7).g-.5;
@@ -252,13 +328,32 @@ void main(){
  }else{
    albedo*=1.+macro*((pore.b-.5)*.27+detail*.17+fine*.22);
  }
+ if(tiling==0.){
+   float fleck=texture2D(grain,xy*1.43).b;
+   albedo*=.94+.12*fleck;
+   if((P.x> -4.4&&P.x<15.8&&P.y<4.) && dist<12.){
+     float crust=smoothstep(.72,.897,.55*fleck+.22*g.b+.23*fine+.113)*.509;
+     albedo=mix(albedo,vec3(.7,.52,.36),crust);
+   }
+ }
+ if(tiling>0. && dist<9.){
+   // Position derivatives keep the relief at the same physical scale on
+   // both vertical and horizontal surfaces as the observer shrinks.
+   float relief=dot(tex.rgb,vec3(.357,.561,.082))*.004+g.b*.00072+detail*.00021;
+   vec3 sx=dFdx(P),sy=dFdy(P),r1=cross(sy,n),r2=cross(n,sx);
+   float area=dot(sx,r1);
+   vec3 gradient=r1*dFdx(relief)+r2*dFdy(relief);
+   n=normalize(n-clamp(gradient*(sign(area)/max(abs(area),1.e-10)),vec3(-.45),vec3(.45))*(1.-smoothstep(5.,9.,dist)));
+ }
  float shade=shadowAt(P+n*.012);
  float direct=max(0.,dot(n,sun));
  float groundY=(P.x>1.65&&P.x<9.65)?-.12:0.;
- float rise=P.y-groundY;
- float ao=texture2D(aoTex,(P.xz+vec2(14.,23.))/vec2(30.,40.)).r;
+ bool elevated=P.y>4.07&&(P.x< -4.||P.x>15.35);
+ float rise=P.y-(elevated?4.1:groundY);
+ vec2 floorUV=(P.xz+vec2(16.,24.))/vec2(44.,42.);
+ float ao=elevated?texture2D(upperAO,floorUV).r:texture2D(aoTex,floorUV).r;
  ao=mix(ao,1.,smoothstep(.0,.66,rise));
- if(rise<.064&&P.x< -2.2){
+ if(!elevated&&rise<.064&&P.x< -2.2){
    vec2 offset=P.x< -6.? vec2(9.6,-2.4):vec2(4.,7.5);
    vec2 p=(P.xz+offset)/2.;
    if(min(p.x,p.y)>=0.&&max(p.x,p.y)<=1.){
@@ -268,16 +363,29 @@ void main(){
  }
  float nearFloor=1.-smoothstep(0.,.5,rise);
  float up=.5+.5*n.y;
- float inside=1.-smoothstep(-6.,-3.6,P.x);
- float shop=inside*(1.-smoothstep(3.9,5.3,abs(P.z-2.)))*(1.-smoothstep(3.4,4.1,P.y));
- vec3 amb=mix(vec3(.34,.25,.2),vec3(.67,.72,.82),up);
- amb*=1.-.23*nearFloor*(1.-up);
- amb=mix(amb,vec3(.63,.44,.29),shop);
- vec3 warm=vec3(1.,.59,.25);
+ float depth=max(-P.x-4.,P.x-15.35);
+ float localZ=mod(P.z+3.,10.)-5.;
+ float upstairs=step(4.08,P.y);
+ float height=P.y-4.1*upstairs;
+ float inside=smoothstep(-.54,.91,depth)*(1.-smoothstep(7.,7.45,P.y));
+ vec3 amb=mix(vec3(.35,.25,.22),vec3(.685,.735,.83),up);
+ amb*=1.-.19*nearFloor*(1.-up);
+ amb=mix(amb,vec3(.41,.315,.275)+vec3(.134,.129,.125)*up,inside);
+ if(groundY<-.1 && P.y<.24){amb=max(amb,vec3(.51,.466,.449));ao=max(ao,.57);}
+ vec3 warm=vec3(1.,.656,.338);
  float lamp=0.;
- for(int i=0;i<3;i++){
-  vec3 v=P-vec3(-5.7,2.5,float(i)*3.-1.);
-  lamp+=1.5/(1.+dot(v,v))*(.3+.7*max(0.,dot(n,-normalize(v))));
+ if(inside>0.){
+  vec3 pos=vec3(depth,height,abs(localZ));
+  vec3 face=vec3(n.x*sign(P.x),n.y,n.z*sign(localZ));
+  for(int i=0;i<2;i++){
+   vec3 v=pos-vec3(mix(2.+float(i)*3.7,3.,upstairs),2.65-.55*upstairs,2.4);
+   lamp+=(1.57-upstairs*.61)/(.89+dot(v,v))*(.342+.66*max(0.,dot(face,-normalize(v))));
+  }
+  vec3 v=pos-vec3(9.04,2.54,3.*step(1.5,pos.z));
+  lamp+=1.62/(1.+dot(v,v));
+  lamp+=.35*exp(-max(0.,depth)*.665);
+  lamp*=inside;
+  if(depth>9.54)lamp+=.23;
  }
  float micro=0.;
  vec3 m=P-vec3(-8.72,.155,3.4);
@@ -297,27 +405,44 @@ void main(){
  #ifdef LEAF
   irradiance=vec3(.65,.55,.45)+vec3(.67,.57,.35)*shade;
  #endif
- #ifdef CARD
-  irradiance=mix(vec3(.82,.77,.73),vec3(1.15,1.06,.95),shade);
-  ao=max(ao,.93);
+ #ifdef PETAL
+  irradiance=vec3(.75,.7,.58)+vec3(.59,.49,.33)*shade*(.4+abs(dot(n,sun))*.6)+warm*.16*U.y;
  #endif
  #ifdef GLOW
   irradiance=vec3(1.32,1.15,.94);
   ao=1.;
  #endif
- #ifdef LABEL
+ #if defined(LABEL)||defined(SIGN)
   irradiance=mix(vec3(.9,.82,.73),vec3(1.17,1.04,.87),shade);
+ #endif
+ #ifdef CINEMA
+  // A continuous loop of a cab riding through the city in the old cinema.
+  vec2 film=U;
+  float x=film.x+time*.087;
+  float building=.18+.661*fract(sin(floor(x*10.)*3.671)*23.39);
+  float facade=step(film.y,building);
+  vec3 picture=mix(vec3(.98,.763,.484),vec3(.23,.148,.137),facade);
+  if(fract(x*45.)>.53&&fract(film.y*15.)>.4&&film.y<building-.065)picture*=2.7;
+  if(film.y<.196)picture=vec3(.183,.149,.151);
+  if(film.y<.109&&film.y>.084&&fract(4.*film.x+time*.922)>.62)picture+=.47;
+  vec2 taxi=vec2((film.x-.467-.174*sin(time)) *2.3,film.y-.245);
+  if(abs(taxi.x)<.36&&abs(taxi.y)<.084||abs(taxi.x+.05)<.2&&abs(taxi.y-.122)<.086)picture=vec3(1.,.738,.183);
+  if(length(vec2(abs(taxi.x)-.225,taxi.y+.087))<.073)picture=vec3(.09);
+  gl_FragColor=vec4(picture*(.972+.027*cos(time*30.)),1.);return;
  #endif
  #ifdef VITRINE
   float rim=pow(1.-abs(dot(dir,n)),3.);
   float alpha=.08+.32*rim+.05*g.r;
-  gl_FragColor=vec4(mix(tex.rgb,vec3(.67,.73,.76),.28),alpha);
+  vec3 reflected=mix(vec3(.915,.647,.378),vec3(.453,.607,.693),smoothstep(-.1,.66,dir.y));
+  float blinds=step(.53,fract((P.z+dir.z*13.)*.311))*step(.44,fract((P.y+dir.y*14.)*.4));
+  if(captured)reflected=mix(reflected,textureLod(streetscape,reflect(dir,n),1.7).rgb,.836);
+  gl_FragColor=vec4(reflected*(1.-.15*blinds),alpha);
   return;
  #endif
  col=albedo*irradiance*mix(.32,1.,ao)+spec*vec3(.27,.205,.14);
  col*=1.+(g.r-.5)*.21+(g.g-.5)*.071+detail*.12+fine*.085;
  #ifdef GROUND
-  float wet=smoothstep(.57,.705,g.r+.058*g.b+detail*.065);
+  float wet=smoothstep(.56,.775,g.r+.058*g.b+detail*.065);
   float gleam=pow(max(0.,dot(reflect(dir,n),sun)),22.);
   col*=1.-.29*wet;
   col+=wet*(.11+.21*pow(1.-max(0.,-dir.y),4.))*vec3(.87,.85,.81)*ao;
@@ -331,20 +456,23 @@ void main(){
  #ifdef GLASS
   float windowLight=smoothstep(.34,.66,g.r);
   col=mix(col,vec3(.49,.53,.59),.16+.22*windowLight);
-  col+=pow(max(0.,dot(reflect(dir,n),sun)),4.)*warm*.48;
+  col+=pow(max(0.,dot(reflect(dir,n),sun)),4.)*warm*.24;
+  if(captured)col=mix(col,textureLod(streetscape,reflect(dir,n),.89).rgb,.52);
  #endif
  #ifdef METAL
   float fresnel=pow(1.-abs(dot(n,dir)),3.);
   col+=vec3(.21,.15,.13)*fresnel+smoothstep(.63,.82,g.r)*vec3(.07,.039,.018);
-  col+=pow(max(0.,dot(reflect(dir,n),sun)),18.)*warm*.76;
+  col+=pow(max(0.,dot(reflect(dir,n),sun)),29.)*warm*.62;
+  if(captured&&P.y>.25){
+   vec3 surroundings=textureLod(streetscape,reflect(dir,n),1.77).rgb;
+   col=col*(.79+.32*surroundings)+surroundings*surroundings*(.15+.46*fresnel);
+  }
  #endif
- float fog=1.-exp(-.008*max(0.,dist-5.));
+ float fog=1.-exp(-.006*max(0.,dist-5.));
  col=mix(col,vec3(1.,.77,.57),fog);
  #endif
- col+=vec3(1.,.62,.24)*pow(align,19.)*.33*smoothstep(0.,14.,dist);
- #ifdef SKY
-  col+=vec3(1.,.77,.43)*pow(align,120.)*1.14*(1.-smoothstep(.87,1.,U.y));
- #endif
+ col+=vec3(1.,.62,.24)*pow(align,19.)*.15*smoothstep(0.,14.,dist);
+
  gl_FragColor=vec4(col,1.);
 }`;
 export function material(map, mode = 'lit') {
@@ -383,36 +511,44 @@ export function finish() {
       c.restore();
     }
   });
-  common.aoTex.value = canvas('ao', 1536, 2048, (c, w, h) => {
-    c.fillStyle = '#fff';
-    c.fillRect(0, 0, w, h);
-    c.translate(0, h);
-    c.scale(w / 30, -h / 40);
-    c.translate(14, 23);
-    for (const { min, max } of solids) {
-      if (min.y > 0.85) continue;
-      const pad = Math.max(0.01, min.y * 0.42);
-      const x = min.x + pad,
-        y = min.z + pad,
-        l = max.x - min.x - pad * 2,
-        k = max.z - min.z - pad * 2;
-      if (k <= 0 || l <= 0) continue;
-      for (let j = 0; j < 12; j++) {
-        const r = (j / 11) ** 2 * Math.min(0.72, 0.08 + Math.max(l, k) * 0.3);
-        c.fillStyle = 'rgba(0,0,0,' + 0.105 / (1 + pad * 12) + ')';
-        c.beginPath();
-        c.roundRect(x - r, y - r, l + r * 2, k + r * 2, r);
-        c.fill();
+  const floorShadows = (floor, side) =>
+    canvas('ao' + floor, side, side, (c, w, h) => {
+      c.fillStyle = '#fff';
+      c.fillRect(0, 0, w, h);
+      c.translate(0, h);
+      c.scale(w / 44, -h / 42);
+      c.translate(16, 24);
+      for (const { min, max } of solids) {
+        if (min.y > floor + 0.85 || max.y < floor + 0.004) continue;
+        const pad = Math.max(0.01, (min.y - floor) * 0.42);
+        const x = min.x + pad,
+          y = min.z + pad,
+          l = max.x - min.x - pad * 2,
+          k = max.z - min.z - pad * 2;
+        if (k <= 0 || l <= 0) continue;
+        for (let j = 0; j < 12; j++) {
+          const r = (j / 11) ** 2 * Math.min(0.72, 0.08 + Math.max(l, k) * 0.3);
+          c.fillStyle = 'rgba(0,0,0,' + 0.105 / (1 + pad * 12) + ')';
+          c.beginPath();
+          c.roundRect(x - r, y - r, l + r * 2, k + r * 2, r);
+          c.fill();
+        }
       }
-    }
-  });
+    });
+  common.aoTex.value = floorShadows(0, 2048);
+  common.upperAO.value = floorShadows(4.1, 1024);
   const mats = new Map();
-  for (const { kind, map, mode, items } of batches.values()) {
+  for (const { kind, map, mode, items, room } of batches.values()) {
     const key = map + mode;
     if (!mats.has(key)) mats.set(key, material(map, mode));
     const m = new T.InstancedMesh(shapes[kind], mats.get(key), items.length);
-    if (mode !== 'ground' && kind !== 'pebble') m.layers.enable(1);
-    items.forEach(([tr, c], i) => {
+    if (!room && mode !== 'ground' && kind !== 'pebble' && mode !== 'vitrine') m.layers.enable(1);
+    if (room) room.meshes.push(m);
+    items.forEach(([tr, c, driver], i) => {
+      if (driver) {
+        driver.parts.push([m, i, tr]);
+        m.frustumCulled = false;
+      }
       m.setMatrixAt(i, tr);
       m.setColorAt(i, c);
     });
@@ -428,15 +564,48 @@ export function finish() {
   common.baking.value = false;
   common.shadowMapTex.value = shadow.depthTexture;
 }
+// Capture the finished street once for glossy paint, steel and shop glass.
+export function reflections() {
+  const env = new T.WebGLCubeRenderTarget(256, {
+    generateMipmaps: true,
+    minFilter: T.LinearMipmapLinearFilter,
+  });
+  const camera = new T.CubeCamera(0.125, 395, env);
+  camera.position.set(5.6, 1.81, -0.2);
+  camera.update(renderer, scene);
+  common.streetscape.value = env.texture;
+  common.captured.value = true;
+}
 // A reduced-resolution planar pass is shared by all wet patches. The projection
 // stays registered while the observer walks, turns and changes height.
+const photograph = cameraPass(renderer, eye, sun, shadow, common.sunMatrix.value);
+let lastReflection = -1;
 const wet = new T.WebGLRenderTarget(512, 320);
-const previous = new T.Matrix4();
+const previous = new T.Matrix4(),
+  frustum = new T.Frustum(),
+  viewProj = new T.Matrix4();
 export function draw(t) {
   common.time.value = t;
+  windClocks(t);
   renderer.getDrawingBufferSize(common.resolution.value);
   eye.updateMatrixWorld();
-  if (eye.position.y > 0.25 && !eye.matrixWorld.equals(previous)) {
+  const camera = eye.position;
+  frustum.setFromProjectionMatrix(viewProj.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse));
+  for (const s of sections) {
+    const inside =
+      Math.abs(camera.z - s.z) <= 5.1 && ((s.x < 0 && camera.x < -3.8) || (s.x > 0 && camera.x > 15.15));
+    const roomX = Math.max(-4 - camera.x, camera.x - 15.35);
+    const sameSide = Math.sign(camera.x - 5.6) === Math.sign(s.x);
+    const visible = inside || ((!sameSide || roomX < 0.2) && frustum.intersectsBox(s.front));
+    for (const m of s.meshes) m.visible = visible;
+  }
+  if (
+    eye.position.y > 0.25 &&
+    camera.x > -10.8 &&
+    camera.x < 22.15 &&
+    (!eye.matrixWorld.equals(previous) || t - lastReflection > 0.18)
+  ) {
+    lastReflection = t;
     previous.copy(eye.matrixWorld);
     common.wetImage.value = null;
     common.mirror.value = true;
@@ -448,5 +617,5 @@ export function draw(t) {
     common.mirror.value = false;
     common.wetImage.value = wet.texture;
   }
-  renderer.render(scene, eye);
+  photograph(scene, common.resolution.value);
 }

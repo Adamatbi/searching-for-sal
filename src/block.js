@@ -1,3 +1,8 @@
+import { trim } from './trim.js';
+import { apartmentArt, apartment } from './upstairs.js';
+import { interior, storeInfo } from './interiors.js';
+import { skyline } from './skyline.js';
+import { section } from './render.js';
 import {
   add,
   box,
@@ -13,7 +18,6 @@ import {
   pick,
   rand,
   canvas,
-  crop,
   image,
   textures,
   point,
@@ -31,7 +35,8 @@ export function glow(x, y, z, w, h = w) {
 }
 export function label(id, text, bg, fg = cream, font = 'Georgia', ratio = 5) {
   if (textures[id]) return id;
-  canvas(id, 1024, Math.round(1024 / ratio), (c, w, h) => {
+  const pixels = ratio >= 10 ? 2048 : 512;
+  canvas(id, pixels, Math.round(pixels / ratio), (c, w, h) => {
     if (bg) {
       c.fillStyle = bg;
       c.fillRect(0, 0, w, h);
@@ -46,27 +51,6 @@ export function label(id, text, bg, fg = cream, font = 'Georgia', ratio = 5) {
   return id;
 }
 export function prepare() {
-  for (let i = 0; i < 4; i++) {
-    const y = [0, 267, 485, 746, 1024];
-    crop('shelf' + i, 'market', 0, y[i], 1024, y[i + 1] - y[i]);
-    canvas('bunch' + i, 224, 448, (c) => {
-      c.drawImage(image.flowers, -224 * i, 0);
-      const p = c.getImageData(0, 0, 224, 448);
-      for (let j = 0; j < p.data.length; j += 4) {
-        const x = (j / 4) % 224,
-          y = Math.floor(j / 896);
-        if (
-          (y > 248 && Math.abs(x - 112) > 71 - (y - 248) * 0.086) ||
-          y > 442 ||
-          ((i !== 2 || y < 46 || x < 25 || x > 197) && Math.min(...p.data.subarray(j, j + 3)) > 221)
-        )
-          p.data[j + 3] = 0;
-      }
-      c.putImageData(p, 0, 0);
-    });
-  }
-  const cuts = [0, 216, 391, 605, 812, 1010, 1190];
-  for (let i = 0; i < 6; i++) crop('person' + i, 'citizens', cuts[i], 0, cuts[i + 1] - cuts[i], 595);
   for (let i = 0; i < 8; i++)
     canvas('pane' + i, 192, 320, (c, w, h) => {
       c.fillStyle = pick(['#252527', '#44382c', '#161616', '#383739', '#6c4c29']);
@@ -82,21 +66,15 @@ export function prepare() {
       const stop = rand(20, 240);
       for (let y = 0; y < stop; y += 6) c.fillRect(0, y, w, 4);
       c.globalAlpha = 0.34;
-      c.drawImage(image.sky, rand(0, 950), 150, 220, 420, 0, 0, w, h);
+      const sheen = c.createLinearGradient(0, 0, 0, h);
+      sheen.addColorStop(0, '#8ba3c4');
+      sheen.addColorStop(0.6, '#eec2a1');
+      sheen.addColorStop(1, '#3b3434');
+      c.fillStyle = sheen;
+      c.fillRect(0, 0, w, h);
+      c.fillStyle = '#22191a';
+      for (let j = 0; j < 6; j++) c.fillRect(j * 32, rand(96, 247), 32, h);
     });
-  canvas('flag', 512, 512, (c, w) => {
-    c.fillStyle = '#143836';
-    c.fillRect(0, 0, w, w);
-    c.strokeStyle = '#efc276';
-    c.lineWidth = 6;
-    c.strokeRect(22, 22, 468, 468);
-    c.fillStyle = '#ffe4b3';
-    c.textAlign = 'center';
-    c.font = 'bold 85px Georgia';
-    c.fillText('MARKET', 256, 200, 435);
-    c.font = '148px Georgia';
-    c.fillText('46', 256, 377);
-  });
   canvas('menu', 512, 760, (c, w, h) => {
     c.fillStyle = '#222928';
     c.fillRect(0, 0, w, h);
@@ -134,8 +112,10 @@ export function prepare() {
 function windowBay(x, y, i) {
   const w = 1.29,
     h = 2.08;
-  box(x, y, 0.025, w + 0.25, h + 0.28, 0.16, 0x51352a);
-  plane(x, y, 0.125, w, h, 0xe3cbb4, 'pane' + i);
+  if (y > 7) {
+    box(x, y, 0.025, w + 0.25, h + 0.28, 0.16, 0x51352a);
+    plane(x, y, 0.125, w, h, 0xe3cbb4, 'pane' + i);
+  }
   for (const dx of [-0.66, 0, 0.66]) box(x + dx, y, 0.15, dx === 0 ? 0.048 : 0.095, h + 0.13, 0.095, iron);
   for (const dy of [-1.04, 0, 1.04]) box(x, y + dy, 0.153, w + 0.12, 0.079, 0.103, iron);
   box(x, y - 1.136, 0.162, 1.73, 0.16, 0.33, 0xb2987a);
@@ -166,7 +146,7 @@ function escape(y, side) {
 }
 function facade(i, tint, n, close) {
   let h = 4.1 + 3.15 * n;
-  box(0, (4.1 + h) / 2, -5.02, 9.96, h - 4.1, 10, tint, 'brick');
+  box(0, (7.18 + h) / 2, -5.02, 9.96, h - 7.18, 10, tint, 'brick');
   for (let f = 0; f < n; f++) {
     let y = 5.58 + f * 3.15;
     for (const x of [-3.72, -1.25, 1.25, 3.72]) windowBay(x, y, Math.floor(rand(0, 8)));
@@ -212,27 +192,41 @@ function awning(sign, color, striped) {
   }
   box(0, 2.83, 1.81, 9.42, 0.5, 0.07, color);
   box(0, 2.59, 1.85, 9.43, 0.03, 0.021, brass);
+  box(0, 3.067, 1.85, 9.43, 0.02, 0.021, brass);
+  if (striped)
+    for (let s of [-1, 1])
+      for (let n = 0; n < 4; n++) {
+        box((4.623 - n * 0.194) * s, 2.836, 1.857, 0.117, 0.432, 0.014, cream);
+      }
   plane(
     0,
     2.852,
-    1.852,
-    7.4,
+    1.864,
+    7.564,
     0.42,
     0xffffff,
-    label(sign, sign, null, cream, 'Georgia', 14),
+    label(sign, sign, null, cream, 'Georgia', sign.includes('H U D') ? 11 : 13),
     0,
     0,
     0,
-    'label',
+    'sign',
   );
-  for (const x of [-4.64, -2.4, 0, 2.4, 4.64]) line(x, 2.7, 0.16, x, 2.93, 1.75, 0.025, iron);
-  for (let k = 0; k < 21; k++) {
-    const x = k * 0.45 - 4.5,
-      y = 2.69 - 0.18 * Math.abs(Math.sin(x * 1.4));
-    ball(x, y, 1.66, 0.083, 0.115, 0.083, 0xffd787, 'white', 'glow');
-    line(x, y + 0.09, 1.66, x, 2.78, 1.66, 0.012, iron);
-    glow(x, y, 1.66, 0.45);
+  box(0, 2.715, 0.072, 9.46, 0.092, 0.19, color);
+  for (const x of [-4.64, -2.4, 0, 2.4, 4.64]) {
+    line(x, 2.713, 0.109, x, 2.93, 1.801, 0.024, iron);
+    line(x, 3.586, 0.192, x, 2.939, 1.764, 0.019, iron);
+    add('pole', x, 2.713, 0.174, 0.105, 0.036, 0.105, iron, 'white', pi / 2);
+    box(x, 2.86, 1.66, 0.026, 0.204, 0.026, iron);
   }
+  box(0, 2.773, 1.66, 9.32, 0.021, 0.023, iron);
+  if (striped || sign.includes('Coffee'))
+    for (let k = 0; k < 21; k++) {
+      const x = k * 0.45 - 4.5,
+        y = 2.69 - 0.18 * Math.abs(Math.sin(x * 1.4));
+      ball(x, y, 1.66, 0.083, 0.115, 0.083, 0xffd787, 'white', 'glow');
+      line(x, y + 0.04, 1.66, x, 2.78, 1.66, 0.012, iron);
+      glow(x, y, 1.66, 0.45);
+    }
 }
 export function pendant(x, y, z) {
   line(x, 3.81, z, x, y, z, 0.018, iron);
@@ -243,40 +237,14 @@ export function pendant(x, y, z) {
 function retail(i, left) {
   const main = left && i === 0,
     cafe = left && i === 1;
-  const [name, c] = main
-    ? ['H U D S O N   M A R K E T', green]
-    : cafe
-      ? ['Village Coffee Co.', 0x92322a]
-      : pick([
-          ['P I Z Z E R I A', 0x853521],
-          ['L E N O X   B O O K S', 0x213949],
-          ['F L O R I S T', 0x53603d],
-          ['B A K E R Y', 0x8b5631],
-          ['D R Y   C L E A N E R S', 0x2f5557],
-        ]);
-  if (!main) {
-    wall(0, 2, -2.06, 10, 4.2, 3.96, c);
-    for (let k = 0; k < 5; k++)
-      plane(
-        -3.8 + k * 1.9,
-        1.71,
-        -0.02,
-        1.87,
-        2.72,
-        0xb6ab98,
-        'pane' + Math.floor(rand(0, 8)),
-        0,
-        0,
-        0,
-        'glass',
-      );
-  }
+  const { name, color: c, door } = storeInfo(i, left);
   box(0, 3.68, -0.09, 10, 0.85, 0.64, c);
   for (const x of [-4.72, 4.72]) {
     wall(x, 1.94, 0.035, 0.5, 3.9, 0.49, c);
     for (const y of [0.22, 0.58, 3.41, 3.62]) box(x, y, 0.05, 0.62, 0.105, 0.65, c);
   }
   if (main) {
+    trim();
     // Opening between -3.6 and -1.55 on the local X axis.
     for (const [x, w] of [
       [-4.04, 0.88],
@@ -285,7 +253,7 @@ function retail(i, left) {
       wall(x, 0.39, 0, w, 0.78, 0.22, c);
       solid(x, 1.67, 0, w, 1.8, 0.08);
       box(x, 0.788, 0.01, w, 0.09, 0.38, brass);
-      plane(x, 1.967, 0, w, 2.35, 0xffffff, 'sky', 0, 0, 0, 'vitrine');
+      plane(x, 1.967, 0, w, 2.35, 0xffffff, 'white', 0, 0, 0, 'vitrine');
       box(x, 2.47, 0.014, w, 0.046, 0.125, c);
     }
     plane(
@@ -303,36 +271,54 @@ function retail(i, left) {
     );
     for (const x of [-3.61, -1.54, -0.15, 1.41, 2.96]) wall(x, 1.68, 0, 0.14, 3.36, 0.23, c);
     for (const x of [-3.36, -1.12, 1.12, 3.36]) pendant(x, 2.51, -0.48);
-    plane(-4.735, 1.52, 0.29, 0.325, 0.43, 0xfffaff, 'flyer', 0, 0, -0.086);
+    plane(-4.735, 1.52, 0.303, 0.325, 0.43, 0xfffaff, 'flyer', 0, 0, -0.086);
     plane(
       -4.735,
       2.09,
-      0.29,
+      0.303,
       0.385,
       0.25,
       0xffffff,
       label('number', '46', '#193a30', cream, 'Georgia', 1.4),
     );
-    box(-4.26, 3.611, 1.2, 0.07, 0.93, 1.03, iron);
-    plane(-4.22, 3.611, 1.2, 1, 0.92, 0xffffff, 'flag', pi / 2);
-    plane(-4.3, 3.611, 1.2, 1, 0.92, 0xffffff, 'flag', -pi / 2);
   } else {
-    for (let j = 0; j <= 5; j++) box(-4.75 + j * 1.9, 1.71, 0.063, 0.112, 3.34, 0.19, c);
-    box(0, 0.29, 0.04, 9.6, 0.58, 0.22, c);
-    if (cafe || i === 0 || i === -1) {
-      for (const x of [-3.8, 0, 3.8]) {
-        plane(x, 1.79, 0.025, 1.62, 1.12, 0xffecd4, 'shelf3', 0, 0, 0, 'label');
-        plane(x, 1.79, 0.061, 1.73, 1.38, 0xffffff, 'sky', 0, 0, 0, 'vitrine');
-        for (const y of [1.21, 2.37]) box(x, y, 0.04, 1.82, 0.073, 0.169, c);
-      }
-      for (const x of [-1.9, 1.9]) {
-        box(x, 1.32, 0.14, 1.38, 2.63, 0.072, 0x241e1a);
-        plane(x, 1.68, 0.184, 1.12, 1.61, 0xffffff, cafe ? 'menu' : 'pane4');
-        box(x + 0.56, 1.13, 0.223, 0.039, 0.406, 0.046, brass);
-      }
+    for (const [a, b] of [
+      [-4.5, door - 0.875],
+      [door + 0.875, 4.5],
+    ]) {
+      const x = (a + b) * 0.5,
+        w = b - a;
+      wall(x, 0.23, 0, w, 0.46, 0.21, c);
+      solid(x, 1.87, 0, w, 2.9, 0.08);
+      box(x, 0.45, 0.016, w, 0.068, 0.34, brass);
+      plane(x, 1.89, 0, w, 2.84, 0xffffff, 'white', 0, 0, 0, 'vitrine');
+      for (const j of [a, x, b]) box(j, 1.87, 0, 0.095, 2.9, 0.187, c);
+      for (const y of [0.11, 2.51, 2.625]) box(x, y, 0.021, w, 0.055, 0.186, c);
+      for (let j = 0; j < 3; j++)
+        box(a + (w * (j + 0.5)) / 3, 0.235, 0.113, w / 3 - 0.08, 0.321, 0.031, iron);
     }
+    for (let k of [-1, 1]) wall(door + k * 0.875, 1.66, 0, 0.142, 3.32, 0.28, c);
+    box(door, 2.72, 0, 1.76, 1.06, 0.24, c);
+    plane(
+      door,
+      2.398,
+      0.138,
+      1.07,
+      0.232,
+      cream,
+      label('no' + i + left, '' + (46 + 2 * i + (left ? 0 : 1)), null, cream, 'Georgia', 4),
+      0,
+      0,
+      0,
+      'sign',
+    );
+    box(0, 3.941, -4, 10, 0.228, 8, 0xe3cfa8);
+    section(i, left, 'shop', () => {
+      for (let x of [-2.4, 2.4]) for (let z of [-2, -5.7]) pendant(x, 2.66, z);
+      interior(i, left);
+    });
   }
-  awning(name, c, main || (!cafe && i % 3 === 0));
+  awning(main ? 'H U D S O N   M A R K E T' : name, c, main || (!left && (i === 0 || i === 2)));
 }
 function paving() {
   box(5.65, -0.25, 0, 8.06, 0.26, 100, 0xc0c1c3, 'road', 0, 0, 0, 'ground');
@@ -365,15 +351,15 @@ function paving() {
 }
 export function block() {
   prepare();
+  apartmentArt();
   paving();
-  for (let i = -3; i <= 4; i++)
+  skyline();
+  for (let i = -1; i <= 2; i++)
     for (const left of [true, false]) {
       group(left ? -4 : 15.35, 0, 2 - i * 10, left ? pi / 2 : -pi / 2, () => {
         facade(i, pick([0xfff3df, 0xe2d4cb, 0xa9a0a1, 0xd0a58d]), Math.floor(rand(4, 7)), Math.abs(i) < 3);
         retail(i, left);
+        section(i, left, 'home', () => apartment(i, left));
       });
     }
-  for (const side of [-1, 1]) {
-    plane(15.6, 14, side * 62, 111, 55.5, 0xffffff, 'sky', side === 1 ? pi : 0, 0, 0, 'sky');
-  }
 }

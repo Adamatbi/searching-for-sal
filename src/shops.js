@@ -1,3 +1,5 @@
+import { bouquet } from './flowers.js';
+import { section } from './render.js';
 import {
   contact,
   add,
@@ -84,8 +86,7 @@ function produce() {
     group(-3.22, y, z, 0.12, () => {
       add('cap', 0, 0.21, 0, 0.39, 0.42, 0.39, silver, 'white', pi);
       for (const a of [0.025, 0.363, 0.419]) ring(0, a, 0, 0.127 + 0.16 * a, 0.012, 0xc1bba8, pi / 2);
-      for (let j = 0; j < 3; j++)
-        plane(0, 0.527, 0, 0.592, 1.064, 0xfff5ee, 'bunch' + (i % 4), (j * pi) / 3, 0, 0, 'card');
+      bouquet(i);
       solid(0, 0.401, 0, 0.44, 0.8, 0.44);
     });
   }
@@ -99,30 +100,117 @@ function produce() {
     solid(0, 0.562, 0, 0.65, 0.936, 0.45);
   });
 }
+const aisles = [
+  ['P A N T R Y', ['Rigatoni', 'Sea Salt', 'Farina', 'Rice'], [0x264477, cream, red]],
+  ['P R E S E R V E S', ['Pear', 'Quince', 'Fig', 'Peach'], [0x962b17, 0xc37724, 0x773329]],
+  ['T E A   &   C O F F E E', ['Roast', 'Assam', 'Café', 'Chai'], [0x394431, 0x4d2420, 0xc19056]],
+  ['C E R E A L S', ['Oat Bran', 'Granola', 'Grits', 'Maple'], [0xeb9233, red, cream]],
+  ['O I L   &   V I N E G A R', ['Oliva', 'Cider', 'Aceto', 'Lime'], [0x354021, 0x8d7527, 0x30361a]],
+  ['T I N N E D   G O O D S', ['Pears', 'Tuna', 'Peas', 'Corn'], [green, brass, 0xe7c7a5]],
+  ['C O R D I A L S', ['Ginger', 'Soda', 'Fizz', 'Cola'], [0xb34825, 0x3c5141, 0x662917]],
+];
+let aisle = 0;
 function shelf(x, z, yaw) {
+  const idx = aisle++,
+    [name, kinds, tints] = aisles[idx],
+    rows = [5, 7, 6, 5, 5, 7, 5][idx];
+  const width = idx === 6 ? 2.38 : 2.65;
+  const tall = idx === 4 || idx === 6;
   group(x, 0, z, yaw, () => {
-    wall(0, 1.285, 0, 2.65, 2.57, 0.35, 0x704022, 'wood');
-    for (let i = 0; i < 4; i++) {
-      plane(0, 0.451 + i * 0.599, 0.18, 2.58, 0.597, 0xffffff, 'shelf' + (i % 3), 0, 0, 0, 'label');
-      box(0, 0.136 + i * 0.599, 0.15, 2.69, 0.032, 0.164, brass, 'wood');
+    wall(0, 1.22, -0.022, width, 2.44, 0.375, 0x65351b, 'wood');
+    for (let s of [-1, 1]) box(s * (width * 0.5 - 0.028), 1.22, 0.163, 0.055, 2.44, 0.39, 0xb57140, 'wood');
+    box(0, 2.43, 0.118, width + 0.05, 0.221, 0.451, green);
+    plane(
+      0,
+      2.431,
+      0.354,
+      width * 0.84,
+      0.15,
+      cream,
+      label('category' + idx, name, null, cream, 'Georgia', 11),
+      0,
+      0,
+      0,
+      'sign',
+    );
+    for (let i = 0; i < rows; i++) {
+      const y = 0.118 + (i * 2.206) / rows,
+        n = idx % 2 ? 15 : 12;
+      box(0, y - 0.03, 0.186, width, 0.059, 0.357, 0xe1ac68, 'wood');
+      box(0, y - 0.042, 0.366, width, 0.018, 0.013, brass);
+      for (let j = 0; j < n; j++) {
+        const a = (i + Math.floor(j / (n / 3))) % 4,
+          c = tints[a % 3],
+          w = (width - 0.163) / n,
+          xx = (j - (n - 1) / 2) * w,
+          h = (2.194 / rows) * (0.761 + 0.117 * Math.sin(a * 5 + i)),
+          d = rand(0.234, 0.26);
+        if (j % (n / 3) === 1)
+          plane(
+            xx,
+            y - 0.027,
+            0.379,
+            0.129,
+            0.058,
+            cream,
+            label('price' + a, ['$3.29', '$4.99', '$1.95', '$8.25'][a], '#fcefca', '#301e16', 'Arial', 2.12),
+            0,
+            0,
+            0,
+            'sign',
+          );
+        if (rand() < 0.084) continue;
+        if (tall || idx === 1 || idx === 5) {
+          const r = Math.min(0.072, w * 0.426),
+            body = h * (tall ? 0.68 : 0.935);
+          pole(xx, y + body / 2, d, r, body, c, 'white', 'glass');
+          if (tall) {
+            add('cap', xx, y + body + 0.029, d, r * 2, 0.065, r * 2, c);
+            pole(xx, y + h * 0.912, d, r * 0.428, h * 0.203, c);
+          }
+          pole(xx, y + h - 0.006, d, tall ? r * 0.49 : r * 1.01, 0.023, a % 2 ? brass : iron);
+          pole(xx, y + body * 0.505, d, r * 1.017, body * 0.56, a % 2 ? cream : 0xf4c974);
+          plane(
+            xx,
+            y + body * 0.525,
+            d + r * 1.049,
+            r * 1.68,
+            0.048,
+            0xffffff,
+            label('item' + idx + a, kinds[a], null, '#571f15', 'Georgia', 2.54),
+          );
+        } else {
+          box(xx, y + h / 2, d, w * 0.89, h, 0.166, c);
+          plane(
+            xx,
+            y + h * 0.656,
+            d + 0.086,
+            w * 0.799,
+            h * 0.29,
+            cream,
+            label('item' + idx + a, kinds[a], '#f5dfb8', '#402517', 'Georgia', 1.9),
+          );
+          for (let b of [0.14, 0.21, 0.88]) box(xx, y + h * b, d + 0.086, w * 0.88, 0.009, 0.005, brass);
+        }
+      }
     }
-    for (const s of [-1, 1]) box(1.3 * s, 1.3, 0.1, 0.075, 2.6, 0.19, 0x975f37, 'wood');
   });
 }
 function market() {
-  box(-7.7, -0.051, 2, 7.5, 0.1, 9.85, 0xffdeaf, 'wood');
-  wall(-11.35, 2, 2, 0.19, 4, 10, 0xc29e82, 'brick');
-  wall(-7.68, 3.975, 2, 7.6, 0.24, 10, 0x7b593d, 'wood');
-  for (const z of [-2.94, 6.94]) wall(-7.68, 2, z, 7.6, 4, 0.2, 0xb77553, 'brick');
+  box(-8, -0.05, 2, 8, 0.1, 10, 0xffdeaf, 'wood');
+  for (const s of [-1, 1]) wall(-11.94, 2, 2 + 2.785 * s, 0.12, 4, 4.43, 0xc29e82, 'brick');
+  wall(-11.94, 3.25, 2, 0.12, 1.5, 1.15, 0xc29e82, 'brick');
+  box(-8, 3.962, 2, 8, 0.222, 10, 0x836855, 'wood');
+  for (const z of [-2.94, 6.94]) wall(-8, 2, z, 8, 4, 0.19, 0xb77553, 'brick');
   for (let i = 0; i < 3; i++) {
-    shelf(-11.05, 5.44 - i * 2.9, pi / 2);
+    if (i !== 1) shelf(-11.615, 5.25 - i * 3.23, pi / 2);
     for (const x of [-5.74, -9.39]) pendant(x, 2.69, 5.31 - i * 2.94);
   }
   for (const x of [-5.74, -8.57]) {
     shelf(x, -2.6, 0);
     shelf(x, 6.6, pi);
   }
-  shelf(-4.56, -1.19, pi);
+  shelf(-4.56, -1.08, -pi / 2);
   // An accessible hollow base under the deli case. Keep the front opening
   // clear at the floor, then follow its curved arch with short box segments.
   group(-8.42, 0, 3.4, pi / 2, () => {
@@ -139,10 +227,108 @@ function market() {
       }
     }
     box(0, 0.775, -0.41, 3.32, 0.083, 0.94, 0xdaa365);
-    wall(0, 1.11, -0.47, 3.18, 0.662, 0.757, 0x604637);
-    plane(0, 1.11, -0.087, 3.1, 0.615, 0xffffff, 'shelf3', 0, 0, 0, 'label');
+    solid(0, 1.11, -0.47, 3.18, 0.662, 0.757);
+    box(0, 1.11, -0.812, 3.18, 0.662, 0.073, 0x423327);
+    for (let s of [-1, 1]) {
+      box(s * 1.585, 1.114, -0.451, 0.04, 0.662, 0.78, brass);
+      for (let k = 0; k < 3; k++) box(s * (0.524 + k * 0.52), 1.11, -0.076, 0.015, 0.657, 0.028, silver);
+      box(s * 0.71, 1.578, -0.808, 0.02, 0.25, 0.03, brass);
+    }
+    for (let layer of [0, 1]) {
+      const y = 0.818 + layer * 0.312;
+      box(0, y, -0.462, 3.14, 0.03, 0.724, silver);
+      box(0, y + 0.274, -0.17, 3.14, 0.014, 0.018, cream, 'white', 0, 0, 0, 'glow');
+      for (let j = -3; j < 3; j++) {
+        const x = (j + 0.5) * 0.52;
+        if (!layer) {
+          for (let i = 0; i < 2; i++) {
+            pole(
+              x + i * 0.022,
+              y + 0.073 + i * 0.113,
+              -0.402,
+              0.201 - i * 0.02,
+              0.114,
+              [0xe0a846, red, cream][(j + 3) % 3],
+            );
+            pole(x + i * 0.022, y + 0.128 + i * 0.113, -0.402, 0.183 - i * 0.021, 0.006, cream);
+          }
+        } else {
+          for (let i = -1; i <= 1; i++) {
+            const px = x + 0.151 * i;
+            add(
+              'pole',
+              px,
+              y + 0.092,
+              -0.448,
+              0.148,
+              0.421,
+              0.148,
+              j % 2 ? 0x904228 : 0x9a2518,
+              'white',
+              pi / 2,
+            );
+            add(
+              'pole',
+              px,
+              y + 0.092,
+              -0.235,
+              0.129,
+              0.009,
+              0.129,
+              j % 2 ? 0xf3c381 : 0xcc655d,
+              'white',
+              pi / 2,
+            );
+            for (let k = 0; k < 14; k++) {
+              const a = k * 2.4,
+                r = 0.048 * Math.sqrt(k / 14);
+              add(
+                'pebble',
+                px + r * Math.cos(a),
+                y + 0.092 + r * Math.sin(a),
+                -0.227,
+                0.013,
+                0.009,
+                0.003,
+                cream,
+              );
+            }
+          }
+        }
+        const text = [
+          'EDAM',
+          'CHEDDAR',
+          'BRIE',
+          'GOUDA',
+          'ASIAGO',
+          'FONTINA',
+          'SALAMI',
+          'TURKEY',
+          'CAPICOLA',
+          'ROAST',
+          'GENOA',
+          'HAM',
+        ][j + 3 + layer * 6];
+        box(x, y + 0.066, -0.149, 0.24, 0.118, 0.018, brass);
+        plane(
+          x,
+          y + 0.066,
+          -0.136,
+          0.223,
+          0.097,
+          cream,
+          label(text, text + '|$' + (7 + ((j + 4) % 5)) + '.99 / lb', '#fff0ca', '#3f2615', 'Georgia', 2.26),
+          0,
+          0,
+          0,
+          'sign',
+        );
+      }
+    }
+    plane(0, 1.108, -0.052, 3.128, 0.641, cream, 'white', 0, 0, 0, 'vitrine');
     box(0, 1.46, -0.46, 3.29, 0.04, 0.86, brass);
-    plane(0, 1.76, -0.81, 1.56, 0.31, 0xffffff, label('deli', 'DELICATESSEN', '#381812'), 0, 0, 0, 'glow');
+    box(0, 1.76, -0.831, 1.584, 0.334, 0.039, brass);
+    plane(0, 1.76, -0.81, 1.56, 0.31, 0xffffff, label('deli', 'DELICATESSEN', '#381812'), 0, 0, 0, 'sign');
     for (let i = 0; i < 9; i++) {
       const x = i * 0.121 - 0.51;
       pole(x, 1.566, -0.38, 0.041, 0.19, pick([0xc18d33, 0x5e7c43, red]));
@@ -187,7 +373,7 @@ function burrow() {
     for (const y of [0.012, 0.023, h - 0.03, h - 0.021]) box(x, y, -0.617, 0.032, 0.002, 0.002, brass);
   }
   solid(-0.616, 0.098, -0.702, 0.473, 0.196, 0.171);
-  plane(-0.08, 0.133, -0.808, 0.251, 0.126, 0xffdfb5, 'sky', 0, 0, 0, 'label');
+  plane(-0.08, 0.133, -0.808, 0.251, 0.126, 0xffdfb5, 'print1', 0, 0, 0, 'label');
   for (const x of [-0.21, 0.05]) box(x, 0.133, -0.8, 0.012, 0.15, 0.012, brass);
   for (const y of [0.063, 0.204]) box(-0.08, y, -0.8, 0.269, 0.012, 0.012, brass);
   for (let i = 0; i < 4; i++) {
@@ -296,29 +482,8 @@ function cafe() {
       0,
       'label',
     );
-    for (let i = 0; i < 20; i++) {
-      const x = rand(-0.7, 0.7),
-        z = rand(-0.48, -0.06);
-      for (let j = 0; j < 4; j++) {
-        let a = rand(-0.17, 0.17),
-          y = rand(1.02, 1.43);
-        line(x, 0.83, z, x + a, y, z, 0.007, 0x285519, 'twig');
-        add(
-          'ball',
-          x + a,
-          y,
-          z,
-          0.065,
-          0.293,
-          0.099,
-          pick([0x647324, 0x355826, 0x537439]),
-          'white',
-          rand(-1, 1),
-          0,
-          -a * 6,
-        );
-        if (rand() < 0.39) ball(x + a, y + 0.1, z, 0.088, 0.092, 0.089, pick([red, cream, 0xed806e]));
-      }
+    for (let i = 0; i < 4; i++) {
+      group(-0.56 + i * 0.378, 0.449, -0.29, i * 0.97, () => bouquet([1, 2, 2, 4][i]), 0.91);
     }
     for (let j = 0; j < 65; j++) {
       let x = rand(-0.55, 0.55),
@@ -336,7 +501,7 @@ function cafe() {
 }
 export function shops() {
   produce();
-  market();
+  section(0, true, 'shop', market);
   cafe();
 }
 

@@ -647,3 +647,7 @@ kbd {
     font-size: 12px;
   }
 }
+
+body.unframed :is(header, footer, #aim, #guide, #note) {
+  display: none;
+}
