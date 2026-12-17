@@ -207,10 +207,79 @@ function type(text, bg = '#26201d', fg = '#f8dfa5', aspect = 4, font = 'Georgia'
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     const lines = text.split('|');
-    c.font =
-      'bold ' + Math.min((h / lines.length) * 0.67, w * (text.length === 1 ? 0.78 : 0.31)) + 'px ' + font;
+    let size = Math.min((h / lines.length) * 0.67, w * (text.length === 1 ? 0.78 : 0.31));
+    c.font = 'bold ' + size + 'px ' + font;
+    // A long line is set smaller. Squeezing it to fit made thin, tall
+    // letters that no sign painter would draw.
+    const widest = Math.max(...lines.map((s) => c.measureText(s).width));
+    if (widest > w * 0.92) c.font = 'bold ' + (size *= Math.max(0.5, (w * 0.92) / widest)) + 'px ' + font;
     lines.forEach((s, i) => c.fillText(s, w / 2, (h * (i + 0.535)) / lines.length, w * 0.92));
   });
+  return id;
+}
+// The board over the back bar, 3.3 m long, lettered the way a cafe
+// letters one: four short lists in a hand about three centimetres tall.
+function coffeeMenu() {
+  const id = 'coffeeMenu';
+  if (textures[id]) return id;
+  const W = 1716,
+    H = 512;
+  lettering(
+    id,
+    W,
+    H,
+    '#1d302a',
+    '#e7dcb9',
+    (c) => {
+      c.lineWidth = 2;
+      c.strokeRect(10, 10, W - 20, H - 20);
+      c.strokeRect(17, 17, W - 34, H - 34);
+      c.textBaseline = 'alphabetic';
+      // House block.
+      c.textAlign = 'center';
+      c.font = 'bold 50px Georgia';
+      c.fillText('VILLAGE', 172, 118);
+      c.fillText('COFFEE CO.', 172, 172);
+      c.fillRect(82, 196, 180, 2);
+      c.font = 'italic 23px Georgia';
+      c.fillText('roasted round the corner', 172, 234);
+      c.fillText('on Perry Street', 172, 263);
+      c.fillText('since 1981', 172, 292);
+      c.font = '19px Georgia';
+      c.fillText('oat or almond  +.75', 172, 368);
+      c.fillText('decaf, just ask', 172, 394);
+      c.font = 'italic 19px Georgia';
+      c.fillText('Night Owl ticket stub?', 172, 440);
+      c.fillText('Drip is on us after the late set.', 172, 466);
+      const lists = [
+        ['ESPRESSO', ['Espresso', '3'], ['Macchiato', '3.50'], ['Cortado', '4.25'], ['Cappuccino', '5'], ['Flat white', '5'], ['Latte', '5.50'], ['Mocha', '6'], ['Extra shot', '1']],
+        ['FILTER', ['Drip, bottomless', '3'], ['Pour over', '5'], ['   Ethiopia Guji'], ['   Colombia Huila'], ['   Sumatra, dark'], ['Cold brew', '4.50'], ['Café au lait', '4'], ['Beans, the pound', '16']],
+        ['NOT COFFEE', ['Masala chai', '5'], ['Hot cider', '4'], ['Hot chocolate', '4.50'], ['Steamed milk, honey', '3'], ['Pot of tea', '4'], ['   Assam · Earl Grey'], ['   Mint · Chamomile'], ['Seltzer', '2']],
+        ['FROM THE CASE', ['Cardamom bun', '5'], ['Butter croissant', '4'], ['Pear danish', '5.50'], ['Rye toast, plum jam', '3.50'], ['Olive oil cake', '4.50'], ['Soft egg, toast', '6'], ['Day-olds, after 4', '2'], ['Biscotti', '1.50']],
+      ];
+      lists.forEach(([title, ...rows], k) => {
+        const x = 372 + k * 334,
+          wide = 292;
+        c.textAlign = 'left';
+        c.font = 'bold 31px Georgia';
+        c.fillText(title, x, 78);
+        c.fillRect(x, 92, wide, 2);
+        rows.forEach(([item, price], i) => {
+          const y = 138 + i * 44;
+          c.textAlign = 'left';
+          c.font = (item.startsWith('   ') ? 'italic 22px' : '25px') + ' Georgia';
+          c.fillText(item, x, y);
+          if (!price) return;
+          const from = x + c.measureText(item).width + 10;
+          c.textAlign = 'right';
+          c.fillText(price, x + wide, y);
+          const to = x + wide - c.measureText(price).width - 10;
+          for (let d = from; d < to; d += 9) c.fillRect(d, y - 3, 2, 2);
+        });
+      });
+    },
+    W * H,
+  );
   return id;
 }
 function print(x, y, z, w, h, map, ry = 0, rx = 0, rz = 0) {
@@ -533,12 +602,7 @@ function coffee() {
       0.01,
       3.312,
       0.989,
-      type(
-        'VILLAGE COFFEE CO.   •   HOUSE ROASTS|ESPRESSO  3     /     CORTADO   4.25     /     CAPPUCCINO  5|POUR OVER    •    ETHIOPIA       /       CARDAMOM BUN   5',
-        '#1d302a',
-        '#e7dcb9',
-        3.4,
-      ),
+      coffeeMenu(),
     );
   });
 }

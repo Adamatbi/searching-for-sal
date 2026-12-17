@@ -127,10 +127,10 @@ float lanternPower(float z){
     if (offset > 0.014) return to(Math.max(d, end + 0.021));
     return to(slot - 0.02);
   }
-  function capsuleZ(side, t) {
+  function capsuleZ(side2, t) {
     const u = mailTime(t) / 25;
-    const a = stops[side] + 0.143, b = stops[side + 6] - 0.143;
-    return side ? b + u * (a - b) : a + u * (b - a);
+    const a = stops[side2] + 0.143, b = stops[side2 + 6] - 0.143;
+    return side2 ? b + u * (a - b) : a + u * (b - a);
   }
   var relayLight = `
  if(P.y<-.0001 && P.y>-.382 && ((depth>7.13 && depth<7.68) || (abs(P.z+3.46)<.029 && P.y<-.137))){
@@ -9680,10 +9680,10 @@ float lanternPower(float z){
      * @param {number} i2 - The array index representing the third corner of the triangle.
      * @return {Triangle} A reference to this triangle.
      */
-    setFromPointsAndIndices(points, i0, i1, i2) {
-      this.a.copy(points[i0]);
-      this.b.copy(points[i1]);
-      this.c.copy(points[i2]);
+    setFromPointsAndIndices(points2, i0, i1, i2) {
+      this.a.copy(points2[i0]);
+      this.b.copy(points2[i1]);
+      this.c.copy(points2[i2]);
       return this;
     }
     /**
@@ -9933,10 +9933,10 @@ float lanternPower(float z){
      * @param {Array<Vector3>} points - An array holding 3D position data as instances of {@link Vector3}.
      * @return {Box3} A reference to this bounding box.
      */
-    setFromPoints(points) {
+    setFromPoints(points2) {
       this.makeEmpty();
-      for (let i = 0, il = points.length; i < il; i++) {
-        this.expandByPoint(points[i]);
+      for (let i = 0, il = points2.length; i < il; i++) {
+        this.expandByPoint(points2[i]);
       }
       return this;
     }
@@ -11189,16 +11189,16 @@ float lanternPower(float z){
      * @param {Vector3} [optionalCenter] - The center of the sphere.
      * @return {Sphere} A reference to this sphere.
      */
-    setFromPoints(points, optionalCenter) {
+    setFromPoints(points2, optionalCenter) {
       const center4 = this.center;
       if (optionalCenter !== void 0) {
         center4.copy(optionalCenter);
       } else {
-        _box$3.setFromPoints(points).getCenter(center4);
+        _box$3.setFromPoints(points2).getCenter(center4);
       }
       let maxRadiusSq = 0;
-      for (let i = 0, il = points.length; i < il; i++) {
-        maxRadiusSq = Math.max(maxRadiusSq, center4.distanceToSquared(points[i]));
+      for (let i = 0, il = points2.length; i < il; i++) {
+        maxRadiusSq = Math.max(maxRadiusSq, center4.distanceToSquared(points2[i]));
       }
       this.radius = Math.sqrt(maxRadiusSq);
       return this;
@@ -11716,22 +11716,22 @@ float lanternPower(float z){
      * @param {Array<Vector2>|Array<Vector3>} points - The points.
      * @return {BufferGeometry} A reference to this instance.
      */
-    setFromPoints(points) {
+    setFromPoints(points2) {
       const positionAttribute = this.getAttribute("position");
       if (positionAttribute === void 0) {
         const position = [];
-        for (let i = 0, l = points.length; i < l; i++) {
-          const point2 = points[i];
+        for (let i = 0, l = points2.length; i < l; i++) {
+          const point2 = points2[i];
           position.push(point2.x, point2.y, point2.z || 0);
         }
         this.setAttribute("position", new Float32BufferAttribute(position, 3));
       } else {
-        const l = Math.min(points.length, positionAttribute.count);
+        const l = Math.min(points2.length, positionAttribute.count);
         for (let i = 0; i < l; i++) {
-          const point2 = points[i];
+          const point2 = points2[i];
           positionAttribute.setXYZ(i, point2.x, point2.y, point2.z || 0);
         }
-        if (points.length > positionAttribute.count) {
+        if (points2.length > positionAttribute.count) {
           warn("BufferGeometry: Buffer size too small for points data. Use .dispose() and create a new geometry.");
         }
         positionAttribute.needsUpdate = true;
@@ -18527,11 +18527,11 @@ float lanternPower(float z){
      * @return {Array<(Vector2|Vector3)>} An array holding the sampled curve values. The number of points is `divisions + 1`.
      */
     getPoints(divisions2 = 5) {
-      const points = [];
+      const points2 = [];
       for (let d = 0; d <= divisions2; d++) {
-        points.push(this.getPoint(d / divisions2));
+        points2.push(this.getPoint(d / divisions2));
       }
-      return points;
+      return points2;
     }
     // Get sequence of points using getPointAt( u )
     /**
@@ -18543,11 +18543,11 @@ float lanternPower(float z){
      * @return {Array<(Vector2|Vector3)>} An array holding the sampled curve values. The number of points is `divisions + 1`.
      */
     getSpacedPoints(divisions2 = 5) {
-      const points = [];
+      const points2 = [];
       for (let d = 0; d <= divisions2; d++) {
-        points.push(this.getPointAt(d / divisions2));
+        points2.push(this.getPointAt(d / divisions2));
       }
-      return points;
+      return points2;
     }
     /**
      * Returns the total arc length of the curve.
@@ -18946,11 +18946,11 @@ float lanternPower(float z){
      * @param {('centripetal'|'chordal'|'catmullrom')} [curveType='centripetal'] - The curve type.
      * @param {number} [tension=0.5] - Tension of the curve.
      */
-    constructor(points = [], closed = false, curveType = "centripetal", tension = 0.5) {
+    constructor(points2 = [], closed = false, curveType = "centripetal", tension = 0.5) {
       super();
       this.isCatmullRomCurve3 = true;
       this.type = "CatmullRomCurve3";
-      this.points = points;
+      this.points = points2;
       this.closed = closed;
       this.curveType = curveType;
       this.tension = tension;
@@ -18964,8 +18964,8 @@ float lanternPower(float z){
      */
     getPoint(t, optionalTarget = new Vector3()) {
       const point2 = optionalTarget;
-      const points = this.points;
-      const l = points.length;
+      const points2 = this.points;
+      const l = points2.length;
       const p = (l - (this.closed ? 0 : 1)) * t;
       let intPoint = Math.floor(p);
       let weight = p - intPoint;
@@ -18977,17 +18977,17 @@ float lanternPower(float z){
       }
       let p0, p3;
       if (this.closed || intPoint > 0) {
-        p0 = points[(intPoint - 1) % l];
+        p0 = points2[(intPoint - 1) % l];
       } else {
-        tmp2.subVectors(points[0], points[1]).add(points[0]);
+        tmp2.subVectors(points2[0], points2[1]).add(points2[0]);
         p0 = tmp2;
       }
-      const p1 = points[intPoint % l];
-      const p2 = points[(intPoint + 1) % l];
+      const p1 = points2[intPoint % l];
+      const p2 = points2[(intPoint + 1) % l];
       if (this.closed || intPoint + 2 < l) {
-        p3 = points[(intPoint + 2) % l];
+        p3 = points2[(intPoint + 2) % l];
       } else {
-        tmp.subVectors(points[l - 1], points[l - 2]).add(points[l - 1]);
+        tmp.subVectors(points2[l - 1], points2[l - 2]).add(points2[l - 1]);
         p3 = tmp;
       }
       if (this.curveType === "centripetal" || this.curveType === "chordal") {
@@ -19441,11 +19441,11 @@ float lanternPower(float z){
      *
      * @param {Array<Vector2>} [points] -  An array of 2D points defining the curve.
      */
-    constructor(points = []) {
+    constructor(points2 = []) {
       super();
       this.isSplineCurve = true;
       this.type = "SplineCurve";
-      this.points = points;
+      this.points = points2;
     }
     /**
      * Returns a point on the curve.
@@ -19456,14 +19456,14 @@ float lanternPower(float z){
      */
     getPoint(t, optionalTarget = new Vector2()) {
       const point2 = optionalTarget;
-      const points = this.points;
-      const p = (points.length - 1) * t;
+      const points2 = this.points;
+      const p = (points2.length - 1) * t;
       const intPoint = Math.floor(p);
       const weight = p - intPoint;
-      const p0 = points[intPoint === 0 ? intPoint : intPoint - 1];
-      const p1 = points[intPoint];
-      const p2 = points[intPoint > points.length - 2 ? points.length - 1 : intPoint + 1];
-      const p3 = points[intPoint > points.length - 3 ? points.length - 1 : intPoint + 2];
+      const p0 = points2[intPoint === 0 ? intPoint : intPoint - 1];
+      const p1 = points2[intPoint];
+      const p2 = points2[intPoint > points2.length - 2 ? points2.length - 1 : intPoint + 1];
+      const p3 = points2[intPoint > points2.length - 3 ? points2.length - 1 : intPoint + 2];
       point2.set(
         CatmullRom(weight, p0.x, p1.x, p2.x, p3.x),
         CatmullRom(weight, p0.y, p1.y, p2.y, p3.y)
@@ -19596,17 +19596,17 @@ float lanternPower(float z){
       return lengths;
     }
     getSpacedPoints(divisions2 = 40) {
-      const points = [];
+      const points2 = [];
       for (let i = 0; i <= divisions2; i++) {
-        points.push(this.getPoint(i / divisions2));
+        points2.push(this.getPoint(i / divisions2));
       }
       if (this.autoClose) {
-        points.push(points[0]);
+        points2.push(points2[0]);
       }
-      return points;
+      return points2;
     }
     getPoints(divisions2 = 12) {
-      const points = [];
+      const points2 = [];
       let last3;
       for (let i = 0, curves = this.curves; i < curves.length; i++) {
         const curve = curves[i];
@@ -19615,14 +19615,14 @@ float lanternPower(float z){
         for (let j = 0; j < pts.length; j++) {
           const point2 = pts[j];
           if (last3 && last3.equals(point2)) continue;
-          points.push(point2);
+          points2.push(point2);
           last3 = point2;
         }
       }
-      if (this.autoClose && points.length > 1 && !points[points.length - 1].equals(points[0])) {
-        points.push(points[0]);
+      if (this.autoClose && points2.length > 1 && !points2[points2.length - 1].equals(points2[0])) {
+        points2.push(points2[0]);
       }
-      return points;
+      return points2;
     }
     copy(source) {
       super.copy(source);
@@ -19663,12 +19663,12 @@ float lanternPower(float z){
      *
      * @param {Array<Vector2>} [points] - An array of 2D points defining the path.
      */
-    constructor(points) {
+    constructor(points2) {
       super();
       this.type = "Path";
       this.currentPoint = new Vector2();
-      if (points) {
-        this.setFromPoints(points);
+      if (points2) {
+        this.setFromPoints(points2);
       }
     }
     /**
@@ -19678,10 +19678,10 @@ float lanternPower(float z){
      * @param {Array<Vector2>} points - An array of 2D points.
      * @return {Path} A reference to this path.
      */
-    setFromPoints(points) {
-      this.moveTo(points[0].x, points[0].y);
-      for (let i = 1, l = points.length; i < l; i++) {
-        this.lineTo(points[i].x, points[i].y);
+    setFromPoints(points2) {
+      this.moveTo(points2[0].x, points2[0].y);
+      for (let i = 1, l = points2.length; i < l; i++) {
+        this.lineTo(points2[i].x, points2[i].y);
       }
       return this;
     }
@@ -19875,8 +19875,8 @@ float lanternPower(float z){
      *
      * @param {Array<Vector2>} [points] - An array of 2D points defining the shape.
      */
-    constructor(points) {
-      super(points);
+    constructor(points2) {
+      super(points2);
       this.uuid = generateUUID();
       this.type = "Shape";
       this.holes = [];
@@ -20423,10 +20423,10 @@ float lanternPower(float z){
       return faces2;
     }
   };
-  function removeDupEndPts(points) {
-    const l = points.length;
-    if (l > 2 && points[l - 1].equals(points[0])) {
-      points.pop();
+  function removeDupEndPts(points2) {
+    const l = points2.length;
+    if (l > 2 && points2[l - 1].equals(points2[0])) {
+      points2.pop();
     }
   }
   function addContour(vertices, contour) {
@@ -20503,13 +20503,13 @@ float lanternPower(float z){
             }
           }
         }
-        function mergeOverlappingPoints(points) {
+        function mergeOverlappingPoints(points2) {
           const THRESHOLD = 1e-10;
           const THRESHOLD_SQ = THRESHOLD * THRESHOLD;
-          let prevPos = points[0];
-          for (let i = 1; i <= points.length; i++) {
-            const currentIndex = i % points.length;
-            const currentPos = points[currentIndex];
+          let prevPos = points2[0];
+          for (let i = 1; i <= points2.length; i++) {
+            const currentIndex = i % points2.length;
+            const currentPos = points2[currentIndex];
             const dx = currentPos.x - prevPos.x;
             const dy = currentPos.y - prevPos.y;
             const distSq = dx * dx + dy * dy;
@@ -20521,7 +20521,7 @@ float lanternPower(float z){
             );
             const thresholdSqScaled = THRESHOLD_SQ * scalingFactorSqrt * scalingFactorSqrt;
             if (distSq <= thresholdSqScaled) {
-              points.splice(currentIndex, 1);
+              points2.splice(currentIndex, 1);
               i--;
               continue;
             }
@@ -21012,11 +21012,11 @@ float lanternPower(float z){
      * @param {number} [phiLength=Math.PI*2] - The radian (0 to 2PI) range of the lathed section 2PI is a
      * closed lathe, less than 2PI is a portion.
      */
-    constructor(points = [new Vector2(0, -0.5), new Vector2(0.5, 0), new Vector2(0, 0.5)], segments = 12, phiStart = 0, phiLength = Math.PI * 2) {
+    constructor(points2 = [new Vector2(0, -0.5), new Vector2(0.5, 0), new Vector2(0, 0.5)], segments = 12, phiStart = 0, phiLength = Math.PI * 2) {
       super();
       this.type = "LatheGeometry";
       this.parameters = {
-        points,
+        points: points2,
         segments,
         phiStart,
         phiLength
@@ -21036,11 +21036,11 @@ float lanternPower(float z){
       const prevNormal = new Vector3();
       let dx = 0;
       let dy = 0;
-      for (let j = 0; j <= points.length - 1; j++) {
+      for (let j = 0; j <= points2.length - 1; j++) {
         switch (j) {
           case 0:
-            dx = points[j + 1].x - points[j].x;
-            dy = points[j + 1].y - points[j].y;
+            dx = points2[j + 1].x - points2[j].x;
+            dy = points2[j + 1].y - points2[j].y;
             normal.x = dy * 1;
             normal.y = -dx;
             normal.z = dy * 0;
@@ -21048,13 +21048,13 @@ float lanternPower(float z){
             normal.normalize();
             initNormals.push(normal.x, normal.y, normal.z);
             break;
-          case points.length - 1:
+          case points2.length - 1:
             prevNormal.normalize();
             initNormals.push(prevNormal.x, prevNormal.y, prevNormal.z);
             break;
           default:
-            dx = points[j + 1].x - points[j].x;
-            dy = points[j + 1].y - points[j].y;
+            dx = points2[j + 1].x - points2[j].x;
+            dy = points2[j + 1].y - points2[j].y;
             normal.x = dy * 1;
             normal.y = -dx;
             normal.z = dy * 0;
@@ -21071,13 +21071,13 @@ float lanternPower(float z){
         const phi = phiStart + i * inverseSegments * phiLength;
         const sin69 = Math.sin(phi);
         const cos69 = Math.cos(phi);
-        for (let j = 0; j <= points.length - 1; j++) {
-          vertex2.x = points[j].x * sin69;
-          vertex2.y = points[j].y;
-          vertex2.z = points[j].x * cos69;
+        for (let j = 0; j <= points2.length - 1; j++) {
+          vertex2.x = points2[j].x * sin69;
+          vertex2.y = points2[j].y;
+          vertex2.z = points2[j].x * cos69;
           vertices.push(vertex2.x, vertex2.y, vertex2.z);
           uv.x = i / segments;
-          uv.y = j / (points.length - 1);
+          uv.y = j / (points2.length - 1);
           uvs.push(uv.x, uv.y);
           const x = initNormals[3 * j + 0] * sin69;
           const y = initNormals[3 * j + 1];
@@ -21086,11 +21086,11 @@ float lanternPower(float z){
         }
       }
       for (let i = 0; i < segments; i++) {
-        for (let j = 0; j < points.length - 1; j++) {
-          const base = j + i * points.length;
+        for (let j = 0; j < points2.length - 1; j++) {
+          const base = j + i * points2.length;
           const a = base;
-          const b = base + points.length;
-          const c = base + points.length + 1;
+          const b = base + points2.length;
+          const c = base + points2.length + 1;
           const d = base + 1;
           indices.push(a, b, d);
           indices.push(c, d, b);
@@ -21374,9 +21374,9 @@ float lanternPower(float z){
       this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
       function addShape(shape3) {
         const indexOffset = vertices.length / 3;
-        const points = shape3.extractPoints(curveSegments);
-        let shapeVertices = points.shape;
-        const shapeHoles = points.holes;
+        const points2 = shape3.extractPoints(curveSegments);
+        let shapeVertices = points2.shape;
+        const shapeHoles = points2.holes;
         if (ShapeUtils.isClockWise(shapeVertices) === false) {
           shapeVertices = shapeVertices.reverse();
         }
@@ -31131,10 +31131,10 @@ float lanternPower(float z){
      * @param {Array<Vector2>} points - An array holding 2D position data as instances of {@link Vector2}.
      * @return {Box2} A reference to this bounding box.
      */
-    setFromPoints(points) {
+    setFromPoints(points2) {
       this.makeEmpty();
-      for (let i = 0, il = points.length; i < il; i++) {
-        this.expandByPoint(points[i]);
+      for (let i = 0, il = points2.length; i < il; i++) {
+        this.expandByPoint(points2[i]);
       }
       return this;
     }
@@ -32239,11 +32239,11 @@ float lanternPower(float z){
   };
   function setPoint(point2, pointMap, geometry2, camera, x, y, z) {
     _vector.set(x, y, z).unproject(camera);
-    const points = pointMap[point2];
-    if (points !== void 0) {
+    const points2 = pointMap[point2];
+    if (points2 !== void 0) {
       const position = geometry2.getAttribute("position");
-      for (let i = 0, l = points.length; i < l; i++) {
-        position.setXYZ(points[i], _vector.x, _vector.y, _vector.z);
+      for (let i = 0, l = points2.length; i < l; i++) {
+        position.setXYZ(points2[i], _vector.x, _vector.y, _vector.z);
       }
     }
   }
@@ -32712,17 +32712,17 @@ float lanternPower(float z){
       const isInside = fillRule === "nonzero" ? ((w) => w !== 0) : ((w) => (w & 1) !== 0);
       const entries = [];
       for (const subPath of this.subPaths) {
-        const points = subPath.getPoints();
-        if (points.length < 3) continue;
-        const area2 = ShapeUtils.area(points);
+        const points2 = subPath.getPoints();
+        if (points2.length < 3) continue;
+        const area2 = ShapeUtils.area(points2);
         if (area2 === 0) continue;
         const boundingBox = new Box2();
-        for (let i = 0; i < points.length; i++) boundingBox.expandByPoint(points[i]);
+        for (let i = 0; i < points2.length; i++) boundingBox.expandByPoint(points2[i]);
         entries.push({
           subPath,
-          points,
+          points: points2,
           boundingBox,
-          interiorPoint: getInteriorPoint(points, boundingBox),
+          interiorPoint: getInteriorPoint(points2, boundingBox),
           absArea: Math.abs(area2),
           winding: area2 < 0 ? -1 : 1,
           container: null,
@@ -45189,7 +45189,7 @@ void main(){
   });
   var backWall = 7.94;
   var studioLobby = 0.825;
-  var door = (u, closed, depth = backWall, side = 0) => ({ u, closed, depth, side });
+  var door = (u, closed, depth = backWall, side2 = 0) => ({ u, closed, depth, side: side2 });
   var entrances = [
     [[door(-0.64, true)], [door(-0.27, false, 7.57), door(1.54, true)], [door(-1.61, true), door(1.4, false)]],
     [[door(-0.59, false, 7.58)], [door(1.53, false)], [door(-0.36, true)]],
@@ -45561,11 +45561,11 @@ float bike(vec2 p){
       }
       disc5(x, y + 13e-5, z, 6e-3, 2e-4, 6e-3, 2366484);
       for (let i = 0; i < 6; i++) {
-        let along = (i - 2) * 0.0121 + r4() * 3e-3, side = 59e-4 * sin2(i * 0.881);
+        let along = (i - 2) * 0.0121 + r4() * 3e-3, side2 = 59e-4 * sin2(i * 0.881);
         trailingAnt(
-          x + along * cos(yaw2) + side * sin2(yaw2),
+          x + along * cos(yaw2) + side2 * sin2(yaw2),
           y,
-          z - along * sin2(yaw2) + side * cos(yaw2),
+          z - along * sin2(yaw2) + side2 * cos(yaw2),
           yaw2 - 0.379 * cos(i * 0.881),
           i === 1 || i === 5
         );
@@ -45921,7 +45921,7 @@ float bike(vec2 p){
     if (!limits) return;
     const a = mesh.instanceMatrix, b = mesh.instanceColor;
     let changed = false, front2 = 0, end2 = count, coarseEnough = true;
-    const sill2 = g2.room?.sill, facade2 = g2.room?.x, side = facade2 < 0 ? -1 : 1, street2 = side * (facade2 - p.x), cull = sill2 != null && street2 > 0.8;
+    const sill2 = g2.room?.sill, facade2 = g2.room?.x, side2 = facade2 < 0 ? -1 : 1, street2 = side2 * (facade2 - p.x), cull = sill2 != null && street2 > 0.8;
     function flip(i2, j) {
       if (i2 === j) return;
       swap(a.array, i2, j, 16);
@@ -45933,8 +45933,8 @@ float bike(vec2 p){
     while (i < end2) {
       const k = i * 4, x = limits[k] - p.x, y = limits[k + 1] - p.y, z = limits[k + 2] - p.z, r4 = limits[k + 3];
       const d = x * x + y * y + z * z;
-      if (cull && x * side > street2 + 0.34) {
-        const f = street2 / (x * side), y0 = p.y + f * y;
+      if (cull && x * side2 > street2 + 0.34) {
+        const f = street2 / (x * side2), y0 = p.y + f * y;
         const margin = 0.417 + 1.26 * r4;
         if (y0 + margin < sill2 + 0.43 || y0 - margin > sill2 + 2.56) {
           flip(i, --end2);
@@ -46452,7 +46452,7 @@ float bike(vec2 p){
     const d = depth * 0.5 + turnout;
     return height3 * min4(1, max4(0, 1 - (v - d) / length3));
   }
-  function workshop(o, axis, width2, depth, height3, side, span, length3, via) {
+  function workshop(o, axis, width2, depth, height3, side2, span, length3, via) {
     const start = depth / 2 + turnout;
     const end2 = start + length3;
     const p = local(o, axis, width2 / 2, end2, (u, v, base, from, h) => {
@@ -46461,12 +46461,12 @@ float bike(vec2 p){
         if (from > o.y + height3 - 0.149) return h > 0.071 ? NaN : o.y + height3;
         return;
       }
-      if (abs3(u - side) > span * 0.5 || v < depth * 0.5 - 3e-3 || v > end2) return;
+      if (abs3(u - side2) > span * 0.5 || v < depth * 0.5 - 3e-3 || v > end2) return;
       const y = o.y + ramp2(height3, depth, length3, v);
       if (h <= 0.071 && Math.abs(from - y) < 0.036) return y;
       if (from + h > y - 4e-3) return NaN;
     });
-    Object.assign(p, { width: width2, depth, height: height3, side, span, end: end2, start, via });
+    Object.assign(p, { width: width2, depth, height: height3, side: side2, span, end: end2, start, via });
   }
   function stockHeight(x, z, y, base) {
     const items = cells.get(key2(x, z));
@@ -46508,7 +46508,7 @@ float bike(vec2 p){
   function landings() {
     return pulls.map(({ p, lower, top: top4, name }) => ({ lower, top: top4, name, yaw: Math.atan2(-p.si, p.co) }));
   }
-  function handhold(name, o, axis, width2, depth, height3, round2 = false, side = 0, overhang = 0) {
+  function handhold(name, o, axis, width2, depth, height3, round2 = false, side2 = 0, overhang = 0) {
     const p = local(o, axis, width2 * 0.5, depth * 0.5, (u, v, base, from, h) => {
       if (abs3(o.y - base) > 0.023 || from < o.y + height3 - 0.108) return;
       if (round2 ? (u / width2) ** 2 + (v / depth) ** 2 > 0.25 : abs3(u) > width2 * 0.5 || abs3(v) > depth * 0.5)
@@ -46518,8 +46518,8 @@ float bike(vec2 p){
     const edge4 = depth * 0.5;
     const a = edge4 + 0.054 + overhang, b = edge4 - 0.054;
     const top4 = o.y + height3;
-    const lower = [p.X(side, a), p.Z(side, a), o.y];
-    const upper2 = [p.X(side, b), p.Z(side, b), top4];
+    const lower = [p.X(side2, a), p.Z(side2, a), o.y];
+    const upper2 = [p.X(side2, b), p.Z(side2, b), top4];
     Object.assign(p, { width: width2, depth, height: height3, climb: upper2 });
     pulls.push({ p, lower, upper: upper2, top: top4, name, round: round2 });
   }
@@ -46745,7 +46745,13 @@ float bike(vec2 p){
   }
 
   // src/weather.js
-  var sunBearing = [-0.7496, 0.1497, 0.6457];
+  var sunBearing = [0.317, 0.3197, -0.8929];
+  var roomSun = [0.806, 0.309, -0.504];
+  var hourLight = `
+const float sunGain=1.75,skyGain=.72,shadeCool=1.,toe=.1;
+const float hazeNear=.003,hazeSun=.013,hazeSpread=2.5,knee=.6;
+const float roomBase=.56,windowGain=1.25,lampGain=1.35,beamGain=1.;
+`;
   var skyPaint = `
 varying vec3 D;
 uniform sampler2D noiseTex;
@@ -46781,6 +46787,10 @@ void main(){
  float fine=noise(high)*.64+noise(high*2.285)*.36;
  sky=mix(sky,vec3(1.,.895,.823),.39*smoothstep(.56,.738,fine)*smoothstep(.043,.245,h));
  sky+=vec3(1.,.721,.363)*(.011/(.034+a*a*6.)+.089*exp(-a*4.));
+ // The air itself is lit around a low sun: a broad bloom, and a band of
+ // glare lying along the horizon beneath it.
+ sky+=vec3(1.,.8,.5)*.3*exp(-a*2.3);
+ sky+=vec3(1.,.74,.42)*.26*west*west*exp(-h*7.);
  sky+=vec3(1.,.927,.679)*(.013/(.021+a*a*43.));
  sky+=vec3(1.,.948,.71)*(1.-smoothstep(.012,.015,a));
  // Below the optical horizon an unbroken stratum of roof and trees.
@@ -47030,10 +47040,10 @@ void main(){
     let seed6 = 76325;
     const r4 = () => (seed6 = Math.imul(seed6, 1664525) + 1013904223 >>> 0) / 4294967296;
     const pick4 = (xs) => xs[Math.floor(r4() * xs.length)];
-    for (let side of [-1, 1]) {
+    for (let side2 of [-1, 1]) {
       for (let j = 0; j < 12; j++)
         for (let k = -16; k <= 16; k++) {
-          const x = 5.65 + side * (37 + j * 17.167 + 2.4 * r4()), z = -2 + 13 * k + r4() * 1.329;
+          const x = 5.65 + side2 * (37 + j * 17.167 + 2.4 * r4()), z = -2 + 13 * k + r4() * 1.329;
           if (j < 2 && Math.abs(k) <= 4 && (j === 0 || k !== 0) || j % 4 === 3 || k % 5 === 3 || k % 5 === -3)
             continue;
           const h = 8.1 + 3.07 * Math.floor(r4() * (j < 2 ? 3 : 5)), w = 13.44 + r4() * 2.01, d = 11 + r4();
@@ -47228,10 +47238,14 @@ void main(){
   // src/daylight.js
   var width = 2304;
   var height2 = 800;
+  var sunward = roomSun[0] > 0 ? 0 : 1;
+  var side = sunward ? 1 : -1;
   var slope2 = [
-    [0.292, 0.424],
-    [sunBearing[2] / sunBearing[0], -sunBearing[1] / sunBearing[0]]
+    [0.18, 0.16],
+    [0.18, 0.16]
   ];
+  slope2[sunward] = [side * roomSun[2] / roomSun[0], -side * roomSun[1] / roomSun[0]];
+  var beamRow = sunward ? "P.x>0." : "P.x<0.";
   function windowLight(renderer2, scene2) {
     const target = new WebGLRenderTarget(width, 2 * height2, { format: RedFormat });
     const texture2 = target.depthTexture = new DepthTexture(width, 2 * height2, UnsignedShortType);
@@ -47301,7 +47315,7 @@ float openPane(vec3 p,vec3 normal,float incidence,float depth){
   vec3 uvw=projectWindow(p+normal*(.012+.013*(1.-incidence)));
   vec2 edge=vec2(uvw.x,2.*uvw.y-step(0.,p.x));
   if(min(edge.x,edge.y)<.002||max(edge.x,edge.y)>.998)return 0.;
-  float r=p.x<0.?6.+4.2*depth:1.21+.43*depth;
+  float r=(p.x<0.)==${sunward ? "false" : "true"}?1.21+.43*depth:6.+4.2*depth;
   float t=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583715))));
   vec2 disk=vec2(cos(t),sin(t));
   float a=0.;
@@ -47364,14 +47378,14 @@ void main(){
   }
   function closeAir(scene2, sampler, common3) {
     const h = { value: 0.07 };
-    const points = new BufferGeometry(), seeds = [];
+    const points2 = new BufferGeometry(), seeds = [];
     for (let i = 0; i < 322; i++) {
       const v = Math.sin(962.7 * (i + 1)) * 1299.937;
       seeds.push(i * 0.754878, i * 0.56984, v - Math.floor(v));
     }
-    points.setAttribute("position", new Float32BufferAttribute(seeds, 3));
+    points2.setAttribute("position", new Float32BufferAttribute(seeds, 3));
     const air2 = new Points(
-      points,
+      points2,
       new ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -47704,12 +47718,16 @@ void main(){
     lamp+=light.w*lambert*beam/(.423+l2);
   }
   float hall=smoothstep(7.76,8.19,depth);
-  vec3 stairs=vec3(depth-8.85,height-2.39,mod(localZ+1.5,3.)-1.5);
+  // The stair hall is one tall room. A wall just above a floor line takes
+  // the lamp of the storey below, as the same wall does just under the line.
+  float lampY=height-2.39;
+  if(upstairs>.5&&abs(n.y)<.5)lampY=min(abs(lampY),height+(P.y<7.2?1.71:.76));
+  vec3 stairs=vec3(depth-8.85,lampY,mod(localZ+1.5,3.)-1.5);
   lamp=mix(lamp,1.32/(1.1+dot(stairs,stairs)),hall)*inside;
   vec3 tungsten=upstairs>.5?vec3(1.,.708,.452):
     shop==7||shop==1?vec3(.971,.869,.685):shop==5?vec3(.976,.485,.259):
     shop==3?vec3(1.,.573,.321):vec3(1.,.705,.425);
-  amb+=(lamp+bounce*inside)*tungsten;
+  amb+=(lamp+bounce*inside)*tungsten*lampGain;
   float pane=abs(mod(localZ,2.5)-1.25);
   float lit=exp(-max(0.,depth)*.372)*mix(1.,.49+.51*exp(-2.*pane*pane),upstairs);
   float blind=shop==5&&upstairs<.5?.44:1.;
@@ -47717,22 +47735,30 @@ void main(){
   vec3 incoming=normalize(vec3(-1.,lean.y,-lean.x));
   float incidence=max(0.,dot(face,incoming));
   float aperture=openPane(P,n,incidence,depth);
-  float strength=.216;
-  if(P.x>0.&&aperture>.003){
+  float strength=.5;
+  if(${beamRow}&&aperture>.003){
     // A ray must also clear the opposite houses and street trees. The
     // window projection resolves narrow sash bars and the depth shadow
     // resolves whole roofs, so the two tests meet outside the glass.
-    vec3 front=P+incoming*(depth+.267)/(-incoming.x);
-    strength=.131+1.238*shadowAt(front);
+    vec3 front=P+vec3(incoming.x*sign(P.x),incoming.yz)*(depth+.267)/(-incoming.x);
+    strength=(.131+1.238*shadowAt(front))*beamGain;
   }
   float day=inside*blind;
   // Broad cool skylight, a wall of indirect warm light bouncing
   // upwards from the parquet, and the separate shadowed sun image.
-  amb+=day*vec3(.673,.726,.894)*lit*(.483+.574*max(0.,-face.x));
+  // Skylight enters heading down and inwards. It reaches the floor, the
+  // far wall and the sides of things that face the glass. A window cannot
+  // light its own wall, which is why the glass reads as bright against it.
+  float seen=mix(.14+.86*smoothstep(-.9,.9,-face.x),mix(.22,1.,step(0.,n.y)),abs(n.y));
+  amb+=day*vec3(.673,.726,.894)*lit*seen*windowGain;
   amb+=day*vec3(.213,.146,.092)*exp(-.163*abs(depth-2.46))*(.38+.65*max(0.,-n.y));
   amb+=day*aperture*strength*vec3(1.883,1.22,.551)*incidence;
   float edge=min(wall,min(abs(7.91-depth),max(depth,0.)));
-  ao*=1.-inside*(.31*exp(-edge*4.)*a.y+.235*(1.-a.y)*exp(-min(abs(height),abs(height-3.))*3.));
+  // Walls darken where they meet a floor or a ceiling. Most of a stair
+  // hall's walls pass the floor lines with neither, so the contact map
+  // and the corner shade are both eased there.
+  if(abs(n.y)<.5)ao=mix(ao,1.,.85*hall*inside);
+  ao*=1.-inside*(.31*exp(-edge*4.)*a.y+.235*(1.-.7*hall)*(1.-a.y)*exp(-min(abs(height),abs(height-3.))*3.));
   if(row==7){
     // The shop's picture rail and lit fabric in the glazed showcase.
     vec3 rail=vec3(17.48,3.37,-21.05)-P;
@@ -47935,26 +47961,47 @@ void main(){
   var textures = {};
   var image = {};
   var redraw = /* @__PURE__ */ new Map();
-  function canvas(name, w, h, paint4, repeat = false, pixels, live = false) {
+  function canvas(name, w, h, paint4, repeat = false, pixels, live = false, ink21 = false) {
     const c = document.createElement("canvas");
     const mask = /^(ao[0-9]|detailAO)/.test(name);
     const exact = mask || ["grain", "shellStripe", "menu"].includes(name);
-    const scale = exact ? 1 : Math.min(
+    let scale = exact ? 1 : Math.min(
       1,
       Math.sqrt(
         (pixels ?? (name.startsWith("floor-") ? 31e4 : name.startsWith("binding") ? 17500 : name.startsWith("edition") ? 29500 : name.startsWith("note-") ? 22900 : w / h > 4 ? 54e3 : 37e3)) / (w * h)
       )
     );
     const initialSeed = seed;
-    function draw2() {
+    let finest = Infinity;
+    function draw2(measure) {
       c.width = Math.max(1, Math.round(w * scale));
       c.height = Math.max(1, Math.round(h * scale));
       const ctx2 = c.getContext("2d", { willReadFrequently: mask });
       ctx2.scale(c.width / w, c.height / h);
+      if (measure)
+        for (const key5 of ["fillText", "strokeText"]) {
+          const original = ctx2[key5];
+          ctx2[key5] = function(text2, x, y, max18) {
+            const str = String(text2);
+            if (str.trim().length > 2) {
+              const m = this.getTransform();
+              const wide = Math.min(this.measureText(str).width, max18 ?? Infinity) * Math.hypot(m.a, m.b);
+              finest = Math.min(finest, wide / str.length);
+            }
+            return original.apply(this, arguments);
+          };
+        }
       paint4(ctx2, w, h);
       return ctx2;
     }
-    const ctx = draw2();
+    let ctx = draw2(!exact);
+    const [goal, most, room] = ink21 ? [12, 3.5, 13e5] : name.startsWith("note-") ? [12, 2.6, 15e4] : [8, 1.6, 9e4];
+    const grow = globalThis.location?.search.includes("nogrow") ? 1 : Math.min(most, goal / finest, Math.sqrt(room / (c.width * c.height)), 2048 / Math.max(c.width, c.height));
+    if (grow > 1.08) {
+      scale *= grow;
+      seed = initialSeed;
+      ctx = draw2(false);
+    }
     if (mask) {
       const bytes = new Uint8Array(w * h);
       for (let y = 0; y < h; y += 128) {
@@ -47969,10 +48016,12 @@ void main(){
       return textures[name] = m;
     }
     const t = texture(name, c, repeat);
+    t.userData.size = [c.width, c.height];
+    t.userData.print = finest < Infinity ? +(finest * Math.max(1, grow)).toFixed(1) : 0;
     if (!live) {
       redraw.set(name, () => {
         seed = initialSeed;
-        draw2();
+        draw2(false);
         t.needsUpdate = true;
       });
       t.onUpdate = () => {
@@ -47993,7 +48042,9 @@ void main(){
         paint4(c, w2, h2);
       },
       false,
-      pixels
+      pixels,
+      false,
+      true
     );
     const rgba = (color2) => {
       if (color2 == null) return new Vector4(0, 0, 0, 0);
@@ -48007,6 +48058,7 @@ void main(){
   }
   function texture(name, img, repeat = false) {
     let t = new Texture(img);
+    t.name = name;
     t.needsUpdate = true;
     if (repeat) t.wrapS = t.wrapT = RepeatWrapping;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -48242,6 +48294,7 @@ void main(){
     fourthAO: { value: null },
     rooftopAO: { value: null },
     detailAO: { value: null },
+    headhouse: { value: Array.from({ length: 8 }, () => new Vector3()) },
     baking: { value: false },
     time: solarTime
   };
@@ -48283,6 +48336,7 @@ uniform vec3 sun;
 uniform mat4 sunMatrix;
 uniform sampler2D diffuseTex,shadowMapTex,grain,aoTex,upperAO,thirdAO,fourthAO,rooftopAO,detailAO;
 uniform vec4 ink[2];
+uniform vec3 headhouse[8];
 uniform float tiling,time,exposure,stock;
 ${switchLight}
 uniform sampler2D reliefMap;
@@ -48295,6 +48349,7 @@ uniform vec3 silverCenter;
 uniform samplerCube streetscape;
 uniform bool captured;
 uniform vec2 resolution;
+${hourLight}
 ${sunlightThroughGlass}
 float shadowAt(vec3 p){
  vec3 uvw=(sunMatrix*vec4(p,1.)).xyz*.5+.5;
@@ -48371,6 +48426,13 @@ void main(){
  #endif
  #ifdef INK
   float coverage=tex.r;
+  // Read from close by, a letter is spread over more pixels than it has
+  // texels, and plain filtering smears its edge. Steepen the edge so it
+  // stays about a pixel wide. Flat tints have no edge and are left alone.
+  vec2 texel=(tiling>0.?xy*tiling:U)*vec2(textureSize(diffuseTex,0));
+  float zoom=1./max(max(length(dFdx(texel)),length(dFdy(texel))),1e-4);
+  float edge=smoothstep(.06,.24,fwidth(coverage)*zoom);
+  coverage=clamp((coverage-.5)*mix(1.,clamp(zoom,1.,6.),edge)+.5,0.,1.);
   tex=ink[0].a<.5 ? vec4(ink[1].rgb,coverage) : mix(ink[0],ink[1],coverage);
  #endif
  #ifdef CHALK
@@ -48496,7 +48558,8 @@ void main(){
  float deck=4.1+3.15*clamp(floor((P.y-4.065)/3.15),0.,3.);
  float rise=P.y-((elevated&&P.x> -15.07&&P.x<26.42)?deck:groundY);
  vec2 floorUV=(P.xz+vec2(24.,24.))/vec2(59.,42.);
- float ao=!elevated?texture2D(aoTex,floorUV).r:deck<7.?texture2D(upperAO,floorUV).r:deck<10.?texture2D(thirdAO,floorUV).r:deck<13.?texture2D(fourthAO,floorUV).r:texture2D(rooftopAO,floorUV).r;
+ #define floorAO(uv) (!elevated?texture2D(aoTex,uv).r:deck<7.?texture2D(upperAO,uv).r:deck<10.?texture2D(thirdAO,uv).r:deck<13.?texture2D(fourthAO,uv).r:texture2D(rooftopAO,uv).r)
+ float ao=floorAO(floorUV);
  ao=mix(ao,1.,smoothstep(.0,.66,rise));
  if(!elevated&&rise<.064&&P.x< -2.2){
    vec2 offset=P.x< -6.? vec2(12.1,-3.46):vec2(4.,7.5);
@@ -48514,18 +48577,42 @@ void main(){
  float height=P.y-deck*upstairs;
  float yard=smoothstep(10.886,11.168,depth);
  float inside=smoothstep(-.54,.91,depth)*(1.-smoothstep(13.42,13.58,P.y))*(1.-yard);
+ // The stair headhouse on each roof is a room as well. A wall is judged
+ // by the side it faces, so its outer faces stay out in the weather.
+ if(P.y>13.3&&depth>7.6&&depth<11.3){
+   vec3 Q=P+n*.09;
+   float dq=max(-Q.x-4.,Q.x-15.35);
+   float uq=(mod(Q.z+3.,10.)-5.)*(Q.x<5.675?-1.:1.);
+   vec3 hh=headhouse[2*int(clamp(floor((17.-P.z)/10.),0.,3.))+int(P.x>10.)];
+   if(dq>7.94&&dq<11.&&uq>hh.x+.074&&uq<hh.y-.074&&Q.y<13.6+hh.z){
+     inside=1.;
+     // The roof's contact shadows belong to the deck outside. In here
+     // the stair comes up through the floor.
+     if(abs(n.y)<.5)ao=mix(ao,1.,.85);
+   }
+ }
  // The edge of the street shadow map is open sky. Deep inside a
  // building outside that map only the windows admit direct sunlight.
  shade*=1.-inside;
+ // Furniture near a window throws a soft shadow into the room. The floor
+ // maps hold every footprint, so read them again one step and two steps
+ // nearer the glass and let that darkness trail away from the light.
+ if(inside>.5&&n.y>.6&&rise<.05&&depth<7.8){
+   vec2 glass=vec2(P.x<5.675?1.:-1.,0.)/vec2(59.,42.);
+   float thrown=min(floorAO(floorUV+glass*.3),.4+.6*floorAO(floorUV+glass*.68));
+   ao=min(ao,mix(1.,thrown,.9*exp(-max(0.,depth)*.22)));
+ }
  // The short lens of sky between the rear elevations.
  float clearance = smoothstep(11.03,14.35,depth)*(1.-smoothstep(15.83,19.28,depth));
  float well=yard*(1.-smoothstep(11.8,15.33,P.y))*(1.-smoothstep(18.3,22.,depth));
  shade*=1.-well*(1.-smoothstep(10.32,14.27,P.y));
- vec3 amb=mix(vec3(.373,.281,.231),vec3(.708,.768,.852),up);
- // A warm return from the opposite cornices falls off towards the curb.
- float bounceWest=smoothstep(.09,.75,n.x)*(1.-smoothstep(.2,8.,P.x));
- float streetLight=(.59+.41*n.y)*smoothstep(-1.,7.,P.y);
- amb+=vec3(.24,.126,.051)*bounceWest*(.37+.63*streetLight);
+ // Golden hour is a strong warm key against a weak blue fill. The sky
+ // lights what the sun misses, so shade is cooler and much darker.
+ vec3 amb=mix(mix(vec3(.373,.281,.231),vec3(.30,.26,.25),shadeCool),mix(vec3(.708,.768,.852),vec3(.52,.63,.86),shadeCool),up)*skyGain;
+ // The lit fronts and pavement on the market side throw a warm return
+ // across the street onto the fronts that have their backs to the sun.
+ float bounceEast=smoothstep(.09,.75,-n.x)*smoothstep(1.5,13.,P.x)*(1.-smoothstep(15.2,15.6,P.x));
+ amb+=vec3(.24,.15,.075)*bounceEast*(.62+.38*smoothstep(14.,2.,P.y));
  amb+=vec3(.052,.036,.031)*(1.-abs(n.y));
  amb*=1.-well*(.246-.185*clearance-.125*smoothstep(.1,11.,P.y));
  if (well>.01){
@@ -48551,7 +48638,7 @@ void main(){
    }
  }
  amb*=1.-.19*nearFloor*(1.-up);
- amb=mix(amb,vec3(.146,.119,.112)+vec3(.137,.154,.185)*up,inside);
+ amb=mix(amb,(vec3(.146,.119,.112)+vec3(.137,.154,.185)*up)*roomBase,inside);
  if(groundY<-.1 && P.y<.24){amb=max(amb,vec3(.51,.466,.449));ao=max(ao,.57);}
  vec3 warm=vec3(1.,.656,.338);
  float lamp=0.;
@@ -48581,7 +48668,7 @@ void main(){
  }
 
  amb+=vec3(.11,.075,.042)*nearFloor*max(0.,1.-dist*.4);
- vec3 irradiance=amb+vec3(1.243,.831,.432)*shade*(.058+.99*direct);
+ vec3 irradiance=amb+vec3(1.29,.99,.59)*sunGain*shade*(.058+.99*direct);
  bool burrow=P.y<.24 && P.x< -11.04 && P.x> -11.98 && abs(P.z-4.46)<1.52;
  float spec=pow(max(0.,dot(n,normalize(sun-dir))),28.)*shade;
  #ifdef SHINGLES
@@ -48624,10 +48711,10 @@ void main(){
  #endif
  ${leavesOfPaper}
  #ifdef LEAF
-  irradiance=vec3(.65,.55,.45)+vec3(.67,.57,.35)*shade;
+  irradiance=vec3(.65,.55,.45)*mix(1.,skyGain,.8)+vec3(.67,.57,.35)*shade*mix(1.,sunGain,.75);
  #endif
  #ifdef SPRIG
-  irradiance=amb*.771+vec3(.17,.228,.143)+vec3(.831,.623,.358)*shade*(.35+abs(dot(n,sun))*.647);
+  irradiance=amb*.771+vec3(.17,.228,.143)*mix(1.,skyGain,.8)+vec3(.831,.623,.358)*mix(1.,sunGain,.75)*shade*(.35+abs(dot(n,sun))*.647);
  #endif
  #ifdef FUR
   irradiance+=vec3(.202,.189,.16)*(.85+.47*(1.-abs(dot(dir,n))));
@@ -48635,13 +48722,13 @@ void main(){
   col=albedo;
  #endif
  #ifdef PETAL
-  irradiance=vec3(.75,.7,.58)+vec3(.59,.49,.33)*shade*(.4+abs(dot(n,sun))*.6)+warm*.16*U.y;
+  irradiance=vec3(.75,.7,.58)*mix(1.,skyGain,.8)+vec3(.59,.49,.33)*mix(1.,sunGain,.75)*shade*(.4+abs(dot(n,sun))*.6)+warm*.16*U.y;
  #endif
  #if defined(LEAF)||defined(SPRIG)||defined(PETAL)||defined(LINEN)
    float transmit=max(0.,-dot(n,sun));
    float rimLight=1.-smoothstep(.0,.322,min(min(U.x,1.-U.x),min(U.y,1.-U.y)));
    float density=.555+.243*rimLight+.249*tex.g;
-   irradiance+=vec3(1.,.777,.287)*density*transmit*(.154+.92*shade);
+   irradiance+=vec3(1.,.777,.287)*mix(1.,sunGain,.7)*density*transmit*(.154+.92*shade);
  #endif
  #ifdef LINEN
    irradiance+=vec3(.137,.099,.062)*(.4+.6*shade);
@@ -49049,20 +49136,24 @@ void main(){
   ${relayLight}
   ${cellarLight}
  #endif
- float fog=1.-exp(-.006*max(0.,dist-5.));
- col=mix(col,vec3(1.,.77,.57),fog);
+ // Haze scatters forwards. It glows towards the sun and thins to a
+ // cool veil the other way.
+ float toward=pow(align,hazeSpread);
+ float fog=1.-exp(-(hazeNear+hazeSun*toward)*max(0.,dist-5.));
+ col=mix(col,mix(vec3(.74,.66,.7),vec3(1.22,.86,.52),toward),fog);
  col+=vec3(1.,.62,.24)*pow(align,19.)*.15*smoothstep(0.,14.,dist);
 
  col*=exposure;
  #if !defined(CITY) && !defined(LEDGE) && !defined(GLOW)
-  // A soft luminance shoulder, preserving hue in lamplight.
-  if(depth>0. && P.y>0. && inside>0.){
+  // A film curve on luminance, so hue survives: darks sink a little and
+  // sunlit highlights roll off to warm white in place of clipping.
+  {
     vec3 v=max(vec3(0.),col);
-    float y=dot(v,vec3(.251,.666,.083));
-    float y1=y*(1.+.33*y)/(1.+.3*y+.495*y*y);
+    float y=dot(v,vec3(.251,.666,.083)),k=knee;
+    float y1=y<k?y:k+(1.-k)*tanh((y-k)/(1.-k));
+    y1*=1.-toe*(1.-smoothstep(0.,.45,y));
     vec3 film=v*(y1/max(.0001,y));
-    film=mix(film,vec3(y1),smoothstep(.75,1.15,y1)*.55);
-    col=mix(col,film,inside);
+    col=mix(film,vec3(y1),smoothstep(.7,1.,y1)*.5);
   }
  #endif
  #ifdef POWDER
@@ -49116,7 +49207,7 @@ void main(){
         c.restore();
       }
     });
-    const floorShadows = (floor5, side) => canvas("ao" + floor5, side, side, (c, w, h) => {
+    const floorShadows = (floor5, side2) => canvas("ao" + floor5, side2, side2, (c, w, h) => {
       c.fillStyle = "#fff";
       c.fillRect(0, 0, w, h);
       c.translate(0, h);
@@ -49136,6 +49227,7 @@ void main(){
         }
       }
     });
+    common2.headhouse.value.forEach((v, i) => v.set(headhouses[i].a, headhouses[i].b, headroom[i]));
     common2.aoTex.value = floorShadows(0, 2048);
     common2.upperAO.value = floorShadows(floors[1], 1024);
     common2.thirdAO.value = floorShadows(floors[2], 1024);
@@ -50028,9 +50120,9 @@ void main(){
       last3 = [X, Z];
       if (i % 3 === 0) continue;
       group(X, floor5 + 17e-5, Z, angle + 0.174 * (r4() - 0.5), () => {
-        const side = i % 2 ? -1 : 1;
+        const side2 = i % 2 ? -1 : 1;
         for (let h = 0; h < 2; h++) {
-          const u = (0.011 - h * 4e-3) * side, v = h ? 0.012 : -9e-3;
+          const u = (0.011 - h * 4e-3) * side2, v = h ? 0.012 : -9e-3;
           ball(u, 0, v, 41e-4, 34e-5, h ? 51e-4 : 82e-4, 5915705);
           for (let j = 0; j < 5 - h; j++) {
             const a = (j - 2 + 0.5 * h) * 0.482;
@@ -50459,8 +50551,8 @@ void main(){
         normals[i + 0] = normal.x;
         normals[i + 1] = normal.y;
         normals[i + 2] = normal.z;
-        const side = Math.floor(i / faceTris);
-        switch (side) {
+        const side2 = Math.floor(i / faceTris);
+        switch (side2) {
           case 0:
             faceDirVector.set(1, 0, 0);
             uvs[j + 0] = getUv(faceDirVector, normal, "z", "y", radius, depth);
@@ -50607,8 +50699,8 @@ void main(){
       );
     });
   }
-  function regulations(x, z, side, meter) {
-    group(x, 0, z, side * pi / 2, () => {
+  function regulations(x, z, side2, meter) {
+    group(x, 0, z, side2 * pi / 2, () => {
       pole(0, 1.497, 0, 0.041, 2.994, green);
       solid(0, 1.495, 0, 0.092, 2.99, 0.092);
       pole(0, 0.059, 0, 0.104, 0.118, iron);
@@ -50819,10 +50911,10 @@ void main(){
     stripped();
     for (let z of [6.72, -13.29]) standpipe(15.35, z);
   }
-  function curbFlag(side, k, c) {
-    const z = 1.91 * k, x = side ? 9.64 : 1.66, d = side ? 1 : -1, t = k > 0 ? -1 : 1;
-    const u = side ? 1.91 : 1.945;
-    const g2 = shapes["ramp" + side + k] = new BoxGeometry(u, 0.166, 1.901, 16, 1, 26);
+  function curbFlag(side2, k, c) {
+    const z = 1.91 * k, x = side2 ? 9.64 : 1.66, d = side2 ? 1 : -1, t = k > 0 ? -1 : 1;
+    const u = side2 ? 1.91 : 1.945;
+    const g2 = shapes["ramp" + side2 + k] = new BoxGeometry(u, 0.166, 1.901, 16, 1, 26);
     const p = g2.attributes.position;
     for (let j = 0; j < p.count; j++) {
       const a = d * p.getX(j) + u * 0.5, v = p.getZ(j);
@@ -50830,9 +50922,9 @@ void main(){
       else p.setY(j, -0.154);
     }
     g2.computeVertexNormals();
-    add("ramp" + side + k, x + d * u * 0.5, 0, z, 1, 1, 1, c, "stone", 0, 0, 0, "ground");
+    add("ramp" + side2 + k, x + d * u * 0.5, 0, z, 1, 1, 1, c, "stone", 0, 0, 0, "ground");
     const dz = z + 0.21 * t;
-    const warning = side ? 10509377 : 11759938;
+    const warning = side2 ? 10509377 : 11759938;
     const angle = d * Math.atan(0.118 / 1.547);
     box(
       x + d * 0.326,
@@ -51322,14 +51414,14 @@ void main(){
         box(a, b - 0.063, 0.109, u - 9e-3, 9e-3, 0.012, 16639413);
       }
   }
-  function bay(id, a, b, side) {
+  function bay(id, a, b, side2) {
     const x = (a + b) * 0.5, w = b - a, c = finish2[id], metal9 = metals[id];
     const base = [0.567, 0.462, 0.748, 0.741, 0.464, 0.68, 0.542, 0.669][id];
     const top4 = [2.684, 2.57, 2.47, 2.649, 2.779, 2.791, 2.944, 2.71][id];
-    const lift = id === 3 && side === 1;
+    const lift = id === 3 && side2 === 1;
     const shoulder = id === 7 ? 0.328 : id === 6 ? 0.37 : 0;
-    const jamb = side > 0 ? a : b;
-    const outer = x + side * 0.5 * shoulder;
+    const jamb = side2 > 0 ? a : b;
+    const outer = x + side2 * 0.5 * shoulder;
     wall(x, base * 0.5, 0, w, base, 0.225, c);
     solid(x, (base + 3.32) * 0.5, 0, w, 3.32 - base, 0.102);
     box(x, base, 0.033, w, 0.072, 0.328, metal9);
@@ -51345,8 +51437,8 @@ void main(){
       const steps = id === 7 ? 8 : 1;
       for (let i = 1; i <= steps; i++) {
         const u = i / steps * pi * 0.5;
-        const X = jamb + side * shoulder * (1 - Math.cos(u)), Z = shoulder * (Math.sin(u) - 1);
-        const angle = -Math.atan2((Z - pz2) * side, (X - px2) * side);
+        const X = jamb + side2 * shoulder * (1 - Math.cos(u)), Z = shoulder * (Math.sin(u) - 1);
+        const angle = -Math.atan2((Z - pz2) * side2, (X - px2) * side2);
         plane(
           (px2 + X) / 2,
           (base + 3.31) * 0.5,
@@ -51364,7 +51456,7 @@ void main(){
         px2 = X;
         pz2 = Z;
       }
-      box(jamb + side * shoulder / 2, base * 0.5, -shoulder * 0.5, shoulder, base, shoulder, metal9);
+      box(jamb + side2 * shoulder / 2, base * 0.5, -shoulder * 0.5, shoulder, base, shoulder, metal9);
     }
     const cuts = id === 3 || id === 7 ? [0, 1] : id === 0 || id === 4 ? [0, 1 / 3, 2 / 3, 1] : [0, 0.5, 1];
     for (const f of cuts) {
@@ -51966,14 +52058,14 @@ void main(){
           add("ball", X + 46e-5, h + v, Z, 211e-5, 77e-5, 91e-5, 12881217, "white", 0, 0.12, -0.44);
         }
     };
-    const side = id * pi * 0.715;
+    const side2 = id * pi * 0.715;
     for (let j = 0; j < 96; j++) {
-      const k = j % 16, a = side + Math.floor(j / 16) * 0.505 + k * 0.044;
+      const k = j % 16, a = side2 + Math.floor(j / 16) * 0.505 + k * 0.044;
       const q3 = 0.172 + r4(4e-3, 0.019) + 9e-3 * cos6(k * 0.611) + 0.054 * (j % 3) * sin7(k * 0.097);
       patch(u + sin7(a) * q3, d + cos6(a) * q3, r4(5e-3, 0.028) * (1 - 0.493 * k / 16), j % 37 === 0);
     }
     for (let j = 0; j < 29; j++) {
-      const a = side + 0.143 * sin7(j * 0.173), t = 0.214 + 631e-5 * j;
+      const a = side2 + 0.143 * sin7(j * 0.173), t = 0.214 + 631e-5 * j;
       patch(u + t * cos6(a), d + t * sin7(a), r4(4e-3, 0.018));
     }
     if (id === 7) {
@@ -52988,7 +53080,7 @@ void main(){
   }
   function pelt(name, profile4, hairs, face3) {
     const r4 = variation(631);
-    const points = [], uv = [], indices = [], normals = [];
+    const points2 = [], uv = [], indices = [], normals = [];
     const curves = profile4[0].map(
       (_, i) => new CatmullRomCurve3(
         profile4.map((row2, j) => V(j * 64, row2[i], 0)),
@@ -53007,30 +53099,30 @@ void main(){
       const down2 = sample(u, Math.min(1, v + 1e-3)).sub(sample(u, Math.max(0, v - 1e-3)));
       const n2 = sample(u + 1e-3, v).sub(sample(u - 1e-3, v)).cross(down2).normalize();
       p.addScaledVector(n2, offset);
-      points.push(p.x, p.y, p.z);
+      points2.push(p.x, p.y, p.z);
       uv.push(u, v);
       normals.push(n2.x, n2.y, n2.z);
     }
     const n = 48;
     for (let j = 0; j <= 26; j++)
       for (let i = 0; i <= n; i++) {
-        const k = points.length / 3;
+        const k = points2.length / 3;
         vertex2(i / n, j / 26, 0);
         if (i < n && j < 26) indices.push(k, k + 1, k + n + 2, k, k + n + 2, k + n + 1);
       }
     for (let j = 0; j < hairs; j++) {
-      const u = r4(0.019, 0.981), v = r4(0.066, 0.963), k = points.length / 3;
-      let side = u - 0.5;
+      const u = r4(0.019, 0.981), v = r4(0.066, 0.963), k = points2.length / 3;
+      let side2 = u - 0.5;
       const dir = face3 && v > 0.563 ? 1 : -1;
       const width2 = r4(8e-4, 29e-4);
       vertex2(u - width2, v, -0.32);
       vertex2(u + width2, v, -0.32);
-      vertex2(u + r4(-2e-3, 2e-3) + 0.036 * side, v + dir * r4(0.013, 0.035), r4(0.46, face3 ? 2.85 : 4.51));
+      vertex2(u + r4(-2e-3, 2e-3) + 0.036 * side2, v + dir * r4(0.013, 0.035), r4(0.46, face3 ? 2.85 : 4.51));
       indices.push(k, k + 1, k + 2);
     }
     const g2 = shapes[name] = new BufferGeometry();
     for (const [name2, list, size4] of [
-      ["position", points, 3],
+      ["position", points2, 3],
       ["normal", normals, 3],
       ["uv", uv, 2]
     ])
@@ -53365,19 +53457,19 @@ void main(){
     });
   }
   function press2() {
-    const side = new Shape();
-    side.moveTo(-65, 13);
-    side.lineTo(-65, 54);
-    side.quadraticCurveTo(-65, 66, -53, 66);
-    side.lineTo(34, 66);
-    side.quadraticCurveTo(50, 65, 56, 48);
-    side.lineTo(64, 29);
-    side.lineTo(66, 13);
-    side.lineTo(57, 13);
-    side.absarc(42, 13, 15, 0, pi, false);
-    side.lineTo(-26, 13);
-    side.absarc(-41, 13, 15, 0, pi, false);
-    side.closePath();
+    const side2 = new Shape();
+    side2.moveTo(-65, 13);
+    side2.lineTo(-65, 54);
+    side2.quadraticCurveTo(-65, 66, -53, 66);
+    side2.lineTo(34, 66);
+    side2.quadraticCurveTo(50, 65, 56, 48);
+    side2.lineTo(64, 29);
+    side2.lineTo(66, 13);
+    side2.lineTo(57, 13);
+    side2.absarc(42, 13, 15, 0, pi, false);
+    side2.lineTo(-26, 13);
+    side2.absarc(-41, 13, 15, 0, pi, false);
+    side2.closePath();
     const cab = new Path();
     cab.moveTo(14, 39);
     cab.lineTo(14, 56);
@@ -53385,14 +53477,14 @@ void main(){
     cab.lineTo(30, 59);
     cab.lineTo(30, 39);
     cab.closePath();
-    side.holes.push(cab);
+    side2.holes.push(cab);
     const vent = new Path();
     vent.moveTo(36, 39);
     vent.lineTo(36, 58);
     vent.quadraticCurveTo(45, 58, 52, 39);
     vent.closePath();
-    side.holes.push(vent);
-    shapes.tinVan = new ExtrudeGeometry(side, {
+    side2.holes.push(vent);
+    shapes.tinVan = new ExtrudeGeometry(side2, {
       depth: 0.67,
       curveSegments: 10,
       bevelEnabled: true,
@@ -53604,8 +53696,8 @@ void main(){
             );
           }
         }
-      for (let side of [-1, 1]) {
-        const angle = side === -1 ? -0.588 : 0.297, x = 0.548 * side, z = -0.665 + 0.71 * cos11(angle), y = 0.732 - 0.71 * sin12(angle);
+      for (let side2 of [-1, 1]) {
+        const angle = side2 === -1 ? -0.588 : 0.297, x = 0.548 * side2, z = -0.665 + 0.71 * cos11(angle), y = 0.732 - 0.71 * sin12(angle);
         for (let s of [-1, 1]) {
           box(x + s * 0.511, y, z, 0.067, 0.044, 1.475, cream, "wood", 0, angle);
           box(
@@ -53634,7 +53726,7 @@ void main(){
           );
         }
         box(x, y, z, 0.027, 0.033, 1.379, cream, "wood", 0, angle);
-        if (side === -1) line2(-0.922, 0.26, 0.573, -0.922, 1.479, 0.449, 0.023, pine, "twig", "wood");
+        if (side2 === -1) line2(-0.922, 0.26, 0.573, -0.922, 1.479, 0.449, 0.023, pine, "twig", "wood");
         plane(x, y, z, 1.072, 1.448, 13557710, "white", 0, -pi * 0.5 + angle, 0, "vitrine");
       }
       solid(0, 0.332, 0, w, 0.658, 1.372);
@@ -53960,9 +54052,9 @@ void main(){
   var steel3 = 9080455;
   var wood2 = 7950393;
   var { sin: sin13, cos: cos12 } = Math;
-  function bent(points, r4, c, kind = "twig", map) {
-    let p = points[0];
-    for (const q3 of points.slice(1)) {
+  function bent(points2, r4, c, kind = "twig", map) {
+    let p = points2[0];
+    for (const q3 of points2.slice(1)) {
       line2(...p, ...q3, r4, c, kind, map);
       p = q3;
     }
@@ -54737,10 +54829,10 @@ void main(){
   function rearExit(id) {
     const x = yardDoor[id], s = plans[id].dir, c = trim[id], open = yardOpen[id];
     group(x, 0, -11, 0, () => {
-      for (const side of [-1, 1]) {
-        box(side * 0.559, 1.187, 0, 0.098, 2.38, 0.267, c);
-        box(side * 0.627, 1.188, -0.135, 0.083, 2.393, 0.1, c);
-        for (let k = 0; k < 3; k++) box(side * 0.549, 0.352 + k * 0.808, 0.161, 0.059, 0.118, 0.048, brass);
+      for (const side2 of [-1, 1]) {
+        box(side2 * 0.559, 1.187, 0, 0.098, 2.38, 0.267, c);
+        box(side2 * 0.627, 1.188, -0.135, 0.083, 2.393, 0.1, c);
+        for (let k = 0; k < 3; k++) box(side2 * 0.549, 0.352 + k * 0.808, 0.161, 0.059, 0.118, 0.048, brass);
       }
       box(0, 2.371, 0, 1.291, 0.112, 0.317, c);
       box(0, 2.482, -0.12, 1.553, 0.141, 0.51, row[id].stone);
@@ -54815,8 +54907,9 @@ void main(){
       if (e - a < 1e-3) return;
       wall((a + e) / 2, (lo + hi) / 2, -11, e - a, hi - lo, 0.16, b.wall, b.map);
     };
+    const seam2 = 4e-3;
     for (let k = 0; k < 4; k++) {
-      const low = floors[k], h = floors[k + 1];
+      const low = floors[k] + (k ? seam2 / 2 : 0), h = floors[k + 1] + seam2;
       let left = -5;
       const windows2 = [{ x, door: k === 0 }];
       const space = 4.833 - p.end - (p.turn ? 1.19 : 0);
@@ -54824,7 +54917,7 @@ void main(){
       windows2.sort((a, b2) => a.x - b2.x);
       for (const { x: x2, door: door3, wide } of windows2) {
         const r4 = door3 ? 0.536 : wide ? 0.612 : 0.473;
-        const mid2 = low + 1.589;
+        const mid2 = floors[k] + 1.589;
         panel2(left, x2 - r4, low, h);
         if (door3) {
           panel2(x2 - r4, x2 + r4, 2.363, h);
@@ -54839,14 +54932,14 @@ void main(){
       panel2(left, 5, low, h);
     }
     box(0, roof - 0.113, -11.104, 10, 0.131, 0.234, b.stone);
-    const side = dir * 4.748;
-    pole(side, 6.766, -11.229, 0.082, 13.551, id === 7 ? 4620402 : metal);
-    solid(side, 6.766, -11.229, 0.166, 13.551, 0.166);
+    const side2 = dir * 4.748;
+    pole(side2, 6.766, -11.229, 0.082, 13.551, id === 7 ? 4620402 : metal);
+    solid(side2, 6.766, -11.229, 0.166, 13.551, 0.166);
     for (let i = 0; i < 9; i++) {
-      pole(side, 0.543 + i * 1.516, -11.228, 0.098, 0.086, 5787978);
-      box(side, 0.544 + i * 1.516, -11.116, 0.185, 0.101, 0.126, metal);
+      pole(side2, 0.543 + i * 1.516, -11.228, 0.098, 0.086, 5787978);
+      box(side2, 0.544 + i * 1.516, -11.116, 0.185, 0.101, 0.126, metal);
     }
-    line2(side, 0.327, -11.23, side, 0.093, -11.46, 0.087, metal);
+    line2(side2, 0.327, -11.23, side2, 0.093, -11.46, 0.087, metal);
     if (id === 1 || id === 6) {
       const txt = id === 1 ? "NO BALL|PLAYING" : "PLEASE|CLOSE GATE";
       plane(
@@ -54867,14 +54960,14 @@ void main(){
   var gapDepth = (id) => id === 1 ? 15.93 : 12.862 + id % 3 * 1.192;
   function fence(id, edge4) {
     const rng = variation(1214 + id), end2 = id >= 6 && edge4 > 0 || id <= 1 && edge4 < 0;
-    const side = id % 2 ? -edge4 : edge4, d0 = 11.063, d1 = border + 0.038, len = d1 - d0;
+    const side2 = id % 2 ? -edge4 : edge4, d0 = 11.063, d1 = border + 0.038, len = d1 - d0;
     if (end2) {
-      wall(side * 4.942, 1.203, -(d0 + d1) / 2, 0.128, 2.436, len, row[id].wall, row[id].map);
-      box(side * 4.942, 2.461, -(d0 + d1) * 0.5, 0.188, 0.093, len, row[id].stone);
+      wall(side2 * 4.942, 1.203, -(d0 + d1) / 2, 0.128, 2.436, len, row[id].wall, row[id].map);
+      box(side2 * 4.942, 2.461, -(d0 + d1) * 0.5, 0.188, 0.093, len, row[id].stone);
       return;
     }
     const gap = gapDepth(id);
-    group(side * 5, 0, -d0, pi * 0.5, () => {
+    group(side2 * 5, 0, -d0, pi * 0.5, () => {
       for (let j = 0; j < 44; j++) {
         const d = len * (j + 0.5) / 44, h = rng(1.743, 1.884), bottom2 = Math.abs(d + d0 - gap) < 0.311 ? 0.146 : 0.017 + 9e-3 * (1 + Math.sin(j * 1.737 + id));
         solid(d, (h + bottom2) / 2, 0, len / 44 - 2e-3, h - bottom2, 0.065);
@@ -55326,10 +55419,10 @@ void main(){
     for (const hand of [-1, 1]) {
       const n = i % 3 === 2 ? 8 : 7;
       for (let j = 0; j < n; j++) {
-        const side = hand * 0.533, z = (j + 0.5 - n * 0.5) * 1.514 / n;
+        const side2 = hand * 0.533, z = (j + 0.5 - n * 0.5) * 1.514 / n;
         if (i === 0 && hand < 0 && (j >= 4 || j === 3)) continue;
         if ((i + 1) * hand % 3 === 1 && j === 1 || i === 6 && hand < 0 && j === 2) continue;
-        sett(side, z, 1.54 / n, pi / 2, j + i);
+        sett(side2, z, 1.54 / n, pi / 2, j + i);
       }
       for (let s of [-1, 1]) {
         const l = rand6(0.244, 0.373);
@@ -55465,7 +55558,7 @@ void main(){
         const v = [sin15(a) * d, p[1] + 0.027 + rand2(-9e-3, 0.01), cos14(a) * d];
         line2(...p, ...v, 26e-4 - k * 184e-6, i % 2 ? 7756585 : 8750134, "twig");
         if (k !== 1 || !i)
-          for (const side of [0, pi]) {
+          for (const side2 of [0, pi]) {
             const s = rand2(0.043, 0.081) * (1 - 0.097 * k);
             add(
               "basil",
@@ -55476,7 +55569,7 @@ void main(){
               k === 1 ? 7029811 : 16775381,
               "frost",
               rand2(-0.13, 0.361),
-              a + side + k * 1.57,
+              a + side2 + k * 1.57,
               rand2(-0.46, 0.45),
               "petal"
             );
@@ -56342,12 +56435,12 @@ void main(){
     }
     for (let i = 0; i < 11; i++)
       for (let j = 1; j < 7; j++) {
-        const points = [i, (i + 1) % 11].map((n) => {
+        const points2 = [i, (i + 1) % 11].map((n) => {
           const [x, y] = knots[n], a = j / 6;
           return [x * a, 0.115 + a * (y - 0.115), -8e-3 * (1 - a)];
         });
-        stem2(points[0], points[1], 38e-5, silk2);
-        if (i * j % 3 === 0) seed3(...points[0], 32e-4, 41e-4, 32e-4, 15459273);
+        stem2(points2[0], points2[1], 38e-5, silk2);
+        if (i * j % 3 === 0) seed3(...points2[0], 32e-4, 41e-4, 32e-4, 15459273);
       }
     seed3(0, 0.125, 3e-3, 0.019, 0.02, 0.012, iron);
     seed3(0, 0.113, 3e-3, 0.011, 0.014, 9e-3, 8466466);
@@ -56435,7 +56528,7 @@ void main(){
     const offset = Math.abs(path[1][1]) * 137;
     const M = new Matrix4(), R = M.clone(), W = M.clone();
     let last3, stroke;
-    function fly(m, t, side = 0) {
+    function fly(m, t, side2 = 0) {
       if (last3 !== t) {
         last3 = t;
         const tick = (t + offset) / 1.79;
@@ -56456,7 +56549,7 @@ void main(){
         stroke = 0.486 + (0.1 + 0.887 * lift) * Math.sin(t * 236);
       }
       m.copy(M);
-      if (side) m.multiply(W.makeRotationZ(stroke * side));
+      if (side2) m.multiply(W.makeRotationZ(stroke * side2));
     }
     animateParts(0, 0, 0, fly, () => {
       seed3(0, 0, 6e-3, 0.011, 0.011, 0.017, 14914841);
@@ -56708,10 +56801,10 @@ void main(){
         const t = j / length3;
         const [x, y, z, a, v] = F(t), w = width2 * (0.37 + 0.63 * sin17(0.31 + t * 2.791)) * 0.5;
         const k = vertices.length / 3;
-        for (const side of [-1, 1]) {
-          const u = side * w;
+        for (const side2 of [-1, 1]) {
+          const u = side2 * w;
           vertices.push(x + u * sin17(a) * cos16(v), max7(1e-4, y + u * sin17(v)), z + u * cos16(a) * cos16(v));
-          uv.push(t, side === 1 ? 1 : 0);
+          uv.push(t, side2 === 1 ? 1 : 0);
         }
         if (j) faces2.push(prev, prev + 1, k, k, prev + 1, k + 1);
         prev = k;
@@ -56797,10 +56890,10 @@ void main(){
   function tuft(r4) {
     group(-0.023, 69e-4, 0.132, -0.116, () => {
       group(0, 0, 0, 0, wheel, 1e-3);
-      for (let side of [-1, 1]) {
+      for (let side2 of [-1, 1]) {
         for (let branch = 0; branch < 2; branch++) {
           const pt = (t) => [
-            side * (81e-5 + 294e-5 * t + 87e-5 * sin17(t * 5.27)),
+            side2 * (81e-5 + 294e-5 * t + 87e-5 * sin17(t * 5.27)),
             -65e-5 - 614e-5 * t + 395e-6 * sin17(t * 13),
             35e-6 + 603e-6 * cos16(t * 6 + (branch ? 0 : pi)) - 282e-6 * t
           ];
@@ -57927,9 +58020,9 @@ void main(){
           solid(m * s, legs3 / 2, n * s, 0.167, legs3, 0.139);
           for (const y of [0.257, legs3 - 0.342]) {
             box(m * s, y, n * s, 0.289, 0.217, 0.106, metal9);
-            for (let side of [-1, 1])
+            for (let side2 of [-1, 1])
               for (let i of [-1, 1])
-                ball(m * s + 0.104 * i, y + side * 0.067, n * (s + 0.055), 0.036, 0.033, 0.016, lead3);
+                ball(m * s + 0.104 * i, y + side2 * 0.067, n * (s + 0.055), 0.036, 0.033, 0.016, lead3);
           }
           const rise3 = legs3 - 0.648;
           box(
@@ -58158,693 +58251,6 @@ void main(){
           );
       });
     }
-  }
-
-  // src/headhouse.js
-  var steel4 = 4213067;
-  var lead4 = 7367523;
-  var paints = [4808261, 7947573, 3563621, 7487796, 4472372, 4867671, 4735554, 3307372];
-  function exteriorDoor(id) {
-    const x = roofDoor[id], h = headroom[id], color2 = paints[id], b = row[id];
-    const d = -backWall;
-    const { a, b: edge4, w: span, center: center4 } = headhouses[id];
-    const tin4 = id === 1 || id === 2 || id === 4;
-    const copper6 = id === 7;
-    const wallCol = [15117711, 6710360, 3554622, 12548193, 8941920, 13338469, 14335889, 4293752][id];
-    const surface5 = tin4 ? "stone" : copper6 ? "white" : b.map;
-    const lip3 = id === 0 || id === 6 ? b.stone : copper6 ? 4092774 : steel4;
-    const skin = (x2, y, z, w, h2, d2) => wall(x2, y, z, w, h2, d2, wallCol, surface5);
-    skin(center4, h / 2, -11, span, h, 0.16);
-    for (const u of [a + 0.074, edge4 - 0.074]) skin(u, h * 0.5, -9.46, 0.147, h, 3.052);
-    box(center4, h + 0.055, -9.468, span + 0.142, 0.135, 3.414, lip3);
-    box(center4, h + 0.149, -9.47, span + 0.074, 0.066, 3.438, lead4);
-    for (let u = a + 0.265; u < edge4; u += 0.744) {
-      box(u, h + 0.187, -9.459, 0.027, 0.037, 3.441, steel4);
-      if (copper6 || tin4) {
-        const bottom2 = Math.abs(u - x) < 0.7 ? 2.326 : 0;
-        box(u, (h + bottom2) * 0.5, d + 0.067, 0.033, h - bottom2, 0.045, tin4 ? 6379861 : 3764838);
-      } else box(u, h - 0.061, d + 0.115, 0.191, 0.189, 0.214, lip3);
-    }
-    for (let s2 of [-1, 1]) {
-      const end2 = s2 < 0 ? a : edge4;
-      const u = (x + s2 * 0.598 + end2) * 0.5, w = Math.abs(end2 - x) - 0.598;
-      skin(u, h / 2, d, w, h, 0.131);
-      box(u, 0.131, d + 0.077, w, 0.269, 0.041, steel4);
-      box(u, 0.276, d + 0.095, w, 0.033, 0.052, lead4);
-      box(x + 0.621 * s2, 1.107, d, 0.091, 2.237, 0.231, color2);
-      box(x + 0.651 * s2, 1.11, d + 0.119, 0.028, 2.253, 0.036, steel4);
-    }
-    skin(x, (h + 2.208) / 2, d, 1.202, h - 2.208, 0.131);
-    box(x, 2.23, d, 1.441, 0.107, 0.242, color2);
-    box(x, 2.291, d + 0.103, 1.518, 0.048, 0.277, steel4, "white", 0, 0.124);
-    const s = x < center4 ? 1 : -1;
-    group(x + s * 1.163, 0, d + 0.154, 0, () => {
-      box(0, 1.089, 0, 1.113, 2.111, 0.068, color2);
-      for (const v of [-1, 1]) {
-        box(v * 0.489, 1.069, 0.036, 0.028, 2.094, 0.022, iron);
-        box(0, 1.048 + v * 0.898, 0.047, 0.996, 0.025, 0.024, steel4);
-      }
-      box(0, 0.187, 0.041, 0.922, 0.25, 0.019, lead4);
-      for (let k = 0; k < 4; k++) {
-        box(-s * 0.549, 0.202 + k * 0.533, 0.013, 0.047, 0.147, 0.089, iron);
-        for (const y of [-0.052, 0.052])
-          ball(-s * 0.545, 0.205 + k * 0.533 + y, 0.059, 0.027, 0.029, 0.015, lead4);
-      }
-      box(s * 0.411, 1.015, 0.056, 0.103, 0.219, 0.034, lead4);
-      line2(s * 0.42, 1.02, 0.057, s * 0.42, 1.022, 0.167, 0.022, brass);
-      line2(s * 0.42, 1.022, 0.167, s * 0.274, 1.018, 0.169, 0.025, brass);
-      plane(
-        0,
-        1.493,
-        0.04,
-        0.749,
-        0.296,
-        16777215,
-        label(
-          "roofNo" + id,
-          44 + id + "   HUDSON|STAIR " + (id % 2 ? "E" : "W"),
-          "#e7d9b7",
-          "#2a322e",
-          "Arial",
-          2.52
-        ),
-        0,
-        0,
-        0,
-        "sign"
-      );
-      if (id === 2) {
-        plane(
-          0,
-          0.851,
-          0.047,
-          0.517,
-          0.353,
-          16777215,
-          label("pleaseLatch", "LATCH BULKHEAD|HEAT ESCAPES!|\u2014 SUPER", "#f5e4c1", "#843622", "Arial", 1.471),
-          0,
-          0,
-          -0.047,
-          "sign"
-        );
-        wall(0.411, 0.041, 0.131, 0.216, 0.082, 0.113, 9849144, "fieldRed");
-      }
-    });
-    box(x, 2.094, d - 0.137, 0.931, 0.151, 0.088, 8465181);
-    plane(
-      x,
-      2.097,
-      d - 0.184,
-      0.909,
-      0.119,
-      cream,
-      label("hatch", "ROOF   EXIT", null, cream, "Arial", 7),
-      pi,
-      0,
-      0,
-      "sign"
-    );
-    box(x - s * 0.971, 1.984, d + 0.12, 0.258, 0.433, 0.137, steel4);
-    ball(x - s * 0.974, 1.977, d + 0.207, 0.166, 0.285, 0.141, 16767891, "white", "glow");
-    glow(x - s * 0.974, 1.977, d + 0.303, 0.442);
-    for (let j = -2; j <= 2; j++) box(x - s * 0.974, 1.981 + 0.063 * j, d + 0.275, 0.219, 0.014, 0.01, iron);
-    if (id === 0 || id === 5 || id === 4) {
-      const u = x - s * 1.894;
-      box(u, 1.512, d + 0.069, 1.045, 0.923, 0.039, 1644822);
-      for (let i = 0; i < 13; i++)
-        box(u, 1.115 + i * 0.068, d + 0.127, 1.016, 0.062, 0.071, lead4, "white", 0, -0.377);
-    }
-  }
-  function streetEdge(id) {
-    const b = row[id], run2 = roofRun(id);
-    const low = [0.751, 0.358, 0.317, 0.921, 0.328, 0.225, 0.422, 0.59][id];
-    const guard2 = (x, z, w, yaw2, h, c) => {
-      group(x, 0, z, yaw2, () => {
-        wall(0, h / 2 - 0.033, 0, w, h + 0.066, 0.233, c, b.map);
-        box(0, h, 8e-3, w, 0.081, 0.293, b.stone);
-        for (let k = 1; k < Math.round(w / 0.696); k++)
-          box(-w / 2 + w * k / Math.round(w / 0.696), h + 2e-3, 0, 0.012, 0.084, 0.297, lead4);
-        for (const y of [0.996, 1.098]) box(0, y, 0, w, 0.032, 0.042, b.cap);
-        for (let k = 0; k <= Math.ceil(w / 0.873); k++) {
-          const u = k * w / Math.ceil(w / 0.873) - w / 2;
-          pole(u, (h + 1.118) / 2, 0, 0.021, 1.118 - h, b.cap);
-          pole(u, h + 0.074, 0, 0.06, 0.079, steel4);
-        }
-      });
-    };
-    for (const side of [-1, 1]) {
-      const { a, b: end2 } = headhouses[id];
-      const u = side < 0 ? a : end2;
-      const width3 = 5 - side * u;
-      const x = (side * 5 + u) * 0.5;
-      box(x, -0.069, -9.539, width3, 0.138, 3.081, 5787979, "stone", 0, 0, 0, "tar");
-      guard2(x, -10.949, width3, 0, 0.412, b.wall);
-    }
-    const edge4 = id % 2 ? -1 : 1;
-    if (id < 6) guard2(5 * edge4, -9.421, 3.091, pi / 2, 0.227, b.wall);
-    if (id < 2 || id >= 6) guard2((id < 2 ? -1 : 1) * edge4 * 4.864, -9.468, 3.067, pi / 2, 0.436, b.wall);
-    if (id === 4) {
-      const span = 4.991 - 0.33;
-      for (const side of [-1, 1]) guard2(side * (0.33 + span / 2), -run2 - 0.124, span, 0, low, b.wall);
-      for (const y of [low, 0.996, 1.098])
-        wall(0, y, -run2 - 0.124, 0.67, y === low ? 0.074 : 0.031, y === low ? 0.28 : 0.042, b.cap);
-    } else guard2(0, -run2 - 0.124, 9.982, 0, low, b.wall);
-    const north2 = id >= 6, south2 = id < 2;
-    const s = id % 2 ? -1 : 1;
-    if (north2 || south2) guard2((north2 ? 1 : -1) * s * 4.864, -4.007, 8, pi * 0.5, 0.436, b.wall);
-    if (!north2) {
-      const a = 5.861, d = 7.316;
-      for (const [start, end2] of [
-        [0, a],
-        [d, 7.916]
-      ]) {
-        const len = end2 - start;
-        wall(s * 5, 0.095, -(start + end2) / 2, 0.244, 0.458, len, b.wall, b.map);
-        box(s * 5, 0.34, -(start + end2) / 2, 0.271, 0.057, len + 0.011, b.stone);
-      }
-      for (let k = -4; k <= 4; k++) {
-        const u = s * 5 + 0.139 * k;
-        box(u, -8e-3, -(a + d) / 2, 0.133, 0.019, d - a - 0.059, k % 3 ? 9795414 : 11178352, "wood");
-        for (let v of [-1, 1]) pole(u, 1e-3, -6.593 + v * 0.577, 9e-3, 3e-3, steel4);
-      }
-    }
-    const width2 = 7.812 - run2;
-    for (let i = 1; i < 11; i++) {
-      const u = -5 + i * 0.908;
-      box(u, 49e-5, -0.124 - run2 - width2 / 2, 0.029, 8e-4, width2, id % 2 ? 4736579 : 5327171);
-    }
-  }
-  function chimney(x, z, n, tall, brick2) {
-    group(x, 0, z, 0, () => {
-      const w = 0.14 + 0.352 * n;
-      wall(0, tall * 0.5, 0, w, tall, 0.585, 12420457, brick2);
-      box(0, 0.169, 0, w + 0.103, 0.341, 0.671, lead4);
-      box(0, 0.34, 0, w + 0.131, 0.081, 0.719, steel4);
-      for (let y of [tall - 0.151, tall]) box(0, y, 0, w + 0.132, 0.072, 0.722, 11902341);
-      for (let i = 0; i < n; i++) {
-        const u = (i - (n - 1) / 2) * 0.346;
-        add("cap", u, tall + 0.243, 0, 0.316, 0.476, 0.311, 12414273);
-        pole(u, tall + 0.492, 0, 0.137, 0.069, 10246197);
-        pole(u, tall + 0.532, 0, 0.106, 0.017, iron);
-      }
-    });
-  }
-  function turbine(x, z) {
-    group(x, 0, z, 0, () => {
-      box(0, 0.047, 0, 0.561, 0.094, 0.577, lead4);
-      solid(0, 0.363, 0, 0.48, 0.726, 0.48);
-      pole(0, 0.26, 0, 0.181, 0.396, zinc2);
-      pole(0, 0.442, 0, 0.207, 0.047, lead4);
-      animateParts(
-        0,
-        0,
-        0,
-        (m, t) => m.makeRotationY(t * 0.793 + Math.cos(0.49 * t) + x),
-        () => {
-          ball(0, 0.61, 0, 0.417, 0.342, 0.416, steel4);
-          for (let i = 0; i < 19; i++)
-            group(0, 0, 0, 2 * pi * i / 19, () => {
-              for (let k = -1; k <= 1; k++) {
-                box(
-                  k * 0.037,
-                  0.605 + k * 0.099,
-                  k ? 0.172 : 0.214,
-                  0.06,
-                  0.147,
-                  0.033,
-                  zinc2,
-                  "white",
-                  0.372,
-                  k * -0.552,
-                  -0.284
-                );
-              }
-            });
-          pole(0, 0.764, 0, 0.166, 0.049, lead4);
-          pole(0, 0.798, 0, 0.067, 0.029, steel4);
-        }
-      );
-    });
-  }
-  var zinc2 = 11117720;
-  function headhouse(id) {
-    exteriorDoor(id);
-    streetEdge(id);
-    const [u, d, n, h] = [
-      [3.942, 1.138, 3, 1.887],
-      [-4.118, 2.941, 2, 1.722],
-      [3.849, 4.552, 2, 1.532],
-      [-3.917, 3.842, 3, 2.118],
-      [-4.149, 5.317, 2, 1.096],
-      [4.377, 3.911, 1, 2.411],
-      [-4.08, 2.688, 2, 1.821],
-      [3.919, 1.161, 2, 2.04]
-    ][id];
-    chimney(u, -d, n, h, id % 2 ? "fieldRed" : "flemish");
-    if (id === 0 || id === 5 || id === 3) turbine(id === 5 ? -3.343 : -0.051, id === 5 ? -3.606 : -1.082);
-  }
-
-  // src/facades.js
-  var iron4 = 2697255;
-  var cast2 = 3224626;
-  var bronze3 = 12026441;
-  var water = 4620407;
-  var cream3 = 15655101;
-  function wallFront(b, j) {
-    const { id } = b;
-    const newer = id === 2 && j === 3;
-    const col = newer ? 16300711 : b.wall, map = newer ? "fieldRed" : b.map;
-    const attic = j === 3 && roofRun(id);
-    const cap3 = attic ? rake(id).height : 3.15;
-    const band2 = (x, w, a, c) => box(x, (a + c) / 2, 0.069, w, c - a, 0.128, col, map);
-    band2(0, 9.998, 0, 0.44);
-    if (!attic) band2(0, 9.998, 2.52, cap3);
-    for (const [a, d] of gaps(id, j)) band2((a + d) / 2, d - a, 0.44, attic ? Math.max(0.468, cap3) : 2.52);
-    if (newer) {
-      box(0, 0.035, 0.146, 9.997, 0.07, 0.024, 12097656);
-      box(0, -0.057, 0.143, 9.987, 0.049, 0.018, 7883575);
-    }
-    if (id === 3 && !attic)
-      for (const s of [-1, 1])
-        for (let k = 0; k < 11; k++) {
-          const wide = k % 2 === 0;
-          box(
-            s * (wide ? 4.754 : 4.842),
-            0.141 + k * 0.286,
-            0.15,
-            wide ? 0.489 : 0.312,
-            0.277,
-            0.051,
-            9980470,
-            "fieldRed"
-          );
-        }
-    if ((id === 6 || id === 7) && j === 1) {
-      box(0, 3.042, 0.163, 10, 0.191, 0.228, b.stone);
-      box(0, 3.127, 0.253, 10, 0.039, 0.173, cream3);
-    }
-    if (id === 7)
-      for (let s of [-1, 1]) {
-        box(s * 4.543, 1.565, 0.156, 0.45, 3.135, 0.189, b.stone, "lime");
-        for (let k = 0; k < 8; k++) box(s * 4.54, 0.203 + k * 0.393, 0.258, 0.468, 0.021, 0.028, 11046256);
-      }
-  }
-  function swag(x, y, z, w, d, col) {
-    let prev;
-    for (let n = 0; n <= 12; n++) {
-      const f = n / 12, u = x + w * (f - 0.5), v = y - d * 4 * f * (1 - f);
-      if (prev) line2(...prev, u, v, z, 0.018, col);
-      ball(u, v, z, 0.069, 0.057, 0.058, col);
-      prev = [u, v, z];
-    }
-  }
-  function hood(x, y, r4, height3, depth, col, segments = 14) {
-    const W = r4 * 2 / segments;
-    for (let j = 0; j < segments; j++) {
-      const start = x - r4 + W * j, end2 = start + W;
-      const f = (t) => y + height3 * Math.sqrt(Math.max(0, 1 - ((t - x) / r4) ** 2));
-      const a = f(start), b = f(end2);
-      box(
-        (start + end2) / 2,
-        (a + b) / 2,
-        0.197,
-        Math.hypot(W, b - a) + 0.027,
-        0.117,
-        depth,
-        col,
-        "white",
-        0,
-        0,
-        Math.atan2(b - a, W)
-      );
-    }
-  }
-  function lintel(b, j, k, x) {
-    const { id, stone: col } = b, attic = j === 3 && roofRun(id);
-    const white7 = id === 4 ? 16246727 : col;
-    const wide = id === 0 || id === 6 ? 1.557 : 1.665;
-    box(x, 0.363, 0.186, wide, 0.144, 0.283, col);
-    box(x, 0.406, 0.324, wide + 0.051, 0.054, 0.098, white7);
-    if (attic) return;
-    const arched = id === 5 || id === 1 && j === 3;
-    if (arched) {
-      const h = id === 5 ? 0.224 : 0.389;
-      hood(x, 2.542, 0.768, h, 0.274, col);
-      hood(x, 2.542, 0.68, h - 0.089, 0.172, 6902077);
-      for (let i = -4; i <= 4; i++) {
-        const a = pi * i / 11;
-        line2(x, 2.513, 0.16, x + 0.625 * Math.sin(a), 2.53 + (h - 0.108) * Math.cos(a), 0.165, 0.011, white7);
-      }
-      add("cap", x, 2.527 + h, 0.302, 0.194, 0.257, 0.21, col, "white", pi);
-    } else {
-      box(x, 2.619, 0.168, wide, 0.194, 0.231, col);
-      if (id !== 2) box(x, 2.715, 0.205, wide + 0.067, 0.068, 0.296, white7);
-    }
-    for (let s of [-1, 1]) {
-      if (id === 1 || id === 3 || id === 7) box(x + s * 0.697, 1.474, 0.153, 0.136, 2.16, 0.179, col);
-      if (id === 0 || id === 1 || id === 5) {
-        box(x + s * 0.63, 0.246, 0.183, 0.135, 0.118, 0.187, col);
-        box(x + s * 0.617, 2.438, 0.224, 0.123, 0.173, 0.136, col);
-        box(x + s * 0.617, 2.341, 0.215, 0.119, 0.036, 0.109, col);
-      }
-      if (id === 0) {
-        for (let k2 = 0; k2 < 3; k2++)
-          box(x + s * (0.534 + k2 * 0.042), 2.616, 0.292, 0.016, 0.131, 0.012, 5915447);
-        box(x + s * 0.421, 2.611, 0.301, 0.093, 0.093, 0.043, 12359531, "white", 0, 0, pi / 4);
-      }
-      if (id === 4 && j === 1) {
-        const u = x + s * 1.013;
-        box(u, 1.491, 0.183, 0.625, 2.115, 0.066, 1649960);
-        for (let n = 0; n < 24; n++)
-          box(u, 0.565 + 0.079 * n, 0.228, 0.566, 0.059, 0.026, n % 3 ? 2638651 : 3164219, "white", 0, -0.36);
-        box(u, 1.483, 0.247, 0.615, 0.096, 0.036, 2374451);
-        line2(u, 0.357, 0.186, u, 0.455, 0.27, 0.013, iron4);
-        ring(u + 0.026, 0.376, 0.27, 0.029, 8e-3, iron4);
-      }
-    }
-    if (id === 3 && j === 1) {
-      for (let s of [-1, 1]) swag(x + 0.374 * s, 2.677, 0.323, 0.5, 0.111, cream3);
-      for (let i = 0; i < 10; i++)
-        ball(
-          x + 0.117 * Math.sin(i * pi / 5),
-          2.614 + 0.112 * Math.cos(i * pi / 5),
-          0.313,
-          0.074,
-          0.084,
-          0.066,
-          col
-        );
-      ball(x, 2.608, 0.342, 0.183, 0.213, 0.102, 15255442);
-      for (let s of [-1, 1]) ball(x + s * 0.034, 2.624, 0.391, 0.019, 0.019, 0.021, iron4);
-      ball(x, 2.58, 0.397, 0.054, 0.038, 0.039, 10188625);
-    }
-    if (id === 6) {
-      box(x, 2.614, 0.306, 0.227, 0.239, 0.069, cream3);
-      for (let s of [-1, 1]) box(x + s * 0.417, 2.658, 0.286, 0.438, 0.011, 0.012, 9860953);
-    }
-    if (id === 7 && j === 3) {
-      swag(x, 2.858, 0.331, 1.193, 0.185, col);
-      for (let s of [-1, 1]) box(x + s * 0.574, 2.859, 0.332, 0.144, 0.146, 0.085, col, "white", 0, 0, 0.775);
-    }
-  }
-  function platform2(b, j, y) {
-    const dark13 = b.id === 5 ? 2630959 : b.id === 7 ? 2441785 : cast2;
-    const drop2 = j === 1;
-    const sign5 = j === 2 ? -1 : 1;
-    for (const z of [0.31, 1.418]) {
-      box(0, y, z, 5.397, 0.119, 0.063, dark13);
-      box(0, y + 0.061, z, 5.426, 0.026, 0.116, dark13);
-    }
-    for (let i = -28; i <= 28; i++) box(i * 0.096, y + 0.037, 0.846, 0.047, 0.034, 1.233, dark13);
-    for (let s of [-1, 1]) {
-      for (let y1 of [0.162, 0.495, 1.032]) box(s * 2.678, y + y1, 0.884, 0.036, 0.035, 1.214, dark13);
-      for (let i = 0; i <= 8; i++) box(s * 2.681, y + 0.525, 0.313 + 0.14 * i, 0.027, 1.045, 0.032, dark13);
-      const low = drop2 ? 0.229 : 0.969;
-      line2(s * 2.641, y - low, 0.127, s * 2.641, y, 1.39, 0.039, dark13);
-      line2(s * 2.643, y - low + 0.037, 0.181, s * 2.643, y - low + 9e-3, 0.356, 0.024, dark13);
-      box(s * 2.642, y - low + 0.01, 0.172, 0.127, 0.167, 0.11, dark13);
-    }
-    for (const v of [0.2, 0.969, 1.037]) box(0, y + v, 1.458, 5.391, 0.037, 0.048, dark13);
-    for (let k = -20; k <= 20; k++) {
-      box(k * 0.134, y + 0.515, 1.46, k % 5 ? 0.019 : 0.038, 1.06, 0.028, dark13);
-      if (k % 5 === 0 && b.id === 5) ring(k * 0.134, y + 0.611, 1.477, 0.12, 0.012, dark13);
-    }
-    if (j < 3) {
-      const climb2 = 1.734 * sign5;
-      for (let k = 1; k < 16; k++) {
-        const q3 = k / 16;
-        box(climb2 * (1 - 2 * q3), y + q3 * 3.15 + 0.08, 0.892, 0.248, 0.037, 0.781, dark13);
-      }
-      for (const z of [0.519, 1.239]) {
-        line2(climb2, y, z, -climb2, y + 3.15, z, 0.046, dark13);
-        line2(climb2, y + 0.904, z, -climb2, y + 4.054, z, 0.019, dark13);
-        for (let k = 0; k <= 8; k++) {
-          const x = climb2 * (1 - k * 0.25), h = y + k * 3.15 / 8 + 0.901;
-          line2(x, h - 0.9, z, x, h, z, 0.014, dark13);
-        }
-      }
-    } else {
-      for (let s of [-1, 1]) {
-        box(2.313 + s * 0.241, y + 1.907, 0.636, 0.033, 3.95, 0.081, dark13);
-        line2(2.313 + s * 0.241, y + 3.839, 0.634, 2.313 + s * 0.241, y + 3.839, -0.228, 0.023, dark13);
-      }
-      for (let j2 = 0; j2 < 13; j2++) box(2.31, y + 0.143 + 0.287 * j2, 0.637, 0.51, 0.023, 0.056, dark13);
-    }
-    if (drop2) {
-      for (const s of [-1, 1]) box(-2.13 + s * 0.243, y + 0.683, 1.54, 0.038, 1.958, 0.073, dark13);
-      for (let k = 0; k < 7; k++) box(-2.13, y - 0.205 + 0.269 * k, 1.543, 0.509, 0.034, 0.042, dark13);
-      line2(-1.88, y - 0.218, 1.532, -1.89, y + 1.341, 1.419, 0.012, iron4);
-    }
-    if (b.id === 0 && j === 2) {
-      for (let k = 0; k < 4; k++) {
-        add("cap", -2.344 + k * 0.251, y + 0.174, 0.809, 0.205, 0.231, 0.209, 12740417, "white", pi);
-        const x = -2.344 + k * 0.251;
-        line2(x, y + 0.263, 0.808, x + 0.046, y + 0.839, 0.828, 0.01, 8805688);
-        for (let k2 = 0; k2 < 6; k2++)
-          ball(
-            x + 0.091 * Math.sin(k2 * 2),
-            y + 0.32 + k2 * 0.078,
-            0.768 + 0.061 * Math.cos(k2),
-            0.136,
-            0.063,
-            0.155,
-            7697466
-          );
-        ball(x + 0.067, y + 0.446, 0.682, 0.086, 0.084, 0.08, 11815459);
-      }
-    }
-    if (b.id === 3 && j === 2) {
-      ring(-2.139, y + 0.441, 1.305, 0.365, 0.029, iron4);
-      ring(-2.139, y + 0.441, 1.303, 0.335, 0.011, cream3);
-      for (let k = 0; k < 13; k++)
-        line2(
-          -2.139,
-          y + 0.441,
-          1.305,
-          -2.139 + 0.336 * Math.cos(k * 0.487),
-          y + 0.441 + 0.336 * Math.sin(k * 0.487),
-          1.303,
-          3e-3,
-          12038819
-        );
-    }
-  }
-  function cornice(b) {
-    const { stone: stone2, cap: cap3, id } = b;
-    function trim7(y, h, d, c = cap3, map = "white") {
-      box(0, y, d * 0.43, 9.994, h, d, c, map);
-    }
-    if (id === 6) {
-      trim7(13.345, 0.141, 0.336, stone2);
-      trim7(13.625, 0.47, 0.341, 13084544, "tapestry");
-      trim7(13.917, 0.146, 0.483, stone2);
-      for (let s of [-1, 1]) {
-        const x = s * 4.181;
-        box(x, 14.04, 0.067, 0.555, 0.169, 0.53, stone2);
-        pole(x, 14.193, 0.067, 0.157, 0.231, stone2);
-        add("cap", x, 14.458, 0.081, 0.48, 0.383, 0.47, stone2, "white", pi);
-        pole(x, 14.673, 0.081, 0.255, 0.068, stone2);
-        ball(x, 14.747, 0.08, 0.338, 0.134, 0.33, stone2);
-      }
-      return;
-    }
-    if (id === 4 || id === 5) return;
-    const z = [14.35, 13.934, 13.798, 14.579, 0, 0, 14, 14.194][id], tall = id === 0 || id === 3;
-    trim7(13.473, 0.194, 0.264, stone2);
-    const apron = z - 13.422;
-    trim7(13.368 + apron / 2, apron, 0.342);
-    trim7(z - 0.064, 0.141, 0.596);
-    trim7(z, 0.081, 0.768, cap3);
-    trim7(z - 0.174, 0.077, 0.534);
-    if (tall || id === 1 || id === 7) {
-      const n = id === 0 ? 8 : id === 3 ? 14 : id === 7 ? 17 : 11;
-      for (let i = 0; i < n; i++) {
-        const x = (i / (n - 1) - 0.5) * 9.541;
-        if ((tall || id === 7) && Math.abs(x) < (id === 7 ? 0.61 : 1.671)) continue;
-        box(x, z - 0.422, 0.344, 0.217, 0.52, 0.236, cap3);
-        box(x, z - 0.246, 0.414, 0.299, 0.107, 0.398, cap3);
-        add("pole", x, z - 0.363, 0.479, 0.196, 0.245, 0.201, cap3, "white", 0, 0, pi / 2);
-        box(x, z - 0.704, 0.322, 0.218, 0.107, 0.267, cap3);
-      }
-      const N = tall ? 41 : 32;
-      for (let k = 0; k < N; k++)
-        box(-4.787 + 9.574 * k / (N - 1), z - 0.13, 0.517, 0.111, 0.107, 0.164, cap3);
-    }
-    if (tall) {
-      box(0, z - 0.5, 0.389, 3.24, 0.49, 0.128, cap3);
-      for (let v of [-1, 1]) box(0, z - 0.5 + 0.213 * v, 0.46, 3.217, 0.029, 0.036, stone2);
-      plane(
-        0,
-        z - 0.5,
-        0.461,
-        2.977,
-        0.298,
-        cream3,
-        label("cornice" + id, b.name + "   \u2022   " + b.year, null, "#fff2cc", "Georgia", 10),
-        0,
-        0,
-        0,
-        "sign"
-      );
-    } else if (id === 7) {
-      const y = 13.853;
-      add("pole", 0, y, 0.472, 0.814, 0.158, 0.811, stone2, "white", pi / 2);
-      ring(0, y, 0.561, 0.351, 0.028, cap3);
-      for (let k = 0; k < 12; k++)
-        box(
-          0.279 * Math.cos(pi * k / 6),
-          y + 0.279 * Math.sin(pi * k / 6),
-          0.569,
-          0.072,
-          0.022,
-          0.011,
-          iron4,
-          "white",
-          0,
-          0,
-          pi * k / 6
-        );
-      for (const period of [3600, 43200])
-        animateParts(
-          0,
-          y,
-          0.585,
-          (m, t) => hands(m, t, period),
-          () => {
-            const h = period === 3600 ? 0.248 : 0.163;
-            box(0, y + h / 2, 0.585, 0.028, h, 0.022, iron4);
-          }
-        );
-    }
-  }
-  function pitched({ id, cap: cap3, stone: stone2 }) {
-    const { height: height3, run: run2, peak: peak3 } = rake(id), federal = id === 4;
-    const slope3 = (peak3 - height3) / run2, angle = Math.atan(slope3);
-    const slate8 = federal ? 4605259 : 16638170, map = federal ? "stone" : "fishScale";
-    const copper6 = federal ? 2701362 : water;
-    function strip(x, w, start, end2, lining = true) {
-      const d2 = (start + end2) / 2, len = (end2 - start) * Math.hypot(1, slope3);
-      box(x, height3 + d2 * slope3, -d2, w, 0.088, len, slate8, map, 0, angle, 0, federal ? "shingles" : "lit");
-      if (federal) slates(x, w, start, end2);
-      if (lining) box(x, height3 + d2 * slope3 - 0.093, -d2, w, 0.07, len, 15981753, "white", 0, angle);
-    }
-    const half20 = 0.848, y = 2.959, d = (y - height3) / slope3;
-    for (const [a, b] of gaps(id, 3, half20)) strip((a + b) / 2, b - a, -0.061, run2);
-    if (!shapes.cheek) {
-      const wall3 = new Shape();
-      wall3.moveTo(0, 0);
-      wall3.lineTo(0, 1);
-      wall3.lineTo(1, 1);
-      wall3.closePath();
-      const gable = new Shape();
-      gable.moveTo(-0.5, 0);
-      gable.lineTo(0.5, 0);
-      gable.lineTo(0, 1);
-      gable.closePath();
-      shapes.pediment = new ExtrudeGeometry(gable, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5);
-      shapes.cheek = new ExtrudeGeometry(wall3, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5);
-    }
-    for (const x of baysFor(id, 3)) {
-      strip(x, half20 * 2, d - 0.024, run2);
-      for (let s of [-1, 1]) {
-        const u = x + half20 * s;
-        add("cheek", u, height3 - 0.14, 0, d + 0.175, y - height3 + 0.16, 0.11, 16509644, "white", 0, pi * 0.5);
-        box(u - 0.083 * s, (height3 + y) / 2, 0.088, 0.24, y - height3, 0.197, stone2);
-        box(u - 0.08 * s, (height3 + y) / 2, 0.208, 0.138, y - height3, 0.067, cap3);
-        if (federal) {
-          box(u - 0.08 * s, 1.461, 0.252, 0.043, 2.1, 0.022, 16773333);
-          box(u - 0.108 * s, 2.581, 0.226, 0.272, 0.111, 0.129, cream3);
-        }
-      }
-      box(x, 2.746, 0.064, half20 * 2, 0.448, 0.148, stone2);
-      box(x, 2.942, -d * 0.5, 1.736, 0.129, d + 0.233, stone2);
-      box(x, 2.989, 0.148, 1.858, 0.136, 0.223, copper6);
-      for (let s of [-1, 1]) box(x + 0.863 * s, 2.986, -d * 0.5 + 0.162, 0.132, 0.13, d + 0.065, copper6);
-      if (federal) {
-        add("pediment", x, 3.011, -d * 0.5 + 0.178, 1.779, 0.401, d + 0.201, stone2);
-        for (const s of [-1, 1]) {
-          box(
-            x + 0.464 * s,
-            3.198,
-            -d * 0.5 + 0.241,
-            1.096,
-            0.105,
-            d + 0.183,
-            copper6,
-            "white",
-            0,
-            0,
-            -s * 0.438
-          );
-          box(x + 0.451 * s, 3.141, 0.317, 0.995, 0.087, 0.053, cream3, "white", 0, 0, -s * 0.438);
-        }
-        box(x, 3.014, 0.294, 1.812, 0.077, 0.101, cream3);
-      } else {
-        hood(x, 2.743, 0.915, 0.434, 0.328, copper6);
-        box(x, 2.666, 0.23, 1.612, 0.234, 0.168, copper6);
-        box(x, 2.981, 0.169, 1.189, 0.238, 0.236, copper6);
-        box(x, 3.092, 0.169, 0.799, 0.161, 0.217, copper6);
-        ball(x, 2.868, 0.342, 0.259, 0.259, 0.088, bronze3);
-      }
-    }
-    for (const s of [-1, 1]) box(0, height3 - 0.087 - s * 0.044, 0.218, 10, 0.08, 0.246 + s * 0.084, cap3);
-    box(0, peak3, -run2, 10, 0.113, 0.168, copper6);
-    const overlap = roofRun(id) - run2;
-    if (federal) {
-      const rearAngle = Math.atan2(peak3 - 3.15, overlap);
-      box(
-        0,
-        (peak3 + 3.15) * 0.5,
-        -run2 - overlap * 0.5,
-        10,
-        0.106,
-        Math.hypot(overlap, peak3 - 3.15),
-        slate8,
-        map,
-        0,
-        -rearAngle
-      );
-    } else {
-      box(0, peak3 - 0.023, -run2, 9.975, 0.227, 0.335, copper6);
-      box(0, peak3 - 0.131, -run2, 9.962, 0.247, 0.194, cap3);
-      for (let i = -17; i <= 17; i++) {
-        box(i * 0.278, peak3 + 0.306, -run2, 0.026, 0.543, 0.024, iron4);
-        add("cap", i * 0.278, peak3 + 0.612, -run2, 0.095, 0.114, 0.087, iron4);
-        if (i < 17) ring(i * 0.278 + 0.139, peak3 + 0.33, -run2, 0.119, 0.013, iron4);
-      }
-      box(0, peak3 + 0.475, -run2, 9.797, 0.021, 0.029, iron4);
-    }
-  }
-  function facade(id) {
-    const b = row[id], run2 = roofRun(id);
-    box(0, 4.048, 0.091, 9.996, 0.149, 0.244, b.cap);
-    box(0, 4.112, 0.159, 9.992, 0.052, 0.298, b.stone);
-    for (let j = 1; j < 4; j++) {
-      group(0, floors[j], 0, 0, () => {
-        wallFront(b, j);
-        baysFor(id, j).forEach((x2, k) => lintel(b, j, k, x2));
-        if (j === 3 && run2) pitched(b);
-      });
-      if ([0, 3, 5, 7].includes(id)) platform2(b, j, floors[j] + 0.24);
-    }
-    const x = (id === 2 || id === 5 || id === 6 ? -1 : 1) * 4.816;
-    const h = run2 ? floors[3] + rake(id).height : 13.38;
-    const metal9 = id === 1 ? bronze3 : id === 4 ? water : iron4;
-    pole(x, h * 0.5, 0.247, 0.064, h, metal9);
-    for (let y = 0.36; y < h; y += 1.89) {
-      pole(x, y, 0.247, 0.077, 0.073, metal9);
-      box(x, y, 0.173, 0.181, 0.084, 0.119, metal9);
-    }
-    line2(x, 0.259, 0.244, x, 0.077, 0.379, 0.066, metal9);
-    if (id === 7) skylightCut(roof - 0.064, 0.128, 5787979, "stone");
-    else box(0, roof - 0.064, -4 - run2 * 0.5, 10, 0.128, 8 - run2, 5787979, "stone", 0, 0, 0, "tar");
-    group(0, roof, 0, 0, () => {
-      headhouse(id);
-      rooftopWorks(id);
-    });
-    backyard(id);
-    cornice(b);
-    returns(b);
   }
 
   // src/touch.js
@@ -59449,8 +58855,8 @@ void main(){
     function panel2(a, b) {
       const x = (a + b) / 2, w = b - a;
       wall(x, 1.575, -backWall, w, 3.15, 0.12, plaster[id]);
-      for (const side of [-1, 1])
-        wall(x, 0.078, -backWall + side * 0.078, w, 0.156, 0.041, wood4[id % 4], "wood");
+      for (const side2 of [-1, 1])
+        wall(x, 0.078, -backWall + side2 * 0.078, w, 0.156, 0.041, wood4[id % 4], "wood");
       box(x, 1.087, -8.011, w, 0.051, 0.042, paint2[id]);
     }
     if (doors2[0].side) {
@@ -59637,7 +59043,7 @@ void main(){
     const p = plans[id], { dir, divide, start, end: end2, turn: turn2, lane } = p;
     const front2 = dir * start, rear3 = dir * end2, run2 = end2 - start;
     const color2 = plaster[id];
-    for (const side of [-1, 1]) wall(side * 4.93, roof / 2, -9.47, 0.14, roof, 3.03, 8543299, "brick");
+    for (const side2 of [-1, 1]) wall(side2 * 4.93, roof / 2, -9.47, 0.14, roof, 3.03, 8543299, "brick");
     const high = roof + headroom[id];
     const span = run2 + (turn2 ? 1.19 : 0);
     wall(front2 + dir * span / 2, high / 2, -divide, span, high, 0.109, color2);
@@ -59782,6 +59188,701 @@ void main(){
           -0.023
         );
     });
+  }
+
+  // src/headhouse.js
+  var steel4 = 4213067;
+  var lead4 = 7367523;
+  var paints = [4808261, 7947573, 3563621, 7487796, 4472372, 4867671, 4735554, 3307372];
+  function exteriorDoor(id) {
+    const x = roofDoor[id], h = headroom[id], color2 = paints[id], b = row[id];
+    const d = -backWall;
+    const { a, b: edge4, w: span, center: center4 } = headhouses[id];
+    const tin4 = id === 1 || id === 2 || id === 4;
+    const copper6 = id === 7;
+    const wallCol = [15117711, 6710360, 3554622, 12548193, 8941920, 13338469, 14335889, 4293752][id];
+    const surface5 = tin4 ? "stone" : copper6 ? "white" : b.map;
+    const lip3 = id === 0 || id === 6 ? b.stone : copper6 ? 4092774 : steel4;
+    const skin = (x2, y, z, w, h2, d2) => wall(x2, y, z, w, h2, d2, wallCol, surface5);
+    const lining = plaster[id];
+    skin(center4, h / 2 + 1e-3, -11.04, span, h - 2e-3, 0.08);
+    wall(center4, h / 2 + 1e-3, -10.96, span - 0.147, h - 2e-3, 0.08, b.wall, b.map);
+    for (const s2 of [-1, 1]) {
+      const u = s2 < 0 ? a : edge4;
+      skin(u - s2 * 0.0368, h * 0.5, -9.474, 0.0735, h, 3.08);
+      wall(u - s2 * 0.1103, h * 0.5, -9.46, 0.0735, h, 3.052, lining);
+    }
+    box(center4, h + 0.055, -9.468, span + 0.142, 0.135, 3.414, lip3);
+    box(center4, h + 0.149, -9.47, span + 0.074, 0.066, 3.438, lead4);
+    for (let u = a + 0.265; u < edge4; u += 0.744) {
+      box(u, h + 0.187, -9.459, 0.027, 0.037, 3.441, steel4);
+      if (copper6 || tin4) {
+        const bottom2 = Math.abs(u - x) < 0.7 ? 2.326 : 0;
+        box(u, (h + bottom2) * 0.5, d + 0.067, 0.033, h - bottom2, 0.045, tin4 ? 6379861 : 3764838);
+      } else box(u, h - 0.061, d + 0.115, 0.191, 0.189, 0.214, lip3);
+    }
+    for (let s2 of [-1, 1]) {
+      const end2 = s2 < 0 ? a : edge4;
+      const u = (x + s2 * 0.598 + end2) * 0.5, w = Math.abs(end2 - x) - 0.598;
+      skin(u, h / 2, d + 0.0328, w, h, 0.0655);
+      wall(u - s2 * 0.0368, h / 2, d - 0.0328, w - 0.0735, h, 0.0655, lining);
+      box(u, 0.131, d + 0.077, w, 0.269, 0.041, steel4);
+      box(u, 0.276, d + 0.095, w, 0.033, 0.052, lead4);
+      box(x + 0.621 * s2, 1.107, d, 0.091, 2.237, 0.231, color2);
+      box(x + 0.651 * s2, 1.11, d + 0.119, 0.028, 2.253, 0.036, steel4);
+    }
+    skin(x, (h + 2.208) / 2, d + 0.0328, 1.202, h - 2.208, 0.0655);
+    wall(x, (h + 2.208) / 2, d - 0.0328, 1.202, h - 2.208, 0.0655, lining);
+    box(x, 2.23, d, 1.441, 0.107, 0.242, color2);
+    box(x, 2.291, d + 0.103, 1.518, 0.048, 0.277, steel4, "white", 0, 0.124);
+    const s = x < center4 ? 1 : -1;
+    group(x + s * 1.163, 0, d + 0.154, 0, () => {
+      box(0, 1.089, 0, 1.113, 2.111, 0.068, color2);
+      for (const v of [-1, 1]) {
+        box(v * 0.489, 1.069, 0.036, 0.028, 2.094, 0.022, iron);
+        box(0, 1.048 + v * 0.898, 0.047, 0.996, 0.025, 0.024, steel4);
+      }
+      box(0, 0.187, 0.041, 0.922, 0.25, 0.019, lead4);
+      for (let k = 0; k < 4; k++) {
+        box(-s * 0.549, 0.202 + k * 0.533, 0.013, 0.047, 0.147, 0.089, iron);
+        for (const y of [-0.052, 0.052])
+          ball(-s * 0.545, 0.205 + k * 0.533 + y, 0.059, 0.027, 0.029, 0.015, lead4);
+      }
+      box(s * 0.411, 1.015, 0.056, 0.103, 0.219, 0.034, lead4);
+      line2(s * 0.42, 1.02, 0.057, s * 0.42, 1.022, 0.167, 0.022, brass);
+      line2(s * 0.42, 1.022, 0.167, s * 0.274, 1.018, 0.169, 0.025, brass);
+      plane(
+        0,
+        1.493,
+        0.04,
+        0.749,
+        0.296,
+        16777215,
+        label(
+          "roofNo" + id,
+          44 + id + "   HUDSON|STAIR " + (id % 2 ? "E" : "W"),
+          "#e7d9b7",
+          "#2a322e",
+          "Arial",
+          2.52
+        ),
+        0,
+        0,
+        0,
+        "sign"
+      );
+      if (id === 2) {
+        plane(
+          0,
+          0.851,
+          0.047,
+          0.517,
+          0.353,
+          16777215,
+          label("pleaseLatch", "LATCH BULKHEAD|HEAT ESCAPES!|\u2014 SUPER", "#f5e4c1", "#843622", "Arial", 1.471),
+          0,
+          0,
+          -0.047,
+          "sign"
+        );
+        wall(0.411, 0.041, 0.131, 0.216, 0.082, 0.113, 9849144, "fieldRed");
+      }
+    });
+    box(x, 2.094, d - 0.137, 0.931, 0.151, 0.088, 8465181);
+    plane(
+      x,
+      2.097,
+      d - 0.184,
+      0.909,
+      0.119,
+      cream,
+      label("hatch", "ROOF   EXIT", null, cream, "Arial", 7),
+      pi,
+      0,
+      0,
+      "sign"
+    );
+    box(x - s * 0.971, 1.984, d + 0.12, 0.258, 0.433, 0.137, steel4);
+    ball(x - s * 0.974, 1.977, d + 0.207, 0.166, 0.285, 0.141, 16767891, "white", "glow");
+    glow(x - s * 0.974, 1.977, d + 0.303, 0.442);
+    for (let j = -2; j <= 2; j++) box(x - s * 0.974, 1.981 + 0.063 * j, d + 0.275, 0.219, 0.014, 0.01, iron);
+    if (id === 0 || id === 5 || id === 4) {
+      const u = x - s * 1.894;
+      box(u, 1.512, d + 0.069, 1.045, 0.923, 0.039, 1644822);
+      for (let i = 0; i < 13; i++)
+        box(u, 1.115 + i * 0.068, d + 0.127, 1.016, 0.062, 0.071, lead4, "white", 0, -0.377);
+    }
+  }
+  function streetEdge(id) {
+    const b = row[id], run2 = roofRun(id);
+    const low = [0.751, 0.358, 0.317, 0.921, 0.328, 0.225, 0.422, 0.59][id];
+    const guard2 = (x, z, w, yaw2, h, c) => {
+      group(x, 0, z, yaw2, () => {
+        wall(0, h / 2 - 0.033, 0, w, h + 0.066, 0.233, c, b.map);
+        box(0, h, 8e-3, w, 0.081, 0.293, b.stone);
+        for (let k = 1; k < Math.round(w / 0.696); k++)
+          box(-w / 2 + w * k / Math.round(w / 0.696), h + 2e-3, 0, 0.012, 0.084, 0.297, lead4);
+        for (const y of [0.996, 1.098]) box(0, y, 0, w, 0.032, 0.042, b.cap);
+        for (let k = 0; k <= Math.ceil(w / 0.873); k++) {
+          const u = k * w / Math.ceil(w / 0.873) - w / 2;
+          pole(u, (h + 1.118) / 2, 0, 0.021, 1.118 - h, b.cap);
+          pole(u, h + 0.074, 0, 0.06, 0.079, steel4);
+        }
+      });
+    };
+    for (const side2 of [-1, 1]) {
+      const { a, b: end2 } = headhouses[id];
+      const u = side2 < 0 ? a : end2;
+      const width3 = 5 - side2 * u;
+      const x = (side2 * 5 + u) * 0.5;
+      box(x, -0.069, -9.539, width3, 0.138, 3.081, 5787979, "stone", 0, 0, 0, "tar");
+      guard2(x, -10.949, width3, 0, 0.412, b.wall);
+    }
+    const edge4 = id % 2 ? -1 : 1;
+    if (id < 6) guard2(5 * edge4, -9.421, 3.091, pi / 2, 0.227, b.wall);
+    if (id < 2 || id >= 6) guard2((id < 2 ? -1 : 1) * edge4 * 4.864, -9.468, 3.067, pi / 2, 0.436, b.wall);
+    if (id === 4) {
+      const span = 4.991 - 0.33;
+      for (const side2 of [-1, 1]) guard2(side2 * (0.33 + span / 2), -run2 - 0.124, span, 0, low, b.wall);
+      for (const y of [low, 0.996, 1.098])
+        wall(0, y, -run2 - 0.124, 0.67, y === low ? 0.074 : 0.031, y === low ? 0.28 : 0.042, b.cap);
+    } else guard2(0, -run2 - 0.124, 9.982, 0, low, b.wall);
+    const north2 = id >= 6, south2 = id < 2;
+    const s = id % 2 ? -1 : 1;
+    if (north2 || south2) guard2((north2 ? 1 : -1) * s * 4.864, -4.007, 8, pi * 0.5, 0.436, b.wall);
+    if (!north2) {
+      const a = 5.861, d = 7.316;
+      for (const [start, end2] of [
+        [0, a],
+        [d, 7.916]
+      ]) {
+        const len = end2 - start;
+        wall(s * 5, 0.095, -(start + end2) / 2, 0.244, 0.458, len, b.wall, b.map);
+        box(s * 5, 0.34, -(start + end2) / 2, 0.271, 0.057, len + 0.011, b.stone);
+      }
+      for (let k = -4; k <= 4; k++) {
+        const u = s * 5 + 0.139 * k;
+        box(u, -8e-3, -(a + d) / 2, 0.133, 0.019, d - a - 0.059, k % 3 ? 9795414 : 11178352, "wood");
+        for (let v of [-1, 1]) pole(u, 1e-3, -6.593 + v * 0.577, 9e-3, 3e-3, steel4);
+      }
+    }
+    const width2 = 7.812 - run2;
+    for (let i = 1; i < 11; i++) {
+      const u = -5 + i * 0.908;
+      box(u, 49e-5, -0.124 - run2 - width2 / 2, 0.029, 8e-4, width2, id % 2 ? 4736579 : 5327171);
+    }
+  }
+  function chimney(x, z, n, tall, brick2) {
+    group(x, 0, z, 0, () => {
+      const w = 0.14 + 0.352 * n;
+      wall(0, tall * 0.5, 0, w, tall, 0.585, 12420457, brick2);
+      box(0, 0.169, 0, w + 0.103, 0.341, 0.671, lead4);
+      box(0, 0.34, 0, w + 0.131, 0.081, 0.719, steel4);
+      for (let y of [tall - 0.151, tall]) box(0, y, 0, w + 0.132, 0.072, 0.722, 11902341);
+      for (let i = 0; i < n; i++) {
+        const u = (i - (n - 1) / 2) * 0.346;
+        add("cap", u, tall + 0.243, 0, 0.316, 0.476, 0.311, 12414273);
+        pole(u, tall + 0.492, 0, 0.137, 0.069, 10246197);
+        pole(u, tall + 0.532, 0, 0.106, 0.017, iron);
+      }
+    });
+  }
+  function turbine(x, z) {
+    group(x, 0, z, 0, () => {
+      box(0, 0.047, 0, 0.561, 0.094, 0.577, lead4);
+      solid(0, 0.363, 0, 0.48, 0.726, 0.48);
+      pole(0, 0.26, 0, 0.181, 0.396, zinc2);
+      pole(0, 0.442, 0, 0.207, 0.047, lead4);
+      animateParts(
+        0,
+        0,
+        0,
+        (m, t) => m.makeRotationY(t * 0.793 + Math.cos(0.49 * t) + x),
+        () => {
+          ball(0, 0.61, 0, 0.417, 0.342, 0.416, steel4);
+          for (let i = 0; i < 19; i++)
+            group(0, 0, 0, 2 * pi * i / 19, () => {
+              for (let k = -1; k <= 1; k++) {
+                box(
+                  k * 0.037,
+                  0.605 + k * 0.099,
+                  k ? 0.172 : 0.214,
+                  0.06,
+                  0.147,
+                  0.033,
+                  zinc2,
+                  "white",
+                  0.372,
+                  k * -0.552,
+                  -0.284
+                );
+              }
+            });
+          pole(0, 0.764, 0, 0.166, 0.049, lead4);
+          pole(0, 0.798, 0, 0.067, 0.029, steel4);
+        }
+      );
+    });
+  }
+  var zinc2 = 11117720;
+  function headhouse(id) {
+    exteriorDoor(id);
+    streetEdge(id);
+    const [u, d, n, h] = [
+      [3.942, 1.138, 3, 1.887],
+      [-4.118, 2.941, 2, 1.722],
+      [3.849, 4.552, 2, 1.532],
+      [-3.917, 3.842, 3, 2.118],
+      [-4.149, 5.317, 2, 1.096],
+      [4.377, 3.911, 1, 2.411],
+      [-4.08, 2.688, 2, 1.821],
+      [3.919, 1.161, 2, 2.04]
+    ][id];
+    chimney(u, -d, n, h, id % 2 ? "fieldRed" : "flemish");
+    if (id === 0 || id === 5 || id === 3) turbine(id === 5 ? -3.343 : -0.051, id === 5 ? -3.606 : -1.082);
+  }
+
+  // src/facades.js
+  var iron4 = 2697255;
+  var cast2 = 3224626;
+  var bronze3 = 12026441;
+  var water = 4620407;
+  var cream3 = 15655101;
+  function wallFront(b, j) {
+    const { id } = b;
+    const newer = id === 2 && j === 3;
+    const col = newer ? 16300711 : b.wall, map = newer ? "fieldRed" : b.map;
+    const attic = j === 3 && roofRun(id);
+    const cap3 = attic ? rake(id).height : 3.15;
+    const band2 = (x, w, a, c) => box(x, (a + c) / 2, 0.069, w, c - a, 0.128, col, map);
+    band2(0, 9.998, 0, 0.44);
+    if (!attic) band2(0, 9.998, 2.52, cap3);
+    for (const [a, d] of gaps(id, j)) band2((a + d) / 2, d - a, 0.44, attic ? Math.max(0.468, cap3) : 2.52);
+    if (newer) {
+      box(0, 0.035, 0.146, 9.997, 0.07, 0.024, 12097656);
+      box(0, -0.057, 0.143, 9.987, 0.049, 0.018, 7883575);
+    }
+    if (id === 3 && !attic)
+      for (const s of [-1, 1])
+        for (let k = 0; k < 11; k++) {
+          const wide = k % 2 === 0;
+          box(
+            s * (wide ? 4.754 : 4.842),
+            0.141 + k * 0.286,
+            0.15,
+            wide ? 0.489 : 0.312,
+            0.277,
+            0.051,
+            9980470,
+            "fieldRed"
+          );
+        }
+    if ((id === 6 || id === 7) && j === 1) {
+      box(0, 3.042, 0.163, 10, 0.191, 0.228, b.stone);
+      box(0, 3.127, 0.253, 10, 0.039, 0.173, cream3);
+    }
+    if (id === 7)
+      for (let s of [-1, 1]) {
+        box(s * 4.543, 1.565, 0.156, 0.45, 3.135, 0.189, b.stone, "lime");
+        for (let k = 0; k < 8; k++) box(s * 4.54, 0.203 + k * 0.393, 0.258, 0.468, 0.021, 0.028, 11046256);
+      }
+  }
+  function swag(x, y, z, w, d, col) {
+    let prev;
+    for (let n = 0; n <= 12; n++) {
+      const f = n / 12, u = x + w * (f - 0.5), v = y - d * 4 * f * (1 - f);
+      if (prev) line2(...prev, u, v, z, 0.018, col);
+      ball(u, v, z, 0.069, 0.057, 0.058, col);
+      prev = [u, v, z];
+    }
+  }
+  function hood(x, y, r4, height3, depth, col, segments = 14) {
+    const W = r4 * 2 / segments;
+    for (let j = 0; j < segments; j++) {
+      const start = x - r4 + W * j, end2 = start + W;
+      const f = (t) => y + height3 * Math.sqrt(Math.max(0, 1 - ((t - x) / r4) ** 2));
+      const a = f(start), b = f(end2);
+      box(
+        (start + end2) / 2,
+        (a + b) / 2,
+        0.197,
+        Math.hypot(W, b - a) + 0.027,
+        0.117,
+        depth,
+        col,
+        "white",
+        0,
+        0,
+        Math.atan2(b - a, W)
+      );
+    }
+  }
+  function lintel(b, j, k, x) {
+    const { id, stone: col } = b, attic = j === 3 && roofRun(id);
+    const white7 = id === 4 ? 16246727 : col;
+    const wide = id === 0 || id === 6 ? 1.557 : 1.665;
+    box(x, 0.363, 0.186, wide, 0.144, 0.283, col);
+    box(x, 0.406, 0.324, wide + 0.051, 0.054, 0.098, white7);
+    if (attic) return;
+    const arched = id === 5 || id === 1 && j === 3;
+    if (arched) {
+      const h = id === 5 ? 0.224 : 0.389;
+      hood(x, 2.542, 0.768, h, 0.274, col);
+      hood(x, 2.542, 0.68, h - 0.089, 0.172, 6902077);
+      for (let i = -4; i <= 4; i++) {
+        const a = pi * i / 11;
+        line2(x, 2.513, 0.16, x + 0.625 * Math.sin(a), 2.53 + (h - 0.108) * Math.cos(a), 0.165, 0.011, white7);
+      }
+      add("cap", x, 2.527 + h, 0.302, 0.194, 0.257, 0.21, col, "white", pi);
+    } else {
+      box(x, 2.619, 0.168, wide, 0.194, 0.231, col);
+      if (id !== 2) box(x, 2.715, 0.205, wide + 0.067, 0.068, 0.296, white7);
+    }
+    for (let s of [-1, 1]) {
+      if (id === 1 || id === 3 || id === 7) box(x + s * 0.697, 1.474, 0.153, 0.136, 2.16, 0.179, col);
+      if (id === 0 || id === 1 || id === 5) {
+        box(x + s * 0.63, 0.246, 0.183, 0.135, 0.118, 0.187, col);
+        box(x + s * 0.617, 2.438, 0.224, 0.123, 0.173, 0.136, col);
+        box(x + s * 0.617, 2.341, 0.215, 0.119, 0.036, 0.109, col);
+      }
+      if (id === 0) {
+        for (let k2 = 0; k2 < 3; k2++)
+          box(x + s * (0.534 + k2 * 0.042), 2.616, 0.292, 0.016, 0.131, 0.012, 5915447);
+        box(x + s * 0.421, 2.611, 0.301, 0.093, 0.093, 0.043, 12359531, "white", 0, 0, pi / 4);
+      }
+      if (id === 4 && j === 1) {
+        const u = x + s * 1.013;
+        box(u, 1.491, 0.183, 0.625, 2.115, 0.066, 1649960);
+        for (let n = 0; n < 24; n++)
+          box(u, 0.565 + 0.079 * n, 0.228, 0.566, 0.059, 0.026, n % 3 ? 2638651 : 3164219, "white", 0, -0.36);
+        box(u, 1.483, 0.247, 0.615, 0.096, 0.036, 2374451);
+        line2(u, 0.357, 0.186, u, 0.455, 0.27, 0.013, iron4);
+        ring(u + 0.026, 0.376, 0.27, 0.029, 8e-3, iron4);
+      }
+    }
+    if (id === 3 && j === 1) {
+      for (let s of [-1, 1]) swag(x + 0.374 * s, 2.677, 0.323, 0.5, 0.111, cream3);
+      for (let i = 0; i < 10; i++)
+        ball(
+          x + 0.117 * Math.sin(i * pi / 5),
+          2.614 + 0.112 * Math.cos(i * pi / 5),
+          0.313,
+          0.074,
+          0.084,
+          0.066,
+          col
+        );
+      ball(x, 2.608, 0.342, 0.183, 0.213, 0.102, 15255442);
+      for (let s of [-1, 1]) ball(x + s * 0.034, 2.624, 0.391, 0.019, 0.019, 0.021, iron4);
+      ball(x, 2.58, 0.397, 0.054, 0.038, 0.039, 10188625);
+    }
+    if (id === 6) {
+      box(x, 2.614, 0.306, 0.227, 0.239, 0.069, cream3);
+      for (let s of [-1, 1]) box(x + s * 0.417, 2.658, 0.286, 0.438, 0.011, 0.012, 9860953);
+    }
+    if (id === 7 && j === 3) {
+      swag(x, 2.858, 0.331, 1.193, 0.185, col);
+      for (let s of [-1, 1]) box(x + s * 0.574, 2.859, 0.332, 0.144, 0.146, 0.085, col, "white", 0, 0, 0.775);
+    }
+  }
+  function platform2(b, j, y) {
+    const dark13 = b.id === 5 ? 2630959 : b.id === 7 ? 2441785 : cast2;
+    const drop2 = j === 1;
+    const sign5 = j === 2 ? -1 : 1;
+    for (const z of [0.31, 1.418]) {
+      box(0, y, z, 5.397, 0.119, 0.063, dark13);
+      box(0, y + 0.061, z, 5.426, 0.026, 0.116, dark13);
+    }
+    for (let i = -28; i <= 28; i++) box(i * 0.096, y + 0.037, 0.846, 0.047, 0.034, 1.233, dark13);
+    for (let s of [-1, 1]) {
+      for (let y1 of [0.162, 0.495, 1.032]) box(s * 2.678, y + y1, 0.884, 0.036, 0.035, 1.214, dark13);
+      for (let i = 0; i <= 8; i++) box(s * 2.681, y + 0.525, 0.313 + 0.14 * i, 0.027, 1.045, 0.032, dark13);
+      const low = drop2 ? 0.229 : 0.969;
+      line2(s * 2.641, y - low, 0.127, s * 2.641, y, 1.39, 0.039, dark13);
+      line2(s * 2.643, y - low + 0.037, 0.181, s * 2.643, y - low + 9e-3, 0.356, 0.024, dark13);
+      box(s * 2.642, y - low + 0.01, 0.172, 0.127, 0.167, 0.11, dark13);
+    }
+    for (const v of [0.2, 0.969, 1.037]) box(0, y + v, 1.458, 5.391, 0.037, 0.048, dark13);
+    for (let k = -20; k <= 20; k++) {
+      box(k * 0.134, y + 0.515, 1.46, k % 5 ? 0.019 : 0.038, 1.06, 0.028, dark13);
+      if (k % 5 === 0 && b.id === 5) ring(k * 0.134, y + 0.611, 1.477, 0.12, 0.012, dark13);
+    }
+    if (j < 3) {
+      const climb2 = 1.734 * sign5;
+      for (let k = 1; k < 16; k++) {
+        const q3 = k / 16;
+        box(climb2 * (1 - 2 * q3), y + q3 * 3.15 + 0.08, 0.892, 0.248, 0.037, 0.781, dark13);
+      }
+      for (const z of [0.519, 1.239]) {
+        line2(climb2, y, z, -climb2, y + 3.15, z, 0.046, dark13);
+        line2(climb2, y + 0.904, z, -climb2, y + 4.054, z, 0.019, dark13);
+        for (let k = 0; k <= 8; k++) {
+          const x = climb2 * (1 - k * 0.25), h = y + k * 3.15 / 8 + 0.901;
+          line2(x, h - 0.9, z, x, h, z, 0.014, dark13);
+        }
+      }
+    } else {
+      for (let s of [-1, 1]) {
+        box(2.313 + s * 0.241, y + 1.907, 0.636, 0.033, 3.95, 0.081, dark13);
+        line2(2.313 + s * 0.241, y + 3.839, 0.634, 2.313 + s * 0.241, y + 3.839, -0.228, 0.023, dark13);
+      }
+      for (let j2 = 0; j2 < 13; j2++) box(2.31, y + 0.143 + 0.287 * j2, 0.637, 0.51, 0.023, 0.056, dark13);
+    }
+    if (drop2) {
+      for (const s of [-1, 1]) box(-2.13 + s * 0.243, y + 0.683, 1.54, 0.038, 1.958, 0.073, dark13);
+      for (let k = 0; k < 7; k++) box(-2.13, y - 0.205 + 0.269 * k, 1.543, 0.509, 0.034, 0.042, dark13);
+      line2(-1.88, y - 0.218, 1.532, -1.89, y + 1.341, 1.419, 0.012, iron4);
+    }
+    if (b.id === 0 && j === 2) {
+      for (let k = 0; k < 4; k++) {
+        add("cap", -2.344 + k * 0.251, y + 0.174, 0.809, 0.205, 0.231, 0.209, 12740417, "white", pi);
+        const x = -2.344 + k * 0.251;
+        line2(x, y + 0.263, 0.808, x + 0.046, y + 0.839, 0.828, 0.01, 8805688);
+        for (let k2 = 0; k2 < 6; k2++)
+          ball(
+            x + 0.091 * Math.sin(k2 * 2),
+            y + 0.32 + k2 * 0.078,
+            0.768 + 0.061 * Math.cos(k2),
+            0.136,
+            0.063,
+            0.155,
+            7697466
+          );
+        ball(x + 0.067, y + 0.446, 0.682, 0.086, 0.084, 0.08, 11815459);
+      }
+    }
+    if (b.id === 3 && j === 2) {
+      ring(-2.139, y + 0.441, 1.305, 0.365, 0.029, iron4);
+      ring(-2.139, y + 0.441, 1.303, 0.335, 0.011, cream3);
+      for (let k = 0; k < 13; k++)
+        line2(
+          -2.139,
+          y + 0.441,
+          1.305,
+          -2.139 + 0.336 * Math.cos(k * 0.487),
+          y + 0.441 + 0.336 * Math.sin(k * 0.487),
+          1.303,
+          3e-3,
+          12038819
+        );
+    }
+  }
+  function cornice(b) {
+    const { stone: stone2, cap: cap3, id } = b;
+    function trim7(y, h, d, c = cap3, map = "white") {
+      box(0, y, d * 0.43, 9.994, h, d, c, map);
+    }
+    if (id === 6) {
+      trim7(13.345, 0.141, 0.336, stone2);
+      trim7(13.625, 0.47, 0.341, 13084544, "tapestry");
+      trim7(13.917, 0.146, 0.483, stone2);
+      for (let s of [-1, 1]) {
+        const x = s * 4.181;
+        box(x, 14.04, 0.067, 0.555, 0.169, 0.53, stone2);
+        pole(x, 14.193, 0.067, 0.157, 0.231, stone2);
+        add("cap", x, 14.458, 0.081, 0.48, 0.383, 0.47, stone2, "white", pi);
+        pole(x, 14.673, 0.081, 0.255, 0.068, stone2);
+        ball(x, 14.747, 0.08, 0.338, 0.134, 0.33, stone2);
+      }
+      return;
+    }
+    if (id === 4 || id === 5) return;
+    const z = [14.35, 13.934, 13.798, 14.579, 0, 0, 14, 14.194][id], tall = id === 0 || id === 3;
+    trim7(13.473, 0.194, 0.264, stone2);
+    const apron = z - 13.422;
+    trim7(13.368 + apron / 2, apron, 0.342);
+    trim7(z - 0.064, 0.141, 0.596);
+    trim7(z, 0.081, 0.768, cap3);
+    trim7(z - 0.174, 0.077, 0.534);
+    if (tall || id === 1 || id === 7) {
+      const n = id === 0 ? 8 : id === 3 ? 14 : id === 7 ? 17 : 11;
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1) - 0.5) * 9.541;
+        if ((tall || id === 7) && Math.abs(x) < (id === 7 ? 0.61 : 1.671)) continue;
+        box(x, z - 0.422, 0.344, 0.217, 0.52, 0.236, cap3);
+        box(x, z - 0.246, 0.414, 0.299, 0.107, 0.398, cap3);
+        add("pole", x, z - 0.363, 0.479, 0.196, 0.245, 0.201, cap3, "white", 0, 0, pi / 2);
+        box(x, z - 0.704, 0.322, 0.218, 0.107, 0.267, cap3);
+      }
+      const N = tall ? 41 : 32;
+      for (let k = 0; k < N; k++)
+        box(-4.787 + 9.574 * k / (N - 1), z - 0.13, 0.517, 0.111, 0.107, 0.164, cap3);
+    }
+    if (tall) {
+      box(0, z - 0.5, 0.389, 3.24, 0.49, 0.128, cap3);
+      for (let v of [-1, 1]) box(0, z - 0.5 + 0.213 * v, 0.46, 3.217, 0.029, 0.036, stone2);
+      plane(
+        0,
+        z - 0.5,
+        0.461,
+        2.977,
+        0.298,
+        cream3,
+        label("cornice" + id, b.name + "   \u2022   " + b.year, null, "#fff2cc", "Georgia", 10),
+        0,
+        0,
+        0,
+        "sign"
+      );
+    } else if (id === 7) {
+      const y = 13.853;
+      add("pole", 0, y, 0.472, 0.814, 0.158, 0.811, stone2, "white", pi / 2);
+      ring(0, y, 0.561, 0.351, 0.028, cap3);
+      for (let k = 0; k < 12; k++)
+        box(
+          0.279 * Math.cos(pi * k / 6),
+          y + 0.279 * Math.sin(pi * k / 6),
+          0.569,
+          0.072,
+          0.022,
+          0.011,
+          iron4,
+          "white",
+          0,
+          0,
+          pi * k / 6
+        );
+      for (const period of [3600, 43200])
+        animateParts(
+          0,
+          y,
+          0.585,
+          (m, t) => hands(m, t, period),
+          () => {
+            const h = period === 3600 ? 0.248 : 0.163;
+            box(0, y + h / 2, 0.585, 0.028, h, 0.022, iron4);
+          }
+        );
+    }
+  }
+  function pitched({ id, cap: cap3, stone: stone2 }) {
+    const { height: height3, run: run2, peak: peak3 } = rake(id), federal = id === 4;
+    const slope3 = (peak3 - height3) / run2, angle = Math.atan(slope3);
+    const slate8 = federal ? 4605259 : 16638170, map = federal ? "stone" : "fishScale";
+    const copper6 = federal ? 2701362 : water;
+    function strip(x, w, start, end2, lining = true) {
+      const d2 = (start + end2) / 2, len = (end2 - start) * Math.hypot(1, slope3);
+      box(x, height3 + d2 * slope3, -d2, w, 0.088, len, slate8, map, 0, angle, 0, federal ? "shingles" : "lit");
+      if (federal) slates(x, w, start, end2);
+      if (lining) box(x, height3 + d2 * slope3 - 0.093, -d2, w, 0.07, len, 15981753, "white", 0, angle);
+    }
+    const half20 = 0.848, y = 2.959, d = (y - height3) / slope3;
+    for (const [a, b] of gaps(id, 3, half20)) strip((a + b) / 2, b - a, -0.061, run2);
+    if (!shapes.cheek) {
+      const wall3 = new Shape();
+      wall3.moveTo(0, 0);
+      wall3.lineTo(0, 1);
+      wall3.lineTo(1, 1);
+      wall3.closePath();
+      const gable = new Shape();
+      gable.moveTo(-0.5, 0);
+      gable.lineTo(0.5, 0);
+      gable.lineTo(0, 1);
+      gable.closePath();
+      shapes.pediment = new ExtrudeGeometry(gable, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5);
+      shapes.cheek = new ExtrudeGeometry(wall3, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5);
+    }
+    for (const x of baysFor(id, 3)) {
+      strip(x, half20 * 2, d - 0.024, run2);
+      for (let s of [-1, 1]) {
+        const u = x + half20 * s;
+        add("cheek", u, height3 - 0.14, 0, d + 0.175, y - height3 + 0.16, 0.11, 16509644, "white", 0, pi * 0.5);
+        box(u - 0.083 * s, (height3 + y) / 2, 0.088, 0.24, y - height3, 0.197, stone2);
+        box(u - 0.08 * s, (height3 + y) / 2, 0.208, 0.138, y - height3, 0.067, cap3);
+        if (federal) {
+          box(u - 0.08 * s, 1.461, 0.252, 0.043, 2.1, 0.022, 16773333);
+          box(u - 0.108 * s, 2.581, 0.226, 0.272, 0.111, 0.129, cream3);
+        }
+      }
+      box(x, 2.746, 0.064, half20 * 2, 0.448, 0.148, stone2);
+      box(x, 2.942, -d * 0.5, 1.736, 0.129, d + 0.233, stone2);
+      box(x, 2.989, 0.148, 1.858, 0.136, 0.223, copper6);
+      for (let s of [-1, 1]) box(x + 0.863 * s, 2.986, -d * 0.5 + 0.162, 0.132, 0.13, d + 0.065, copper6);
+      if (federal) {
+        add("pediment", x, 3.011, -d * 0.5 + 0.178, 1.779, 0.401, d + 0.201, stone2);
+        for (const s of [-1, 1]) {
+          box(
+            x + 0.464 * s,
+            3.198,
+            -d * 0.5 + 0.241,
+            1.096,
+            0.105,
+            d + 0.183,
+            copper6,
+            "white",
+            0,
+            0,
+            -s * 0.438
+          );
+          box(x + 0.451 * s, 3.141, 0.317, 0.995, 0.087, 0.053, cream3, "white", 0, 0, -s * 0.438);
+        }
+        box(x, 3.014, 0.294, 1.812, 0.077, 0.101, cream3);
+      } else {
+        hood(x, 2.743, 0.915, 0.434, 0.328, copper6);
+        box(x, 2.666, 0.23, 1.612, 0.234, 0.168, copper6);
+        box(x, 2.981, 0.169, 1.189, 0.238, 0.236, copper6);
+        box(x, 3.092, 0.169, 0.799, 0.161, 0.217, copper6);
+        ball(x, 2.868, 0.342, 0.259, 0.259, 0.088, bronze3);
+      }
+    }
+    for (const s of [-1, 1]) box(0, height3 - 0.087 - s * 0.044, 0.218, 10, 0.08, 0.246 + s * 0.084, cap3);
+    box(0, peak3, -run2, 10, 0.113, 0.168, copper6);
+    const overlap = roofRun(id) - run2;
+    if (federal) {
+      const rearAngle = Math.atan2(peak3 - 3.15, overlap);
+      box(
+        0,
+        (peak3 + 3.15) * 0.5,
+        -run2 - overlap * 0.5,
+        10,
+        0.106,
+        Math.hypot(overlap, peak3 - 3.15),
+        slate8,
+        map,
+        0,
+        -rearAngle
+      );
+    } else {
+      box(0, peak3 - 0.023, -run2, 9.975, 0.227, 0.335, copper6);
+      box(0, peak3 - 0.131, -run2, 9.962, 0.247, 0.194, cap3);
+      for (let i = -17; i <= 17; i++) {
+        box(i * 0.278, peak3 + 0.306, -run2, 0.026, 0.543, 0.024, iron4);
+        add("cap", i * 0.278, peak3 + 0.612, -run2, 0.095, 0.114, 0.087, iron4);
+        if (i < 17) ring(i * 0.278 + 0.139, peak3 + 0.33, -run2, 0.119, 0.013, iron4);
+      }
+      box(0, peak3 + 0.475, -run2, 9.797, 0.021, 0.029, iron4);
+    }
+  }
+  function facade(id) {
+    const b = row[id], run2 = roofRun(id);
+    box(0, 4.048, 0.091, 9.996, 0.149, 0.244, b.cap);
+    box(0, 4.112, 0.159, 9.992, 0.052, 0.298, b.stone);
+    for (let j = 1; j < 4; j++) {
+      group(0, floors[j], 0, 0, () => {
+        wallFront(b, j);
+        baysFor(id, j).forEach((x2, k) => lintel(b, j, k, x2));
+        if (j === 3 && run2) pitched(b);
+      });
+      if ([0, 3, 5, 7].includes(id)) platform2(b, j, floors[j] + 0.24);
+    }
+    const x = (id === 2 || id === 5 || id === 6 ? -1 : 1) * 4.816;
+    const h = run2 ? floors[3] + rake(id).height : 13.38;
+    const metal9 = id === 1 ? bronze3 : id === 4 ? water : iron4;
+    pole(x, h * 0.5, 0.247, 0.064, h, metal9);
+    for (let y = 0.36; y < h; y += 1.89) {
+      pole(x, y, 0.247, 0.077, 0.073, metal9);
+      box(x, y, 0.173, 0.181, 0.084, 0.119, metal9);
+    }
+    line2(x, 0.259, 0.244, x, 0.077, 0.379, 0.066, metal9);
+    if (id === 7) skylightCut(roof - 0.064, 0.128, 5787979, "stone");
+    else box(0, roof - 0.064, -4 - run2 * 0.5, 10, 0.128, 8 - run2, 5787979, "stone", 0, 0, 0, "tar");
+    group(0, roof, 0, 0, () => {
+      headhouse(id);
+      rooftopWorks(id);
+    });
+    backyard(id);
+    cornice(b);
+    returns(b);
   }
 
   // src/neighbors.js
@@ -59982,28 +60083,28 @@ void main(){
   function neighbors(center4, lane) {
     boughArt();
     const hint2 = lane < 0 ? 2 : 0;
-    for (const side of [-1, 1]) {
-      const x = () => center4 + side * 52.473;
+    for (const side2 of [-1, 1]) {
+      const x = () => center4 + side2 * 52.473;
       trim2(x(), -0.246, lane + Math.sign(lane) * 15.1, 7.236, 0.195, 29.28, shale);
-      trim2(center4 + side * 59.951, -0.089, lane, 7.89, 0.143, 23.72, stone);
+      trim2(center4 + side2 * 59.951, -0.089, lane, 7.89, 0.143, 23.72, stone);
       for (let j of [-1, 1]) {
-        const key5 = 11 + 3 * side + 5 * j + hint2;
+        const key5 = 11 + 3 * side2 + 5 * j + hint2;
         for (let k = 0; k < 3; k++) {
           group(
-            center4 + side * (31.491 + k * 6.933),
+            center4 + side2 * (31.491 + k * 6.933),
             0,
             lane + j * 7.645,
             j > 0 ? pi : 0,
-            () => rowhouse(key5 + k, k ? 0 : j * side)
+            () => rowhouse(key5 + k, k ? 0 : j * side2)
           );
         }
         for (const d of [17.284 + j * 1.713, 30.37 - j, 42.184 + j])
-          tree(center4 + d * side, lane + j * 4.218, key5 + Math.ceil(d), -j * (d < 24 ? 3.28 : 1.84));
+          tree(center4 + d * side2, lane + j * 4.218, key5 + Math.ceil(d), -j * (d < 24 ? 3.28 : 1.84));
         if (j !== Math.sign(lane)) continue;
-        trim2(center4 + side * 25.773, 0.841, lane + j * 7.542, 4.664, 1.811, 0.221, 6307888);
+        trim2(center4 + side2 * 25.773, 0.841, lane + j * 7.542, 4.664, 1.811, 0.221, 6307888);
         for (let i = 0; i < 12; i++)
           plane(
-            center4 + side * (23.38 + i * 0.414),
+            center4 + side2 * (23.38 + i * 0.414),
             1.258,
             lane + j * 7.246,
             1.338,
@@ -60016,23 +60117,23 @@ void main(){
             "leaf"
           );
       }
-      if (lane > 0 && side < 0) group(center4 - 63.612, 0, lane, pi / 2, court);
+      if (lane > 0 && side2 < 0) group(center4 - 63.612, 0, lane, pi / 2, court);
       else {
         box(
-          center4 + side * 64.28,
+          center4 + side2 * 64.28,
           6.686,
           lane,
           14.421,
           13.57,
           19.5,
-          stock2[hint2 + side + 1][0],
+          stock2[hint2 + side2 + 1][0],
           "white",
           0,
           0,
           0,
           "city"
         );
-        trim2(center4 + side * 64.28, 13.61, lane, 14.927, 0.488, 19.97, iron5);
+        trim2(center4 + side2 * 64.28, 13.61, lane, 14.927, 0.488, 19.97, iron5);
       }
     }
   }
@@ -60082,19 +60183,19 @@ void main(){
   var dark2 = 2631979;
   function crosstown(lane) {
     const sign5 = Math.sign(lane);
-    for (const side of [-1, 1]) {
+    for (const side2 of [-1, 1]) {
       for (const j of [-1, 1]) {
         if (j === sign5)
-          box(center3 + side * 26.78, -0.107, lane + j * 5.755, 44.21, 0.195, 4.273, 11246215, "stone");
+          box(center3 + side2 * 26.78, -0.107, lane + j * 5.755, 44.21, 0.195, 4.273, 11246215, "stone");
         else {
-          box(center3 + side * 39.55, -0.107, lane + j * 5.755, 18.67, 0.195, 4.273, 11246215, "stone");
-          box(center3 + side * 19.904, -0.107, lane + j * 4.187, 20.623, 0.195, 1.144, 11246215, "stone");
+          box(center3 + side2 * 39.55, -0.107, lane + j * 5.755, 18.67, 0.195, 4.273, 11246215, "stone");
+          box(center3 + side2 * 19.904, -0.107, lane + j * 4.187, 20.623, 0.195, 1.144, 11246215, "stone");
         }
-        box(center3 + side * 26.785, -0.057, lane + j * 3.677, 44.23, 0.098, 0.193, 9666926, "stone");
-        box(center3 + side * 26.73, -0.134, lane + j * 3.427, 43.26, 6e-3, 0.108, 14338464);
+        box(center3 + side2 * 26.785, -0.057, lane + j * 3.677, 44.23, 0.098, 0.193, 9666926, "stone");
+        box(center3 + side2 * 26.73, -0.134, lane + j * 3.427, 43.26, 6e-3, 0.108, 14338464);
       }
       for (let k = -2; k <= 2; k++)
-        box(center3 + side * 7.52, -0.128, lane + k * 1.13, 2.19, 0.01, 0.582, cream);
+        box(center3 + side2 * 7.52, -0.128, lane + k * 1.13, 2.19, 0.01, 0.582, cream);
     }
     box(center3, -0.239, lane, 112.5, 0.2, 7.26, 9798521, "road", 0, 0, 0, "ground");
     box(center3, -0.118, lane - sign5 * 3.36, 7.87, 6e-3, 0.186, cream);
@@ -60483,9 +60584,9 @@ void main(){
         c.fillStyle = color2;
         c.fill();
       };
-      const shape3 = (color2, ...points) => {
+      const shape3 = (color2, ...points2) => {
         c.beginPath();
-        for (let j = 0; j < points.length; j += 2) c.lineTo(points[j], points[j + 1]);
+        for (let j = 0; j < points2.length; j += 2) c.lineTo(points2[j], points2[j + 1]);
         c.fillStyle = color2;
         c.fill();
       };
@@ -66048,10 +66149,10 @@ void main(){
   function alarm() {
     group(-1.528, 0.556, -6.907, -0.84, () => {
       const y = 0.099;
-      for (const side of [-1, 1]) {
-        line2(0.063 * side, 3e-3, 0, 0.026 * side, 0.075, 0, 7e-3, silver7);
-        line2(0.051 * side, 0.177, 0, 0.032 * side, 0.141, 0, 5e-3, silver7);
-        add("cap", 0.048 * side, 0.179, 0, 0.068, 0.029, 0.068, silver7, "white", 0, 0, -0.51 * side);
+      for (const side2 of [-1, 1]) {
+        line2(0.063 * side2, 3e-3, 0, 0.026 * side2, 0.075, 0, 7e-3, silver7);
+        line2(0.051 * side2, 0.177, 0, 0.032 * side2, 0.141, 0, 5e-3, silver7);
+        add("cap", 0.048 * side2, 0.179, 0, 0.068, 0.029, 0.068, silver7, "white", 0, 0, -0.51 * side2);
       }
       line2(0, y, -0.035, 0, y, 0.032, 0.08, blue5);
       line2(0, y, 0.032, 0, y, 0.036, 0.07, cream6);
@@ -66103,10 +66204,10 @@ void main(){
       c.lineTo(u, v);
       c.stroke();
     }
-    function shape3(points, col) {
+    function shape3(points2, col) {
       c.fillStyle = col;
       c.beginPath();
-      points.forEach(([x, y]) => c.lineTo(x, y));
+      points2.forEach(([x, y]) => c.lineTo(x, y));
       c.closePath();
       c.fill();
     }
@@ -67941,8 +68042,8 @@ void main(){
     });
   }
   function entry(id, accent) {
-    const side = id % 2 ? -1 : 1;
-    group(-4.73 * side, 0, -6.284, side * pi / 2, () => {
+    const side2 = id % 2 ? -1 : 1;
+    group(-4.73 * side2, 0, -6.284, side2 * pi / 2, () => {
       const titles2 = [
         "BIJOU CINEMA",
         "WHARF 46",
@@ -68018,7 +68119,7 @@ void main(){
       }
     });
     for (let s of [-1, 1])
-      group(-side * (1.143 + s * 0.094), 9e-3, -5.842 + s * 0.121, 0.33 * s + id * 0.37, () => {
+      group(-side2 * (1.143 + s * 0.094), 9e-3, -5.842 + s * 0.121, 0.33 * s + id * 0.37, () => {
         add("ball", 0, 0.019, 0, 0.125, 0.042, 0.297, ink7);
         add("ball", 0, 0.059, 0, 0.121, 0.099, 0.287, id % 2 ? mahogany : accent);
         add("pebble", 0, 0.097, -0.059, 0.086, 0.027, 0.104, ink7);
@@ -68297,9 +68398,9 @@ void main(){
     const id = building(i, left);
     const { entry: entry2, street: street2 } = plans[id];
     const doors2 = level === 4 ? [{ u: roofDoor[id], depth: backWall, closed: false }] : level ? entrances[id][level - 1] : [{ u: entry2, depth: street2 ? 0 : backWall, closed: false }];
-    return doors2.map(({ u, depth, side, closed }) => {
+    return doors2.map(({ u, depth, side: side2, closed }) => {
       const point2 = (dist) => [
-        ...world(i, left, u + (side || 0) * dist, depth + (side ? 0 : level ? -dist : dist)),
+        ...world(i, left, u + (side2 || 0) * dist, depth + (side2 ? 0 : level ? -dist : dist)),
         floors[level]
       ];
       return { outside: point2(-0.45), inside: point2(0.46), closed };
@@ -69768,8 +69869,8 @@ void main(){
     box(0, 1.63, 0.106, 0.84, 0.054, 0.049, cream7);
     box(0, 1.253, 0.117, 0.202, 0.301, 0.014, ink9);
     disc(0, 1.394, 0.122, 0.1, ink9);
-    for (const side of sides) {
-      const x = side * 0.474;
+    for (const side2 of sides) {
+      const x = side2 * 0.474;
       box(x, 1.463, 0.113, 0.29, 0.72, 0.04, 15575645);
       box(x, 1.812, 0.143, 0.333, 0.06, 0.032, cream7);
       box(x, 1.836, 0.091, 0.296, 0.296, 0.021, red9, "white", 0, 0, pi / 4);
@@ -69780,8 +69881,8 @@ void main(){
         box(x, y, 0.154, 0.085, 0.147, 9e-3, gold4);
         box(x, y, 0.163, 0.105, 0.016, 8e-3, ink9);
       }
-      box(side * 0.218, 1.395, 0.126, 0.104, 0.14, 0.016, cream7);
-      line2(side * 0.107, 1.312, 0.13, side * 0.107, 1.098, 0.278, 6e-3, ink9);
+      box(side2 * 0.218, 1.395, 0.126, 0.104, 0.14, 0.016, cream7);
+      line2(side2 * 0.107, 1.312, 0.13, side2 * 0.107, 1.098, 0.278, 6e-3, ink9);
     }
     box(0, 1.078, 0.139, 2.06, 0.044, 0.19, wood14, "wood");
     box(0, 1.114, 0.207, 0.214, 0.03, 0.167, 14259281, "wood");
@@ -70026,6 +70127,9 @@ void main(){
     shapes.appliance = new RoundedBoxGeometry(1, 1, 1, 2, 0.047);
     shapes.quilt = new RoundedBoxGeometry(1, 1, 1, 1, 0.155);
     shapes.loop = new TorusGeometry(1, 0.14, 5, 16);
+    shapes.swanNeck = new TorusGeometry(1, 0.115, 8, 20, pi);
+    shapes.turned = new CylinderGeometry(0.5, 0.5, 1, 28);
+    shapes.fruit = new SphereGeometry(0.5, 16, 10);
     canvas("mosaic", 384, 384, (c, w, h) => {
       c.fillStyle = "#7e786a";
       c.fillRect(0, 0, w, h);
@@ -70211,7 +70315,10 @@ void main(){
       }
       const opening = residence === 4 && occupant > 0 && j === 1 ? 0.11 : 0;
       if (opening) group(x, 0, 0, 0, () => ovenGap(w));
-      wall(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink10);
+      if (j === -1) {
+        box(x, 0.38, 0, w, 0.76, 0.611, ink10);
+        solid(x, 0.454, 0, w, 0.908, 0.611);
+      } else wall(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink10);
       box(x, 0.473 + opening * 0.5, 0.307, w - 0.019, 0.809 - opening, 0.024, j === 1 ? steel12 : accent);
       if (j === 1) {
         box(x, 0.469, 0.325, w * 0.822, 0.497, 0.02, ink10);
@@ -70227,13 +70334,10 @@ void main(){
         rod(x - 0.096, 1.15, 0.086, 0.148, 0.022, steel12);
         rod(x - 0.096, 1.181, 0.086, 0.034, 0.049, ink10);
       } else {
-        box(x, 0.909, 0, w, 0.074, 0.665, enamel2, "stone");
+        if (j === -1) group(x, 0, 0, 0, () => kitchenSink(w, n));
+        else box(x, 0.909, 0, w, 0.074, 0.665, enamel2, "stone");
         box(x, 0.451, 0.321, w * 0.833, 0.486, 0.017, accent);
         if (j === -1) {
-          pad(x, 0.946, 0.067, w * 0.83, 0.041, 0.317, steel12);
-          rod(x, 1.083, -0.181, 0.02, 0.289, steel12);
-          rod(x, 1.217, -0.074, 0.016, 0.231, steel12, half13);
-          rod(x, 1.184, 0.037, 0.021, 0.081, steel12);
         } else if (j === 2) {
           for (let i = -1; i <= 1; i++) {
             const h = 0.173 + (i + 1) * 0.036, X = x + i * 0.169;
@@ -70259,6 +70363,65 @@ void main(){
         box(x, 1.989, 0.061, w - 0.05, 0.701, 0.034, j === 1 ? steel12 : accent);
         rod(x, 1.781, 0.091, 0.018, 0.119, brass10);
       }
+    }
+  }
+  function kitchenSink(w, n) {
+    const bw = w * 0.7, bd = 0.33, zc = 0.05, back3 = zc - bd / 2, front2 = zc + bd / 2, top4 = 0.946, deep = 0.168, floor5 = top4 - deep, bowl2 = 9149091, tap = -0.232;
+    const stone2 = (x, z, sx, sz) => box(x, 0.909, z, sx, 0.074, sz, enamel2, "stone");
+    stone2(0, (back3 - 0.3325) / 2, w, back3 + 0.3325);
+    stone2(0, (front2 + 0.3325) / 2, w, 0.3325 - front2);
+    for (const a of sides2) stone2(a * (w + bw) / 4, zc, (w - bw) / 2, bd);
+    for (const a of sides2) box(a * (w + bw) / 4, 0.816, zc, (w - bw) / 2, 0.112, bd, ink10);
+    box(0, 0.816, (back3 - 0.3055) / 2, w, 0.112, back3 + 0.3055, ink10);
+    box(0, floor5 - 6e-3, zc, bw, 0.012, bd, bowl2, "white", 0, 0, 0, "metal");
+    for (const a of sides2) {
+      box(a * (bw - 9e-3) / 2, floor5 + deep / 2 - 2e-3, zc, 9e-3, deep - 4e-3, bd, bowl2, "white", 0, 0, 0, "metal");
+      box(0, floor5 + deep / 2 - 2e-3, zc + a * (bd - 9e-3) / 2, bw, deep - 4e-3, 9e-3, bowl2, "white", 0, 0, 0, "metal");
+    }
+    for (const a of sides2) {
+      box(a * bw / 2, top4 + 2e-3, zc, 0.022, 5e-3, bd + 0.022, steel12, "white", 0, 0, 0, "metal");
+      box(0, top4 + 2e-3, zc + a * bd / 2, bw + 0.022, 5e-3, 0.022, steel12, "white", 0, 0, 0, "metal");
+    }
+    const wx = bw * 0.08, wz = zc - 0.02;
+    rod(wx, floor5 + 1e-3, wz, 0.036, 2e-3, steel12);
+    rod(wx, floor5 + 2e-3, wz, 0.027, 2e-3, 1776669);
+    ring(wx, floor5 + 3e-3, wz, 0.031, 4e-3, steel12, half13);
+    for (let i = 0; i < 3; i++) box(wx, floor5 + 4e-3, wz, 0.05, 2e-3, 4e-3, steel12, "white", i * pi / 3);
+    rod(wx, floor5 + 7e-3, wz, 6e-3, 8e-3, steel12);
+    rod(0, top4 + 0.012, tap, 0.027, 0.024, steel12);
+    rod(0, top4 + 0.03, tap, 0.019, 0.014, steel12);
+    rod(0, top4 + 0.125, tap, 0.0115, 0.19, steel12);
+    add("swanNeck", 0, top4 + 0.22, tap + 0.1, 0.1, 0.1, 0.1, steel12, "white", 0, half13);
+    rod(0, top4 + 0.195, tap + 0.2, 0.0115, 0.05, steel12);
+    rod(0, top4 + 0.166, tap + 0.2, 0.0145, 0.014, steel12);
+    line2(0.02, top4 + 0.03, tap, 0.075, top4 + 0.062, tap + 0.012, 55e-4, steel12, "tenon");
+    round(0.078, top4 + 0.064, tap + 0.013, 0.016, 0.016, 0.016, steel12);
+    const soap = [4165484, 14262587, 5994936][n % 3];
+    rod(-bw / 2 + 0.035, top4 + 0.062, tap + 4e-3, 0.021, 0.124, soap);
+    rod(-bw / 2 + 0.035, top4 + 0.134, tap + 4e-3, 8e-3, 0.022, 15986662);
+    box(-bw / 2 + 0.035, top4 + 0.149, tap + 0.014, 0.012, 7e-3, 0.034, 15986662);
+    box(bw / 2 - 0.055, top4 + 0.012, tap + 0.012, 0.094, 0.024, 0.058, 15123535, "white", 0.22);
+    box(bw / 2 - 0.055, top4 + 0.027, tap + 0.012, 0.094, 7e-3, 0.058, 4160076, "white", 0.22);
+    const dish = (x, y, z, r4, h, c, mode) => add("turned", x, y, z, r4 * 2, h, r4 * 2, c, "white", 0, 0, 0, mode);
+    if (n % 3 === 0) {
+      dish(-bw * 0.2, floor5 + 6e-3, zc + 0.05, 0.105, 0.012, porcelain);
+      dish(-bw * 0.2, floor5 + 0.0125, zc + 0.05, 0.074, 2e-3, 15128772);
+      box(-bw * 0.2 + 0.02, floor5 + 0.016, zc + 0.04, 0.15, 3e-3, 0.012, steel12, "white", 0.5, 0, 0, "metal");
+      dish(bw * 0.27, floor5 + 0.047, zc + 0.08, 0.04, 0.094, [scarlet2, tea2, navy][Math.floor(n / 3) % 3]);
+      dish(bw * 0.27, floor5 + 0.093, zc + 0.08, 0.034, 3e-3, 4860951);
+      add("loop", bw * 0.27 + 0.047, floor5 + 0.05, zc + 0.08, 0.026, 0.03, 0.026, [scarlet2, tea2, navy][Math.floor(n / 3) % 3]);
+    } else if (n % 3 === 1) {
+      for (let i = 0; i < 3; i++) {
+        const px2 = -bw * 0.24 + i * 0.082, pz2 = zc + 0.07 - i % 2 * 0.085, lean = (i - 1) * 0.5, skin = [11122762, 12172626, 10136901][i];
+        add("fruit", px2, floor5 + 0.034, pz2, 0.068, 0.068, 0.068, skin, "white", 0, 0, lean * 0.3);
+        add("fruit", px2 - lean * 0.012, floor5 + 0.068, pz2, 0.044, 0.056, 0.044, skin, "white", 0, 0, lean * 0.3);
+        rod(px2 - lean * 0.026, floor5 + 0.104, pz2, 22e-4, 0.024, 4863264, 0, lean * 0.5);
+      }
+    } else {
+      dish(-bw * 0.08, floor5 + 0.05, zc + 0.045, 0.098, 0.1, 3882304);
+      dish(-bw * 0.08, floor5 + 0.098, zc + 0.045, 0.089, 6e-3, 9414056, "metal");
+      line2(-bw * 0.08 + 0.09, floor5 + 0.082, zc + 0.045, -bw * 0.08 + 0.25, floor5 + 0.098, zc + 0.045, 0.011, 2763565, "tenon");
+      line2(-bw * 0.08 - 0.03, floor5 + 0.1, zc + 0.02, -bw * 0.08 + 0.1, floor5 + 0.2, zc + 0.11, 7e-3, birch3, "tenon");
     }
   }
   var residence;
@@ -71755,7 +71918,7 @@ void main(){
     const outline = new Shape();
     outline.moveTo(0, 0.192);
     for (let s of [-1, 1]) {
-      const points = [
+      const points2 = [
         [
           [0.212, 0.114],
           [0.376, 0.254],
@@ -71782,10 +71945,10 @@ void main(){
           [0, 1.193]
         ]
       ];
-      if (s < 0) for (let [[a, b], [c, d], [e, f]] of points) outline.bezierCurveTo(-a, b, -c, d, -e, f);
+      if (s < 0) for (let [[a, b], [c, d], [e, f]] of points2) outline.bezierCurveTo(-a, b, -c, d, -e, f);
       else
         for (let j = 4; j >= 0; j--) {
-          let [[a, b], [c, d]] = points[j], [e, f] = j ? points[j - 1][2] : [0, 0.192];
+          let [[a, b], [c, d]] = points2[j], [e, f] = j ? points2[j - 1][2] : [0, 0.192];
           outline.bezierCurveTo(c, d, a, b, e, f);
         }
     }
@@ -71814,16 +71977,16 @@ void main(){
         box(0, 1.259, 0.051, 0.087, 0.814, 0.043, black4, "white", 0, -0.062);
         add("ball", 0, 1.759, -0.046, 0.084, 0.255, 0.119, 7617568, "white", -0.197);
         line2(-0.052, 1.901, -0.104, 0.052, 1.901, -0.104, 0.048, 8469265);
-        for (let side of [-1, 1]) {
-          ring(0.051 * side, 1.901, -0.104, 0.029, 6e-3, 12217380, 0, pi / 2);
+        for (let side2 of [-1, 1]) {
+          ring(0.051 * side2, 1.901, -0.104, 0.029, 6e-3, 12217380, 0, pi / 2);
           for (let j = 0; j < 2; j++) {
             let y = 1.719 + j * 0.081;
-            line2(0, y, -0.041, 0.081 * side, y, -0.041, 9e-3, brass);
-            ball(0.084 * side, y, -0.041, 0.012, 0.036, 0.033, brass);
+            line2(0, y, -0.041, 0.081 * side2, y, -0.041, 9e-3, brass);
+            ball(0.084 * side2, y, -0.041, 0.012, 0.036, 0.033, brass);
           }
           for (let j = 0; j < 14; j++) {
             let t = j * 0.462;
-            let X = (a) => side * (0.129 + 0.014 * sin33(a) - 0.036 * a / 6.53);
+            let X = (a) => side2 * (0.129 + 0.014 * sin33(a) - 0.036 * a / 6.53);
             line2(
               X(t),
               0.545 + 0.037 * t,
@@ -71836,9 +71999,9 @@ void main(){
               "twig"
             );
           }
-          ball(side * 0.129, 0.548, 0.018, 0.027, 0.024, 8e-3, black4);
-          ball(side * 0.096, 0.784, 0.018, 0.024, 0.024, 8e-3, black4);
-          box(0.052 * side, 0.574, 0.055, 0.017, 0.086, 0.074, 15647362);
+          ball(side2 * 0.129, 0.548, 0.018, 0.027, 0.024, 8e-3, black4);
+          ball(side2 * 0.096, 0.784, 0.018, 0.024, 0.024, 8e-3, black4);
+          box(0.052 * side2, 0.574, 0.055, 0.017, 0.086, 0.074, 15647362);
         }
         box(0, 0.614, 0.097, 0.178, 0.069, 0.012, 14921330);
         add("cap", 0, 0.361, 0.052, 0.093, 0.305, 0.034, black4, "white", pi + 0.185);
@@ -73932,10 +74095,10 @@ void main(){
           c.restore();
         }
         puff(353, 535, 342, 487, 0.94);
-        for (let side of [-1, 1]) {
-          puff(408 + side * 297, 416, 86, 382, 0.72);
+        for (let side2 of [-1, 1]) {
+          puff(408 + side2 * 297, 416, 86, 382, 0.72);
           for (let j = 0; j < 49; j++) {
-            puff(414 + side * r4(223, 332), r4(75, 672), r4(22, 56), r4(19, 69), r4(0.27, 0.62));
+            puff(414 + side2 * r4(223, 332), r4(75, 672), r4(22, 56), r4(19, 69), r4(0.27, 0.62));
           }
         }
         for (let j = 0; j < 70; j++) {
@@ -74251,35 +74414,183 @@ void main(){
     );
   }
   function pizzaBoard() {
-    canvas(
+    if (textures.pizzaBoard) return "pizzaBoard";
+    const W = 1664, H = 994;
+    lettering(
       "pizzaBoard",
-      832,
-      487,
-      (c, w, h) => {
+      W,
+      H,
+      "#1f2927",
+      "#f6e6bd",
+      (c) => {
         const r4 = variation(42754);
-        c.fillStyle = "#1f2927";
-        c.fillRect(0, 0, w, h);
-        stains(c, r4, 10222, w, h);
-        c.lineWidth = 3;
-        c.strokeStyle = "#efd8a4";
-        c.strokeRect(15, 12, w - 30, h - 24);
-        c.strokeRect(20, 18, w - 40, h - 36);
-        ink2(c, "#ffce6e", "italic bold 63px Georgia", "Luca\u2019s   \u2022   Pizzeria", 416, 89, 688, "center");
-        for (let [i, name] of [
-          "Margherita",
-          "Pepperoni",
-          "Funghi e tartufo",
-          "Bianca",
-          "By the slice"
-        ].entries()) {
-          let y = 151 + 63 * i;
-          ink2(c, "#fff3d8", "italic 45px Georgia", name, 87, y, 405);
-          ink2(c, "#f4c488", "40px Georgia", ["18", "21", "22", "17", "4"][i], 741, y, 75, "right");
-          for (let j = 0; j < 18; j++) ellipse(c, 488 + j * 9, y - r4(5, 11), 1.75, 2.12, "#ebc58d");
+        for (let i = 0; i < 26; i++) {
+          c.globalAlpha = r4(0.012, 0.04);
+          c.beginPath();
+          c.ellipse(r4(60, W - 60), r4(120, H - 60), r4(70, 260), r4(14, 46), r4(-0.2, 0.2), 0, 7);
+          c.fill();
         }
+        c.globalAlpha = 1;
+        c.lineWidth = 5;
+        c.strokeRect(24, 22, W - 48, H - 44);
+        c.lineWidth = 2;
+        c.strokeRect(36, 34, W - 72, H - 68);
+        c.textBaseline = "alphabetic";
+        c.textAlign = "left";
+        c.font = "italic bold 96px Georgia";
+        c.fillText("Luca\u2019s", 78, 138);
+        c.font = "bold 30px Georgia";
+        c.fillText("P I Z Z E R I A", 402, 98);
+        c.font = "italic 27px Georgia";
+        c.fillText("wood fire since 1967  \xB7  47 Hudson Street", 402, 138);
+        c.textAlign = "right";
+        c.font = "bold 34px Georgia";
+        c.fillText("CASH ONLY", W - 80, 100);
+        c.font = "italic 25px Georgia";
+        c.fillText("pies to go, allow fifteen minutes", W - 80, 138);
+        c.fillRect(78, 162, W - 156, 3);
+        const wide = 348, step2 = 37;
+        let x = 78, y = 0;
+        const head3 = (title, note2) => {
+          y += 18;
+          c.textAlign = "left";
+          c.font = "bold 31px Georgia";
+          c.fillText(title, x, y);
+          if (note2) {
+            c.textAlign = "right";
+            c.font = "italic 22px Georgia";
+            c.fillText(note2, x + wide, y);
+          }
+          c.fillRect(x, y + 10, wide, 2);
+          y += step2 + 8;
+        };
+        const row2 = (item, price, second2) => {
+          c.textAlign = "left";
+          c.font = (item.startsWith(" ") ? "italic 23px" : "26px") + " Georgia";
+          c.fillText(item, x, y);
+          if (price) {
+            const from = x + c.measureText(item).width + 10;
+            c.textAlign = "right";
+            c.fillText(second2 ?? price, x + wide, y);
+            let to = x + wide - c.measureText(second2 ?? price).width - 10;
+            if (second2) {
+              c.fillText(price, x + wide - 74, y);
+              to = x + wide - 74 - c.measureText(price).width - 10;
+            }
+            for (let d = from; d < to; d += 9) c.fillRect(d, y - 3 + r4(-0.7, 0.7), 2.2, 2.2);
+          }
+          y += step2;
+        };
+        const column = (k) => {
+          x = 78 + k * (wide + 39);
+          y = 208;
+        };
+        column(0);
+        head3("PIES", "14 in.      18 in.");
+        for (const [a, b, d] of [
+          ["Plain", "14", "18"],
+          ["Margherita", "16", "21"],
+          ["Pepperoni", "17", "22"],
+          ["Sausage and onion", "18", "23"],
+          ["Funghi e tartufo", "19", "24"],
+          ["Bianca", "16", "21"],
+          ["Clam and garlic", "20", "26"]
+        ])
+          row2(a, b, d);
+        head3("SQUARES", "the tray");
+        row2("Grandma", "24");
+        row2("Sicilian", "25");
+        head3("ON TOP", "each");
+        row2("Any one", "2", "3");
+        row2(" mushroom \xB7 onion \xB7 peppers");
+        row2(" olives \xB7 anchovy \xB7 more cheese");
+        column(1);
+        head3("SLICES");
+        for (const [a, b] of [
+          ["Plain", "3"],
+          ["Sicilian", "3.75"],
+          ["Grandma", "4"],
+          ["Pepperoni", "4"],
+          ["White", "4"],
+          ["Two plain and a soda", "7.50"]
+        ])
+          row2(a, b);
+        head3("HEROES", "on seeded bread");
+        for (const [a, b] of [
+          ["Meatball parm", "11"],
+          ["Chicken parm", "12"],
+          ["Eggplant parm", "10"],
+          ["Sausage and peppers", "11"],
+          ["Mara\u2019s combo", "12"]
+        ])
+          row2(a, b);
+        row2(" ham, provolone, hot cherry peppers");
+        column(2);
+        head3("FROM THE OVEN");
+        for (const [a, b] of [
+          ["Garlic knots, six", "4"],
+          ["Calzone, ricotta", "9"],
+          ["Sausage roll", "8"],
+          ["Spinach roll", "8"],
+          ["Zeppole, five", "4"]
+        ])
+          row2(a, b);
+        head3("GREENS");
+        row2("House salad", "7");
+        row2("Antipasto", "11");
+        head3("SWEET");
+        row2("Cannoli", "4");
+        row2("Italian ice", "2.50");
+        row2(" lemon or cherry");
+        column(3);
+        head3("TO DRINK");
+        for (const [a, b] of [
+          ["Fountain soda", "2"],
+          ["Espresso soda", "3"],
+          ["Lemonade", "3"],
+          ["Coffee", "1.50"],
+          ["Beer, the bottle", "5"],
+          ["House red, the glass", "6"]
+        ])
+          row2(a, b);
+        y += 14;
+        c.lineWidth = 2;
+        c.strokeRect(x - 10, y - 30, wide + 20, 278);
+        c.textAlign = "center";
+        c.font = "bold 27px Georgia";
+        c.fillText("THIS WEEK", x + wide / 2, y + 8);
+        c.font = "italic 24px Georgia";
+        [
+          "Softball Thursday at Pier 40.",
+          "Anybody in a Hudson jersey",
+          "eats for half.",
+          "",
+          "No slices after ten on Friday.",
+          "We close when the dough is gone."
+        ].forEach((line3, i) => c.fillText(line3, x + wide / 2, y + 52 + i * 33));
+        c.lineWidth = 3;
+        c.lineJoin = "round";
+        c.beginPath();
+        c.moveTo(x + wide - 96, y + 300);
+        c.lineTo(x + wide - 8, y + 318);
+        c.lineTo(x + wide - 62, y + 392);
+        c.closePath();
+        c.stroke();
+        for (const [dx, dy] of [
+          [-70, 318],
+          [-48, 334],
+          [-62, 356]
+        ]) {
+          c.beginPath();
+          c.arc(x + wide + dx, y + dy, 7, 0, 7);
+          c.stroke();
+        }
+        c.textAlign = "left";
+        c.font = "italic 23px Georgia";
+        c.fillText("Telephone  CHelsea 2-0147", x - 4, y + 322);
+        c.fillText("Ask for Mara.", x - 4, y + 354);
       },
-      false,
-      305e3
+      W * H
     );
     return "pizzaBoard";
   }
@@ -74964,8 +75275,8 @@ void main(){
           const top4 = levels[j + 1] - 0.062;
           let u = -w / 2 + 0.098;
           while (u < w / 2 - 0.142) {
-            const side = r4() > 0.63;
-            const size4 = Math.min(top4 - y, r4(0.208, 0.481)), b = side ? 0.073 : r4(0.161, 0.391);
+            const side2 = r4() > 0.63;
+            const size4 = Math.min(top4 - y, r4(0.208, 0.481)), b = side2 ? 0.073 : r4(0.161, 0.391);
             if (u + b > w / 2 - 0.046) break;
             const X = u + b / 2;
             const skin = toys[Math.floor(r4(0, 8))];
@@ -77409,8 +77720,8 @@ void main(){
     );
   }
   function canvasTail(w, d, H) {
-    const span = 0.142, side = -0.041, reach3 = 0.761, lip3 = d * 0.5 + turnout;
-    workshop(point(0, 0, 0), point(1, 0, 0), w, d, H, side, span, reach3, "Down the canvas strap");
+    const span = 0.142, side2 = -0.041, reach3 = 0.761, lip3 = d * 0.5 + turnout;
+    workshop(point(0, 0, 0), point(1, 0, 0), w, d, H, side2, span, reach3, "Down the canvas strap");
     canvas(
       "toolroll",
       128,
@@ -77444,7 +77755,7 @@ void main(){
     profiledSurface(() => {
       const slope3 = Math.atan2(H, reach3), len = Math.hypot(H, reach3), z = lip3 + reach3 / 2;
       box(
-        side,
+        side2,
         H * 0.5 - 1e-3 * cos44(slope3),
         z - 1e-3 * sin44(slope3),
         span,
@@ -77455,15 +77766,15 @@ void main(){
         0,
         slope3
       );
-      plane(side, H * 0.5 + 5e-5, z, span, len, 16777215, "toolroll", 0, -pi / 2 + slope3);
-      box(side, H + 53e-5, lip3 - 0.061, span, 1e-3, 0.122, 11703909);
+      plane(side2, H * 0.5 + 5e-5, z, span, len, 16777215, "toolroll", 0, -pi / 2 + slope3);
+      box(side2, H + 53e-5, lip3 - 0.061, span, 1e-3, 0.122, 11703909);
       for (let s of [-1, 1]) {
-        const q3 = side + s * span * 0.487;
+        const q3 = side2 + s * span * 0.487;
         line2(q3, 1e-3, lip3 + reach3, q3, H + 9e-4, lip3, 171e-5, 14599834, "twig");
         line2(q3, H + 9e-4, lip3, q3, H + 9e-4, lip3 - 0.121, 16e-4, 2379337, "twig");
       }
-      ring(side, 3e-3, lip3 + reach3 + 0.024, 0.025, 33e-4, brass, pi / 2);
-      line2(side, 0, lip3 + reach3, side, 2e-3, lip3 + reach3 + 0.016, 8e-3, 11703909, "twig");
+      ring(side2, 3e-3, lip3 + reach3 + 0.024, 0.025, 33e-4, brass, pi / 2);
+      line2(side2, 0, lip3 + reach3, side2, 2e-3, lip3 + reach3 + 0.016, 8e-3, 11703909, "twig");
     });
   }
   function drawer(x) {
@@ -77756,8 +78067,8 @@ void main(){
   var silver14 = 11777455;
   var sides5 = [-1, 1];
   var { cos: cos45, sin: sin45 } = Math;
-  function cord(points, r4, color2, n = 35) {
-    const p = new CatmullRomCurve3(points.map((a) => new Vector3(...a))).getPoints(n);
+  function cord(points2, r4, color2, n = 35) {
+    const p = new CatmullRomCurve3(points2.map((a) => new Vector3(...a))).getPoints(n);
     for (let j = 1; j <= n; j++) line2(...p[j - 1].toArray(), ...p[j].toArray(), r4, color2, "twig");
   }
   function stamp(name, title, subtitle, bg, fg) {
@@ -78318,9 +78629,72 @@ void main(){
       c.textAlign = "center";
       c.textBaseline = "middle";
       const lines = text2.split("|");
-      c.font = "bold " + Math.min(h2 / lines.length * 0.67, w2 * (text2.length === 1 ? 0.78 : 0.31)) + "px " + font;
+      let size4 = Math.min(h2 / lines.length * 0.67, w2 * (text2.length === 1 ? 0.78 : 0.31));
+      c.font = "bold " + size4 + "px " + font;
+      const widest = Math.max(...lines.map((s) => c.measureText(s).width));
+      if (widest > w2 * 0.92) c.font = "bold " + (size4 *= Math.max(0.5, w2 * 0.92 / widest)) + "px " + font;
       lines.forEach((s, i) => c.fillText(s, w2 / 2, h2 * (i + 0.535) / lines.length, w2 * 0.92));
     });
+    return id;
+  }
+  function coffeeMenu() {
+    const id = "coffeeMenu";
+    if (textures[id]) return id;
+    const W = 1716, H = 512;
+    lettering(
+      id,
+      W,
+      H,
+      "#1d302a",
+      "#e7dcb9",
+      (c) => {
+        c.lineWidth = 2;
+        c.strokeRect(10, 10, W - 20, H - 20);
+        c.strokeRect(17, 17, W - 34, H - 34);
+        c.textBaseline = "alphabetic";
+        c.textAlign = "center";
+        c.font = "bold 50px Georgia";
+        c.fillText("VILLAGE", 172, 118);
+        c.fillText("COFFEE CO.", 172, 172);
+        c.fillRect(82, 196, 180, 2);
+        c.font = "italic 23px Georgia";
+        c.fillText("roasted round the corner", 172, 234);
+        c.fillText("on Perry Street", 172, 263);
+        c.fillText("since 1981", 172, 292);
+        c.font = "19px Georgia";
+        c.fillText("oat or almond  +.75", 172, 368);
+        c.fillText("decaf, just ask", 172, 394);
+        c.font = "italic 19px Georgia";
+        c.fillText("Night Owl ticket stub?", 172, 440);
+        c.fillText("Drip is on us after the late set.", 172, 466);
+        const lists = [
+          ["ESPRESSO", ["Espresso", "3"], ["Macchiato", "3.50"], ["Cortado", "4.25"], ["Cappuccino", "5"], ["Flat white", "5"], ["Latte", "5.50"], ["Mocha", "6"], ["Extra shot", "1"]],
+          ["FILTER", ["Drip, bottomless", "3"], ["Pour over", "5"], ["   Ethiopia Guji"], ["   Colombia Huila"], ["   Sumatra, dark"], ["Cold brew", "4.50"], ["Caf\xE9 au lait", "4"], ["Beans, the pound", "16"]],
+          ["NOT COFFEE", ["Masala chai", "5"], ["Hot cider", "4"], ["Hot chocolate", "4.50"], ["Steamed milk, honey", "3"], ["Pot of tea", "4"], ["   Assam \xB7 Earl Grey"], ["   Mint \xB7 Chamomile"], ["Seltzer", "2"]],
+          ["FROM THE CASE", ["Cardamom bun", "5"], ["Butter croissant", "4"], ["Pear danish", "5.50"], ["Rye toast, plum jam", "3.50"], ["Olive oil cake", "4.50"], ["Soft egg, toast", "6"], ["Day-olds, after 4", "2"], ["Biscotti", "1.50"]]
+        ];
+        lists.forEach(([title, ...rows2], k) => {
+          const x = 372 + k * 334, wide = 292;
+          c.textAlign = "left";
+          c.font = "bold 31px Georgia";
+          c.fillText(title, x, 78);
+          c.fillRect(x, 92, wide, 2);
+          rows2.forEach(([item, price], i) => {
+            const y = 138 + i * 44;
+            c.textAlign = "left";
+            c.font = (item.startsWith("   ") ? "italic 22px" : "25px") + " Georgia";
+            c.fillText(item, x, y);
+            if (!price) return;
+            const from = x + c.measureText(item).width + 10;
+            c.textAlign = "right";
+            c.fillText(price, x + wide, y);
+            const to = x + wide - c.measureText(price).width - 10;
+            for (let d = from; d < to; d += 9) c.fillRect(d, y - 3, 2, 2);
+          });
+        });
+      },
+      W * H
+    );
     return id;
   }
   function print2(x, y, z, w, h, map, ry = 0, rx = 0, rz = 0) {
@@ -78629,12 +79003,7 @@ void main(){
         0.01,
         3.312,
         0.989,
-        type(
-          "VILLAGE COFFEE CO.   \u2022   HOUSE ROASTS|ESPRESSO  3     /     CORTADO   4.25     /     CAPPUCCINO  5|POUR OVER    \u2022    ETHIOPIA       /       CARDAMOM BUN   5",
-          "#1d302a",
-          "#e7dcb9",
-          3.4
-        )
+        coffeeMenu()
       );
     });
   }
@@ -79482,8 +79851,8 @@ void main(){
         plane(cx, 0, s * 0.0135, width2 - 4e-3, 0.288, 16777215, key5, s > 0 ? 0 : pi, 0, 0, "sign");
         box(0, s * 0.099, 0, 0.18, 0.039, 0.17, 9013376);
         box(0.117, s * 0.099, 0, 0.106, 0.048, 0.038, frame7);
-        for (const side of [-1, 1])
-          add("pole", 0.14, s * 0.099, side * 0.02, 0.023, 9e-3, 0.023, 5856088, "white", pi / 2);
+        for (const side2 of [-1, 1])
+          add("pole", 0.14, s * 0.099, side2 * 0.02, 0.023, 9e-3, 0.023, 5856088, "white", pi / 2);
       }
     });
     blade4(end2 < 0 ? "Perry" : "Charles", 3.18, end2 < 0 ? 0 : pi, end2 < 0 ? 1.21 : 1.528);
@@ -79964,7 +80333,10 @@ void main(){
       const lines = text2.split("|");
       c.textAlign = "center";
       c.textBaseline = "middle";
-      c.font = "bold " + h * 0.72 / lines.length + "px " + font;
+      const size4 = h * 0.72 / lines.length;
+      c.font = "bold " + size4 + "px " + font;
+      const widest = Math.max(...lines.map((s) => c.measureText(s).width));
+      if (widest > w * 0.92) c.font = "bold " + size4 * Math.max(0.55, w * 0.92 / widest) + "px " + font;
       lines.forEach((s, i) => c.fillText(s, w / 2, (i + 0.525) * h / lines.length, w * 0.92));
     });
     return id;
@@ -80284,9 +80656,9 @@ void main(){
       box(x, -0.119, -2.92, 0.23, 3e-3, 41.73, 9209728, "stone");
       box(x + Math.sign(5.6 - x) * 0.118, -0.118, -2.92, 0.017, 3e-3, 41.73, 3683377);
     }
-    for (const side of [0, 1]) {
-      const base = side ? 9.65 : -4.06;
-      if (side) baseCourse();
+    for (const side2 of [0, 1]) {
+      const base = side2 ? 9.65 : -4.06;
+      if (side2) baseCourse();
       else box(base + 2.86, -0.173, -2.865, 5.71, 0.092, 42.02, 7564648, "stone");
       for (const end2 of [-1, 1])
         box(base + 2.86, -0.082, (end2 < 0 ? -31.2 : 25.3) + end2 * 27, 5.71, 0.166, 54, 11773592, "stone");
@@ -80294,12 +80666,12 @@ void main(){
         const end2 = k === -12 || k === 9;
         for (let j = 0; j < 3; j++) {
           const hue = pick([14276305, 14933717, 14276818]);
-          if (!side && j === 1 && k === -3) bluestone();
-          else if (side && k === 5 && j === 1) vaultLights(hue);
-          else if (end2 && j === (side ? 0 : 2)) curbFlag(side, k, hue);
+          if (!side2 && j === 1 && k === -3) bluestone();
+          else if (side2 && k === 5 && j === 1) vaultLights(hue);
+          else if (end2 && j === (side2 ? 0 : 2)) curbFlag(side2, k, hue);
           else box(base + 0.95 + 1.91 * j, -0.053, k * 1.91, 1.9, 0.106, 1.9, hue, "stone", 0, 0, 0, "ground");
         }
-        if (!end2) box(side ? 9.72 : 1.58, -0.055, k * 1.91, 0.16, 0.114, 1.9, 14340801, "stone");
+        if (!end2) box(side2 ? 9.72 : 1.58, -0.055, k * 1.91, 0.16, 0.114, 1.9, 14340801, "stone");
       }
     }
   }
@@ -80623,9 +80995,9 @@ void main(){
           "Arial",
           s < 0 ? pi : 0
         );
-        for (const side of [-1, 1])
+        for (const side2 of [-1, 1])
           for (let k = 0; k < 15; k++)
-            ball(x + side * 0.111, 0.085 + 0.171 * k, z + s * 0.16, 0.029, 0.031, 0.025, k % 7 ? green11 : rust3);
+            ball(x + side2 * 0.111, 0.085 + 0.171 * k, z + s * 0.16, 0.029, 0.031, 0.025, k % 7 ? green11 : rust3);
       }
       for (let y of [0.071, 2.539]) box(x, y, z, 0.43, 0.137, 0.441, iron9);
       box(7.413, 2.573, z, 5.263, 0.119, 0.274, green11);
@@ -80737,24 +81109,24 @@ void main(){
   function platformWorks() {
     box(7.341, -0.639, mid, 4.98, 1.278, length, 9668994, "stone");
     box(7.34, 2.674, mid, 5.051, 0.078, length, 8484459, "stone", 0, 0, 0, "vault");
-    for (let side of [-1, 1]) {
-      const z = side < 0 ? north : south;
-      wall(7.34, 1.314, z + side * 0.069, 4.932, 2.68, 0.138, 6838082, "brick");
-      solid(7.341, 1.313, z - side * 0.016, 4.935, 2.64, 0.032);
-      box(7.341, 1.313, z - side * 0.016, 4.935, 2.64, 0.032, cream10, "white", 0, 0, 0, "tile");
-      if (side > 0)
+    for (let side2 of [-1, 1]) {
+      const z = side2 < 0 ? north : south;
+      wall(7.34, 1.314, z + side2 * 0.069, 4.932, 2.68, 0.138, 6838082, "brick");
+      solid(7.341, 1.313, z - side2 * 0.016, 4.935, 2.64, 0.032);
+      box(7.341, 1.313, z - side2 * 0.016, 4.935, 2.64, 0.032, cream10, "white", 0, 0, 0, "tile");
+      if (side2 > 0)
         paperOnWall(
           "closedNotice",
           "STATION CLOSED  \u2022  TRAINS DO NOT STOP",
           7.46,
           1.742,
-          z - 0.06 * side,
+          z - 0.06 * side2,
           3.538,
           0.399,
           "#171c1c",
           "#fcf1d4",
           "Arial",
-          side > 0 ? pi : 0
+          side2 > 0 ? pi : 0
         );
     }
     for (let z of [north - 16.03, south + 16.03]) {
@@ -82208,7 +82580,7 @@ void main(){
         for (let m of [-1, 1]) {
           const x = u + m * l * 0.25, w = l * 0.5 - 0.22;
           for (let y of [0.894, 1.809]) box(x, y, 0.021, w + 0.11, 0.082, 0.081, black10);
-          for (let side of [-1, 1]) box(x + side * w * 0.5, 1.35, 0.017, 0.066, 0.952, 0.082, black10);
+          for (let side2 of [-1, 1]) box(x + side2 * w * 0.5, 1.35, 0.017, 0.066, 0.952, 0.082, black10);
           for (let y of [0.937, 1.741]) metal6(x, y, 0.034, w, 0.019, 0.028, chrome4);
           box(x, 1.348, 0.027, w, 0.839, 0.013, 14413045, "white", 0, 0, 0, "glass");
         }
@@ -82251,18 +82623,18 @@ void main(){
   }
   function cabin(i) {
     const colour = i % 2 ? 14939368 : 16771263;
-    for (const side of [-1, 1]) {
+    for (const side2 of [-1, 1]) {
       for (let x of [0.731, 0.881])
-        line2(side * x, 2.178, -0.143, side * x, 2.178, -18.036, 0.043, colour, "pole", "white", "glow");
-      line2(side * 0.559, 1.935, -0.244, side * 0.559, 1.935, -17.949, 0.018, silver19, "pole", "white", "metal");
+        line2(side2 * x, 2.178, -0.143, side2 * x, 2.178, -18.036, 0.043, colour, "pole", "white", "glow");
+      line2(side2 * 0.559, 1.935, -0.244, side2 * 0.559, 1.935, -17.949, 0.018, silver19, "pole", "white", "metal");
       for (let j = 0; j < 3; j++) {
         const z = -(doors[j] + doors[j + 1]) * 0.5;
         for (let k of [-1, 1]) {
           line2(
-            side * 0.59,
+            side2 * 0.59,
             7e-3,
             z + 1.652 * k,
-            side * 0.59,
+            side2 * 0.59,
             2.19,
             z + 1.652 * k,
             0.025,
@@ -82271,19 +82643,19 @@ void main(){
             "white",
             "metal"
           );
-          box(side * 1.022, 0.613, z + 1.596 * k, 0.621, 0.451, 0.051, ivory9);
+          box(side2 * 1.022, 0.613, z + 1.596 * k, 0.621, 0.451, 0.051, ivory9);
         }
         for (let k = -3; k <= 3; k++) {
           const u = z + k * 0.446;
           const c = [15240504, 14185764, 16759862, 15768620][(k + j + i + 4) % 4];
-          box(side * 1.089, 0.396, u, 0.573, 0.113, 0.437, c);
-          add("cap", side * 1.316, 0.674, u, 0.152, 0.516, 0.446, c, "white", 0, 0, -side * 0.18);
+          box(side2 * 1.089, 0.396, u, 0.573, 0.113, 0.437, c);
+          add("cap", side2 * 1.316, 0.674, u, 0.152, 0.516, 0.446, c, "white", 0, 0, -side2 * 0.18);
         }
-        box(side * 1.131, 0.292, z, 0.438, 0.145, 3.173, 5523771);
+        box(side2 * 1.131, 0.292, z, 0.438, 0.145, 3.173, 5523771);
         paperOnWall(
           "transitAd" + j,
           ["BIJOU CINEMA   \u2022   LATE SHOW", "GO BY TRAIN   /   8 AVENUE", "MISSING A GLOVE?    LOST + FOUND"][j],
-          side * 1.369,
+          side2 * 1.369,
           2.045,
           z,
           2.433,
@@ -82291,14 +82663,14 @@ void main(){
           ["#753918", "#225056", "#ccac77"][j],
           j === 2 ? "#252122" : "#f2e9c9",
           "Arial",
-          -side * half17
+          -side2 * half17
         );
       }
       for (let j = 0; j < 18; j++) {
         let z = -0.6 - j * 0.99;
-        line2(side * 0.555, 2.207, z, side * 0.555, 1.925, z, 0.011, chrome4);
-        line2(side * 0.555, 1.913, z, side * 0.555, 1.784, z, 0.014, 13345658);
-        ring(side * 0.555, 1.757, z, 0.056, 9e-3, 16309436, 0, half17);
+        line2(side2 * 0.555, 2.207, z, side2 * 0.555, 1.925, z, 0.011, chrome4);
+        line2(side2 * 0.555, 1.913, z, side2 * 0.555, 1.784, z, 0.014, 13345658);
+        ring(side2 * 0.555, 1.757, z, 0.056, 9e-3, 16309436, 0, half17);
       }
     }
   }
@@ -82319,7 +82691,7 @@ void main(){
         box(0, 2.267, -9.07, 2.807, 0.113, 18.126, 13024158);
         box(0, 2.361, -9.07, 2.545, 0.104, 18.166, steel13);
         for (let j = 0; j < 4; j++) box(0, -0.264, -5.474 - 2.43 * j, 1.943, 0.25, 2.172, black10);
-        for (const side of [-1, 1]) shell3(side, i);
+        for (const side2 of [-1, 1]) shell3(side2, i);
         for (const d of [2.151, 15.982]) truck(d);
         group(0, 0, 0, 0, () => endwall(true, i === 0, false));
         group(0, 0, -18.14, pi, () => endwall(false, false, i === 4));
@@ -82519,10 +82891,10 @@ void main(){
         add("pole", 0, 0.456, 0.011, 2.055, 0.043, 2.055, 1580318, "white", half18);
         ring(0, 0.456, 0.022, 1.01, 0.09, 6901830);
         solid(0, 0.699, 0.011, 1.956, 1.61, 0.043);
-        for (let side of [-1, 1]) {
+        for (let side2 of [-1, 1]) {
           for (let j = 0; j < 10; j++) {
             const y = 0.042 + j * 0.088;
-            solid(side * Math.sqrt(1.01 ** 2 - (y - 0.456) ** 2), y, 0.022, 0.19, 0.092, 0.18);
+            solid(side2 * Math.sqrt(1.01 ** 2 - (y - 0.456) ** 2), y, 0.022, 0.19, 0.092, 0.18);
           }
         }
         for (let j = -8; j <= 8; j++) {
@@ -82661,16 +83033,16 @@ void main(){
       }
       for (let j = 0; j < 25; j++) {
         const a = pi * (j + 0.5) / 25;
-        for (const side of [-1, 1]) {
+        for (const side2 of [-1, 1]) {
           const rad = r4 + (j === 12 ? 0.099 : 0.073);
           box(
-            side < 0 ? 4.398 : 4.915,
+            side2 < 0 ? 4.398 : 4.915,
             base + rad * sin49(a),
             z + rad * cos49(a),
             0.151,
             j === 12 ? 0.209 : 0.142,
             0.089,
-            side < 0 ? j % 3 ? rust5 : red15 : j === 12 ? gold10 : green12,
+            side2 < 0 ? j % 3 ? rust5 : red15 : j === 12 ? gold10 : green12,
             "stone",
             -half18,
             0,
@@ -82711,7 +83083,7 @@ void main(){
     geom.setAttribute("position", position);
     geom.setAttribute("hint", strength);
     const count = { value: 0 };
-    const points = new Points(
+    const points2 = new Points(
       geom,
       new ShaderMaterial({
         transparent: true,
@@ -82740,11 +83112,11 @@ void main(){
     `
       })
     );
-    points.frustumCulled = false;
-    scene.add(points);
-    points.visible = false;
+    points2.frustumCulled = false;
+    scene.add(points2);
+    points2.visible = false;
     function mark(route2, y, h, footing2) {
-      points.visible = false;
+      points2.visible = false;
       if (!route2?.length || h > 0.071 || document.body.classList.contains("unframed")) return;
       const p = eye.position;
       const dist = (q3, r4) => Math.hypot(q3[0] - r4[0], q3[1] - r4[1]);
@@ -82772,7 +83144,7 @@ void main(){
         ahead -= segment;
         start = waypoint;
       }
-      points.visible = index2 > 0;
+      points2.visible = index2 > 0;
       position.needsUpdate = true;
       strength.needsUpdate = true;
       count.value = h * innerHeight * 0.014;
@@ -83000,9 +83372,9 @@ void main(){
 
   // src/climb.js
   var ladders = Object.entries(tanks).map(([n, [u, v, r4, h, t]]) => {
-    const id = +n, west = id % 2 === 0, side = west ? -1 : 1;
+    const id = +n, west = id % 2 === 0, side2 = west ? -1 : 1;
     const [x, z] = world(Math.floor(id / 2) - 1, west, u, r4 + 0.235 - v);
-    return { id, x, z, side, top: roof + h + t - 0.16 };
+    return { id, x, z, side: side2, top: roof + h + t - 0.16 };
   });
   var walked = null;
   function openWalk(fits2, p, feet3, [x, z], h) {
@@ -83033,10 +83405,10 @@ void main(){
       near = null;
       if (Math.abs(feet3 - roof) < 7e-3)
         for (const site of ladders) {
-          const { x, z, side } = site;
-          const a = side * (p.x - x);
-          if (a <= 0 || a > 1.141 || Math.abs(p.z - z) > 0.543 || Math.sin(yaw2) * side < 0.421) continue;
-          const foot = x + 0.411 * side;
+          const { x, z, side: side2 } = site;
+          const a = side2 * (p.x - x);
+          if (a <= 0 || a > 1.141 || Math.abs(p.z - z) > 0.543 || Math.sin(yaw2) * side2 < 0.421) continue;
+          const foot = x + 0.411 * side2;
           if (!clear(fits2, [p.x, p.z, feet3], [foot, z, roof], h)) continue;
           near = { ...site, foot, x0: p.x, z0: p.z };
           break;
@@ -83540,8 +83912,8 @@ void main(){
     });
     for (let k = -2; k <= 2; k++)
       for (let j = 0; j < 5; j++) print(k * 4.474, 0.452 + 0.892 * j, 0.026, 4.441, 0.875, "postage");
-    for (let side of [-1, 1]) {
-      group(side * 6.847, 0, 0.84, 0, () => {
+    for (let side2 of [-1, 1]) {
+      group(side2 * 6.847, 0, 0.84, 0, () => {
         box(0, 1.617, -0.654, 6.529, 3.226, 0.149, 3414296, "wood");
         for (let j = 0; j <= 4; j++) box(0, 0.069 + j * 0.766, 0, 6.525, 0.129, 1.554, 11364662, "wood");
         for (let k = -2; k <= 2; k++) box(1.61 * k, 1.592, 0, 0.102, 3.184, 1.574, 9981997, "wood");
@@ -83816,9 +84188,9 @@ void main(){
       for (const s of [-1, 1]) line2(x, 24e-5, 0, x + 6e-3, 24e-5, 79e-4 * s, 434e-6, 16764535);
     }
   }
-  function express2(side) {
-    const x = (side ? eastJunction : westJunction) + (side ? -62e-4 : 62e-4), y = invert + 0.0274;
-    const start = stops[side] + 0.111, finish3 = stops[side + 6] - 0.111;
+  function express2(side2) {
+    const x = (side2 ? eastJunction : westJunction) + (side2 ? -62e-4 : 62e-4), y = invert + 0.0274;
+    const start = stops[side2] + 0.111, finish3 = stops[side2 + 6] - 0.111;
     line2(x, y, start, x, y, finish3, 475e-5, 16777215, "pole", "white", "vitrine");
     for (let z = finish3; z < start; z += 0.302) {
       ring(x, y, z, 499e-5, 48e-5, brass16);
@@ -83833,7 +84205,7 @@ void main(){
         0,
         0,
         0,
-        (m, t) => m.makeTranslation(0, 0, capsuleZ(side, t)),
+        (m, t) => m.makeTranslation(0, 0, capsuleZ(side2, t)),
         () => {
           const body = (z, r4, h, c, metal9) => add("pole", 0, 0, z, r4 * 2, h, r4 * 2, c, "white", pi / 2, 0, 0, metal9 ? "metal" : "lit");
           body(0, 292e-5, 0.0146, cream14);
@@ -83889,14 +84261,14 @@ void main(){
   }
   function exchange2() {
     const mid2 = (westJunction + eastJunction) / 2;
-    for (const side of [0, 1]) {
-      const x = side ? eastJunction : westJunction, s = side ? -1 : 1;
+    for (const side2 of [0, 1]) {
+      const x = side2 ? eastJunction : westJunction, s = side2 ? -1 : 1;
       group(x, invert, crossing, s * pi / 2, () => {
         const dz = bridgeLength, dy = feederY - invert, len = Math.hypot(dy, dz);
         group(0, dy * 0.5, 0.025 + dz * 0.5, 0, () => tube2(len + 6e-3, 0), 1, -Math.atan2(dy, dz));
         paperOnWall(
-          "crossPost" + side,
-          side ? "\u2190 WEST  \u2022  CROSS POST" : "EAST  \u2022  CROSS POST \u2192",
+          "crossPost" + side2,
+          side2 ? "\u2190 WEST  \u2022  CROSS POST" : "EAST  \u2022  CROSS POST \u2192",
           0,
           0.025,
           0.018,
@@ -83908,8 +84280,8 @@ void main(){
           pi
         );
         paperOnWall(
-          "branchTo" + side,
-          side ? "ODD    45 \u2014 51" : "EVEN    44 \u2014 50",
+          "branchTo" + side2,
+          side2 ? "ODD    45 \u2014 51" : "EVEN    44 \u2014 50",
           0,
           0.025,
           0.0182,
@@ -84087,9 +84459,9 @@ void main(){
         );
       }
       ring(0.044, 0.015, 0.053, 0.019, 161e-5, 10322245, pi / 2, 0, "metal");
-      for (const side of [-1, 1]) {
-        const c = side > 0 ? gold12 : 10722449;
-        group(0.038, 0.014 + side * 81e-5, 0.032, side * 0.612, () => {
+      for (const side2 of [-1, 1]) {
+        const c = side2 > 0 ? gold12 : 10722449;
+        group(0.038, 0.014 + side2 * 81e-5, 0.032, side2 * 0.612, () => {
           ring(0, 2e-3, 0, 7124e-6, 268e-5, c, pi / 2, 0, "metal");
           metal7(0, 194e-5, -0.022, 674e-5, 33e-4, 0.032, c);
           for (let k = 0; k < 4; k++)
@@ -84590,16 +84962,16 @@ void main(){
       3,
       21
     );
-    for (const side of [-1, 1]) {
+    for (const side2 of [-1, 1]) {
       const strap2 = (u, t) => [
-        side * 75 + 24 * (u - 0.5),
+        side2 * 75 + 24 * (u - 0.5),
         1026 + 326 * t,
         -310 + 37 * abs14(t - 0.39) + 44 * max10(0, t - 0.72)
       ];
       panel(b, 3, 15, strap2, 4598554);
       for (const t of [0.28, 0.33]) stitch2(b, 5, (u) => strap2(u, t), brass17, 2.3);
       for (let k = 0; k < 3; k++) b.ell(...strap2(0.5, 0.098 + 0.057 * k), 2.6, 2.6, 2.6, brass17, 0, 8, 11);
-      stitch2(b, 27, (t) => [143 * side, 961 + 392 * t, -190 - 43 * sin51(t * PI2)], ink16, 4);
+      stitch2(b, 27, (t) => [143 * side2, 961 + 392 * t, -190 - 43 * sin51(t * PI2)], ink16, 4);
     }
   }
   function keys2(b) {
@@ -84872,7 +85244,7 @@ void main(){
         },
         colour
       );
-      const side = (u, v) => {
+      const side2 = (u, v) => {
         const a = front2(s > 0 ? 1 : 0, v, -1), c = front2(s > 0 ? 1 : 0, v, 1);
         const t = 1 - abs15(2 * u - 1), bend = 17 * t * sin52(v * 1.76);
         return [
@@ -84882,8 +85254,8 @@ void main(){
           0.918 - 0.239 * t
         ];
       };
-      panel(b, 11, 17, side, colour);
-      stitch2(b, 17, (t) => side(0.5, t), 9004094, 0.671);
+      panel(b, 11, 17, side2, colour);
+      stitch2(b, 17, (t) => side2(0.5, t), 9004094, 0.671);
     }
     b.flap(
       10843718,
@@ -85201,15 +85573,15 @@ void main(){
       const dx = (ty * z - tz * y) * scale / length3, dy = (tz * x - tx * z) * scale / length3, dz = (tx * y - ty * x) * scale / length3;
       const w = width2 * sqrt6(0.046 + sin53(pow7(v, 0.786) * PI4)) * (1.08 - 0.47 * v);
       for (let k = 0; k < columns2; k++) {
-        const u = k / (columns2 - 1), side = 2 * u - 1, wing = side * w * scale;
-        const bow = (0.17 - 0.23 * side * side) * w;
+        const u = k / (columns2 - 1), side2 = 2 * u - 1, wing = side2 * w * scale;
+        const bow = (0.17 - 0.23 * side2 * side2) * w;
         const i = first + j * columns2 + k;
         b.v(
           p[0] + wing * x + bow * dx,
           p[1] + wing * y + bow * dy,
           p[2] + wing * z + bow * dz,
           color2,
-          (0.93 + 0.086 * sin53(PI4 * v) - 0.083 * side * side) * brightness,
+          (0.93 + 0.086 * sin53(PI4 * v) - 0.083 * side2 * side2) * brightness,
           6,
           u,
           v,
@@ -85440,12 +85812,12 @@ void main(){
           for (let j = 0; j < 15; j++) {
             const a = r4(-0.29, 1.1);
             const frac = r4(0.48, 1.18);
-            const side = id === 2 ? 1 : -1;
-            const phi = side * (a + (s === 1 ? 0.1 : 0));
+            const side2 = id === 2 ? 1 : -1;
+            const phi = side2 * (a + (s === 1 ? 0.1 : 0));
             strand(
               b,
               (t) => surface5(
-                phi + side * 0.581 * t,
+                phi + side2 * 0.581 * t,
                 0.134 * frac * (1 - t) + 0.223 * t - 0.129 * sin53(PI4 * t),
                 2.6 + 5.96 * sin53(PI4 * t)
               ),
@@ -86008,7 +86380,7 @@ void main(){
   var brass18 = 11897417;
   var ink17 = 2235675;
   var gauss3 = (v, w) => exp2(-v * v / (w * w));
-  function piece(b, rows2, tint2, side, mode, amount, seam2, peak3 = 0, ny = 30) {
+  function piece(b, rows2, tint2, side2, mode, amount, seam2, peak3 = 0, ny = 30) {
     const base = rows2[0][0], length3 = rows2.at(-1)[0] - base;
     const contour = (t, u, extra = 0) => {
       let y = base + u * length3, k = 0;
@@ -86042,7 +86414,7 @@ void main(){
       );
     }
     if (seam2) {
-      const angle = side < 0 ? 0.728 : 0.272;
+      const angle = side2 < 0 ? 0.728 : 0.272;
       stitch2(b, ny, (t) => contour(angle, t, 1.1), seam2, 1.147);
       stitch2(b, 43, (t) => contour(angle + 9e-3, t, 1.27), seam2, 0.739, 0.722);
     }
@@ -86060,8 +86432,8 @@ void main(){
     for (const v of [0, 0.976]) stitch2(b, 24, (t) => atHem(t, v), trim7, 1.629);
     stitch2(b, 39, (t) => atHem(t, 0.158), trim7, 0.71, 0.739);
     if (!runner2) {
-      const side = s < 0 ? 0.753 : 0.247;
-      const p = atHem(side, 0.443).slice(0, 3);
+      const side2 = s < 0 ? 0.753 : 0.247;
+      const p = atHem(side2, 0.443).slice(0, 3);
       b.ell(...p, 4.72, 6.12, 6.28, id === 1 || id === 2 || sal2 ? brass18 : ink17, 0, 12, 11);
     }
   }
@@ -86400,13 +86772,13 @@ void main(){
       return base(x, floor5(u, z) + 0.879, z);
     };
     panel(b, 6, 39, (u, v) => pad2(2 * u - 1, v), ink18, 14);
-    for (const side of [-1, 1]) {
+    for (const side2 of [-1, 1]) {
       const outsole = (u, v, d = 0) => {
         const z = -87 + 270 * u;
         const [w, c] = section2(z);
-        const ground2 = floor5(side, z);
+        const ground2 = floor5(side2, z);
         const y = ground2 + (sole + lift(z) - ground2) * v;
-        return base(c + side * (w + 2.64 + 2.78 * sin56(v * PI7) + d), y, z, 0.879 + 0.124 * v);
+        return base(c + side2 * (w + 2.64 + 2.78 * sin56(v * PI7) + d), y, z, 0.879 + 0.124 * v);
       };
       panel(b, 43, 6, outsole, edge4, 14);
       panel(b, 43, 2, (u, v) => outsole(u, 0.21 * v, 1.146), ink18, 14);
@@ -86414,7 +86786,7 @@ void main(){
       stitch2(b, 82, (t) => outsole(t, 0.697, 1.021), sport ? 14998986 : 12031086, 0.679, 0.659);
       for (let k = 0; k < (sport ? 21 : 16); k++) {
         const z = -79 + k * (sport ? 12.32 : 16.11), span = sport ? 7.79 : 10.62;
-        const v = side;
+        const v = side2;
         const edgePoint = (u, t, m = 0) => {
           const Z = z + t * span + 5.81 * sin56(PI7 * u);
           const [w, c] = section2(Z);
@@ -86448,19 +86820,19 @@ void main(){
       return base(c + u * (w + 2.1 + f), foot + toe2 + f * 0.31, z, 0.838 + 0.174 * curve + 0.066 * wrinkle);
     }
     panel(b, 28, 53, (u, v) => top4(sin56(PI7 * (u - 0.5)), -87 + 270 * v), leather4, sport ? 3 : 13);
-    for (const side of [-1, 1]) {
+    for (const side2 of [-1, 1]) {
       const vamp = (u, t) => {
         const z = -69 + t * (sport ? 169 : 166) - u * t * 17.433;
         const edge5 = 0.341 + 0.187 * sin56(t * PI7) + 0.217 * max15(0, 1 - 6 * t);
-        return top4((edge5 + (0.997 - edge5) * u) * side, z, 1.71);
+        return top4((edge5 + (0.997 - edge5) * u) * side2, z, 1.71);
       };
       panel(b, 10, 26, vamp, leather4, sport ? 3 : 13);
       for (const u of [0.033, 0.104]) stitch2(b, 38, (t) => vamp(u, t), sport ? 15524555 : edge4, 0.686, 0.636);
-      const patch = (u, v) => top4(side * (0.577 + 0.391 * u), -78 + (sport ? 46 : 31) * v + 13 * u, 3.816);
+      const patch = (u, v) => top4(side2 * (0.577 + 0.391 * u), -78 + (sport ? 46 : 31) * v + 13 * u, 3.816);
       panel(b, 6, 10, patch, panelColour, 13);
       stitch2(b, 19, (t) => patch(t, 0.968), edge4, 0.819, 0.647);
       if (pullOn) {
-        const gore = (u, v) => top4(side * (0.643 + u * 0.315), -28 + 59 * v + 0.779 * sin56(61 * v), 4.48);
+        const gore = (u, v) => top4(side2 * (0.643 + u * 0.315), -28 + 59 * v + 0.779 * sin56(61 * v), 4.48);
         panel(b, 5, 19, gore, ink18, 10);
         for (const k of [0, 1]) stitch2(b, 13, (t) => gore(t, k), edge4, 0.861, 0.567);
       }
@@ -86470,18 +86842,18 @@ void main(){
             b,
             3,
             11,
-            (u, v) => top4(side * (0.507 + v * 0.421), 42 + 14 * k + 6.77 * u - 49 * v, 4.31),
+            (u, v) => top4(side2 * (0.507 + v * 0.421), 42 + 14 * k + 6.77 * u - 49 * v, 4.31),
             k === 1 ? 11642266 : panelColour,
             13
           );
         }
       } else if (sport) {
-        const sweep2 = (u, v) => top4(side * (0.901 - 0.103 * sin56(u * PI7) + v * 0.083 - 0.229 * u * u), -39 + 164 * u + 6 * v, 4.08);
+        const sweep2 = (u, v) => top4(side2 * (0.901 - 0.103 * sin56(u * PI7) + v * 0.083 - 0.229 * u * u), -39 + 164 * u + 6 * v, 4.08);
         panel(b, 17, 3, sweep2, panelColour, 13);
         stitch2(b, 36, (t) => sweep2(t, 0.723), lace, 0.584, 0.596);
         for (let k = 0; k < 5; k++)
           for (let j = 0; j < 3; j++) {
-            const point2 = top4(side * (0.603 + j * 0.054), -1.724 + k * 8.13 + 3.714 * j, 2.8);
+            const point2 = top4(side2 * (0.603 + j * 0.054), -1.724 + k * 8.13 + 3.714 * j, 2.8);
             b.ell(...point2.slice(0, 3), 0.91, 1.73, 0.887, 5654329, 0, 6);
           }
       }
@@ -86519,21 +86891,21 @@ void main(){
       sport ? 9801085 : leather4,
       sport ? 3 : 13
     );
-    function eye3(i, side) {
+    function eye3(i, side2) {
       const z = 97 - i * 12;
-      return top4(side * (0.441 - 0.024 * i), z, 4.09).slice(0, 3);
+      return top4(side2 * (0.441 - 0.024 * i), z, 4.09).slice(0, 3);
     }
     const n = boot ? 6 : sport ? 5 : 4;
     for (let i = 0; i < n; i++)
-      for (const side of [-1, 1]) {
-        const a = eye3(i, side);
+      for (const side2 of [-1, 1]) {
+        const a = eye3(i, side2);
         b.ell(...a, 4.214, 2.463, 4.47, boot ? 12354121 : 5918793, 0, 8, 11);
         b.ell(a[0], a[1] + 1.56, a[2] + 0.51, 2.94, 1.34, 2.94, ink18, 0, 8);
-        if (i === n - 1 && side === -1) continue;
-        const next = side === 1 ? i : i + 1;
+        if (i === n - 1 && side2 === -1) continue;
+        const next = side2 === 1 ? i : i + 1;
         const between = (t) => {
-          const u = (0.441 - 0.024 * (i + (next - i) * t)) * side * (1 - 2 * t);
-          const q3 = top4(u, 97 - 12 * (i + (next - i) * t), 5.091 + sin56(PI7 * t) * (1.349 + side * 0.957));
+          const u = (0.441 - 0.024 * (i + (next - i) * t)) * side2 * (1 - 2 * t);
+          const q3 = top4(u, 97 - 12 * (i + (next - i) * t), 5.091 + sin56(PI7 * t) * (1.349 + side2 * 0.957));
           q3[2] += 1.4;
           return q3;
         };
@@ -86541,15 +86913,15 @@ void main(){
       }
     const p = top4(0, 97 - 12 * (n - 1), 7.39);
     b.ell(...p.slice(0, 3), 8, 5.219, 4.491, lace, 0, 10, 3);
-    for (const side of [-1, 1]) {
+    for (const side2 of [-1, 1]) {
       const length3 = seed6(19, 31);
       const loop2 = (t) => [
-        p[0] + side * length3 * sin56(t * PI7),
+        p[0] + side2 * length3 * sin56(t * PI7),
         p[1] + sin56(t * PI7) * 4.536,
         p[2] + 8.22 * sin56(t * 2 * PI7)
       ];
       stitch2(b, 13, loop2, lace, sport ? 2.31 : 1.576);
-      const drop2 = (t) => [p[0] + side * 34 * t, p[1] + 6 * sin56(PI7 * t) - 19 * t, p[2] + 17 * t];
+      const drop2 = (t) => [p[0] + side2 * 34 * t, p[1] + 6 * sin56(PI7 * t) - 19 * t, p[2] + 17 * t];
       stitch2(b, 8, drop2, lace, sport ? 2.22 : 1.496);
       b.tube(drop2(0.896), drop2(1.14), 1.86, sport ? 8288621 : ink18, 1.731, 6);
     }
@@ -86894,8 +87266,8 @@ void main(){
         const p = shape3(t, sections3[k - 1]), q3 = shape3(t, sections3[k]);
         b.tube(p, q3, 0.89, seam2, 0.81, 6);
         if (k >= sections3.length - 2) continue;
-        for (let side of [-1, 1]) {
-          const distance = side * 1.951 / sections3[k][1];
+        for (let side2 of [-1, 1]) {
+          const distance = side2 * 1.951 / sections3[k][1];
           const A = shape3(t + distance, sections3[k - 1]), B = shape3(t + distance, sections3[k]);
           b.tube(A, B, 0.483, flat4 ? 7890004 : 4279392, 0.412, 5);
         }
@@ -87410,11 +87782,11 @@ void main(){
     const swing = 0.024 * sin60(beat);
     const drop2 = 2.78 * nod - 2.116 * laugh;
     const hip = 889 - drop2;
-    for (const side of r4.leg) {
-      const z = side.s === 1 ? 82 : -116;
-      feet(r4, side, hip, 86, z);
+    for (const side2 of r4.leg) {
+      const z = side2.s === 1 ? 82 : -116;
+      feet(r4, side2, hip, 86, z);
       if (step2) {
-        const { s, foot, thigh, knee } = side;
+        const { s, foot, thigh, knee } = side2;
         const phase = s * step2.arc > 0 ? step2.lead : step2.follow;
         const rot = step2.arc * (phase - step2.centre);
         foot.position.set(
@@ -87500,8 +87872,8 @@ void main(){
     }
     return leg;
   }
-  function feet(r4, side, hip, ankleY, ankleZ, roll = 0) {
-    const { thigh, knee, foot, s } = side;
+  function feet(r4, side2, hip, ankleY, ankleZ, roll = 0) {
+    const { thigh, knee, foot, s } = side2;
     thigh.position.set(s * 89, hip, 0);
     foot.position.set(s * (r4.id === 6 ? 127 : r4.id < 3 ? 118 : 82), ankleY, ankleZ);
     foot.rotation.set(roll, s * (r4.id === 6 ? 0.211 : r4.id < 3 ? 0.158 : 0.051), 0);
@@ -87606,7 +87978,7 @@ void main(){
       0.44 * nod + 0.25 * study + 0.042 * sin60(t * 1.721),
       0.032 - 0.113 * lift
     );
-    for (const side of r4.leg) feet(r4, side, hip, side.s > 0 ? 120 : 86, side.s > 0 ? 482 : 247);
+    for (const side2 of r4.leg) feet(r4, side2, hip, side2.s > 0 ? 120 : 86, side2.s > 0 ? 482 : 247);
     const hold = sip(r4, u);
     for (const a of r4.arms) {
       const s = a.sign;
@@ -87642,7 +88014,7 @@ void main(){
       0.193 * (1 - drag2) - 0.39 * exhale - 0.77 * check,
       0.025 * sin60(t * 1.1)
     );
-    for (const side of r4.leg) feet(r4, side, hip, 86, side.s > 0 ? 191 : 51);
+    for (const side2 of r4.leg) feet(r4, side2, hip, 86, side2.s > 0 ? 191 : 51);
     for (const a of r4.arms) {
       if (a.sign === 1) {
         const y = 1229 + 21 * cos60(t * 0.918) - 112 * drag2 - 94 * check;
@@ -87680,7 +88052,7 @@ void main(){
     r4.paper.position.set(0, h, 498);
     r4.paper.rotation.set(0.68 + 0.19 * lift, 0, 0.025 * sin60(t * 1.28));
     holdPaper(r4, t);
-    for (const side of r4.leg) feet(r4, side, hip, 86, side.s === 1 ? 355 : 518);
+    for (const side2 of r4.leg) feet(r4, side2, hip, 86, side2.s === 1 ? 355 : 518);
   }
   function holdPaper(r4, t) {
     const { paper: paper6 } = r4;
@@ -87715,7 +88087,7 @@ void main(){
       0.041 * cos60(0.71 * t) - 0.053 * turn2
     );
     holdPaper(r4, t);
-    for (const side of r4.leg) feet(r4, side, hip, 86, side.s > 0 ? 148 : -76);
+    for (const side2 of r4.leg) feet(r4, side2, hip, 86, side2.s > 0 ? 148 : -76);
   }
   function walk(r4, t) {
     const { x, z, heading, drive, action, gesture, stop, meters } = errand(r4.id, t + r4.start);
@@ -87750,21 +88122,21 @@ void main(){
       -0.139 * sin60(t * 0.88) + 0.237 * look2 * sin60(1.33 * t) - 0.35 * checking + 0.467 * action * (gesture === "traffic" || gesture === "taxi") * sin60(0.77 * t),
       -0.019 * cos60(k) * drive + 0.087 * look2
     );
-    for (const side of r4.leg) {
-      const p = (phase + (side.s < 0 ? 0.5 : 0)) % 1;
+    for (const side2 of r4.leg) {
+      const p = (phase + (side2.s < 0 ? 0.5 : 0)) % 1;
       const ground2 = 0.592 - 0.136 * run2;
       const u = clamp4((p - ground2) / (1 - ground2), 0, 1);
-      const z2 = drive * (ground2 / 2 - p + u * u * (3 - 2 * u)) * step2 * 1e3 + (1 - drive) * side.s * 69;
+      const z2 = drive * (ground2 / 2 - p + u * u * (3 - 2 * u)) * step2 * 1e3 + (1 - drive) * side2.s * 69;
       feet(
         r4,
-        side,
+        side2,
         hip,
         86 + (101 + 93 * run2) * sin60(PI11 * u) * drive,
         z2,
         (0.47 + 0.33 * run2) * sin60(2 * PI11 * u) * drive
       );
-      side.shade.position.z = z2 + 39;
-      side.shade.material.opacity = 0.86 - 0.64 * sin60(PI11 * u) * drive;
+      side2.shade.position.z = z2 + 39;
+      side2.shade.material.opacity = 0.86 - 0.64 * sin60(PI11 * u) * drive;
     }
     for (const { sign: sign5, shoulder, elbow } of r4.arms) {
       if (r4.id === 3) {
@@ -87859,9 +88231,9 @@ void main(){
       arms.push(arm);
     }
     shadow2(body, 0, id === 0 ? 286 : 0, 1083, 620);
-    for (const side of leg) {
-      shadow2(body, side.s * 107, 0, 301, 478);
-      side.shade = body.children.at(-1);
+    for (const side2 of leg) {
+      shadow2(body, side2.s * 107, 0, 301, 478);
+      side2.shade = body.children.at(-1);
     }
     const r4 = { id, target, body, leg, spine: spine2, torso, head: head3, arms, start, offset: 0, last: 0 };
     if (!id) {
@@ -87877,7 +88249,7 @@ void main(){
     }
     if (id === 1) r4.smoke = cigaretteSmoke(body);
     animateNeighbor(r4, 0);
-    if (id < 3 || id === 7) for (const side of leg) side.shade.position.z = side.foot.position.z + 41;
+    if (id < 3 || id === 7) for (const side2 of leg) side2.shade.position.z = side2.foot.position.z + 41;
     neighbors2.push(r4);
   }
   function spawnNeighbors() {
@@ -89432,10 +89804,10 @@ void main(){
         0,
         "sign"
       );
-      for (const side of [-1, 1]) {
-        box(side * 0.783, 1.11, -0.861, 1.478, 0.59, 0.024, 8680807);
-        box(side * 0.783, 1.11, -0.876, 1.394, 0.518, 0.014, 4733491);
-        box(side * 1.37, 1.137, -0.893, 0.026, 0.309, 0.038, silver21);
+      for (const side2 of [-1, 1]) {
+        box(side2 * 0.783, 1.11, -0.861, 1.478, 0.59, 0.024, 8680807);
+        box(side2 * 0.783, 1.11, -0.876, 1.394, 0.518, 0.014, 4733491);
+        box(side2 * 1.37, 1.137, -0.893, 0.026, 0.309, 0.038, silver21);
       }
       box(0, 1.395, -0.891, 2.527, 0.033, 0.026, silver21);
       const tickets2 = [
@@ -90131,7 +90503,7 @@ void main(){
       c.restore();
     }
   }
-  function press3(c, side) {
+  function press3(c, side2) {
     c.translate(160, 160);
     const field = c.createLinearGradient(-92, -102, 111, 93);
     field.addColorStop(0, "#928e81");
@@ -90157,7 +90529,7 @@ void main(){
       }
       c.restore();
     }
-    if (!side) {
+    if (!side2) {
       arc("LIBERTY", -1, 115, 0.22);
       const head3 = new Path2D(
         "M-77 39 L-80 28 -76 24 -79 19 -76 14 -88 11 -89 7 -78 -3 -67 -23 Q-73 -46 -57 -70 Q-23 -115 34 -94 Q70 -94 85 -49 Q97 -8 69 19 Q41 52 59 78 L76 89 Q57 96 16 96 L-10 84 -64 92 Q-34 73 -32 62 L-35 53 Q-86 64 -77 39"
@@ -90181,7 +90553,7 @@ void main(){
       c.font = "15px Times";
       mark("IN GOD", -86, 65);
       mark("WE TRUST", -76, 81);
-    } else if (side === 1) {
+    } else if (side2 === 1) {
       c.font = "bold 19px Times";
       arc("UNITED STATES OF AMERICA", -1, 118, 0.119);
       c.font = "bold 26px Times";
@@ -90250,16 +90622,16 @@ void main(){
     shapes.faceDie = new CircleGeometry(0.484, 56);
     for (let j = 0; j < 3; j++) canvas("die" + j, 320, 320, (c) => press3(c, j));
   }
-  function change2(x, y, z, side, angle) {
+  function change2(x, y, z, side2, angle) {
     dies();
-    const cent = side === 2, metal9 = cent ? 11756082 : 15132644;
+    const cent = side2 === 2, metal9 = cent ? 11756082 : 15132644;
     const h = cent ? 152e-5 : 135e-5;
     const d = cent ? 0.01905 : 0.01791;
     group(x, y, z, angle, () => {
       add(cent ? "hub" : "minted", 0, h / 2, 0, d, h, d, metal9, "white", 0, 0, 0, "alloy");
-      add("faceDie", 0, h + 12e-6, 0, d, d, d, metal9, "die" + side, -pi / 2, 0, 0, "metal");
+      add("faceDie", 0, h + 12e-6, 0, d, d, d, metal9, "die" + side2, -pi / 2, 0, 0, "metal");
       if (!cent)
-        add("faceDie", 0, 18e-6, 0, d, d, d, metal9, "die" + (side === 0 ? 1 : 0), pi / 2, 0, 0, "metal");
+        add("faceDie", 0, 18e-6, 0, d, d, d, metal9, "die" + (side2 === 0 ? 1 : 0), pi / 2, 0, 0, "metal");
       ring(0, h, 0, 0.484 * d, 0.014 * d, metal9, pi / 2, 0, "alloy");
     });
   }
@@ -92433,10 +92805,10 @@ void main(){
       bolt(-0.608, 0.146, z, 0.017);
     }
     const screw2 = i % 3 === 2 ? 5916987 : 9071690;
-    for (const side of [-1, 1]) {
+    for (const side2 of [-1, 1]) {
       for (let j = -3; j <= 3; j++) {
         const z = 0.293 * j;
-        const x = 0.775 * side;
+        const x = 0.775 * side2;
         bolt(x, 0.199, z, 0.032, screw2);
         ring(x, 0.196, z, 0.0171, 19e-4, iron13, pi / 2, 0, "metal");
       }
@@ -92448,9 +92820,9 @@ void main(){
   var tau18 = 2 * pi;
   var black14 = 1512980;
   var nickel5 = 11381150;
-  var spun = (key5, points, n = 48) => {
+  var spun = (key5, points2, n = 48) => {
     const g2 = shapes[key5] = new LatheGeometry(
-      points.map((p) => new Vector2(...p)),
+      points2.map((p) => new Vector2(...p)),
       n
     );
     return g2;
@@ -92539,7 +92911,7 @@ void main(){
       const v = k < tyre.length ? 5e-3 + 0.374 * (profile4[k][0] - 0.215) / 0.121 : k >= profile4.length - tyre.length ? 0.992 : 0.672 - 0.273 * profile4[k][1] / 0.077;
       u.setXY(j, 1 - u.getX(j), v);
     }
-    spun("bead", [
+    spun("rimBead", [
       [0.213, -0.103],
       [0.221, -0.098],
       [0.22, 0.089],
@@ -92642,7 +93014,7 @@ void main(){
     group(x, 0.336, z, s * pi / 2, () => {
       const spin = (name, c, map, mode, turn2 = theta) => add(name, 0, 0, 0, 1, 1, 1, c, map, -turn2, pi / 2, pi / 2, mode);
       spin("tyre", 16777215, "moulded", "sidewall");
-      spin("bead", silver22, "white", "alloy");
+      spin("rimBead", silver22, "white", "alloy");
       spin("boss", nickel5, "white", "alloy");
       spin("forged" + style, silver22, "white", "alloy");
       disc4(-0.068, 0.376, 0.015, 2499103, "lit");
@@ -92714,13 +93086,13 @@ void main(){
       ];
     }
     const endZ2 = (rear3, t) => rear3 ? lerp2(back3, lo, t) - sweep(t) * 0.018 : lerp2(front2, hi, t) + sweep(t) * 0.034;
-    function side(z, t, displace = 0) {
+    function side2(z, t, displace = 0) {
       const [bx, by] = belt(z), [rx, ry] = rail3(z);
       return [lerp2(bx, rx, t) + 0.023 * sweep(t) + displace, lerp2(by, ry, t), z];
     }
     function wind(u, t, rear3 = false, lift = 0) {
       const e = rear3 ? -1 : 1;
-      const [x, y, z] = side(endZ2(rear3, t), t);
+      const [x, y, z] = side2(endZ2(rear3, t), t);
       const bend = 1 - u * u;
       return [
         u * x,
@@ -92733,7 +93105,7 @@ void main(){
       const bend = 1 - u * u;
       return [x * u, y + 0.063 * bend + 0.016 * sweep(k) * bend, z + (2 * k - 1) * 0.09 * bend];
     }
-    return { back: back3, front: front2, lo, hi, belt, rail: rail3, endZ: endZ2, side, wind, roof: roof4 };
+    return { back: back3, front: front2, lo, hi, belt, rail: rail3, endZ: endZ2, side: side2, wind, roof: roof4 };
   }
   var Skin = class {
     constructor() {
@@ -92778,7 +93150,7 @@ void main(){
   function presses(profile4) {
     for (let type2 = 0; type2 < 3; type2++) {
       const painted = new Skin(), seal = new Skin(), polished = new Skin(), glass2 = new Skin(), lining = new Skin();
-      const { back: back3, front: front2, belt, endZ: endZ2, side, wind, roof: roof4 } = frame5(type2);
+      const { back: back3, front: front2, belt, endZ: endZ2, side: side2, wind, roof: roof4 } = frame5(type2);
       const wagon = type2 === 1, coupe = type2 === 2;
       painted.sheet(22, 16, (u, k) => roof4(2 * u - 1, k), true);
       lining.sheet(15, 8, (u, k) => {
@@ -92845,7 +93217,7 @@ void main(){
           return endZ2(rear3, t) + (rear3 ? width2 : -width2);
         };
         const mirror2 = ([x, y, z]) => [x * s, y, z];
-        const flank = (z, t, lift) => mirror2(side(z, t, lift));
+        const flank = (z, t, lift) => mirror2(side2(z, t, lift));
         const a = coupe ? -0.542 : -0.218;
         const spans = wagon ? [
           [-1.187, -1.08],
@@ -93225,7 +93597,7 @@ void main(){
       notify2("Last paid trip at 3:55. The meter\u2019s been running since the 4:12 take on Charles.", 5600);
     });
   }
-  function cabTrim(index2, { side }) {
+  function cabTrim(index2, { side: side2 }) {
     box(0, 0.728, -0.287, 1.557, 0.549, 0.063, slate7);
     box(0, 1.011, -0.287, 1.537, 0.045, 0.043, rubber2);
     box(0, 1.383, -0.287, 1.393, 0.077, 0.048, rubber2);
@@ -93254,7 +93626,7 @@ void main(){
         "fares" + s,
         "fareRules",
         (u, v) => {
-          const [x, y, z] = side(-0.532 - s * 0.349 * u, 0.242 + 0.314 * v, 5e-3);
+          const [x, y, z] = side2(-0.532 - s * 0.349 * u, 0.242 + 0.314 * v, 5e-3);
           return [s * x, y, z];
         },
         8,
@@ -94523,8 +94895,8 @@ void main(){
     group(x, 0, z, 1.34, () => {
       const frame7 = 2455417, leather4 = 9323555, enamel3 = 16762455, steel17 = 10196103;
       const tube3 = (a, b, r4, c = frame7) => line2(...a, ...b, r4, c, "rod");
-      function cable2(points, r4, c) {
-        const path = new CatmullRomCurve3(points.map((p) => new Vector3(...p))).getPoints(23);
+      function cable2(points2, r4, c) {
+        const path = new CatmullRomCurve3(points2.map((p) => new Vector3(...p))).getPoints(23);
         for (let i = 1; i < path.length; i++) tube3(path[i - 1].toArray(), path[i].toArray(), r4, c);
       }
       const stem3 = [0.327, 0.831, 0], fork = [0.351, 0.743, 0], seat = [-0.18, 0.865, 0], shell4 = [0.037, 0.332, 0];
@@ -94986,16 +95358,16 @@ void main(){
         box3(dark13, 0, 0.487, 2.421, 0.82, 0.27, 0.041);
         box3(16765812, 0, 0.39, 2.453, 0.348, 0.144, 0.026);
         box3(silver22, 0, 0.314, -2.454, 1.57, 0.044, 0.053);
-        for (const side of [-1, 1]) {
-          box3(3354151, 0.951 * side, 0.317, 0.026, 0.035, 0.061, 2.309);
-          for (const q3 of [-0.91, 0.088]) box3(silver22, side * 0.956, 0.8, q3, 0.027, 0.042, 0.191);
-          box3(color2, 0.883 * side, 0.966, 0.785, 0.225, 0.129, 0.168);
-          box3(1644828, 0.805 * side, 1.173, -0.21, 0.074, 0.598, 0.095, 0, side * 0.264);
-          box3(silver22, 0.925 * side, 0.893, 0, 0.025, 0.021, 2.745, 0.029);
+        for (const side2 of [-1, 1]) {
+          box3(3354151, 0.951 * side2, 0.317, 0.026, 0.035, 0.061, 2.309);
+          for (const q3 of [-0.91, 0.088]) box3(silver22, side2 * 0.956, 0.8, q3, 0.027, 0.042, 0.191);
+          box3(color2, 0.883 * side2, 0.966, 0.785, 0.225, 0.129, 0.168);
+          box3(1644828, 0.805 * side2, 1.173, -0.21, 0.074, 0.598, 0.095, 0, side2 * 0.264);
+          box3(silver22, 0.925 * side2, 0.893, 0, 0.025, 0.021, 2.745, 0.029);
           for (const end2 of [-1, 1]) {
             box3(
               end2 > 0 ? 16769713 : 14694435,
-              0.568 * side,
+              0.568 * side2,
               0.59,
               end2 > 0 ? 2.405 : -2.437,
               0.41,
@@ -95006,18 +95378,18 @@ void main(){
               "glow"
             );
             const z = 1.454 * end2;
-            part("pole", dark13, 0.842 * side, 0.335, z, 0.674, 0.239, 0.674, 0, pi / 2);
-            part("pole", silver22, 0.967 * side, 0.335, z, 0.397, 0.014, 0.397, 0, pi / 2);
-            part("pole", dark13, 0.98 * side, 0.335, z, 0.353, 0.018, 0.353, 0, pi / 2);
-            part("pole", silver22, 0.992 * side, 0.335, z, 0.117, 0.023, 0.117, 0, pi / 2);
+            part("pole", dark13, 0.842 * side2, 0.335, z, 0.674, 0.239, 0.674, 0, pi / 2);
+            part("pole", silver22, 0.967 * side2, 0.335, z, 0.397, 0.014, 0.397, 0, pi / 2);
+            part("pole", dark13, 0.98 * side2, 0.335, z, 0.353, 0.018, 0.353, 0, pi / 2);
+            part("pole", silver22, 0.992 * side2, 0.335, z, 0.117, 0.023, 0.117, 0, pi / 2);
             for (let t = 0; t < 3; t++) {
               const angle = t * pi / 3;
-              box3(silver22, 0.997 * side, 0.335, z, 0.017, 0.381, 0.039, angle).spoke = true;
+              box3(silver22, 0.997 * side2, 0.335, z, 0.017, 0.381, 0.039, angle).spoke = true;
             }
           }
           if (cab) {
-            box3(dark13, side * 0.947, 0.685, 0, 0.016, 0.043, 2.092);
-            part("pole", dark13, 0.955 * side, 0.493, 0.489, 0.255, 0.016, 0.255, 0, pi / 2);
+            box3(dark13, side2 * 0.947, 0.685, 0, 0.016, 0.043, 2.092);
+            part("pole", dark13, 0.955 * side2, 0.493, 0.489, 0.255, 0.016, 0.255, 0, pi / 2);
           }
         }
         if (cab) {
@@ -95570,22 +95942,22 @@ void main(){
     }
     function chime(freq, offset, length3, volume2, type2 = "sine", pan = 0) {
       if (!playing2) return;
-      const o = ac.createOscillator(), g2 = ac.createGain(), side = ac.createStereoPanner();
+      const o = ac.createOscillator(), g2 = ac.createGain(), side2 = ac.createStereoPanner();
       const start2 = ac.currentTime + offset;
-      side.pan.value = pan;
+      side2.pan.value = pan;
       o.type = type2;
       o.frequency.value = freq;
       g2.gain.setValueAtTime(0, start2);
       g2.gain.linearRampToValueAtTime(volume2, start2 + 0.017);
       g2.gain.exponentialRampToValueAtTime(1e-5, start2 + length3);
-      o.connect(g2).connect(side).connect(master);
-      side.connect(verb);
+      o.connect(g2).connect(side2).connect(master);
+      side2.connect(verb);
       o.start(start2);
       o.stop(start2 + length3);
       o.onended = () => {
         o.disconnect();
         g2.disconnect();
-        side.disconnect();
+        side2.disconnect();
       };
     }
     function ring3(root, delay, vol, pan = 0, scale = 1) {
@@ -95664,7 +96036,7 @@ void main(){
         9.2,
         14.1,
         5.99,
-        () => start("oven", "pizza", 0.26, [21.31, 1.7, -1.38], 2.5, rand6(0.671, 1.27))
+        () => start("oven", "pizza", 0.2, [21.31, 1.7, -1.38], 2.5, rand6(0.66, 1.02))
       );
       occasional("dove", 9, 26, 3.66, () => {
         const point2 = p.y > 12 ? [-6.635, 14.1, 5.06] : p.x < 6 ? [-1.02, 0.29, 1.33] : [11.79, 0.33, -3.11];
@@ -95709,9 +96081,9 @@ void main(){
           if (p.x > 11 && p.z < -11 && p.y < 4 && !pipe3) {
             start(key5, "watch", 0.157, [17.227, 1.418, -15.095], 1.891, rate < 0.4 ? 0.83 : 1.035);
             if (Math.floor(t) !== Math.floor(streetTime)) {
-              const side2 = Math.floor(streetTime) % 2;
+              const side3 = Math.floor(streetTime) % 2;
               start(
-                side2 ? "tick" : "tock",
+                side3 ? "tick" : "tock",
                 "watch",
                 0.321,
                 [18.98, 1.434, -13.91],
@@ -95741,8 +96113,8 @@ void main(){
                 );
             }
         }
-        const side = +(p.x > 0);
-        const last3 = capsuleZ(side, t) - z, next = capsuleZ(side, streetTime) - p.z;
+        const side2 = +(p.x > 0);
+        const last3 = capsuleZ(side2, t) - z, next = capsuleZ(side2, streetTime) - p.z;
         if (pipe3 && Math.abs(next) < 0.181 && last3 * next <= 0 && last3 !== next && Math.abs(last3 - next) < 0.55) {
           start("catch", "water", 0.151);
           start("wand", "water", 0.099, null, 1, 1.624, false, 2.07);
@@ -95778,21 +96150,22 @@ void main(){
       if (animate) events(p, pipe3, vault, yaw2);
       else previous = null;
       ease(verb.gain, quiet ? 0.48 : 0.049 + room * 0.112 + 0.074 * level, 0.39);
-      for (const { key: key5, space, src, volume: volume2, point: point2, range: range2, pitch: pitch3, filter, amp, pan } of voices) {
-        let dx = 0, dz = 0, d = 0, gain2 = volume2, lp = 15600, side = 0;
+      for (const voice of voices) {
+        const { key: key5, space, src, volume: volume2, point: point2, range: range2, pitch: pitch3, filter, amp, pan } = voice;
+        let dx = 0, dz = 0, d = 0, gain2 = volume2, lp = 15600, side2 = 0;
         if (point2) {
           dx = point2[0] - p.x;
           dz = point2[2] - p.z;
           d = Math.hypot(dx, dz, (p.y - point2[1]) * 1.21);
           gain2 /= 1 + (d / range2) ** 2.88;
-          side = (Math.cos(yaw2) * dx - Math.sin(yaw2) * dz) / (d + 0.17);
+          side2 = (Math.cos(yaw2) * dx - Math.sin(yaw2) * dz) / (d + 0.17);
         }
         if (space === "road" || space === "bird") {
           const m = key5 === "avenue" ? 0.844 + 0.228 * Math.sin(0.221 * t) + 0.081 * Math.sin(0.809 * t) : key5 === "motors" ? 0.83 + 0.277 * Math.sin(0.137 * t) : 1;
           gain2 *= m * (quiet ? 0.041 : roof4 ? 0.698 : (1 - 0.741 * room) * (up ? 0.74 : 1)) * (1 - 0.113 * level);
           lp = quiet ? 263 : 15350 / (1 + room * (up ? 17 : 11) + level * 0.32);
           if (!point2)
-            side = key5 === "motors" ? -0.263 + 0.16 * Math.cos(0.127 * t) : 0.229 * Math.sin(0.19 * t);
+            side2 = key5 === "motors" ? -0.263 + 0.16 * Math.cos(0.127 * t) : 0.229 * Math.sin(0.19 * t);
         } else if (space === "radio") {
           gain2 *= roof4 ? 1 : 0.019;
           lp = roof4 ? 2038 : 351;
@@ -95800,7 +96173,7 @@ void main(){
           const distance = Math.hypot(p.x - 5.4, p.y + 1.53);
           gain2 *= vault ? 0.937 : pipe3 ? 0.487 : 0.239 / (1 + (distance / 8.41) ** 2);
           lp = vault ? 11570 : pipe3 ? 396 : 191;
-          side = 0.842 * Math.sin(0.215 * trainTime(t) - 1.49) * Math.sin(yaw2);
+          side2 = 0.842 * Math.sin(0.215 * trainTime(t) - 1.49) * Math.sin(yaw2);
         } else if (space === "duct") {
           gain2 *= pipe3 ? 0.981 : vault ? 0.577 : 0;
           lp = 551;
@@ -95808,16 +96181,23 @@ void main(){
           gain2 *= quiet ? 1 : 0;
           lp = pipe3 ? 3240 : 10600;
         } else {
-          const open = space === "telly" || space === "heirloom" ? up : !up && !roof4;
+          const storey2 = (y) => y < 3.94 ? 0 : 1 + Math.min(3, Math.floor((y - 3.94) / 3.15));
+          const house2 = (z) => Math.round((2 - z) / 10);
+          const sameSide = p.x < 5.675 === point2[0] < 5.675, doors2 = Math.abs(house2(p.z) - house2(point2[2]));
+          const open = !roof4 && storey2(p.y) === storey2(point2[1]);
           const outside = depth === 0 || !open;
-          const wall3 = quiet || depth > 0 && p.x * point2[0] < 0 || Math.abs(p.z - point2[2]) > 5.24;
-          gain2 *= wall3 ? 0.015 : !open ? 0.063 : outside ? 0.42 : 1;
-          lp = wall3 ? 507 : !open ? 650 : outside ? 2060 : space === "heirloom" ? 1527 : space === "telly" ? 2510 : 12900;
+          const indoors = depth > 0 && !roof4;
+          const nextDoor = !quiet && indoors && sameSide && doors2 === 1 && open;
+          const wall3 = quiet || depth > 0 && !sameSide || (indoors ? doors2 > 0 : Math.abs(p.z - point2[2]) > 5.24);
+          gain2 *= nextDoor ? 0.05 : wall3 ? 0.015 : !open ? 0.063 : outside ? 0.42 : 1;
+          lp = nextDoor ? 300 : wall3 ? 507 : !open ? 650 : outside ? 2060 : space === "heirloom" ? 1527 : space === "telly" ? 2510 : 12900;
         }
+        voice.gain = gain2;
+        voice.lp = lp;
         ease(src.playbackRate, rate * pitch3, 0.098);
         ease(amp.gain, gain2, src.loop ? 0.194 : 0.021);
         ease(filter.frequency, lp, 0.189);
-        ease(pan.pan, clamp6(side, -0.934, 0.934), 0.065);
+        ease(pan.pan, clamp6(side2, -0.934, 0.934), 0.065);
       }
     }
     function sync() {
@@ -95826,6 +96206,8 @@ void main(){
     }
     return {
       listen,
+      // What reaches the listener now, loudest first, for a field note.
+      heard: () => [...voices].filter((v) => v.gain > 3e-3).sort((a, b) => b.gain - a.gain).map((v) => [v.key, v.space, +v.gain.toFixed(3), Math.round(v.lp)]),
       piano(midi) {
         const f = 440 * 2 ** ((midi - 69) / 12), pan = (midi - 64) * 0.011;
         const hold = Math.min(4.2, 2.61 * 440 / Math.max(297, f) + 0.48);
@@ -95945,6 +96327,243 @@ void main(){
     return '<svg aria-hidden="true" viewBox="0 0 24 24">' + icons[id] + "</svg>";
   }
   for (const i of document.querySelectorAll("[data-icon]")) i.innerHTML = icon(i.dataset.icon);
+
+  // src/report.js
+  var kinds = ["broken", "issue", "regression", "idea", "love"];
+  var built = typeof BUILD === "undefined" ? "unstamped" : BUILD;
+  var two = (n) => String(n).padStart(2, "0");
+  var fixed = (v, n = 3) => (+v).toFixed(n).replace("-", "\u2212");
+  var points = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  function fieldNotes({ view: view2, facts, redraw: redraw2, hold, held, say }) {
+    const catcher = window.salNotes;
+    if (!catcher && !/[?&#]debug\b/.test(location.search + location.hash)) return null;
+    const faults2 = [];
+    const keep = (text2) => {
+      faults2.push((/* @__PURE__ */ new Date()).toTimeString().slice(0, 8) + "  " + String(text2).slice(0, 400));
+      if (faults2.length > 12) faults2.shift();
+    };
+    addEventListener("error", (e) => keep(e.message + (e.lineno ? " (line " + e.lineno + ")" : "")));
+    addEventListener("unhandledrejection", (e) => keep("Unhandled: " + (e.reason?.message || e.reason)));
+    const complain = console.error;
+    console.error = (...a) => {
+      keep(a.map((x) => x?.message || x).join(" "));
+      complain.apply(console, a);
+    };
+    const style = document.createElement("style");
+    style.textContent = `
+#fieldhud{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:3;display:flex;gap:10px;align-items:center;font:500 11px/1 ui-monospace,Menlo,Consolas,monospace;color:#fff6dc;background:#16150fb8;border:1px solid #fff2;border-radius:20px;padding:6px 6px 6px 13px;white-space:nowrap;pointer-events:none}
+#fieldhud button{pointer-events:auto;font:inherit;color:#211c14;background:var(--gold);border:0;border-radius:14px;padding:5px 9px;cursor:pointer}
+#fieldhud b{color:var(--gold);font-weight:500}
+body.unframed #fieldhud{display:none}
+#fieldnote{width:min(620px,94vw);padding:24px}
+#fieldnote h2{margin:0 0 14px;font-size:20px}
+#fieldnote img{width:100%;border-radius:12px;display:block}
+#fieldnote .where{font:500 11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfc8b8;margin:10px 0}
+#fieldnote .kinds{display:flex;gap:6px;flex-wrap:wrap}
+#fieldnote .kinds button{border:1px solid #fff3;border-radius:14px;background:#ffffff0d;color:inherit;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
+#fieldnote .kinds button[aria-pressed=true]{background:var(--gold);border-color:#ffdd90;color:var(--ink);font-weight:700}
+#fieldnote textarea{box-sizing:border-box;width:100%;margin-top:10px;min-height:92px;resize:vertical;border-radius:12px;border:1px solid #fff3;background:#0006;color:inherit;font:inherit;font-size:15px;line-height:1.45;padding:10px 12px}
+#fieldnote .how{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#bdb6a6;margin:10px 0 0}`;
+    document.head.append(style);
+    const hud = document.createElement("div");
+    hud.id = "fieldhud";
+    hud.innerHTML = '<span></span><b></b><button type="button" title="File a note about this view (B)">B \xB7 Note</button>';
+    document.querySelector("#game").append(hud);
+    const box3 = document.createElement("dialog");
+    box3.id = "fieldnote";
+    box3.className = "glass";
+    box3.setAttribute("aria-label", "Field note");
+    box3.innerHTML = '<h2>Field note</h2><img alt="The view this note is about"><p class="where"></p><div class="kinds">' + kinds.map((k) => '<button type="button" data-kind="' + k + '">' + k[0].toUpperCase() + k.slice(1) + "</button>").join("") + '</div><textarea placeholder="What is wrong here, or what would make it wonderful?"></textarea><p class="how"><span><b>Enter</b> save \xB7 <b>Tab</b> kind \xB7 <b>Esc</b> cancel</span><span class="to"></span></p>';
+    document.querySelector("#game").append(box3);
+    const words2 = box3.querySelector("textarea");
+    let kind = "issue", pending = null, fresh2 = "";
+    const choose = (k) => {
+      kind = k;
+      for (const b of box3.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", b.dataset.kind === k);
+    };
+    const facing2 = (yaw2) => {
+      const deg = (-yaw2 * 180 / Math.PI % 360 + 360) % 360;
+      return Math.round(deg) + "\xB0 " + points[Math.round(deg / 45) % 8];
+    };
+    const where = (f) => "x " + fixed(f.x, 2) + "  z " + fixed(f.z, 2) + "  y " + fixed(f.y, 2) + " \xB7 " + facing2(f.yaw) + " \xB7 " + f.size + " \xB7 " + f.place;
+    let frames = 0, mark = performance.now();
+    requestAnimationFrame(function tick(now) {
+      frames++;
+      if (now - mark > 500) {
+        const fps = Math.round(frames * 1e3 / (now - mark));
+        frames = 0;
+        mark = now;
+        hud.firstChild.textContent = where(facts()) + " \xB7 " + fps + " fps \xB7 built " + (built.slice(11, 16) || built);
+        hud.children[1].textContent = fresh2;
+        hud.children[1].hidden = !fresh2;
+        hud.dataset.fps = fps;
+      }
+      requestAnimationFrame(tick);
+    });
+    if (catcher) {
+      let first;
+      setInterval(async () => {
+        try {
+          const { built: built2 } = await (await fetch("/build")).json();
+          first ??= built2;
+          if (built2 !== first) fresh2 = "new build ready \xB7 reload";
+        } catch {
+          fresh2 = "catcher stopped \xB7 notes will download";
+        }
+      }, 15e3);
+    }
+    function picture2(f, caption) {
+      redraw2();
+      const scale = Math.min(1, 1920 / view2.width), w = Math.round(view2.width * scale), h = Math.round(view2.height * scale), band2 = Math.round(Math.max(44, h * 0.07));
+      const sheet3 = document.createElement("canvas");
+      sheet3.width = w;
+      sheet3.height = h + band2;
+      const g2 = sheet3.getContext("2d");
+      g2.drawImage(view2, 0, 0, w, h);
+      g2.strokeStyle = "#fff";
+      g2.globalAlpha = 0.75;
+      g2.lineWidth = Math.max(1, w / 900);
+      g2.beginPath();
+      g2.arc(w / 2, h / 2, w / 170, 0, 6.3);
+      g2.stroke();
+      g2.globalAlpha = 1;
+      g2.fillStyle = "#16150f";
+      g2.fillRect(0, h, w, band2);
+      g2.font = "500 " + Math.round(band2 * 0.29) + "px ui-monospace, Menlo, Consolas, monospace";
+      g2.textBaseline = "middle";
+      g2.fillStyle = "#fff6dc";
+      g2.fillText(where(f) + " \xB7 built " + built, band2 * 0.35, h + band2 * 0.3, w - band2 * 0.7);
+      g2.fillStyle = "#ffcb54";
+      g2.fillText(caption, band2 * 0.35, h + band2 * 0.72, w - band2 * 0.7);
+      return sheet3.toDataURL("image/jpeg", 0.9);
+    }
+    function page(f, id, name, text2) {
+      const lines = text2.trim().split("\n");
+      const retake = {
+        name: "note-" + id,
+        x: +f.x.toFixed(3),
+        z: +f.z.toFixed(3),
+        yaw: +f.yaw.toFixed(3),
+        pitch: +f.pitch.toFixed(3),
+        n: f.n,
+        level: +f.y.toFixed(3),
+        t: +f.clock.toFixed(1)
+      };
+      return [
+        "# " + (lines[0] || "A view, no words"),
+        "",
+        ...lines.slice(1),
+        lines.length > 1 ? "" : null,
+        "![The view](" + name + ".jpg)",
+        "",
+        "- **Kind:** " + kind,
+        "- **Filed:** " + id.replace(/(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/, "$1-$2-$3 $4:$5:$6") + ", build " + built,
+        "- **Place:** " + f.place + ", at " + f.size,
+        "- **Feet:** x " + fixed(f.x) + ", y " + fixed(f.y) + ", z " + fixed(f.z),
+        "- **Facing:** " + facing2(f.yaw) + " (yaw " + fixed(f.yaw) + "), pitch " + fixed(f.pitch),
+        f.at ? "- **Looking at:** x " + fixed(f.at[0]) + ", y " + fixed(f.at[1]) + ", z " + fixed(f.at[2]) + ", " + fixed(f.at[3], 2) + " m away" : null,
+        "- **Round:** " + f.mode + ', Sal is "' + f.hide + '", ' + f.search + " searched, " + f.hints + " hints" + (f.won ? ", found" : ""),
+        "- **Street clock:** " + fixed(f.clock, 1) + " s",
+        "- **Settings:** sound " + (f.sound ? "on" : "off") + ", street motion " + (f.motion ? "on" : "off") + ", close focus " + (f.focus ? "on" : "off") + ", picture quality " + fixed(f.quality, 2) + (f.climbing ? ", climbing" : ""),
+        // Each sound that reaches the listener: its name, the room it is made in, its level and its tone ceiling.
+        f.sound ? "- **Heard:** " + (f.heard.length ? f.heard.map(([key5, room, gain2, lp]) => key5 + " (" + room + ") " + gain2 + " under " + lp + " Hz").join(", ") : "nothing") : null,
+        "- **Screen:** " + innerWidth + " \xD7 " + innerHeight + " at " + devicePixelRatio + "\xD7, picture " + view2.width + " \xD7 " + view2.height + ", " + hud.dataset.fps + " fps",
+        "- **Browser:** " + navigator.userAgent,
+        "- **Retake:** `" + JSON.stringify(retake) + "`",
+        faults2.length ? "\n## Faults on the console\n\n" + faults2.map((x) => "- " + x).join("\n") : null,
+        ""
+      ].filter((x) => x !== null).join("\n");
+    }
+    function download(name, type2, data) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([data], { type: type2 }));
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2e4);
+    }
+    async function file2(f, image2, text2) {
+      const d = /* @__PURE__ */ new Date();
+      const id = "" + d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + "-" + two(d.getHours()) + two(d.getMinutes()) + two(d.getSeconds());
+      const slug = text2.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").split("-").slice(0, 6).join("-").slice(0, 40);
+      const name = [id, text2.trim() ? kind : "view", slug].filter(Boolean).join("-").replace(/-$/, "");
+      const note2 = { name, image: image2, page: page(f, id, name, text2) };
+      if (catcher)
+        try {
+          const answer = await (await fetch("/note", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ token: catcher.token, ...note2 })
+          })).json();
+          if (answer.ok) return "Filed in " + answer.file;
+        } catch {
+        }
+      download(name + ".jpg", "image/jpeg", Uint8Array.from(atob(image2.split(",")[1]), (c) => c.charCodeAt(0)));
+      await new Promise((done) => setTimeout(done, 350));
+      download(name + ".md", "text/markdown", note2.page);
+      return "Downloaded " + name + " (.md and .jpg)";
+    }
+    const told = (done) => say(done, 3200);
+    const failed = (err) => say("That note could not be saved: " + err.message, 5200);
+    function open(quick) {
+      if (box3.open || pending) return;
+      const f = facts(true);
+      if (quick) {
+        const image2 = picture2(f, "A view, no words");
+        file2(f, image2, "").then(told, failed);
+        return;
+      }
+      pending = { f, was: held() };
+      hold(true);
+      box3.querySelector("img").src = picture2(f, "");
+      box3.querySelector(".where").textContent = where(f) + (f.at ? " \xB7 looking at " + fixed(f.at[0], 2) + ", " + fixed(f.at[1], 2) + ", " + fixed(f.at[2], 2) : "");
+      box3.querySelector(".to").textContent = catcher ? "Files in " + catcher.folder + "/" : "Downloads as .md and .jpg";
+      words2.value = "";
+      choose("issue");
+      box3.showModal();
+      words2.focus();
+    }
+    function close() {
+      const { was } = pending;
+      pending = null;
+      if (box3.open) box3.close();
+      if (!was) hold(false);
+    }
+    box3.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      close();
+    });
+    box3.onclick = (e) => {
+      const k = e.target.closest("[data-kind]")?.dataset.kind;
+      if (k) {
+        choose(k);
+        words2.focus();
+      }
+    };
+    box3.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Tab") {
+        e.preventDefault();
+        choose(kinds[(kinds.indexOf(kind) + (e.shiftKey ? kinds.length - 1 : 1)) % kinds.length]);
+      } else if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        const { f } = pending, text2 = words2.value;
+        const image2 = picture2(f, kind + (text2.trim() ? ": " + text2.trim().split("\n")[0] : ""));
+        close();
+        file2(f, image2, text2).then(told, failed);
+      }
+    });
+    hud.querySelector("button").onclick = (e) => {
+      e.currentTarget.blur();
+      open(false);
+    };
+    addEventListener("keydown", (e) => {
+      if (e.code !== "KeyB" || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      if (box3.open || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      e.preventDefault();
+      open(e.shiftKey);
+    });
+    return { open };
+  }
 
   // tests/cast.js
   function castCheck(clock3, t) {
@@ -96541,6 +97160,45 @@ void main(){
     use();
     $("#climb").blur();
   };
+  fieldNotes({
+    view,
+    redraw: () => draw(clock2),
+    held: () => paused,
+    say: notify,
+    hold(on) {
+      paused = on;
+      clearKeys();
+      if (on && document.pointerLockElement) document.exitPointerLock();
+      audio.pause(on);
+      last2 = performance.now();
+    },
+    facts(full) {
+      const p = eye.position;
+      const f = { x: p.x, y: feet2, z: p.z, yaw, pitch: pitch2, n: size3, size: $("#ratio").textContent, place: $("h1").textContent, clock: clock2 };
+      if (!full) return f;
+      eye.updateMatrixWorld();
+      ray.setFromCamera(new Vector2(0, 0), eye);
+      const { origin, direction } = ray.ray;
+      let far = direction.y < -1e-3 ? (origin.y - feet2) / -direction.y : Infinity;
+      for (const b of solids) if (ray.ray.intersectBox(b, hit)) far = Math.min(far, hit.distanceTo(origin));
+      const at2 = far < 300 ? ray.ray.at(far, new Vector3()) : null;
+      return {
+        ...f,
+        at: at2 && [at2.x, at2.y, at2.z, far],
+        mode: modes[difficulty],
+        hide: spot?.[0],
+        search: time(),
+        hints,
+        won,
+        sound: $("#audio").title === "Mute sound",
+        heard: audio.heard(),
+        motion: streetMotion,
+        focus: lens.enabled,
+        quality,
+        climbing: climb.active
+      };
+    }
+  });
   function tag2(u = 0, v = 0) {
     if (won || paused || !ready || below(eye.position.x, feet2)) return false;
     playing = true;
@@ -96888,9 +97546,9 @@ void main(){
           [0.477, -0.245, 3],
           [0.303, -0.245, 3]
         ];
-        const points = journey.map(([u, v, k]) => [21.213 - v, 10.525 + u, v > 0.33 ? 0 : 35e-4 + 0.208 * k]);
-        for (let j = 1; j < points.length; j++) {
-          const a = points[j - 1], b = points[j];
+        const points2 = journey.map(([u, v, k]) => [21.213 - v, 10.525 + u, v > 0.33 ? 0 : 35e-4 + 0.208 * k]);
+        for (let j = 1; j < points2.length; j++) {
+          const a = points2[j - 1], b = points2[j];
           cross("Toy stairs up " + j, h, a, b, b[2]);
           cross("Toy stairs down " + j, h, b, a, a[2]);
         }
@@ -97245,10 +97903,10 @@ void main(){
           const row2 = level(0, 6.58);
           for (const h of heights) {
             const { a: start, b: end2 } = headhouses[building(i, left)];
-            for (const side of [-1, 1]) {
-              const x = side < 0 ? start : end2;
-              const u = (x + side * 5) * 0.5;
-              if (5 - side * x > 1.1 && !clear(fits, level(u, 6.58), level(u, 10.34), h))
+            for (const side2 of [-1, 1]) {
+              const x = side2 < 0 ? start : end2;
+              const u = (x + side2 * 5) * 0.5;
+              if (5 - side2 * x > 1.1 && !clear(fits, level(u, 6.58), level(u, 10.34), h))
                 failures.push("roof to rear " + [i, left, u, h]);
               if (fits(...level(u, 10.941).slice(0, 2), h, yRoof))
                 failures.push("rear railing " + [i, left, u, h]);
@@ -97342,11 +98000,11 @@ void main(){
         if (ride.active || !fits(p.x, p.z, h, y) || Math.abs(y) > 1e-4) failures.push(["mast exit", h, y]);
         ride.cancel();
       }
-      for (const { id, x, z, side, top: top4 } of ladders)
+      for (const { id, x, z, side: side2, top: top4 } of ladders)
         for (const h of heights) {
-          const p = { x: x + 0.936 * side, z: z - 0.092 };
+          const p = { x: x + 0.936 * side2, z: z - 0.092 };
           const origin = p.x;
-          ride.approach(p, yRoof, side * Math.PI * 0.5, h, fits);
+          ride.approach(p, yRoof, side2 * Math.PI * 0.5, h, fits);
           if (!ride.engage()) {
             failures.push("ladder base " + [id, h]);
             continue;
@@ -97631,6 +98289,7 @@ void main(){
       route: () => route,
       tag: () => tag2,
       newRound: () => newRound,
+      audio: () => audio,
       sal: () => sal,
       spot: () => spot,
       T: () => three_module_exports,
@@ -97987,7 +98646,7 @@ void main(){
       // player; this only holds W and steers toward waypoints [x, z, feet].
       // It reports a dead loop (the picture freezes), new errors, and where
       // the visitor stopped. keysDown lists extra keys to hold (ShiftLeft).
-      async drive(points, { timeout = 40, reach: reach3 = 0.22, keysDown = [], stuck = 3, sound = false } = {}) {
+      async drive(points2, { timeout = 40, reach: reach3 = 0.22, keysDown = [], stuck = 3, sound = false } = {}) {
         const before = (window.__claudeErrors || []).length;
         if (sound) unlock();
         const t0 = performance.now();
@@ -97997,7 +98656,7 @@ void main(){
         playing = true;
         last2 = performance.now();
         try {
-          while (k < points.length) {
+          while (k < points2.length) {
             await frameOnce();
             const now = performance.now();
             if (now - t0 > timeout * 1e3) break;
@@ -98009,7 +98668,7 @@ void main(){
               dead = true;
               break;
             }
-            const [tx, tz, ty] = points[k];
+            const [tx, tz, ty] = points2[k];
             const dx = tx - eye.position.x, dz = tz - eye.position.z;
             if (Math.hypot(dx, dz) < reach3 && (ty === void 0 || Math.abs(feet2 - ty) < 0.4)) {
               k++;
@@ -98037,7 +98696,7 @@ void main(){
         }
         return {
           reached: k,
-          of: points.length,
+          of: points2.length,
           dead,
           blocked: blocked2,
           seconds: +((performance.now() - t0) / 1e3).toFixed(1),
@@ -98046,7 +98705,7 @@ void main(){
           hidden: document.hidden,
           sound: tryGet(() => document.querySelector("#audio").title, null),
           at: [+eye.position.x.toFixed(3), +eye.position.z.toFixed(3), +feet2.toFixed(3)],
-          next: points[k] || null,
+          next: points2[k] || null,
           errors: (window.__claudeErrors || []).slice(before),
           trail: trail.slice(-8)
         };

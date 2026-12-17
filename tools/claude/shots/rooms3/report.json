@@ -1,0 +1,266 @@
+[
+ {
+  "name": "10-flat44-2F-to-window",
+  "file": "tools/claude/shots/rooms3/10-flat44-2F-to-window.jpg",
+  "ms": 1034,
+  "xyz": [
+   -9,
+   5.715,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 964,
+   "textures": 1426,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 406.9
+  },
+  "errors": []
+ },
+ {
+  "name": "11-flat44-2F-inward",
+  "file": "tools/claude/shots/rooms3/11-flat44-2F-inward.jpg",
+  "ms": 984,
+  "xyz": [
+   -6,
+   5.715,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 964,
+   "textures": 1424,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 396.7
+  },
+  "errors": []
+ },
+ {
+  "name": "20-flat46-2F",
+  "file": "tools/claude/shots/rooms3/20-flat46-2F.jpg",
+  "ms": 1031,
+  "xyz": [
+   -8.5,
+   5.715,
+   2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 964,
+   "textures": 1415,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 406
+  },
+  "errors": []
+ },
+ {
+  "name": "22-flat50-4F",
+  "file": "tools/claude/shots/rooms3/22-flat50-4F.jpg",
+  "ms": 1000,
+  "xyz": [
+   -8.5,
+   12.015,
+   -18
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 967,
+   "textures": 1411,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 412.8
+  },
+  "errors": []
+ },
+ {
+  "name": "24-flat47-2F",
+  "file": "tools/claude/shots/rooms3/24-flat47-2F.jpg",
+  "ms": 1035,
+  "xyz": [
+   20.5,
+   5.715,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 5.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1425,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 395
+  },
+  "errors": []
+ },
+ {
+  "name": "30-flat47-2F-back",
+  "file": "tools/claude/shots/rooms3/30-flat47-2F-back.jpg",
+  "ms": 985,
+  "xyz": [
+   17.5,
+   5.715,
+   2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 2.1500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1425,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 407.9
+  },
+  "errors": []
+ },
+ {
+  "name": "31-flat46-2F-back",
+  "file": "tools/claude/shots/rooms3/31-flat46-2F-back.jpg",
+  "ms": 984,
+  "xyz": [
+   -5.5,
+   5.715,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 1.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1418,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 417.6
+  },
+  "errors": []
+ },
+ {
+  "name": "09-toyshop-to-window",
+  "file": "tools/claude/shots/rooms3/09-toyshop-to-window.jpg",
+  "ms": 1031,
+  "xyz": [
+   21.5,
+   1.615,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 6.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1424,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 419.3
+  },
+  "errors": []
+ }
+]

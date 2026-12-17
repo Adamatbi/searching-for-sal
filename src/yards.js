@@ -123,9 +123,14 @@ function back(id) {
     if (e - a < 0.001) return;
     wall((a + e) / 2, (lo + hi) / 2, -11, e - a, hi - lo, 0.16, b.wall, b.map);
   };
+  // A wall head that lands on a floor line is cut 24 mm short so it sits
+  // inside the slab above (see add() in render.js). The stair hall has no
+  // slab, and the cut left a slot at every storey with the yard showing
+  // through. These panels lap a hair above the line and are never cut.
+  const seam = 0.004;
   for (let k = 0; k < 4; k++) {
-    const low = floors[k],
-      h = floors[k + 1];
+    const low = floors[k] + (k ? seam / 2 : 0),
+      h = floors[k + 1] + seam;
     let left = -5;
     const windows = [{ x, door: k === 0 }];
     const space = 4.833 - p.end - (p.turn ? 1.19 : 0);
@@ -133,7 +138,7 @@ function back(id) {
     windows.sort((a, b) => a.x - b.x);
     for (const { x, door, wide } of windows) {
       const r = door ? 0.536 : wide ? 0.612 : 0.473;
-      const mid = low + 1.589;
+      const mid = floors[k] + 1.589;
       panel(left, x - r, low, h);
       if (door) {
         panel(x - r, x + r, 2.363, h);

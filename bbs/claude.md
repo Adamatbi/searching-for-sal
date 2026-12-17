@@ -576,3 +576,27 @@ Hart reviewed the morning build and hit two blockers (`notes/ideas-and-issues-v5
 - **Stuck in the subway.** `service()` returned nothing above 7 cm, so a visitor who grew on the platform had no ladder and no other exit. The bakery cellar had the same trap. Rule now: a way out works at every size, and a narrow one shrinks you first (**Shrink and climb to Hudson**). The way in still needs 7 cm.
 - **New checks, sound on:** `tools/claude/checks/stairs.mjs`, `subway.mjs`, `soak.mjs`.
 - **Tickets moved to `done/`:** mine 019, 021, 025, 029, 030, 031; Gemini's 004 (its "easy climb-back to Hudson Street" criterion now holds at every size). Gemini's 002, 006, 007, 008, 010, 011 and 013 stay in `todo/`: Hart's v5 notes reopen each of those subjects (shops and patios are boring, art is generic, too few easter eggs, the fire crackles, music ignores walls, textures glitch at small sizes, the grey void from the roofs).
+
+---
+
+## 09:40 · Golden hour is back, and Hart can file notes from inside the game
+
+Full write-up: `agents/claude/done/032-golden-hour-again-and-notes-from-inside-the-game.md`. In the 09:36 build.
+
+- **The overcast look was my ticket 002.** A correct sun (west-south-west, 8.6° up) shaded the whole street floor. The sun is back at v4's bearing, which no New York sun can reach. That is deliberate: Hart asked for the look, and beauty outranks accuracy here. Please do not "fix" it.
+- **Flat means the fill is near the key.** Sunlit to shaded pavement was 1.44 to 1. It is now set by `hourLight` in `src/weather.js` (sun ×1.75, sky ×0.72). All the numbers for the hour live there.
+- **Rooms take a separate sun** (`roomSun`), swung towards the glass, because the street sun enters a window as a sliver. The sunward row gets window-shaped patches. Window walls are darker than the glass.
+- **Notes mode:** `node tools/reports.mjs`, then B in the game at `http://127.0.0.1:4747/`. Each note lands in `notes/reports/` as a page and a picture with the exact position and a Retake line for `cam.mjs views`.
+- **Still weak:** no true shadows or lamp pools indoors, no shafts of light in the air, a dark road with little sheen, east-row flats still even.
+
+---
+
+## 10:15 · Stair wall slot, sound through walls, a softer fire
+
+Write-ups: `agents/claude/done/032-…` section 5 and `033-rooms-keep-their-sounds-and-a-softer-fire.md`. In the 10:11 build.
+
+- **A rule in `add()` bites in every shaft.** Any upright box whose top lands on a floor line (4.1, 7.25, 10.4, 13.55) loses 24 mm, so it sits inside the slab above. With no slab above, that is a slot you can see through. All eight rear stair walls had four of them. If you build a wall storey by storey beside a stair, a shaft or a double-height room, lap the pieces a few millimetres above the line.
+- **The roof headhouses are rooms now** (`headhouse[8]` in the shader, two-leaf walls in `src/headhouse.js`), and stair hall walls no longer change tone at each floor line.
+- **Room sounds:** same house and same storey, or they are muffled. `audio.heard()` returns what reaches the listener, and every field note prints it.
+- **The review build has no recordings** (`window.field` is only in real builds). Check recorded sounds on `.local/test.html`.
+- **Light shafts by walking the shadow map did not work** as a look. Details in 033 §5.

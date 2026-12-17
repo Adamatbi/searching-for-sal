@@ -2,6 +2,7 @@ import { box, add, solid, wall, pole, ring, line, plane, group, pi, animateParts
 import { roofDoor, headroom, headhouses, backWall } from './geography.js';
 import { row, roofRun } from './addresses.js';
 import { label, brass, cream, iron, glow } from './block.js';
+import { plaster } from './landings.js';
 
 const steel = 0x40494b,
   lead = 0x706b63,
@@ -20,8 +21,19 @@ function exteriorDoor(id) {
   const surface = tin ? 'stone' : copper ? 'white' : b.map;
   const lip = id === 0 || id === 6 ? b.stone : copper ? 0x3e7366 : steel;
   const skin = (x, y, z, w, h, d) => wall(x, y, z, w, h, d, wallCol, surface);
-  skin(center, h / 2, -11, span, h, 0.16);
-  for (const u of [a + 0.074, edge - 0.074]) skin(u, h * 0.5, -9.46, 0.147, h, 3.052);
+  // Every wall is two leaves. The roof's cladding is the outer one. On
+  // the inside the stair hall's own finishes carry on up through the roof:
+  // the rear wall's brick, and the hall's plaster on the other three.
+  // The rear wall below ends a hair above the roof line (see yards.js),
+  // and these lap it.
+  const lining = plaster[id];
+  skin(center, h / 2 + 0.001, -11.04, span, h - 0.002, 0.08);
+  wall(center, h / 2 + 0.001, -10.96, span - 0.147, h - 0.002, 0.08, b.wall, b.map);
+  for (const s of [-1, 1]) {
+    const u = s < 0 ? a : edge;
+    skin(u - s * 0.0368, h * 0.5, -9.474, 0.0735, h, 3.08);
+    wall(u - s * 0.1103, h * 0.5, -9.46, 0.0735, h, 3.052, lining);
+  }
   box(center, h + 0.055, -9.468, span + 0.142, 0.135, 3.414, lip);
   box(center, h + 0.149, -9.47, span + 0.074, 0.066, 3.438, lead);
   for (let u = a + 0.265; u < edge; u += 0.744) {
@@ -35,13 +47,15 @@ function exteriorDoor(id) {
     const end = s < 0 ? a : edge;
     const u = (x + s * 0.598 + end) * 0.5,
       w = Math.abs(end - x) - 0.598;
-    skin(u, h / 2, d, w, h, 0.131);
+    skin(u, h / 2, d + 0.0328, w, h, 0.0655);
+    wall(u - s * 0.0368, h / 2, d - 0.0328, w - 0.0735, h, 0.0655, lining);
     box(u, 0.131, d + 0.077, w, 0.269, 0.041, steel);
     box(u, 0.276, d + 0.095, w, 0.033, 0.052, lead);
     box(x + 0.621 * s, 1.107, d, 0.091, 2.237, 0.231, color);
     box(x + 0.651 * s, 1.11, d + 0.119, 0.028, 2.253, 0.036, steel);
   }
-  skin(x, (h + 2.208) / 2, d, 1.202, h - 2.208, 0.131);
+  skin(x, (h + 2.208) / 2, d + 0.0328, 1.202, h - 2.208, 0.0655);
+  wall(x, (h + 2.208) / 2, d - 0.0328, 1.202, h - 2.208, 0.0655, lining);
   box(x, 2.23, d, 1.441, 0.107, 0.242, color);
   box(x, 2.291, d + 0.103, 1.518, 0.048, 0.277, steel, 'white', 0, 0.124);
   const s = x < center ? 1 : -1;

@@ -1,0 +1,332 @@
+[
+ {
+  "name": "20-flat46-2F",
+  "file": "tools/claude/shots/tuneB2/20-flat46-2F.jpg",
+  "ms": 1028,
+  "xyz": [
+   -8.5,
+   5.715,
+   2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1420,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 182.3
+  },
+  "errors": []
+ },
+ {
+  "name": "21-flat48-3F",
+  "file": "tools/claude/shots/tuneB2/21-flat48-3F.jpg",
+  "ms": 998,
+  "xyz": [
+   -8.5,
+   8.865,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1414,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 158.5
+  },
+  "errors": []
+ },
+ {
+  "name": "22-flat50-4F",
+  "file": "tools/claude/shots/tuneB2/22-flat50-4F.jpg",
+  "ms": 1017,
+  "xyz": [
+   -8.5,
+   12.015,
+   -18
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 984,
+   "textures": 1411,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 162.5
+  },
+  "errors": []
+ },
+ {
+  "name": "23-flat44-3F",
+  "file": "tools/claude/shots/tuneB2/23-flat44-3F.jpg",
+  "ms": 998,
+  "xyz": [
+   -8.5,
+   8.865,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 984,
+   "textures": 1409,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 165.8
+  },
+  "errors": []
+ },
+ {
+  "name": "24-flat47-2F",
+  "file": "tools/claude/shots/tuneB2/24-flat47-2F.jpg",
+  "ms": 1035,
+  "xyz": [
+   20.5,
+   5.715,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 5.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 984,
+   "textures": 1427,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 171.9
+  },
+  "errors": []
+ },
+ {
+  "name": "25-flat49-3F",
+  "file": "tools/claude/shots/tuneB2/25-flat49-3F.jpg",
+  "ms": 1049,
+  "xyz": [
+   20.5,
+   8.865,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 5.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1426,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 179.4
+  },
+  "errors": []
+ },
+ {
+  "name": "26-market-in",
+  "file": "tools/claude/shots/tuneB2/26-market-in.jpg",
+  "ms": 983,
+  "xyz": [
+   -6.5,
+   1.615,
+   3
+  ],
+  "yaw": 1.2,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -1,
+   "depth": 2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1400,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 164.8
+  },
+  "errors": []
+ },
+ {
+  "name": "27-market-out",
+  "file": "tools/claude/shots/tuneB2/27-market-out.jpg",
+  "ms": 1032,
+  "xyz": [
+   -9.5,
+   1.615,
+   2.5
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -0.5,
+   "depth": 5.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1427,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 168.1
+  },
+  "errors": []
+ },
+ {
+  "name": "28-coffee",
+  "file": "tools/claude/shots/tuneB2/28-coffee.jpg",
+  "ms": 1022,
+  "xyz": [
+   -8,
+   1.615,
+   -7
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -1,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1388,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 171.1
+  },
+  "errors": []
+ },
+ {
+  "name": "29-nightowl",
+  "file": "tools/claude/shots/tuneB2/29-nightowl.jpg",
+  "ms": 1029,
+  "xyz": [
+   19.5,
+   1.615,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1426,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 179.5
+  },
+  "errors": []
+ }
+]

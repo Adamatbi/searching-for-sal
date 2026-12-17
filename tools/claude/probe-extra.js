@@ -46,6 +46,7 @@ import { stairsPath as claudeStairsPath, entryPaths as claudeEntryPaths } from '
     route: () => route,
     tag: () => tag,
     newRound: () => newRound,
+    audio: () => audio,
     sal: () => sal,
     spot: () => spot,
     T: () => ClaudeT,

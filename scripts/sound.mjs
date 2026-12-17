@@ -23,6 +23,10 @@ const cuts = {
   wand: [868483, 1.777, 5.23, 256, 7900, 0],
   cup: [460241, 1.748, 0.827, 100, 8490, 0],
 };
+// A last filter for a cut that is too sharp as recorded. The fire's pops
+// stood 24 dB over its roar, four a second. A lower ceiling on the highs and
+// a look-ahead limiter at -19 dBFS leave them 12 dB over it.
+const finish = { oven: 'lowpass=f=3600:p=2,alimiter=limit=0.11:attack=1:release=40:level=0' };
 for (const [name, [id, at, t, hp, lp, overlap, ch = 1, bitrate = 32]] of Object.entries(cuts)) {
   const source = execFileSync(
     'ffmpeg',
@@ -104,6 +108,7 @@ for (const [name, [id, at, t, hp, lp, overlap, ch = 1, bitrate = 32]] of Object.
       '-',
       '-map_metadata',
       '-1',
+      ...(finish[name] ? ['-af', finish[name]] : []),
       '-b:a',
       bitrate + 'k',
       '-c:a',

@@ -109,7 +109,9 @@ export function foundry() {
           : 0.672 - (0.273 * profile[k][1]) / 0.077;
     u.setXY(j, 1 - u.getX(j), v);
   }
-  spun('bead', [
+  // Named apart from the homes' 'bead', a small sphere. Sharing the name
+  // turned every fruit and lamp bulb upstairs into a wheel rim.
+  spun('rimBead', [
     [0.213, -0.103],
     [0.221, -0.098],
     [0.22, 0.089],
@@ -217,7 +219,7 @@ export function wheel(s, z, type, i) {
       add(name, 0, 0, 0, 1, 1, 1, c, map, -turn, pi / 2, pi / 2, mode);
     // Axle in this frame points toward the viewer (+Z).
     spin('tyre', 0xffffff, 'moulded', 'sidewall');
-    spin('bead', silver, 'white', 'alloy');
+    spin('rimBead', silver, 'white', 'alloy');
     spin('boss', nickel, 'white', 'alloy');
     spin('forged' + style, silver, 'white', 'alloy');
     disc(-0.068, 0.376, 0.015, 0x26221f, 'lit');

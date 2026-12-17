@@ -1,0 +1,101 @@
+[
+ {
+  "name": "09-toyshop-to-window",
+  "file": "tools/claude/shots/tuneDbg2/09-toyshop-to-window.jpg",
+  "ms": 1252,
+  "xyz": [
+   21.5,
+   1.615,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 6.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 946,
+   "textures": 1426,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 166.4
+  },
+  "errors": []
+ },
+ {
+  "name": "10-flat44-2F-to-window",
+  "file": "tools/claude/shots/tuneDbg2/10-flat44-2F-to-window.jpg",
+  "ms": 1017,
+  "xyz": [
+   -9,
+   5.715,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 980,
+   "textures": 1426,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 172.1
+  },
+  "errors": []
+ },
+ {
+  "name": "11-flat44-2F-inward",
+  "file": "tools/claude/shots/tuneDbg2/11-flat44-2F-inward.jpg",
+  "ms": 994,
+  "xyz": [
+   -6,
+   5.715,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 980,
+   "textures": 1424,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 187
+  },
+  "errors": []
+ }
+]

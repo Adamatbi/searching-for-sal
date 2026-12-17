@@ -1,0 +1,266 @@
+[
+ {
+  "name": "a-market-crates",
+  "file": "tools/claude/shots/text3/a-market-crates.jpg",
+  "ms": 999,
+  "xyz": [
+   -1.3,
+   1.615,
+   10.6
+  ],
+  "yaw": 0.9,
+  "pitch": -0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.4000000000000004,
+   "depth": -2.7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 974,
+   "textures": 1425,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 142.4
+  },
+  "errors": []
+ },
+ {
+  "name": "b-market-front",
+  "file": "tools/claude/shots/text3/b-market-front.jpg",
+  "ms": 997,
+  "xyz": [
+   0.6,
+   1.615,
+   7.5
+  ],
+  "yaw": 1.25,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 4.5,
+   "depth": -4.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 974,
+   "textures": 1426,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 143.3
+  },
+  "errors": []
+ },
+ {
+  "name": "c-owl-north",
+  "file": "tools/claude/shots/text3/c-owl-north.jpg",
+  "ms": 984,
+  "xyz": [
+   19.7,
+   1.615,
+   -8
+  ],
+  "yaw": 0,
+  "pitch": 0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 4.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 975,
+   "textures": 1416,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 144
+  },
+  "errors": []
+ },
+ {
+  "name": "d-owl-east",
+  "file": "tools/claude/shots/text3/d-owl-east.jpg",
+  "ms": 982,
+  "xyz": [
+   18,
+   1.615,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": 0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 2.6500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 975,
+   "textures": 1414,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 142.7
+  },
+  "errors": []
+ },
+ {
+  "name": "e-owl-south",
+  "file": "tools/claude/shots/text3/e-owl-south.jpg",
+  "ms": 984,
+  "xyz": [
+   19.7,
+   1.615,
+   -8
+  ],
+  "yaw": 3.142,
+  "pitch": 0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 4.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1420,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 142.8
+  },
+  "errors": []
+ },
+ {
+  "name": "f-lenox-north",
+  "file": "tools/claude/shots/text3/f-lenox-north.jpg",
+  "ms": 1009,
+  "xyz": [
+   -8,
+   1.615,
+   -18
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1415,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 143.3
+  },
+  "errors": []
+ },
+ {
+  "name": "g-lenox-west",
+  "file": "tools/claude/shots/text3/g-lenox-west.jpg",
+  "ms": 997,
+  "xyz": [
+   -7,
+   1.615,
+   -18
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": 3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1414,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 142.9
+  },
+  "errors": []
+ },
+ {
+  "name": "h-lenox-shelf-close",
+  "file": "tools/claude/shots/text3/h-lenox-shelf-close.jpg",
+  "ms": 995,
+  "xyz": [
+   -8,
+   1.615,
+   -14.6
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -3.3999999999999986,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1406,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 143.4
+  },
+  "errors": []
+ }
+]

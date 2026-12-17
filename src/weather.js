@@ -1,7 +1,23 @@
-// Hudson runs approximately 15 degrees east of north on this fictional
-// block. Late on October 29, the sun lies across Charles Street. Use one
-// direction for the sky, the light matrices, the glass and the figure rig.
-export const sunBearing = [-0.7496, 0.1497, 0.6457];
+// The street's sun. It rakes up the block from beyond Perry Street, low
+// and a little to the east, so the market side is lit, the far side is in
+// shade and the opening view looks into the light. No October sun over
+// Manhattan stands there. It is placed the way a painter places one, for
+// the picture. The sky, the street's shadow map, the glass and the figure
+// rig all use this direction.
+export const sunBearing = [0.317, 0.3197, -0.8929];
+// The street's sun is nearly parallel to the glass, and a faithful beam
+// would enter each window as a sliver behind its own jamb and curtain. The
+// rooms take theirs from a sun swung towards the glass at the same height,
+// the way a film crew sets a lamp outside a window.
+export const roomSun = [0.806, 0.309, -0.504];
+// The light of this hour in one place. The key is the sun and the fill is
+// the sky. A fill near the strength of the key reads as an overcast day, so
+// the fill is kept low and blue. A day and night cycle would vary these.
+export const hourLight = `
+const float sunGain=1.75,skyGain=.72,shadeCool=1.,toe=.1;
+const float hazeNear=.003,hazeSun=.013,hazeSpread=2.5,knee=.6;
+const float roomBase=.56,windowGain=1.25,lampGain=1.35,beamGain=1.;
+`;
 export const skyPaint = `
 varying vec3 D;
 uniform sampler2D noiseTex;
@@ -37,6 +53,10 @@ void main(){
  float fine=noise(high)*.64+noise(high*2.285)*.36;
  sky=mix(sky,vec3(1.,.895,.823),.39*smoothstep(.56,.738,fine)*smoothstep(.043,.245,h));
  sky+=vec3(1.,.721,.363)*(.011/(.034+a*a*6.)+.089*exp(-a*4.));
+ // The air itself is lit around a low sun: a broad bloom, and a band of
+ // glare lying along the horizon beneath it.
+ sky+=vec3(1.,.8,.5)*.3*exp(-a*2.3);
+ sky+=vec3(1.,.74,.42)*.26*west*west*exp(-h*7.);
  sky+=vec3(1.,.927,.679)*(.013/(.021+a*a*43.));
  sky+=vec3(1.,.948,.71)*(1.-smoothstep(.012,.015,a));
  // Below the optical horizon an unbroken stratum of roof and trees.

@@ -1,0 +1,266 @@
+[
+ {
+  "name": "a-44-topflight-W",
+  "file": "tools/claude/shots/hh1/a-44-topflight-W.jpg",
+  "ms": 980,
+  "xyz": [
+   -14.18,
+   13.583,
+   12.19
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.968,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.1899999999999995,
+   "depth": 10.18
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 855,
+   "textures": 1416,
+   "programs": 96,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 177.1
+  },
+  "errors": []
+ },
+ {
+  "name": "b-44-topflight-N",
+  "file": "tools/claude/shots/hh1/b-44-topflight-N.jpg",
+  "ms": 994,
+  "xyz": [
+   -14.18,
+   13.583,
+   12.19
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.968,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.1899999999999995,
+   "depth": 10.18
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 861,
+   "textures": 1416,
+   "programs": 96,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 177.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c-44-landing-to-door",
+  "file": "tools/claude/shots/hh1/c-44-landing-to-door.jpg",
+  "ms": 1233,
+  "xyz": [
+   -13.9,
+   15.165,
+   8.6
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.4000000000000004,
+   "depth": 9.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 919,
+   "textures": 1416,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 177.5
+  },
+  "errors": []
+ },
+ {
+  "name": "d-44-landing-S",
+  "file": "tools/claude/shots/hh1/d-44-landing-S.jpg",
+  "ms": 986,
+  "xyz": [
+   -13.3,
+   15.165,
+   8.4
+  ],
+  "yaw": 3.142,
+  "pitch": 0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.5999999999999996,
+   "depth": 9.3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 919,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 177.6
+  },
+  "errors": []
+ },
+ {
+  "name": "e-44-roof-looking-at-headhouse",
+  "file": "tools/claude/shots/hh1/e-44-roof-looking-at-headhouse.jpg",
+  "ms": 986,
+  "xyz": [
+   -8.6,
+   15.165,
+   11.5
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0.5,
+   "depth": 4.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 919,
+   "textures": 1416,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 178.5
+  },
+  "errors": []
+ },
+ {
+  "name": "f-48-topflight-W",
+  "file": "tools/claude/shots/hh1/f-48-topflight-W.jpg",
+  "ms": 996,
+  "xyz": [
+   -14.05,
+   13.59,
+   -5.9
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.975,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.0999999999999996,
+   "depth": 10.05
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 919,
+   "textures": 1412,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 179.2
+  },
+  "errors": []
+ },
+ {
+  "name": "g-51-topflight-E",
+  "file": "tools/claude/shots/hh1/g-51-topflight-E.jpg",
+  "ms": 980,
+  "xyz": [
+   25.67,
+   13.583,
+   -17.88
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.967,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 0.120000000000001,
+   "depth": 10.320000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 919,
+   "textures": 1410,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 178.2
+  },
+  "errors": []
+ },
+ {
+  "name": "h-47-roof-looking-at-headhouse",
+  "file": "tools/claude/shots/hh1/h-47-roof-looking-at-headhouse.jpg",
+  "ms": 986,
+  "xyz": [
+   20.6,
+   15.165,
+   1.5
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.5,
+   "depth": 5.250000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 919,
+   "textures": 1408,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 178
+  },
+  "errors": []
+ }
+]

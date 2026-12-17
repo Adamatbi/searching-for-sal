@@ -1,0 +1,101 @@
+[
+ {
+  "name": "a-menu-from-the-counter",
+  "file": "tools/claude/shots/text2/a-menu-from-the-counter.jpg",
+  "ms": 1003,
+  "xyz": [
+   -8.3,
+   1.615,
+   -6.3
+  ],
+  "yaw": 3.142,
+  "pitch": 0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -1.6999999999999993,
+   "depth": 4.300000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 968,
+   "textures": 1414,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 165.1
+  },
+  "errors": []
+ },
+ {
+  "name": "b-menu-behind-the-bar",
+  "file": "tools/claude/shots/text2/b-menu-behind-the-bar.jpg",
+  "ms": 984,
+  "xyz": [
+   -9.2,
+   1.615,
+   -4.5
+  ],
+  "yaw": 3.142,
+  "pitch": 0.75,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -3.5,
+   "depth": 5.199999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 968,
+   "textures": 1401,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 150.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c-menu-behind-the-bar-right",
+  "file": "tools/claude/shots/text2/c-menu-behind-the-bar-right.jpg",
+  "ms": 998,
+  "xyz": [
+   -7.6,
+   1.615,
+   -4.5
+  ],
+  "yaw": 3.142,
+  "pitch": 0.75,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -3.5,
+   "depth": 3.5999999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 968,
+   "textures": 1387,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 163.5
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,134 @@
+[
+ {
+  "name": "a-cafe-looking-north",
+  "file": "tools/claude/shots/text1/a-cafe-looking-north.jpg",
+  "ms": 995,
+  "xyz": [
+   -8,
+   1.615,
+   -8
+  ],
+  "yaw": 0,
+  "pitch": 0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1415,
+   "programs": 97,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 163.3
+  },
+  "errors": []
+ },
+ {
+  "name": "b-cafe-looking-south",
+  "file": "tools/claude/shots/text1/b-cafe-looking-south.jpg",
+  "ms": 1015,
+  "xyz": [
+   -8,
+   1.615,
+   -8
+  ],
+  "yaw": 3.142,
+  "pitch": 0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 888,
+   "textures": 1423,
+   "programs": 99,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 162.9
+  },
+  "errors": []
+ },
+ {
+  "name": "c-cafe-looking-west",
+  "file": "tools/claude/shots/text1/c-cafe-looking-west.jpg",
+  "ms": 988,
+  "xyz": [
+   -6,
+   1.615,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 888,
+   "textures": 1418,
+   "programs": 99,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 152.3
+  },
+  "errors": []
+ },
+ {
+  "name": "d-cafe-looking-east",
+  "file": "tools/claude/shots/text1/d-cafe-looking-east.jpg",
+  "ms": 1028,
+  "xyz": [
+   -10,
+   1.615,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": 0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 968,
+   "textures": 1426,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 146.3
+  },
+  "errors": []
+ }
+]

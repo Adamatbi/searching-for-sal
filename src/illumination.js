@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { address, building, floors } from './geography.js';
+import { beamRow } from './daylight.js';
 
 // Index the actual fixtures by street number and storey. Opaque rooms
 // separate the lists, so each fragment reads at most eight sources.
@@ -89,12 +90,16 @@ export const interiorLight = `
     lamp+=light.w*lambert*beam/(.423+l2);
   }
   float hall=smoothstep(7.76,8.19,depth);
-  vec3 stairs=vec3(depth-8.85,height-2.39,mod(localZ+1.5,3.)-1.5);
+  // The stair hall is one tall room. A wall just above a floor line takes
+  // the lamp of the storey below, as the same wall does just under the line.
+  float lampY=height-2.39;
+  if(upstairs>.5&&abs(n.y)<.5)lampY=min(abs(lampY),height+(P.y<7.2?1.71:.76));
+  vec3 stairs=vec3(depth-8.85,lampY,mod(localZ+1.5,3.)-1.5);
   lamp=mix(lamp,1.32/(1.1+dot(stairs,stairs)),hall)*inside;
   vec3 tungsten=upstairs>.5?vec3(1.,.708,.452):
     shop==7||shop==1?vec3(.971,.869,.685):shop==5?vec3(.976,.485,.259):
     shop==3?vec3(1.,.573,.321):vec3(1.,.705,.425);
-  amb+=(lamp+bounce*inside)*tungsten;
+  amb+=(lamp+bounce*inside)*tungsten*lampGain;
   float pane=abs(mod(localZ,2.5)-1.25);
   float lit=exp(-max(0.,depth)*.372)*mix(1.,.49+.51*exp(-2.*pane*pane),upstairs);
   float blind=shop==5&&upstairs<.5?.44:1.;
@@ -102,22 +107,30 @@ export const interiorLight = `
   vec3 incoming=normalize(vec3(-1.,lean.y,-lean.x));
   float incidence=max(0.,dot(face,incoming));
   float aperture=openPane(P,n,incidence,depth);
-  float strength=.216;
-  if(P.x>0.&&aperture>.003){
+  float strength=.5;
+  if(${beamRow}&&aperture>.003){
     // A ray must also clear the opposite houses and street trees. The
     // window projection resolves narrow sash bars and the depth shadow
     // resolves whole roofs, so the two tests meet outside the glass.
-    vec3 front=P+incoming*(depth+.267)/(-incoming.x);
-    strength=.131+1.238*shadowAt(front);
+    vec3 front=P+vec3(incoming.x*sign(P.x),incoming.yz)*(depth+.267)/(-incoming.x);
+    strength=(.131+1.238*shadowAt(front))*beamGain;
   }
   float day=inside*blind;
   // Broad cool skylight, a wall of indirect warm light bouncing
   // upwards from the parquet, and the separate shadowed sun image.
-  amb+=day*vec3(.673,.726,.894)*lit*(.483+.574*max(0.,-face.x));
+  // Skylight enters heading down and inwards. It reaches the floor, the
+  // far wall and the sides of things that face the glass. A window cannot
+  // light its own wall, which is why the glass reads as bright against it.
+  float seen=mix(.14+.86*smoothstep(-.9,.9,-face.x),mix(.22,1.,step(0.,n.y)),abs(n.y));
+  amb+=day*vec3(.673,.726,.894)*lit*seen*windowGain;
   amb+=day*vec3(.213,.146,.092)*exp(-.163*abs(depth-2.46))*(.38+.65*max(0.,-n.y));
   amb+=day*aperture*strength*vec3(1.883,1.22,.551)*incidence;
   float edge=min(wall,min(abs(7.91-depth),max(depth,0.)));
-  ao*=1.-inside*(.31*exp(-edge*4.)*a.y+.235*(1.-a.y)*exp(-min(abs(height),abs(height-3.))*3.));
+  // Walls darken where they meet a floor or a ceiling. Most of a stair
+  // hall's walls pass the floor lines with neither, so the contact map
+  // and the corner shade are both eased there.
+  if(abs(n.y)<.5)ao=mix(ao,1.,.85*hall*inside);
+  ao*=1.-inside*(.31*exp(-edge*4.)*a.y+.235*(1.-.7*hall)*(1.-a.y)*exp(-min(abs(height),abs(height-3.))*3.));
   if(row==7){
     // The shop's picture rail and lit fabric in the glazed showcase.
     vec3 rail=vec3(17.48,3.37,-21.05)-P;

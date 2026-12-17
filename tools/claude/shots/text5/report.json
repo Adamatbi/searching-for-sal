@@ -1,0 +1,134 @@
+[
+ {
+  "name": "a-luca-east",
+  "file": "tools/claude/shots/text5/a-luca-east.jpg",
+  "ms": 995,
+  "xyz": [
+   17.5,
+   1.615,
+   2
+  ],
+  "yaw": -1.571,
+  "pitch": 0.15,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 2.1500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 983,
+   "textures": 1378,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 143.2
+  },
+  "errors": []
+ },
+ {
+  "name": "b-luca-north",
+  "file": "tools/claude/shots/text5/b-luca-north.jpg",
+  "ms": 1008,
+  "xyz": [
+   19.5,
+   1.615,
+   4.5
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.5,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 983,
+   "textures": 1401,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 143.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c-luca-south",
+  "file": "tools/claude/shots/text5/c-luca-south.jpg",
+  "ms": 986,
+  "xyz": [
+   19.5,
+   1.615,
+   0.5
+  ],
+  "yaw": 3.142,
+  "pitch": 0.15,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -1.5,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 983,
+   "textures": 1397,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 143.1
+  },
+  "errors": []
+ },
+ {
+  "name": "d-luca-west",
+  "file": "tools/claude/shots/text5/d-luca-west.jpg",
+  "ms": 1026,
+  "xyz": [
+   21.5,
+   1.615,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": 0.15,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 6.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1418,
+   "programs": 100,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 144.1
+  },
+  "errors": []
+ }
+]

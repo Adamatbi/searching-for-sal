@@ -1,4 +1,4 @@
-import { sunBearing } from './weather.js';
+import { roomSun } from './weather.js';
 import * as T from 'three';
 
 // Project the two rows of buildings onto their own glass. This is an
@@ -7,10 +7,17 @@ import * as T from 'three';
 // The opposite side receives a softer, reflected lobe from the avenue.
 const width = 2304,
   height = 800;
-const slope = [
-  [0.292, 0.424],
-  [sunBearing[2] / sunBearing[0], -sunBearing[1] / sunBearing[0]],
-];
+// The row whose glass faces the sun takes its beam. The row with its back
+// to the sun takes a broad return from the lit fronts across the street.
+export const sunward = roomSun[0] > 0 ? 0 : 1;
+const side = sunward ? 1 : -1,
+  slope = [
+    [0.18, 0.16],
+    [0.18, 0.16],
+  ];
+slope[sunward] = [(side * roomSun[2]) / roomSun[0], (-side * roomSun[1]) / roomSun[0]];
+// GLSL for "this point is in the row that takes the beam".
+export const beamRow = sunward ? 'P.x>0.' : 'P.x<0.';
 export function windowLight(renderer, scene) {
   const target = new T.WebGLRenderTarget(width, 2 * height, { format: T.RedFormat });
   const texture = (target.depthTexture = new T.DepthTexture(width, 2 * height, T.UnsignedShortType));
@@ -88,7 +95,7 @@ float openPane(vec3 p,vec3 normal,float incidence,float depth){
   vec3 uvw=projectWindow(p+normal*(.012+.013*(1.-incidence)));
   vec2 edge=vec2(uvw.x,2.*uvw.y-step(0.,p.x));
   if(min(edge.x,edge.y)<.002||max(edge.x,edge.y)>.998)return 0.;
-  float r=p.x<0.?6.+4.2*depth:1.21+.43*depth;
+  float r=(p.x<0.)==${sunward ? 'false' : 'true'}?1.21+.43*depth:6.+4.2*depth;
   float t=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583715))));
   vec2 disk=vec2(cos(t),sin(t));
   float a=0.;

@@ -1,0 +1,464 @@
+[
+ {
+  "name": "01-spawn-north",
+  "file": "tools/claude/shots/tuneA/01-spawn-north.jpg",
+  "ms": 1006,
+  "xyz": [
+   -0.474,
+   1.615,
+   9.43
+  ],
+  "yaw": 0.239,
+  "pitch": 0.024,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5700000000000003,
+   "depth": -3.526
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 877,
+   "textures": 1421,
+   "programs": 96,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 141
+  },
+  "errors": []
+ },
+ {
+  "name": "02-spawn-south",
+  "file": "tools/claude/shots/tuneA/02-spawn-south.jpg",
+  "ms": 981,
+  "xyz": [
+   -0.474,
+   1.615,
+   9.43
+  ],
+  "yaw": 3.38,
+  "pitch": 0.024,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5700000000000003,
+   "depth": -3.526
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 902,
+   "textures": 1425,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 141.2
+  },
+  "errors": []
+ },
+ {
+  "name": "03-road-north",
+  "file": "tools/claude/shots/tuneA/03-road-north.jpg",
+  "ms": 1049,
+  "xyz": [
+   5.6,
+   1.495,
+   16
+  ],
+  "yaw": 0,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 955,
+   "textures": 1426,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 143.2
+  },
+  "errors": []
+ },
+ {
+  "name": "04-road-south",
+  "file": "tools/claude/shots/tuneA/04-road-south.jpg",
+  "ms": 1034,
+  "xyz": [
+   5.6,
+   1.495,
+   -22
+  ],
+  "yaw": 3.142,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 4,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 966,
+   "textures": 1425,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 142.8
+  },
+  "errors": []
+ },
+ {
+  "name": "05-east-walk-north",
+  "file": "tools/claude/shots/tuneA/05-east-walk-north.jpg",
+  "ms": 999,
+  "xyz": [
+   12.6,
+   1.619,
+   10
+  ],
+  "yaw": 0.05,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.004,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2,
+   "depth": -2.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 966,
+   "textures": 1423,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 142.7
+  },
+  "errors": []
+ },
+ {
+  "name": "06-across-to-east",
+  "file": "tools/claude/shots/tuneA/06-across-to-east.jpg",
+  "ms": 983,
+  "xyz": [
+   -1.2,
+   1.615,
+   0
+  ],
+  "yaw": -1.571,
+  "pitch": 0.22,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2,
+   "depth": -2.8
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 966,
+   "textures": 1425,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 145.1
+  },
+  "errors": []
+ },
+ {
+  "name": "07-across-to-west",
+  "file": "tools/claude/shots/tuneA/07-across-to-west.jpg",
+  "ms": 1000,
+  "xyz": [
+   12.4,
+   1.615,
+   -4
+  ],
+  "yaw": 1.571,
+  "pitch": 0.22,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 4,
+   "depth": -2.9499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 966,
+   "textures": 1423,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 144.9
+  },
+  "errors": []
+ },
+ {
+  "name": "08-toyshop-in",
+  "file": "tools/claude/shots/tuneA/08-toyshop-in.jpg",
+  "ms": 1070,
+  "xyz": [
+   19.5,
+   1.615,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 974,
+   "textures": 1414,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 143.4
+  },
+  "errors": []
+ },
+ {
+  "name": "09-toyshop-to-window",
+  "file": "tools/claude/shots/tuneA/09-toyshop-to-window.jpg",
+  "ms": 1016,
+  "xyz": [
+   21.5,
+   1.615,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 6.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 975,
+   "textures": 1422,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 143.8
+  },
+  "errors": []
+ },
+ {
+  "name": "10-flat44-2F-to-window",
+  "file": "tools/claude/shots/tuneA/10-flat44-2F-to-window.jpg",
+  "ms": 1014,
+  "xyz": [
+   -9,
+   5.715,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 980,
+   "textures": 1425,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 143.6
+  },
+  "errors": []
+ },
+ {
+  "name": "11-flat44-2F-inward",
+  "file": "tools/claude/shots/tuneA/11-flat44-2F-inward.jpg",
+  "ms": 985,
+  "xyz": [
+   -6,
+   5.715,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 980,
+   "textures": 1423,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 142.7
+  },
+  "errors": []
+ },
+ {
+  "name": "12-flat45-3F",
+  "file": "tools/claude/shots/tuneA/12-flat45-3F.jpg",
+  "ms": 1047,
+  "xyz": [
+   20,
+   8.865,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 4.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 980,
+   "textures": 1425,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 144.3
+  },
+  "errors": []
+ },
+ {
+  "name": "13-roof44",
+  "file": "tools/claude/shots/tuneA/13-roof44.jpg",
+  "ms": 999,
+  "xyz": [
+   -12.2,
+   15.165,
+   11.2
+  ],
+  "yaw": -2.2,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0.8000000000000007,
+   "depth": 8.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 981,
+   "textures": 1423,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 145.1
+  },
+  "errors": []
+ },
+ {
+  "name": "14-walk-7cm",
+  "file": "tools/claude/shots/tuneA/14-walk-7cm.jpg",
+  "ms": 1119,
+  "xyz": [
+   0.5,
+   0.065,
+   6
+  ],
+  "yaw": 0.3,
+  "pitch": 0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4,
+   "depth": -4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1420,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 144.5
+  },
+  "errors": []
+ }
+]

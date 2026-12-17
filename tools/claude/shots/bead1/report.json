@@ -1,0 +1,200 @@
+[
+ {
+  "name": "a-taxi-wheel",
+  "file": "tools/claude/shots/bead1/a-taxi-wheel.jpg",
+  "ms": 1023,
+  "xyz": [
+   2.3,
+   0.194,
+   2.6
+  ],
+  "yaw": -1.2,
+  "pitch": -0.05,
+  "size": 1,
+  "stature": 0.34,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -0.6000000000000001,
+   "depth": -6.3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 964,
+   "textures": 1424,
+   "programs": 102,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 209
+  },
+  "errors": []
+ },
+ {
+  "name": "b-car-wheel-east",
+  "file": "tools/claude/shots/bead1/b-car-wheel-east.jpg",
+  "ms": 996,
+  "xyz": [
+   12.6,
+   0.314,
+   5.2
+  ],
+  "yaw": 1.35,
+  "pitch": -0.05,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 3.2,
+   "depth": -2.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 971,
+   "textures": 1427,
+   "programs": 102,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 202.8
+  },
+  "errors": []
+ },
+ {
+  "name": "c-44-3F-room",
+  "file": "tools/claude/shots/bead1/c-44-3F-room.jpg",
+  "ms": 989,
+  "xyz": [
+   -7.5,
+   8.865,
+   13.5
+  ],
+  "yaw": 2.2,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -1.5,
+   "depth": 3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 971,
+   "textures": 1416,
+   "programs": 102,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 213.1
+  },
+  "errors": []
+ },
+ {
+  "name": "d-49-3F-room",
+  "file": "tools/claude/shots/bead1/d-49-3F-room.jpg",
+  "ms": 997,
+  "xyz": [
+   19.5,
+   8.865,
+   -9.5
+  ],
+  "yaw": -2,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.5,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 977,
+   "textures": 1413,
+   "programs": 102,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 201.7
+  },
+  "errors": []
+ },
+ {
+  "name": "e-46-4F-room",
+  "file": "tools/claude/shots/bead1/e-46-4F-room.jpg",
+  "ms": 1002,
+  "xyz": [
+   -7.5,
+   12.015,
+   3
+  ],
+  "yaw": 1.2,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -1,
+   "depth": 3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 977,
+   "textures": 1405,
+   "programs": 102,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 215.3
+  },
+  "errors": []
+ },
+ {
+  "name": "f-45-4F-room",
+  "file": "tools/claude/shots/bead1/f-45-4F-room.jpg",
+  "ms": 983,
+  "xyz": [
+   19.5,
+   12.015,
+   10.5
+  ],
+  "yaw": -1.2,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.5,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 977,
+   "textures": 1402,
+   "programs": 102,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 199.1
+  },
+  "errors": []
+ }
+]

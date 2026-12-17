@@ -11,7 +11,7 @@ import { lens } from './lens.js';
 import { closeSurface, stock, surfaces, leavesOfPaper } from './relief.js';
 import { registerContact } from './contact.js';
 import { roofing } from './bitumen.js';
-import { sunBearing } from './weather.js';
+import { sunBearing, hourLight } from './weather.js';
 import { cityLight, farPosition } from './horizon.js';
 import { bondScale } from './masonry.js';
 import { windowLight, windowMotes, closeAir, sunlightThroughGlass } from './daylight.js';
@@ -19,7 +19,7 @@ import { reflectedViews } from './mirrors.js';
 import { stops, slot, end, relayLight } from './conduit.js';
 import { cellarLight } from './below-light.js';
 import { fixture, lampTable, interiorLight, adapt } from './illumination.js';
-import { floors, roof, address } from './geography.js';
+import { floors, roof, address, headhouses, headroom } from './geography.js';
 import { cameraPass } from './photography.js';
 import * as T from 'three';
 export const V = (...a) => new T.Vector3(...a),
@@ -42,13 +42,13 @@ export const textures = {},
 // Retain small drawing instructions, not a second full-resolution copy
 // of every poster, rug and sign. Live screens keep their drawing surface.
 const redraw = new Map();
-export function canvas(name, w, h, paint, repeat = false, pixels, live = false) {
+export function canvas(name, w, h, paint, repeat = false, pixels, live = false, ink = false) {
   const c = document.createElement('canvas');
   // Keep each drawing in its own design coordinates. Limit the *area*
   // so wide lettering stays crisp without allocating a poster-sized map.
   const mask = /^(ao[0-9]|detailAO)/.test(name);
   const exact = mask || ['grain', 'shellStripe', 'menu'].includes(name);
-  const scale = exact
+  let scale = exact
     ? 1
     : Math.min(
         1,
@@ -69,15 +69,47 @@ export function canvas(name, w, h, paint, repeat = false, pixels, live = false) 
         ),
       );
   const initialSeed = seed;
-  function draw() {
+  // The smallest print in the drawing, as texels to a character. Print
+  // under about seven texels cannot be read however close you stand.
+  let finest = Infinity;
+  function draw(measure) {
     c.width = Math.max(1, Math.round(w * scale));
     c.height = Math.max(1, Math.round(h * scale));
     const ctx = c.getContext('2d', { willReadFrequently: mask });
     ctx.scale(c.width / w, c.height / h);
+    if (measure)
+      for (const key of ['fillText', 'strokeText']) {
+        const original = ctx[key];
+        ctx[key] = function (text, x, y, max) {
+          const str = String(text);
+          if (str.trim().length > 2) {
+            const m = this.getTransform();
+            const wide = Math.min(this.measureText(str).width, max ?? Infinity) * Math.hypot(m.a, m.b);
+            finest = Math.min(finest, wide / str.length);
+          }
+          return original.apply(this, arguments);
+        };
+      }
     paint(ctx, w, h);
     return ctx;
   }
-  const ctx = draw();
+  let ctx = draw(!exact);
+  // Give small print the texels it needs. Lettering is one byte a texel,
+  // so it can afford far more than a colour drawing. A colour drawing
+  // grows only while it stays small: the big sheets of spines and record
+  // jackets would cost tens of megabytes each.
+  const [goal, most, room] = ink ? [12, 3.5, 1.3e6] : name.startsWith('note-') ? [12, 2.6, 1.5e5] : [8, 1.6, 9e4];
+  const grow = Math.min(
+    most,
+    goal / finest,
+    Math.sqrt(room / (c.width * c.height)),
+    2048 / Math.max(c.width, c.height),
+  );
+  if (grow > 1.08) {
+    scale *= grow;
+    seed = initialSeed;
+    ctx = draw(false);
+  }
   if (mask) {
     // AO has no chroma. Release the RGBA scratch canvas and upload just R8.
     const bytes = new Uint8Array(w * h);
@@ -93,10 +125,12 @@ export function canvas(name, w, h, paint, repeat = false, pixels, live = false) 
     return (textures[name] = m);
   }
   const t = texture(name, c, repeat);
+  t.userData.size = [c.width, c.height];
+  t.userData.print = finest < Infinity ? +(finest * Math.max(1, grow)).toFixed(1) : 0;
   if (!live) {
     redraw.set(name, () => {
       seed = initialSeed;
-      draw();
+      draw(false);
       t.needsUpdate = true;
     });
     t.onUpdate = () => {
@@ -120,6 +154,8 @@ export function lettering(name, w, h, paper, print, paint, pixels) {
     },
     false,
     pixels,
+    false,
+    true,
   );
   const rgba = (color) => {
     if (color == null) return new T.Vector4(0, 0, 0, 0);
@@ -133,6 +169,7 @@ export function lettering(name, w, h, paper, print, paint, pixels) {
 }
 function texture(name, img, repeat = false) {
   let t = new T.Texture(img);
+  t.name = name;
   t.needsUpdate = true;
   if (repeat) t.wrapS = t.wrapT = T.RepeatWrapping;
   t.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -411,6 +448,7 @@ const common = {
   fourthAO: { value: null },
   rooftopAO: { value: null },
   detailAO: { value: null },
+  headhouse: { value: Array.from({ length: 8 }, () => new T.Vector3()) },
   baking: { value: false },
   time: solarTime,
 };
@@ -452,6 +490,7 @@ uniform vec3 sun;
 uniform mat4 sunMatrix;
 uniform sampler2D diffuseTex,shadowMapTex,grain,aoTex,upperAO,thirdAO,fourthAO,rooftopAO,detailAO;
 uniform vec4 ink[2];
+uniform vec3 headhouse[8];
 uniform float tiling,time,exposure,stock;
 ${switchLight}
 uniform sampler2D reliefMap;
@@ -464,6 +503,7 @@ uniform vec3 silverCenter;
 uniform samplerCube streetscape;
 uniform bool captured;
 uniform vec2 resolution;
+${hourLight}
 ${sunlightThroughGlass}
 float shadowAt(vec3 p){
  vec3 uvw=(sunMatrix*vec4(p,1.)).xyz*.5+.5;
@@ -540,6 +580,13 @@ void main(){
  #endif
  #ifdef INK
   float coverage=tex.r;
+  // Read from close by, a letter is spread over more pixels than it has
+  // texels, and plain filtering smears its edge. Steepen the edge so it
+  // stays about a pixel wide. Flat tints have no edge and are left alone.
+  vec2 texel=(tiling>0.?xy*tiling:U)*vec2(textureSize(diffuseTex,0));
+  float zoom=1./max(max(length(dFdx(texel)),length(dFdy(texel))),1e-4);
+  float edge=smoothstep(.06,.24,fwidth(coverage)*zoom);
+  coverage=clamp((coverage-.5)*mix(1.,clamp(zoom,1.,6.),edge)+.5,0.,1.);
   tex=ink[0].a<.5 ? vec4(ink[1].rgb,coverage) : mix(ink[0],ink[1],coverage);
  #endif
  #ifdef CHALK
@@ -665,7 +712,8 @@ void main(){
  float deck=4.1+3.15*clamp(floor((P.y-4.065)/3.15),0.,3.);
  float rise=P.y-((elevated&&P.x> -15.07&&P.x<26.42)?deck:groundY);
  vec2 floorUV=(P.xz+vec2(24.,24.))/vec2(59.,42.);
- float ao=!elevated?texture2D(aoTex,floorUV).r:deck<7.?texture2D(upperAO,floorUV).r:deck<10.?texture2D(thirdAO,floorUV).r:deck<13.?texture2D(fourthAO,floorUV).r:texture2D(rooftopAO,floorUV).r;
+ #define floorAO(uv) (!elevated?texture2D(aoTex,uv).r:deck<7.?texture2D(upperAO,uv).r:deck<10.?texture2D(thirdAO,uv).r:deck<13.?texture2D(fourthAO,uv).r:texture2D(rooftopAO,uv).r)
+ float ao=floorAO(floorUV);
  ao=mix(ao,1.,smoothstep(.0,.66,rise));
  if(!elevated&&rise<.064&&P.x< -2.2){
    vec2 offset=P.x< -6.? vec2(12.1,-3.46):vec2(4.,7.5);
@@ -683,18 +731,42 @@ void main(){
  float height=P.y-deck*upstairs;
  float yard=smoothstep(10.886,11.168,depth);
  float inside=smoothstep(-.54,.91,depth)*(1.-smoothstep(13.42,13.58,P.y))*(1.-yard);
+ // The stair headhouse on each roof is a room as well. A wall is judged
+ // by the side it faces, so its outer faces stay out in the weather.
+ if(P.y>13.3&&depth>7.6&&depth<11.3){
+   vec3 Q=P+n*.09;
+   float dq=max(-Q.x-4.,Q.x-15.35);
+   float uq=(mod(Q.z+3.,10.)-5.)*(Q.x<5.675?-1.:1.);
+   vec3 hh=headhouse[2*int(clamp(floor((17.-P.z)/10.),0.,3.))+int(P.x>10.)];
+   if(dq>7.94&&dq<11.&&uq>hh.x+.074&&uq<hh.y-.074&&Q.y<13.6+hh.z){
+     inside=1.;
+     // The roof's contact shadows belong to the deck outside. In here
+     // the stair comes up through the floor.
+     if(abs(n.y)<.5)ao=mix(ao,1.,.85);
+   }
+ }
  // The edge of the street shadow map is open sky. Deep inside a
  // building outside that map only the windows admit direct sunlight.
  shade*=1.-inside;
+ // Furniture near a window throws a soft shadow into the room. The floor
+ // maps hold every footprint, so read them again one step and two steps
+ // nearer the glass and let that darkness trail away from the light.
+ if(inside>.5&&n.y>.6&&rise<.05&&depth<7.8){
+   vec2 glass=vec2(P.x<5.675?1.:-1.,0.)/vec2(59.,42.);
+   float thrown=min(floorAO(floorUV+glass*.3),.4+.6*floorAO(floorUV+glass*.68));
+   ao=min(ao,mix(1.,thrown,.9*exp(-max(0.,depth)*.22)));
+ }
  // The short lens of sky between the rear elevations.
  float clearance = smoothstep(11.03,14.35,depth)*(1.-smoothstep(15.83,19.28,depth));
  float well=yard*(1.-smoothstep(11.8,15.33,P.y))*(1.-smoothstep(18.3,22.,depth));
  shade*=1.-well*(1.-smoothstep(10.32,14.27,P.y));
- vec3 amb=mix(vec3(.373,.281,.231),vec3(.708,.768,.852),up);
- // A warm return from the opposite cornices falls off towards the curb.
- float bounceWest=smoothstep(.09,.75,n.x)*(1.-smoothstep(.2,8.,P.x));
- float streetLight=(.59+.41*n.y)*smoothstep(-1.,7.,P.y);
- amb+=vec3(.24,.126,.051)*bounceWest*(.37+.63*streetLight);
+ // Golden hour is a strong warm key against a weak blue fill. The sky
+ // lights what the sun misses, so shade is cooler and much darker.
+ vec3 amb=mix(mix(vec3(.373,.281,.231),vec3(.30,.26,.25),shadeCool),mix(vec3(.708,.768,.852),vec3(.52,.63,.86),shadeCool),up)*skyGain;
+ // The lit fronts and pavement on the market side throw a warm return
+ // across the street onto the fronts that have their backs to the sun.
+ float bounceEast=smoothstep(.09,.75,-n.x)*smoothstep(1.5,13.,P.x)*(1.-smoothstep(15.2,15.6,P.x));
+ amb+=vec3(.24,.15,.075)*bounceEast*(.62+.38*smoothstep(14.,2.,P.y));
  amb+=vec3(.052,.036,.031)*(1.-abs(n.y));
  amb*=1.-well*(.246-.185*clearance-.125*smoothstep(.1,11.,P.y));
  if (well>.01){
@@ -720,7 +792,7 @@ void main(){
    }
  }
  amb*=1.-.19*nearFloor*(1.-up);
- amb=mix(amb,vec3(.146,.119,.112)+vec3(.137,.154,.185)*up,inside);
+ amb=mix(amb,(vec3(.146,.119,.112)+vec3(.137,.154,.185)*up)*roomBase,inside);
  if(groundY<-.1 && P.y<.24){amb=max(amb,vec3(.51,.466,.449));ao=max(ao,.57);}
  vec3 warm=vec3(1.,.656,.338);
  float lamp=0.;
@@ -750,7 +822,7 @@ void main(){
  }
 
  amb+=vec3(.11,.075,.042)*nearFloor*max(0.,1.-dist*.4);
- vec3 irradiance=amb+vec3(1.243,.831,.432)*shade*(.058+.99*direct);
+ vec3 irradiance=amb+vec3(1.29,.99,.59)*sunGain*shade*(.058+.99*direct);
  bool burrow=P.y<.24 && P.x< -11.04 && P.x> -11.98 && abs(P.z-4.46)<1.52;
  float spec=pow(max(0.,dot(n,normalize(sun-dir))),28.)*shade;
  #ifdef SHINGLES
@@ -793,10 +865,10 @@ void main(){
  #endif
  ${leavesOfPaper}
  #ifdef LEAF
-  irradiance=vec3(.65,.55,.45)+vec3(.67,.57,.35)*shade;
+  irradiance=vec3(.65,.55,.45)*mix(1.,skyGain,.8)+vec3(.67,.57,.35)*shade*mix(1.,sunGain,.75);
  #endif
  #ifdef SPRIG
-  irradiance=amb*.771+vec3(.17,.228,.143)+vec3(.831,.623,.358)*shade*(.35+abs(dot(n,sun))*.647);
+  irradiance=amb*.771+vec3(.17,.228,.143)*mix(1.,skyGain,.8)+vec3(.831,.623,.358)*mix(1.,sunGain,.75)*shade*(.35+abs(dot(n,sun))*.647);
  #endif
  #ifdef FUR
   irradiance+=vec3(.202,.189,.16)*(.85+.47*(1.-abs(dot(dir,n))));
@@ -804,13 +876,13 @@ void main(){
   col=albedo;
  #endif
  #ifdef PETAL
-  irradiance=vec3(.75,.7,.58)+vec3(.59,.49,.33)*shade*(.4+abs(dot(n,sun))*.6)+warm*.16*U.y;
+  irradiance=vec3(.75,.7,.58)*mix(1.,skyGain,.8)+vec3(.59,.49,.33)*mix(1.,sunGain,.75)*shade*(.4+abs(dot(n,sun))*.6)+warm*.16*U.y;
  #endif
  #if defined(LEAF)||defined(SPRIG)||defined(PETAL)||defined(LINEN)
    float transmit=max(0.,-dot(n,sun));
    float rimLight=1.-smoothstep(.0,.322,min(min(U.x,1.-U.x),min(U.y,1.-U.y)));
    float density=.555+.243*rimLight+.249*tex.g;
-   irradiance+=vec3(1.,.777,.287)*density*transmit*(.154+.92*shade);
+   irradiance+=vec3(1.,.777,.287)*mix(1.,sunGain,.7)*density*transmit*(.154+.92*shade);
  #endif
  #ifdef LINEN
    irradiance+=vec3(.137,.099,.062)*(.4+.6*shade);
@@ -1218,20 +1290,24 @@ void main(){
   ${relayLight}
   ${cellarLight}
  #endif
- float fog=1.-exp(-.006*max(0.,dist-5.));
- col=mix(col,vec3(1.,.77,.57),fog);
+ // Haze scatters forwards. It glows towards the sun and thins to a
+ // cool veil the other way.
+ float toward=pow(align,hazeSpread);
+ float fog=1.-exp(-(hazeNear+hazeSun*toward)*max(0.,dist-5.));
+ col=mix(col,mix(vec3(.74,.66,.7),vec3(1.22,.86,.52),toward),fog);
  col+=vec3(1.,.62,.24)*pow(align,19.)*.15*smoothstep(0.,14.,dist);
 
  col*=exposure;
  #if !defined(CITY) && !defined(LEDGE) && !defined(GLOW)
-  // A soft luminance shoulder, preserving hue in lamplight.
-  if(depth>0. && P.y>0. && inside>0.){
+  // A film curve on luminance, so hue survives: darks sink a little and
+  // sunlit highlights roll off to warm white in place of clipping.
+  {
     vec3 v=max(vec3(0.),col);
-    float y=dot(v,vec3(.251,.666,.083));
-    float y1=y*(1.+.33*y)/(1.+.3*y+.495*y*y);
+    float y=dot(v,vec3(.251,.666,.083)),k=knee;
+    float y1=y<k?y:k+(1.-k)*tanh((y-k)/(1.-k));
+    y1*=1.-toe*(1.-smoothstep(0.,.45,y));
     vec3 film=v*(y1/max(.0001,y));
-    film=mix(film,vec3(y1),smoothstep(.75,1.15,y1)*.55);
-    col=mix(col,film,inside);
+    col=mix(film,vec3(y1),smoothstep(.7,1.,y1)*.5);
   }
  #endif
  #ifdef POWDER
@@ -1323,6 +1399,7 @@ export function finish() {
         }
       }
     });
+  common.headhouse.value.forEach((v, i) => v.set(headhouses[i].a, headhouses[i].b, headroom[i]));
   common.aoTex.value = floorShadows(0, 2048);
   common.upperAO.value = floorShadows(floors[1], 1024);
   common.thirdAO.value = floorShadows(floors[2], 1024);

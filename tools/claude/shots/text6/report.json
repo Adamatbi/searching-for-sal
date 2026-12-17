@@ -1,0 +1,134 @@
+[
+ {
+  "name": "a-luca-board-from-the-door",
+  "file": "tools/claude/shots/text6/a-luca-board-from-the-door.jpg",
+  "ms": 999,
+  "xyz": [
+   18.2,
+   1.615,
+   4.6
+  ],
+  "yaw": -0.25,
+  "pitch": 0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.5999999999999996,
+   "depth": 2.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 882,
+   "textures": 1416,
+   "programs": 98,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 283.4
+  },
+  "errors": []
+ },
+ {
+  "name": "b-luca-board-at-the-counter",
+  "file": "tools/claude/shots/text6/b-luca-board-at-the-counter.jpg",
+  "ms": 987,
+  "xyz": [
+   19.6,
+   1.615,
+   2.6
+  ],
+  "yaw": 0,
+  "pitch": 0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.6000000000000001,
+   "depth": 4.250000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 882,
+   "textures": 1416,
+   "programs": 98,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 285.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-luca-board-close-left",
+  "file": "tools/claude/shots/text6/c-luca-board-close-left.jpg",
+  "ms": 980,
+  "xyz": [
+   18.9,
+   1.615,
+   1.9
+  ],
+  "yaw": 0,
+  "pitch": 0.42,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.10000000000000009,
+   "depth": 3.549999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 882,
+   "textures": 1416,
+   "programs": 98,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 281.3
+  },
+  "errors": []
+ },
+ {
+  "name": "d-luca-board-close-right",
+  "file": "tools/claude/shots/text6/d-luca-board-close-right.jpg",
+  "ms": 983,
+  "xyz": [
+   20.6,
+   1.615,
+   1.9
+  ],
+  "yaw": 0,
+  "pitch": 0.42,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.10000000000000009,
+   "depth": 5.250000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 882,
+   "textures": 1416,
+   "programs": 98,
+   "children": 4795,
+   "pixelRatio": 1,
+   "heapMB": 272.5
+  },
+  "errors": []
+ }
+]

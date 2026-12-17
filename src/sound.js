@@ -168,7 +168,7 @@ export function soundscape() {
       start('cup', 'cafe', 0.222, [-7.3, 1, -7.1], 4.82, rand(0.91, 1.14)),
     );
     occasional('oven', 9.2, 14.1, 5.99, () =>
-      start('oven', 'pizza', 0.26, [21.31, 1.7, -1.38], 2.5, rand(0.671, 1.27)),
+      start('oven', 'pizza', 0.2, [21.31, 1.7, -1.38], 2.5, rand(0.66, 1.02)),
     );
     occasional('dove', 9, 26, 3.66, () => {
       const point = p.y > 12 ? [-6.635, 14.1, 5.06] : p.x < 6 ? [-1.02, 0.29, 1.33] : [11.79, 0.33, -3.11];
@@ -291,7 +291,8 @@ export function soundscape() {
     if (animate) events(p, pipe, vault, yaw);
     else previous = null;
     ease(verb.gain, quiet ? 0.48 : 0.049 + room * 0.112 + 0.074 * level, 0.39);
-    for (const { key, space, src, volume, point, range, pitch, filter, amp, pan } of voices) {
+    for (const voice of voices) {
+      const { key, space, src, volume, point, range, pitch, filter, amp, pan } = voice;
       let dx = 0,
         dz = 0,
         d = 0,
@@ -332,11 +333,24 @@ export function soundscape() {
         gain *= quiet ? 1 : 0;
         lp = pipe ? 3240 : 10600;
       } else {
-        const open = space === 'telly' || space === 'heirloom' ? up : !up && !roof;
+        // A sound made in a room is heard in full only in that room: the
+        // same house and the same storey. Next door it comes through the
+        // party wall as its low notes. From the street it comes through
+        // the shopfront, and only near that front.
+        const storey = (y) => (y < 3.94 ? 0 : 1 + Math.min(3, Math.floor((y - 3.94) / 3.15)));
+        const house = (z) => Math.round((2 - z) / 10);
+        const sameSide = p.x < 5.675 === point[0] < 5.675,
+          doors = Math.abs(house(p.z) - house(point[2]));
+        const open = !roof && storey(p.y) === storey(point[1]);
         const outside = depth === 0 || !open;
-        const wall = quiet || (depth > 0 && p.x * point[0] < 0) || Math.abs(p.z - point[2]) > 5.24;
-        gain *= wall ? 0.015 : !open ? 0.063 : outside ? 0.42 : 1;
-        lp = wall
+        const indoors = depth > 0 && !roof;
+        const nextDoor = !quiet && indoors && sameSide && doors === 1 && open;
+        const wall =
+          quiet || (depth > 0 && !sameSide) || (indoors ? doors > 0 : Math.abs(p.z - point[2]) > 5.24);
+        gain *= nextDoor ? 0.05 : wall ? 0.015 : !open ? 0.063 : outside ? 0.42 : 1;
+        lp = nextDoor
+          ? 300
+          : wall
           ? 507
           : !open
             ? 650
@@ -348,6 +362,8 @@ export function soundscape() {
                   ? 2510
                   : 12900;
       }
+      voice.gain = gain;
+      voice.lp = lp;
       ease(src.playbackRate, rate * pitch, 0.098);
       ease(amp.gain, gain, src.loop ? 0.194 : 0.021);
       ease(filter.frequency, lp, 0.189);
@@ -359,6 +375,12 @@ export function soundscape() {
   }
   return {
     listen,
+    // What reaches the listener now, loudest first, for a field note.
+    heard: () =>
+      [...voices]
+        .filter((v) => v.gain > 0.003)
+        .sort((a, b) => b.gain - a.gain)
+        .map((v) => [v.key, v.space, +v.gain.toFixed(3), Math.round(v.lp)]),
     piano(midi) {
       const f = 440 * 2 ** ((midi - 69) / 12),
         pan = (midi - 64) * 0.011;

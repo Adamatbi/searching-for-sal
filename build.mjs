@@ -15,7 +15,11 @@ for (const file of readdirSync('docs/people').filter((f) => f.endsWith('.md') &&
 const entry = read('src/main.js', 'utf8') + (test ? '\n' + read('tests/probe.js', 'utf8') : '');
 const source = await build({
   stdin: { contents: entry, resolveDir: process.cwd() + '/src' },
-  define: { RESIDENTS: JSON.stringify(archive) },
+  // The debug mode shows when the file was made, so a stale copy is obvious.
+  define: {
+    RESIDENTS: JSON.stringify(archive),
+    BUILD: JSON.stringify(new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16).replace('T', ' ')),
+  },
   bundle: true,
   write: false,
   minify: true,

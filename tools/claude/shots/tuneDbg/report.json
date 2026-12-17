@@ -1,0 +1,68 @@
+[
+ {
+  "name": "10-flat44-2F-to-window",
+  "file": "tools/claude/shots/tuneDbg/10-flat44-2F-to-window.jpg",
+  "ms": 1009,
+  "xyz": [
+   -9,
+   5.715,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1428,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 142.1
+  },
+  "errors": []
+ },
+ {
+  "name": "11-flat44-2F-inward",
+  "file": "tools/claude/shots/tuneDbg/11-flat44-2F-inward.jpg",
+  "ms": 982,
+  "xyz": [
+   -6,
+   5.715,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1426,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 142.1
+  },
+  "errors": []
+ }
+]

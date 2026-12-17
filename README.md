@@ -27,6 +27,18 @@ Find the cabbie in a yellow checked shirt and a flat cap. Click Sal’s portrait
 
 On a touchscreen, use landscape orientation. Move with the left pad, swipe to look, use − and + for scale, and tap Sal to tag him.
 
+## Filing notes while you play
+
+```
+node tools/reports.mjs
+```
+
+Play at the address it prints, [127.0.0.1:4747](http://127.0.0.1:4747/). A line at the top shows where you stand, which way you face, the frame rate and when the file was built. Press B to file a note about the view in front of you. Type what is wrong or what would make it better, press Tab to change the kind (broken, issue, regression, idea, love) and Enter to save. Shift+B saves the view with no words. Esc cancels.
+
+Each note lands in `notes/reports/` as a page and a picture. The page records your words, where you stood, what the centre dot was on, the round, the settings, any faults from the console and a line that retakes the same view. Pass `--dir` to choose another folder. The catcher serves `index.html` afresh on every load and the top line says when a newer build is ready.
+
+Without the catcher, add `?debug` to the address of `index.html`. B works the same way and the two files download.
+
 ## Exploring the block
 
 Try Q three times. You can walk at 1.75 m, 34 cm, 7 cm and 8 mm. The world slows down as you get smaller. The timer keeps real time. Audio starts on the first movement or look gesture. Press M to mute it. The [recording credits and edit list](docs/field-recordings.md) cover the CC0 New York soundwalk, subway, café and other location sounds.

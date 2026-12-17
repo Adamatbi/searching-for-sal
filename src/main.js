@@ -54,6 +54,7 @@ import { animateStreet, person, litter } from './life.js';
 import { soundscape } from './sound.js';
 import { cityRate } from './time.js';
 import { icon } from './icons.js';
+import { fieldNotes } from './report.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s) => document.querySelector(s),
@@ -592,6 +593,46 @@ $('#climb').onclick = () => {
   use();
   $('#climb').blur();
 };
+// Debug mode: B files a note about the view, with its place and a picture.
+fieldNotes({
+  view,
+  redraw: () => draw(clock),
+  held: () => paused,
+  say: notify,
+  hold(on) {
+    paused = on;
+    clearKeys();
+    if (on && document.pointerLockElement) document.exitPointerLock();
+    audio.pause(on);
+    last = performance.now();
+  },
+  facts(full) {
+    const p = eye.position;
+    const f = { x: p.x, y: feet, z: p.z, yaw, pitch, n: size, size: $('#ratio').textContent, place: $('h1').textContent, clock };
+    if (!full) return f;
+    // The nearest wall, piece of furniture or floor under the centre dot.
+    eye.updateMatrixWorld();
+    ray.setFromCamera(new T.Vector2(0, 0), eye);
+    const { origin, direction } = ray.ray;
+    let far = direction.y < -0.001 ? (origin.y - feet) / -direction.y : Infinity;
+    for (const b of solids) if (ray.ray.intersectBox(b, hit)) far = Math.min(far, hit.distanceTo(origin));
+    const at = far < 300 ? ray.ray.at(far, new T.Vector3()) : null;
+    return {
+      ...f,
+      at: at && [at.x, at.y, at.z, far],
+      mode: modes[difficulty],
+      hide: spot?.[0],
+      search: time(),
+      hints,
+      won,
+      sound: $('#audio').title === 'Mute sound', heard: audio.heard(),
+      motion: streetMotion,
+      focus: lens.enabled,
+      quality,
+      climbing: climb.active,
+    };
+  },
+});
 function tag(u = 0, v = 0) {
   if (won || paused || !ready || below(eye.position.x, feet)) return false;
   playing = true;

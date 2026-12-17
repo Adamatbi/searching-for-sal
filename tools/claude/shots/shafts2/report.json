@@ -1,0 +1,200 @@
+[
+ {
+  "name": "01-spawn-north",
+  "file": "tools/claude/shots/shafts2/01-spawn-north.jpg",
+  "ms": 1013,
+  "xyz": [
+   -0.474,
+   1.615,
+   9.43
+  ],
+  "yaw": 0.239,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5700000000000003,
+   "depth": -3.526
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 895,
+   "textures": 1422,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 175.9
+  },
+  "errors": []
+ },
+ {
+  "name": "02-spawn-into-sun-up",
+  "file": "tools/claude/shots/shafts2/02-spawn-into-sun-up.jpg",
+  "ms": 1033,
+  "xyz": [
+   -0.474,
+   1.615,
+   9.43
+  ],
+  "yaw": -0.341,
+  "pitch": 0.28,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5700000000000003,
+   "depth": -3.526
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 932,
+   "textures": 1422,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 172.8
+  },
+  "errors": []
+ },
+ {
+  "name": "03-west-walk-mid-into-sun",
+  "file": "tools/claude/shots/shafts2/03-west-walk-mid-into-sun.jpg",
+  "ms": 1000,
+  "xyz": [
+   0.4,
+   1.615,
+   -2
+  ],
+  "yaw": -0.341,
+  "pitch": 0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4,
+   "depth": -4.4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 932,
+   "textures": 1420,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 184
+  },
+  "errors": []
+ },
+ {
+  "name": "04-road-into-sun",
+  "file": "tools/claude/shots/shafts2/04-road-into-sun.jpg",
+  "ms": 1000,
+  "xyz": [
+   5.5,
+   1.495,
+   6
+  ],
+  "yaw": -0.2,
+  "pitch": 0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4,
+   "depth": -9.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 932,
+   "textures": 1420,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 171.9
+  },
+  "errors": []
+ },
+ {
+  "name": "05-west-walk-away-from-sun",
+  "file": "tools/claude/shots/shafts2/05-west-walk-away-from-sun.jpg",
+  "ms": 1017,
+  "xyz": [
+   -1,
+   1.615,
+   -14
+  ],
+  "yaw": 2.9,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -4,
+   "depth": -3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 962,
+   "textures": 1423,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 182.1
+  },
+  "errors": []
+ },
+ {
+  "name": "06-east-walk-north",
+  "file": "tools/claude/shots/shafts2/06-east-walk-north.jpg",
+  "ms": 998,
+  "xyz": [
+   12.5,
+   1.615,
+   8
+  ],
+  "yaw": 0.1,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4,
+   "depth": -2.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 962,
+   "textures": 1426,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 172.1
+  },
+  "errors": []
+ }
+]

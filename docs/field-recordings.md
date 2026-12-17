@@ -17,6 +17,8 @@ Each original sound below is released under [CC0 1.0](https://creativecommons.or
 
 The Night Owl plays an original sixteen-bar piece, *Two Seats at the Back*. [The score](../src/trio.js) renders the piano, plucked bass and brushes locally. The clock chimes, mechanical clicks and game cues use short envelopes and oscillators. No online audio service is needed.
 
+The oven cut has one more step. As recorded, its pops stood 24 dB over the roar of the fire, about four a second, and it read as harsh. A 3.6 kHz ceiling and a look-ahead limiter at −19 dBFS leave the pops 12 dB over the roar. The filter is `finish.oven` in `scripts/sound.mjs`. The checked-in cut was made by running that filter over the previous cut.
+
 ## How to reproduce the edits
 
 The cuts are in [art/sound](../art/sound) and ship inside the HTML. The normal build reads these MP3s directly. To remaster from source, put the eight HQ MP3 previews in one directory, naming each with the Freesound ID, for example `714343.mp3`. With FFmpeg and Node installed, run `node scripts/sound.mjs /path/to/that/directory`. The [edit list](../scripts/sound.mjs) gives the in points, lengths, filters, crossfades, gain and compression. Run `npm run build` to include the new cuts.

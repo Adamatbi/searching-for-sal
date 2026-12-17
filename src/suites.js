@@ -21,7 +21,7 @@ import { household, upper, artFor, keepsake } from './homes/editions.js';
 import * as T from 'three';
 import { studioLobby } from './geography.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { add, box, wall, solid, plane, group, shapes, canvas, textures, pi, animateParts } from './render.js';
+import { add, box, wall, solid, plane, group, line, ring, shapes, canvas, textures, pi, animateParts } from './render.js';
 
 const walnut = 0x885432,
   birch = 0xeec488,
@@ -162,6 +162,9 @@ function assets() {
   shapes.appliance = new RoundedBoxGeometry(1, 1, 1, 2, 0.047);
   shapes.quilt = new RoundedBoxGeometry(1, 1, 1, 1, 0.155);
   shapes.loop = new T.TorusGeometry(1, 0.14, 5, 16);
+  shapes.swanNeck = new T.TorusGeometry(1, 0.115, 8, 20, pi);
+  shapes.turned = new T.CylinderGeometry(0.5, 0.5, 1, 28);
+  shapes.fruit = new T.SphereGeometry(0.5, 16, 10);
   canvas('mosaic', 384, 384, (c, w, h) => {
     c.fillStyle = '#7e786a';
     c.fillRect(0, 0, w, h);
@@ -365,7 +368,11 @@ function kitchen(width, accent, n, occupant = 0) {
     }
     const opening = residence === 4 && occupant > 0 && j === 1 ? 0.11 : 0;
     if (opening) group(x, 0, 0, 0, () => ovenGap(w));
-    wall(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink);
+    if (j === -1) {
+      // The bowl hangs inside this cabinet, so its carcass stops beneath it.
+      box(x, 0.38, 0, w, 0.76, 0.611, ink);
+      solid(x, 0.454, 0, w, 0.908, 0.611);
+    } else wall(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink);
     box(x, 0.473 + opening * 0.5, 0.307, w - 0.019, 0.809 - opening, 0.024, j === 1 ? steel : accent);
     if (j === 1) {
       box(x, 0.469, 0.325, w * 0.822, 0.497, 0.02, ink);
@@ -381,13 +388,11 @@ function kitchen(width, accent, n, occupant = 0) {
       rod(x - 0.096, 1.15, 0.086, 0.148, 0.022, steel);
       rod(x - 0.096, 1.181, 0.086, 0.034, 0.049, ink);
     } else {
-      box(x, 0.909, 0, w, 0.074, 0.665, enamel, 'stone');
+      if (j === -1) group(x, 0, 0, 0, () => kitchenSink(w, n));
+      else box(x, 0.909, 0, w, 0.074, 0.665, enamel, 'stone');
       box(x, 0.451, 0.321, w * 0.833, 0.486, 0.017, accent);
       if (j === -1) {
-        pad(x, 0.946, 0.067, w * 0.83, 0.041, 0.317, steel);
-        rod(x, 1.083, -0.181, 0.02, 0.289, steel);
-        rod(x, 1.217, -0.074, 0.016, 0.231, steel, half);
-        rod(x, 1.184, 0.037, 0.021, 0.081, steel);
+        // Nothing else stands on the sink's worktop.
       } else if (j === 2) {
         for (let i = -1; i <= 1; i++) {
           const h = 0.173 + (i + 1) * 0.036,
@@ -414,6 +419,89 @@ function kitchen(width, accent, n, occupant = 0) {
       box(x, 1.989, 0.061, w - 0.05, 0.701, 0.034, j === 1 ? steel : accent);
       rod(x, 1.781, 0.091, 0.018, 0.119, brass);
     }
+  }
+}
+// A bowl let into the worktop. The stone is laid as four pieces round
+// the opening, and the steel hangs below it with a waste at the bottom.
+function kitchenSink(w, n) {
+  const bw = w * 0.7,
+    bd = 0.33,
+    zc = 0.05,
+    back = zc - bd / 2,
+    front = zc + bd / 2,
+    top = 0.946,
+    deep = 0.168,
+    floor = top - deep,
+    bowl = 0x8b9aa3,
+    tap = -0.232;
+  const stone = (x, z, sx, sz) => box(x, 0.909, z, sx, 0.074, sz, enamel, 'stone');
+  stone(0, (back - 0.3325) / 2, w, back + 0.3325);
+  stone(0, (front + 0.3325) / 2, w, 0.3325 - front);
+  for (const a of sides) stone((a * (w + bw)) / 4, zc, (w - bw) / 2, bd);
+  // Cheeks close the cabinet between the carcass and the worktop.
+  for (const a of sides) box((a * (w + bw)) / 4, 0.816, zc, (w - bw) / 2, 0.112, bd, ink);
+  box(0, 0.816, (back - 0.3055) / 2, w, 0.112, back + 0.3055, ink);
+  // Bowl: a floor that falls to the waste, and four walls.
+  box(0, floor - 0.006, zc, bw, 0.012, bd, bowl, 'white', 0, 0, 0, 'metal');
+  for (const a of sides) {
+    box((a * (bw - 0.009)) / 2, floor + deep / 2 - 0.002, zc, 0.009, deep - 0.004, bd, bowl, 'white', 0, 0, 0, 'metal');
+    box(0, floor + deep / 2 - 0.002, zc + (a * (bd - 0.009)) / 2, bw, deep - 0.004, 0.009, bowl, 'white', 0, 0, 0, 'metal');
+  }
+  // A rolled rim laps the cut edge of the stone.
+  for (const a of sides) {
+    box((a * bw) / 2, top + 0.002, zc, 0.022, 0.005, bd + 0.022, steel, 'white', 0, 0, 0, 'metal');
+    box(0, top + 0.002, zc + (a * bd) / 2, bw + 0.022, 0.005, 0.022, steel, 'white', 0, 0, 0, 'metal');
+  }
+  // Waste, strainer and the dark of the trap beneath it.
+  const wx = bw * 0.08,
+    wz = zc - 0.02;
+  rod(wx, floor + 0.001, wz, 0.036, 0.002, steel);
+  rod(wx, floor + 0.002, wz, 0.027, 0.002, 0x1b1c1d);
+  ring(wx, floor + 0.003, wz, 0.031, 0.004, steel, half);
+  for (let i = 0; i < 3; i++) box(wx, floor + 0.004, wz, 0.05, 0.002, 0.004, steel, 'white', (i * pi) / 3);
+  rod(wx, floor + 0.007, wz, 0.006, 0.008, steel);
+  // Swan-neck tap on the back of the worktop, with one lever.
+  rod(0, top + 0.012, tap, 0.027, 0.024, steel);
+  rod(0, top + 0.03, tap, 0.019, 0.014, steel);
+  rod(0, top + 0.125, tap, 0.0115, 0.19, steel);
+  add('swanNeck', 0, top + 0.22, tap + 0.1, 0.1, 0.1, 0.1, steel, 'white', 0, half);
+  rod(0, top + 0.195, tap + 0.2, 0.0115, 0.05, steel);
+  rod(0, top + 0.166, tap + 0.2, 0.0145, 0.014, steel);
+  line(0.02, top + 0.03, tap, 0.075, top + 0.062, tap + 0.012, 0.0055, steel, 'tenon');
+  round(0.078, top + 0.064, tap + 0.013, 0.016, 0.016, 0.016, steel);
+  // What was left by the tap says who lives here.
+  const soap = [0x3f8f6c, 0xd9a13b, 0x5b79b8][n % 3];
+  rod(-bw / 2 + 0.035, top + 0.062, tap + 0.004, 0.021, 0.124, soap);
+  rod(-bw / 2 + 0.035, top + 0.134, tap + 0.004, 0.008, 0.022, 0xf3efe6);
+  box(-bw / 2 + 0.035, top + 0.149, tap + 0.014, 0.012, 0.007, 0.034, 0xf3efe6);
+  box(bw / 2 - 0.055, top + 0.012, tap + 0.012, 0.094, 0.024, 0.058, 0xe6c44f, 'white', 0.22);
+  box(bw / 2 - 0.055, top + 0.027, tap + 0.012, 0.094, 0.007, 0.058, 0x3f7a4c, 'white', 0.22);
+  const dish = (x, y, z, r, h, c, mode) => add('turned', x, y, z, r * 2, h, r * 2, c, 'white', 0, 0, 0, mode);
+  if (n % 3 === 0) {
+    // Supper for one: a plate, its fork and the mug from this morning.
+    dish(-bw * 0.2, floor + 0.006, zc + 0.05, 0.105, 0.012, porcelain);
+    dish(-bw * 0.2, floor + 0.0125, zc + 0.05, 0.074, 0.002, 0xe6d8c4);
+    box(-bw * 0.2 + 0.02, floor + 0.016, zc + 0.04, 0.15, 0.003, 0.012, steel, 'white', 0.5, 0, 0, 'metal');
+    dish(bw * 0.27, floor + 0.047, zc + 0.08, 0.04, 0.094, [scarlet, tea, navy][Math.floor(n / 3) % 3]);
+    dish(bw * 0.27, floor + 0.093, zc + 0.08, 0.034, 0.003, 0x4a2c17);
+    add('loop', bw * 0.27 + 0.047, floor + 0.05, zc + 0.08, 0.026, 0.03, 0.026, [scarlet, tea, navy][Math.floor(n / 3) % 3]);
+  } else if (n % 3 === 1) {
+    // Three pears from the market, rinsed and left to drain.
+    for (let i = 0; i < 3; i++) {
+      const px = -bw * 0.24 + i * 0.082,
+        pz = zc + 0.07 - (i % 2) * 0.085,
+        lean = (i - 1) * 0.5,
+        skin = [0xa9b84a, 0xb9bd52, 0x9aad45][i];
+      add('fruit', px, floor + 0.034, pz, 0.068, 0.068, 0.068, skin, 'white', 0, 0, lean * 0.3);
+      add('fruit', px - lean * 0.012, floor + 0.068, pz, 0.044, 0.056, 0.044, skin, 'white', 0, 0, lean * 0.3);
+      rod(px - lean * 0.026, floor + 0.104, pz, 0.0022, 0.024, 0x4a3520, 0, lean * 0.5);
+    }
+  } else {
+    // A saucepan left to soak with the wooden spoon still in it.
+    dish(-bw * 0.08, floor + 0.05, zc + 0.045, 0.098, 0.1, 0x3b3d40);
+    dish(-bw * 0.08, floor + 0.098, zc + 0.045, 0.089, 0.006, 0x8fa5a8, 'metal');
+    line(-bw * 0.08 + 0.09, floor + 0.082, zc + 0.045, -bw * 0.08 + 0.25, floor + 0.098, zc + 0.045, 0.011, 0x2a2b2d, 'tenon');
+    line(-bw * 0.08 - 0.03, floor + 0.1, zc + 0.02, -bw * 0.08 + 0.1, floor + 0.2, zc + 0.11, 0.007, birch, 'tenon');
   }
 }
 let residence;

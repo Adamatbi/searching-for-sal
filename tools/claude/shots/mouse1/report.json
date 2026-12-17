@@ -1,0 +1,200 @@
+[
+ {
+  "name": "a-full-size-from-shop",
+  "file": "tools/claude/shots/mouse1/a-full-size-from-shop.jpg",
+  "ms": 991,
+  "xyz": [
+   -9.2,
+   1.615,
+   4.46
+  ],
+  "yaw": 1.571,
+  "pitch": -0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.46,
+   "depth": 5.199999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 883,
+   "textures": 1398,
+   "programs": 98,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 283.5
+  },
+  "errors": []
+ },
+ {
+  "name": "b-34cm-at-the-wall",
+  "file": "tools/claude/shots/mouse1/b-34cm-at-the-wall.jpg",
+  "ms": 1019,
+  "xyz": [
+   -10.2,
+   0.314,
+   4.46
+  ],
+  "yaw": 1.571,
+  "pitch": -0.15,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.46,
+   "depth": 6.199999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 883,
+   "textures": 1401,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 274.3
+  },
+  "errors": []
+ },
+ {
+  "name": "c-7cm-at-the-door",
+  "file": "tools/claude/shots/mouse1/c-7cm-at-the-door.jpg",
+  "ms": 994,
+  "xyz": [
+   -10.75,
+   0.065,
+   4.46
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.46,
+   "depth": 6.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 885,
+   "textures": 1401,
+   "programs": 101,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 262.9
+  },
+  "errors": []
+ },
+ {
+  "name": "d-7cm-inside",
+  "file": "tools/claude/shots/mouse1/d-7cm-inside.jpg",
+  "ms": 984,
+  "xyz": [
+   -11.3,
+   0.065,
+   4.6
+  ],
+  "yaw": 1.571,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.5999999999999996,
+   "depth": 7.300000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 885,
+   "textures": 1401,
+   "programs": 101,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 277.7
+  },
+  "errors": []
+ },
+ {
+  "name": "e-7cm-inside-looking-south",
+  "file": "tools/claude/shots/mouse1/e-7cm-inside-looking-south.jpg",
+  "ms": 996,
+  "xyz": [
+   -11.5,
+   0.065,
+   5.2
+  ],
+  "yaw": 3.142,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -3.2,
+   "depth": 7.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 914,
+   "textures": 1403,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 268.9
+  },
+  "errors": []
+ },
+ {
+  "name": "f-8mm-inside",
+  "file": "tools/claude/shots/mouse1/f-8mm-inside.jpg",
+  "ms": 1017,
+  "xyz": [
+   -11.4,
+   0.007,
+   4.3
+  ],
+  "yaw": 0.6,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.3,
+   "depth": 7.4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 917,
+   "textures": 1403,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 262.2
+  },
+  "errors": []
+ }
+]

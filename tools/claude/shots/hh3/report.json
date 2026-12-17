@@ -1,0 +1,266 @@
+[
+ {
+  "name": "a-44-topflight-W",
+  "file": "tools/claude/shots/hh3/a-44-topflight-W.jpg",
+  "ms": 993,
+  "xyz": [
+   -14.18,
+   13.583,
+   12.19
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.968,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.1899999999999995,
+   "depth": 10.18
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1417,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 180.8
+  },
+  "errors": []
+ },
+ {
+  "name": "d-44-landing-S",
+  "file": "tools/claude/shots/hh3/d-44-landing-S.jpg",
+  "ms": 995,
+  "xyz": [
+   -13.3,
+   15.165,
+   8.4
+  ],
+  "yaw": 3.142,
+  "pitch": 0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.5999999999999996,
+   "depth": 9.3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1418,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 194.8
+  },
+  "errors": []
+ },
+ {
+  "name": "f-48-topflight-W",
+  "file": "tools/claude/shots/hh3/f-48-topflight-W.jpg",
+  "ms": 986,
+  "xyz": [
+   -14.05,
+   13.59,
+   -5.9
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.975,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.0999999999999996,
+   "depth": 10.05
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1415,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 181.5
+  },
+  "errors": []
+ },
+ {
+  "name": "g-51-topflight-E",
+  "file": "tools/claude/shots/hh3/g-51-topflight-E.jpg",
+  "ms": 981,
+  "xyz": [
+   25.67,
+   13.583,
+   -17.88
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.967,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 0.120000000000001,
+   "depth": 10.320000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1412,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 194.2
+  },
+  "errors": []
+ },
+ {
+  "name": "i-44-flight2-W-at-3F-line",
+  "file": "tools/claude/shots/hh3/i-44-flight2-W-at-3F-line.jpg",
+  "ms": 986,
+  "xyz": [
+   -14.18,
+   10.433,
+   12.19
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 8.818,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.1899999999999995,
+   "depth": 10.18
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 875,
+   "textures": 1410,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 179.3
+  },
+  "errors": []
+ },
+ {
+  "name": "j-46-hall-2F-along",
+  "file": "tools/claude/shots/hh3/j-46-hall-2F-along.jpg",
+  "ms": 978,
+  "xyz": [
+   -13.4,
+   5.715,
+   5.5
+  ],
+  "yaw": 0,
+  "pitch": 0.25,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -3.5,
+   "depth": 9.4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 875,
+   "textures": 1407,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 197
+  },
+  "errors": []
+ },
+ {
+  "name": "k-49-hall-3F-up",
+  "file": "tools/claude/shots/hh3/k-49-hall-3F-up.jpg",
+  "ms": 985,
+  "xyz": [
+   24,
+   8.865,
+   -8
+  ],
+  "yaw": 3.142,
+  "pitch": 0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 8.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 875,
+   "textures": 1400,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 180.9
+  },
+  "errors": []
+ },
+ {
+  "name": "l-44-ground-hall-up",
+  "file": "tools/claude/shots/hh3/l-44-ground-hall-up.jpg",
+  "ms": 985,
+  "xyz": [
+   -12.72,
+   1.615,
+   12
+  ],
+  "yaw": 3.142,
+  "pitch": 0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 8.72
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 875,
+   "textures": 1395,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 188.4
+  },
+  "errors": []
+ }
+]

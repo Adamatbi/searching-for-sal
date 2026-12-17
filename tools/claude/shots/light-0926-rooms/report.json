@@ -1,0 +1,398 @@
+[
+ {
+  "name": "24-flat47-2F",
+  "file": "tools/claude/shots/light-0926-rooms/24-flat47-2F.jpg",
+  "ms": 994,
+  "xyz": [
+   20.5,
+   5.715,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 5.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1428,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 188
+  },
+  "errors": []
+ },
+ {
+  "name": "30-flat47-2F-back",
+  "file": "tools/claude/shots/light-0926-rooms/30-flat47-2F-back.jpg",
+  "ms": 988,
+  "xyz": [
+   17.5,
+   5.715,
+   2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 2.1500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 982,
+   "textures": 1428,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 173.2
+  },
+  "errors": []
+ },
+ {
+  "name": "25-flat49-3F",
+  "file": "tools/claude/shots/light-0926-rooms/25-flat49-3F.jpg",
+  "ms": 1008,
+  "xyz": [
+   20.5,
+   8.865,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 5.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 983,
+   "textures": 1427,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 180.8
+  },
+  "errors": []
+ },
+ {
+  "name": "20-flat46-2F",
+  "file": "tools/claude/shots/light-0926-rooms/20-flat46-2F.jpg",
+  "ms": 1002,
+  "xyz": [
+   -8.5,
+   5.715,
+   2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 983,
+   "textures": 1422,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 185.9
+  },
+  "errors": []
+ },
+ {
+  "name": "31-flat46-2F-back",
+  "file": "tools/claude/shots/light-0926-rooms/31-flat46-2F-back.jpg",
+  "ms": 987,
+  "xyz": [
+   -5.5,
+   5.715,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 1.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 983,
+   "textures": 1420,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 167.5
+  },
+  "errors": []
+ },
+ {
+  "name": "22-flat50-4F",
+  "file": "tools/claude/shots/light-0926-rooms/22-flat50-4F.jpg",
+  "ms": 1013,
+  "xyz": [
+   -8.5,
+   12.015,
+   -18
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": 4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1421,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 169
+  },
+  "errors": []
+ },
+ {
+  "name": "32-market-floor",
+  "file": "tools/claude/shots/light-0926-rooms/32-market-floor.jpg",
+  "ms": 998,
+  "xyz": [
+   -7.5,
+   1.615,
+   5.2
+  ],
+  "yaw": -1.9,
+  "pitch": -0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -3.2,
+   "depth": 3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1417,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 168.2
+  },
+  "errors": []
+ },
+ {
+  "name": "33-market-deep",
+  "file": "tools/claude/shots/light-0926-rooms/33-market-deep.jpg",
+  "ms": 1016,
+  "xyz": [
+   -10.5,
+   1.615,
+   1.5
+  ],
+  "yaw": -1.3,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.5,
+   "depth": 6.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1413,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 173.8
+  },
+  "errors": []
+ },
+ {
+  "name": "09-toyshop-to-window",
+  "file": "tools/claude/shots/light-0926-rooms/09-toyshop-to-window.jpg",
+  "ms": 1003,
+  "xyz": [
+   21.5,
+   1.615,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 6.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1423,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 176.1
+  },
+  "errors": []
+ },
+ {
+  "name": "34-records",
+  "file": "tools/claude/shots/light-0926-rooms/34-records.jpg",
+  "ms": 1015,
+  "xyz": [
+   -8,
+   1.615,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1422,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 178.1
+  },
+  "errors": []
+ },
+ {
+  "name": "35-books",
+  "file": "tools/claude/shots/light-0926-rooms/35-books.jpg",
+  "ms": 1007,
+  "xyz": [
+   -8,
+   1.615,
+   -17
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -1,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1388,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 180
+  },
+  "errors": []
+ },
+ {
+  "name": "36-pizza",
+  "file": "tools/claude/shots/light-0926-rooms/36-pizza.jpg",
+  "ms": 992,
+  "xyz": [
+   19.5,
+   1.615,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 985,
+   "textures": 1422,
+   "programs": 103,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 186.9
+  },
+  "errors": []
+ }
+]

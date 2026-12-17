@@ -7,6 +7,7 @@ import {
   box,
   canvas,
   group,
+  lettering,
   line,
   pi,
   plane,
@@ -636,36 +637,193 @@ export function wallMemories() {
     'Arial',
   );
 }
+// The slate behind the counter, 3.3 m by 2 m, chalked the way a slice
+// shop chalks one: everything Luca makes, in letters about four
+// centimetres tall, with the week's notes in the last column.
 export function pizzaBoard() {
-  canvas(
+  if (textures.pizzaBoard) return 'pizzaBoard';
+  const W = 1664,
+    H = 994;
+  lettering(
     'pizzaBoard',
-    832,
-    487,
-    (c, w, h) => {
+    W,
+    H,
+    '#1f2927',
+    '#f6e6bd',
+    (c) => {
       const r = variation(42754);
-      c.fillStyle = '#1f2927';
-      c.fillRect(0, 0, w, h);
-      stains(c, r, 10222, w, h);
-      c.lineWidth = 3;
-      c.strokeStyle = '#efd8a4';
-      c.strokeRect(15, 12, w - 30, h - 24);
-      c.strokeRect(20, 18, w - 40, h - 36);
-      ink(c, '#ffce6e', 'italic bold 63px Georgia', 'Luca’s   •   Pizzeria', 416, 89, 688, 'center');
-      for (let [i, name] of [
-        'Margherita',
-        'Pepperoni',
-        'Funghi e tartufo',
-        'Bianca',
-        'By the slice',
-      ].entries()) {
-        let y = 151 + 63 * i;
-        ink(c, '#fff3d8', 'italic 45px Georgia', name, 87, y, 405);
-        ink(c, '#f4c488', '40px Georgia', ['18', '21', '22', '17', '4'][i], 741, y, 75, 'right');
-        for (let j = 0; j < 18; j++) ellipse(c, 488 + j * 9, y - r(5, 11), 1.75, 2.12, '#ebc58d');
+      // Chalk dust where last season's prices were wiped away.
+      for (let i = 0; i < 26; i++) {
+        c.globalAlpha = r(0.012, 0.04);
+        c.beginPath();
+        c.ellipse(r(60, W - 60), r(120, H - 60), r(70, 260), r(14, 46), r(-0.2, 0.2), 0, 7);
+        c.fill();
       }
+      c.globalAlpha = 1;
+      c.lineWidth = 5;
+      c.strokeRect(24, 22, W - 48, H - 44);
+      c.lineWidth = 2;
+      c.strokeRect(36, 34, W - 72, H - 68);
+      c.textBaseline = 'alphabetic';
+      c.textAlign = 'left';
+      c.font = 'italic bold 96px Georgia';
+      c.fillText('Luca’s', 78, 138);
+      c.font = 'bold 30px Georgia';
+      c.fillText('P I Z Z E R I A', 402, 98);
+      c.font = 'italic 27px Georgia';
+      c.fillText('wood fire since 1967  ·  47 Hudson Street', 402, 138);
+      c.textAlign = 'right';
+      c.font = 'bold 34px Georgia';
+      c.fillText('CASH ONLY', W - 80, 100);
+      c.font = 'italic 25px Georgia';
+      c.fillText('pies to go, allow fifteen minutes', W - 80, 138);
+      c.fillRect(78, 162, W - 156, 3);
+      const wide = 348,
+        step = 37;
+      let x = 78,
+        y = 0;
+      const head = (title, note) => {
+        y += 18;
+        c.textAlign = 'left';
+        c.font = 'bold 31px Georgia';
+        c.fillText(title, x, y);
+        if (note) {
+          c.textAlign = 'right';
+          c.font = 'italic 22px Georgia';
+          c.fillText(note, x + wide, y);
+        }
+        c.fillRect(x, y + 10, wide, 2);
+        y += step + 8;
+      };
+      const row = (item, price, second) => {
+        c.textAlign = 'left';
+        c.font = (item.startsWith(' ') ? 'italic 23px' : '26px') + ' Georgia';
+        c.fillText(item, x, y);
+        if (price) {
+          const from = x + c.measureText(item).width + 10;
+          c.textAlign = 'right';
+          c.fillText(second ?? price, x + wide, y);
+          let to = x + wide - c.measureText(second ?? price).width - 10;
+          if (second) {
+            c.fillText(price, x + wide - 74, y);
+            to = x + wide - 74 - c.measureText(price).width - 10;
+          }
+          for (let d = from; d < to; d += 9) c.fillRect(d, y - 3 + r(-0.7, 0.7), 2.2, 2.2);
+        }
+        y += step;
+      };
+      const column = (k) => {
+        x = 78 + k * (wide + 39);
+        y = 208;
+      };
+      column(0);
+      head('PIES', '14 in.      18 in.');
+      for (const [a, b, d] of [
+        ['Plain', '14', '18'],
+        ['Margherita', '16', '21'],
+        ['Pepperoni', '17', '22'],
+        ['Sausage and onion', '18', '23'],
+        ['Funghi e tartufo', '19', '24'],
+        ['Bianca', '16', '21'],
+        ['Clam and garlic', '20', '26'],
+      ])
+        row(a, b, d);
+      head('SQUARES', 'the tray');
+      row('Grandma', '24');
+      row('Sicilian', '25');
+      head('ON TOP', 'each');
+      row('Any one', '2', '3');
+      row(' mushroom · onion · peppers');
+      row(' olives · anchovy · more cheese');
+      column(1);
+      head('SLICES');
+      for (const [a, b] of [
+        ['Plain', '3'],
+        ['Sicilian', '3.75'],
+        ['Grandma', '4'],
+        ['Pepperoni', '4'],
+        ['White', '4'],
+        ['Two plain and a soda', '7.50'],
+      ])
+        row(a, b);
+      head('HEROES', 'on seeded bread');
+      for (const [a, b] of [
+        ['Meatball parm', '11'],
+        ['Chicken parm', '12'],
+        ['Eggplant parm', '10'],
+        ['Sausage and peppers', '11'],
+        ['Mara’s combo', '12'],
+      ])
+        row(a, b);
+      row(' ham, provolone, hot cherry peppers');
+      column(2);
+      head('FROM THE OVEN');
+      for (const [a, b] of [
+        ['Garlic knots, six', '4'],
+        ['Calzone, ricotta', '9'],
+        ['Sausage roll', '8'],
+        ['Spinach roll', '8'],
+        ['Zeppole, five', '4'],
+      ])
+        row(a, b);
+      head('GREENS');
+      row('House salad', '7');
+      row('Antipasto', '11');
+      head('SWEET');
+      row('Cannoli', '4');
+      row('Italian ice', '2.50');
+      row(' lemon or cherry');
+      column(3);
+      head('TO DRINK');
+      for (const [a, b] of [
+        ['Fountain soda', '2'],
+        ['Espresso soda', '3'],
+        ['Lemonade', '3'],
+        ['Coffee', '1.50'],
+        ['Beer, the bottle', '5'],
+        ['House red, the glass', '6'],
+      ])
+        row(a, b);
+      // The last column is written fresh each week, by hand.
+      y += 14;
+      c.lineWidth = 2;
+      c.strokeRect(x - 10, y - 30, wide + 20, 278);
+      c.textAlign = 'center';
+      c.font = 'bold 27px Georgia';
+      c.fillText('THIS WEEK', x + wide / 2, y + 8);
+      c.font = 'italic 24px Georgia';
+      [
+        'Softball Thursday at Pier 40.',
+        'Anybody in a Hudson jersey',
+        'eats for half.',
+        '',
+        'No slices after ten on Friday.',
+        'We close when the dough is gone.',
+      ].forEach((line, i) => c.fillText(line, x + wide / 2, y + 52 + i * 33));
+      // A slice, drawn by whoever was minding the till.
+      c.lineWidth = 3;
+      c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(x + wide - 96, y + 300);
+      c.lineTo(x + wide - 8, y + 318);
+      c.lineTo(x + wide - 62, y + 392);
+      c.closePath();
+      c.stroke();
+      for (const [dx, dy] of [
+        [-70, 318],
+        [-48, 334],
+        [-62, 356],
+      ]) {
+        c.beginPath();
+        c.arc(x + wide + dx, y + dy, 7, 0, 7);
+        c.stroke();
+      }
+      c.textAlign = 'left';
+      c.font = 'italic 23px Georgia';
+      c.fillText('Telephone  CHelsea 2-0147', x - 4, y + 322);
+      c.fillText('Ask for Mara.', x - 4, y + 354);
     },
-    false,
-    305000,
+    W * H,
   );
   return 'pizzaBoard';
 }

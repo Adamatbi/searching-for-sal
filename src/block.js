@@ -49,7 +49,11 @@ export function label(id, text, bg, fg = cream, font = 'Georgia', ratio = 5) {
     const lines = text.split('|');
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = 'bold ' + (h * 0.72) / lines.length + 'px ' + font;
+    const size = (h * 0.72) / lines.length;
+    c.font = 'bold ' + size + 'px ' + font;
+    // A long line is set smaller in place of being squeezed thin.
+    const widest = Math.max(...lines.map((s) => c.measureText(s).width));
+    if (widest > w * 0.92) c.font = 'bold ' + size * Math.max(0.55, (w * 0.92) / widest) + 'px ' + font;
     lines.forEach((s, i) => c.fillText(s, w / 2, ((i + 0.525) * h) / lines.length, w * 0.92));
   });
   return id;
