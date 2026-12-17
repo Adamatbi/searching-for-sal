@@ -6,6 +6,7 @@
 // (so a change in the number of rand() calls shows up). Geometry is only
 // recorded: where each map was placed and how large.
 import * as T from 'three';
+import { pen } from '../../src/handwriting.js';
 export const V = (...a) => new T.Vector3(...a),
   pi = Math.PI;
 let seed = 355,
@@ -59,7 +60,7 @@ export function canvas(name, w, h, paint, repeat = false, pixels, live = false, 
   function draw(measure) {
     c.width = Math.max(1, Math.round(w * scale));
     c.height = Math.max(1, Math.round(h * scale));
-    const ctx = c.getContext('2d', { willReadFrequently: true });
+    const ctx = pen(c.getContext('2d', { willReadFrequently: true }));
     ctx.scale(c.width / w, c.height / h);
     if (measure)
       for (const key of ['fillText', 'strokeText']) {

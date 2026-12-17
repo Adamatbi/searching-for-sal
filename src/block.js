@@ -1,3 +1,4 @@
+import { hand, typed } from './handwriting.js';
 import { bluestone } from './sweepings.js';
 import { vaultLights, baseCourse } from './bakeshop.js';
 import { curbFlag } from './street-furniture.js';
@@ -50,10 +51,14 @@ export function label(id, text, bg, fg = cream, font = 'Georgia', ratio = 5) {
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     const size = (h * 0.72) / lines.length;
-    c.font = 'bold ' + size + 'px ' + font;
+    // 'hand:june', 'hand:luca:chalk' or 'typed': a person's hand or a
+    // typewriter (src/handwriting.js) in place of a printing type.
+    const [kind, who, tool = ''] = font.split(':'),
+      face = (px) => (kind === 'hand' ? hand(who, px, tool) : kind === 'typed' ? typed(px) : 'bold ' + px + 'px ' + font);
+    c.font = face(size);
     // A long line is set smaller in place of being squeezed thin.
     const widest = Math.max(...lines.map((s) => c.measureText(s).width));
-    if (widest > w * 0.92) c.font = 'bold ' + size * Math.max(0.55, (w * 0.92) / widest) + 'px ' + font;
+    if (widest > w * 0.92) c.font = face(size * Math.max(0.55, (w * 0.92) / widest));
     lines.forEach((s, i) => c.fillText(s, w / 2, ((i + 0.525) * h) / lines.length, w * 0.92));
   });
   return id;

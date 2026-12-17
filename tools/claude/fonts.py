@@ -35,8 +35,9 @@ FACES = [
     ('SquarePeg', 'Square Peg', ['kern', 'liga']),
     ('Solitreo', 'Solitreo', ['kern', 'liga']),
     ('ShadowsIntoLight', 'Shadows Into Light', ['kern']),
-    ('Meddon', 'Meddon', ['kern']),
-    ('ZenKurenaido', 'Zen Kurenaido', ['kern']),
+    ('PatrickHand', 'Patrick Hand', ['kern']),
+    # Served as one variable file, fixed at its regular weight.
+    ('Caveat', 'Caveat', ['kern']),
     ('SpecialElite', 'Special Elite', ['kern']),
 ]
 # Google Fonts answers a current browser with woff2 in Unicode ranges.
