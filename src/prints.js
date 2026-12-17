@@ -43,7 +43,9 @@ export function trimDistant() {
   for (const s of sheets.values()) if (!s.wide) reduce(s);
   scratch.width = scratch.height = 1;
 }
-export function readNearby(eye) {
+// 'reading' is the place a zoomed view is looking at, if any. A print there
+// is being read as closely as one at arm's length.
+export function readNearby(eye, reading) {
   // Always finish the sheets closest to the player first. Hysteresis
   // prevents re-painting when walking along the edge of a reading radius.
   let costs = 0;
@@ -53,7 +55,10 @@ export function readNearby(eye) {
     for (const sphere of sheet.origin) {
       const radius =
         Math.min(sphere.radius * 2.3, 2.9) + (sheet.large ? 1.3 : 0.89) + (sheet.wide ? 0.84 : 0);
-      if (sphere.center.distanceToSquared(eye) < radius * radius) {
+      if (
+        sphere.center.distanceToSquared(eye) < radius * radius ||
+        (reading && sphere.center.distanceToSquared(reading) < radius * radius)
+      ) {
         near = true;
         break;
       }

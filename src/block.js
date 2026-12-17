@@ -411,13 +411,17 @@ function paving() {
     }
   }
 }
-export function block() {
+// 'between' is called after each of the nine parts with the share done, and
+// may be awaited. The loading bar uses it to draw itself.
+export async function block(between) {
   prepare();
   masonry();
   apartmentArt();
   paving();
   skyline();
   ends();
+  let done = 1;
+  await between?.(done / 9);
   for (let i = -1; i <= 2; i++)
     for (const left of [true, false]) {
       group(left ? -4 : 15.35, 0, 2 - i * 10, left ? pi / 2 : -pi / 2, () => {
@@ -425,5 +429,6 @@ export function block() {
         retail(i, left);
         section(i, left, 'home', () => apartment(i, left));
       });
+      await between?.(++done / 9);
     }
 }

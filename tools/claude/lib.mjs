@@ -103,6 +103,13 @@ export async function connect() {
 export async function gamePage(browser, { reload = false, width = 1600, height = 900, file } = {}) {
   const url = reviewURL(file);
   let page = (await browser.pages()).find((p) => p.url().startsWith('file://') && p.url().includes('review'));
+  // Loading a new build over the old one waits for the old world to be torn
+  // down first, which a software renderer can take minutes over. A new tab
+  // starts at once and the old one is closed without waiting.
+  if (page && reload) {
+    page.close({ runBeforeUnload: false }).catch(() => {});
+    page = null;
+  }
   const fresh = !page;
   if (!page) page = await browser.newPage();
   await page.setViewport({ width, height, deviceScaleFactor: 1 });
@@ -115,7 +122,7 @@ export async function gamePage(browser, { reload = false, width = 1600, height =
   }
   if (fresh || reload) {
     const t0 = Date.now();
-    await page.goto(url, { waitUntil: 'load', timeout: patience });
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: patience });
     await page.waitForFunction(() => window.claude && window.claude.ready() && !document.querySelector('#loading'), {
       timeout: patience,
       polling: 250,

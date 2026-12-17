@@ -1436,6 +1436,27 @@ export function finish() {
   batches.clear();
   trimDistant();
   scene.background = new T.Color(0x95b7ce);
+}
+// Compiling a hundred shader programs is the longest single wait of the
+// build. Ask for all of them at once, so the driver can compile them side by
+// side, and report how many are ready while the page stays alive. The
+// programs are the ones the shadow pass, the camera pass and the mirrors
+// share, because all of those draw into a target with the same encoding.
+export async function warm(report, breathe) {
+  renderer.setRenderTarget(shadow);
+  const waiting = [...renderer.compile(scene, sunEye)];
+  renderer.setRenderTarget(null);
+  // Without the extension a program can only say it is ready by finishing,
+  // which blocks. Then there is nothing to wait for and nothing to report.
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) {
+    const programs = () => waiting.map((m) => renderer.properties.get(m).currentProgram);
+    for (let tries = 0; tries < 6000; tries++) {
+      const ready = programs().filter((p) => !p || p.isReady()).length;
+      report(ready / waiting.length);
+      if (ready === waiting.length) break;
+      await breathe();
+    }
+  }
   sunlight();
 }
 function sunlight() {
@@ -1480,7 +1501,7 @@ const frustum = new T.Frustum(),
   viewProj = new T.Matrix4();
 export function draw(t) {
   const beforeRead=seed;
-  readNearby(eye.position);
+  readNearby(eye.position, lens.reading);
   seed=beforeRead;
   air(lens.height);
   common.time.value = t;

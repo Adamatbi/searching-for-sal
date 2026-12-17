@@ -41,7 +41,7 @@ import { furnishSidewalk } from './characters.js';
 import { pigeons } from './pigeons.js';
 import { streetScale } from './grains.js';
 import * as T from 'three';
-import { scene, eye, renderer, preload, finish, draw, solids, reflections } from './render.js';
+import { scene, eye, renderer, preload, finish, warm, draw, solids, reflections } from './render.js';
 import { block } from './block.js';
 import { shops } from './shops.js';
 import { street, streetHides } from './street.js';
@@ -198,6 +198,8 @@ function notify(text, ms = 4000) {
 }
 function reset() {
   lens.cut = true;
+  zoomStep = -1;
+  $('#aim').classList.remove('zoomed');
   strideMotion.cancel();
   climb.cancel();
   feet = 0;
@@ -352,7 +354,45 @@ function resizeBody(step) {
   // The reminder has done its work once the visitor grows.
   if (step < 0 && $('#note').textContent.endsWith('Press E to grow.')) $('#note').hidden = true;
 }
+// A narrowed view for reading what is across the room. Two quick clicks on
+// nothing in particular, or one click with two fingers, open and close it.
+// The wheel changes its power while it is open.
+const wide = 66,
+  powers = [3, 5.2, 9],
+  centre = new T.Vector2();
+let zoomStep = -1;
+const fovFor = (power) => (Math.atan(Math.tan((wide * Math.PI) / 360) / power) * 360) / Math.PI;
+function zoom(step) {
+  if (!ready || won || paused) return;
+  zoomStep = clamp(step, -1, powers.length - 1);
+  playing = true;
+  $('#aim').classList.toggle('zoomed', zoomStep >= 0);
+  $('#aim').dataset.power = zoomStep >= 0 ? '×' + Math.round(powers[zoomStep]) : '';
+}
+const sight = new T.Vector3();
+function easeZoom(dt) {
+  const target = zoomStep < 0 ? wide : fovFor(powers[zoomStep]);
+  if (eye.fov !== target) {
+    eye.fov = reduced || Math.abs(eye.fov - target) < 0.02 ? target : eye.fov + (target - eye.fov) * (1 - Math.exp(-dt * 11));
+    lens.zoom = Math.tan((wide * Math.PI) / 360) / Math.tan((eye.fov * Math.PI) / 360);
+  }
+  // Prints are kept coarse until someone is near enough to read them. A
+  // zoomed eye reads from across the room, so say where it is looking.
+  if (zoomStep < 0) {
+    lens.reading = null;
+    return;
+  }
+  eye.updateMatrixWorld();
+  ray.setFromCamera(centre, eye);
+  const { origin, direction } = ray.ray;
+  let far = direction.y < -0.001 ? (origin.y - feet) / -direction.y : 9;
+  for (const b of solids) if (ray.ray.intersectBox(b, hit)) far = Math.min(far, hit.distanceTo(origin));
+  lens.reading = ray.ray.at(Math.min(far, 9), sight);
+}
 function look(dx, dy) {
+  // The same sweep of the hand covers less of a magnified picture.
+  dx /= lens.zoom;
+  dy /= lens.zoom;
   yaw -= dx;
   pitch = clamp(pitch - dy, -1.515, 1.515);
   eye.rotation.set(pitch, yaw, 0, 'YXZ');
@@ -444,6 +484,7 @@ function move(dt) {
   const bob = moving && !reduced ? 0.009 * Math.sin(stride) : 0;
   p.y = strideMotion.tick(p, dt, feet, stature) + stature * (0.923 + bob);
   eye.near = Math.min(0.078, stature * 0.113);
+  easeZoom(dt);
   eye.updateProjectionMatrix();
   climb.approach(p, feet, yaw, cm, fits, withinReach(eye)?.title);
   const { depth, i, left, u } = address(p.x, p.z);
@@ -870,6 +911,7 @@ addEventListener('keydown', (e) => {
   keys.add(e.code);
   if (e.repeat) return;
   if (e.code === 'KeyV') document.body.classList.toggle('unframed');
+  if (e.code === 'KeyZ') zoom(zoomStep < 0 ? 0 : -1);
   if (e.code === 'KeyQ') resizeBody(1);
   if (e.code === 'KeyE') resizeBody(-1);
   if (e.code === 'KeyF' && !use()) notify('Aim the center dot at Sal to tag him.', 1600);
@@ -891,11 +933,33 @@ let wheelTime = 0;
 view.onwheel = (e) => {
   e.preventDefault();
   if (performance.now() - wheelTime < 320) return;
-  resizeBody(e.deltaY > 0 ? -1 : 1);
+  if (zoomStep >= 0) zoom(Math.max(0, zoomStep + (e.deltaY > 0 ? -1 : 1)));
+  else resizeBody(e.deltaY > 0 ? -1 : 1);
   wheelTime = performance.now();
 };
-let drag = null;
+let drag = null,
+  emptyClick = -1e9,
+  secondButton = -1e9;
+// A click that found nothing to use. Two of them in quick succession zoom.
+function clickedNothing() {
+  const now = performance.now();
+  if (now - emptyClick < 350) {
+    emptyClick = -1e9;
+    zoom(zoomStep < 0 ? 0 : -1);
+  } else emptyClick = now;
+}
+// A click with two fingers on a trackpad is the second mouse button. Some
+// browsers report it as a button press, some as a menu request, some both.
+function secondClick(e) {
+  e.preventDefault();
+  const now = performance.now();
+  if (now - secondButton < 250) return;
+  secondButton = now;
+  zoom(zoomStep < 0 ? 0 : -1);
+}
+view.oncontextmenu = secondClick;
 view.onpointerdown = (e) => {
+  if (e.button === 2) return secondClick(e);
   if (!ready || paused || won || e.button !== 0 || document.pointerLockElement) return;
   unlock();
   playing = true;
@@ -918,15 +982,16 @@ view.onpointermove = (e) => {
 };
 view.onpointercancel = () => (drag = null);
 view.onpointerup = (e) => {
-  if (paused || won) return;
+  if (paused || won || e.button !== 0) return;
   if (document.pointerLockElement === view) {
-    use();
+    if (!use()) clickedNothing();
     return;
   }
   if (!drag || e.pointerId !== drag.id) return;
   const click = drag.n < 6;
   drag = null;
   if (!click || use((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2)) return;
+  clickedNothing();
   if (e.pointerType === 'mouse') view.requestPointerLock?.()?.catch(() => notify('Drag to look around.'));
 };
 document.onpointerlockchange = () => {
@@ -955,31 +1020,87 @@ stick.onlostpointercapture = () => {
   joyX = joyZ = 0;
   $('#stick div').style.transform = '';
 };
+// Building the block takes long enough to need a bar. The work stops
+// between stages so the page can draw it. Each stage has its share of the
+// whole wait. On a machine with a graphics card most of a first visit goes
+// on compiling shaders, so 'Light and shadow' has the largest share, and
+// reports its own progress one program at a time.
+const bar = $('#loading b'),
+  stageName = $('#loading small');
+const filled = (f) => (bar.style.transform = 'scaleX(' + clamp(f, 0, 1).toFixed(3) + ')');
+// Wait until the page has drawn, or a moment in a tab nobody is looking at.
+const breathe = () =>
+  new Promise((done) => {
+    const late = setTimeout(done, 150);
+    requestAnimationFrame(() => {
+      clearTimeout(late);
+      setTimeout(done);
+    });
+  });
+const buildTimes = [];
 async function init() {
   $('.avatar img').src = art.sal;
-  await preload();
-  block();
-  shops();
-  street();
-  litter();
-  pigeons();
-  furnishSidewalk();
-  underways();
-  stationWorks();
-  indexBlock();
-  finish();
-  atmosphere();
-  reflections();
-  updateStreet = animateStreet();
-  markRoute = lastSteps();
-  updateDetails = streetScale();
-  updateDetails(0);
-  sal = person('sal', 1.73, 0, 0, 0);
-  lens.subject = sal;
-  ready = true;
-  resize();
-  newRound(0);
-  draw(0);
+  buildTimes.push(['Unpacking', Math.round(performance.now())]);
+  const stages = [
+    ['Paint and paper', 1, preload],
+    ['Brick, glass and eight front doors', 12, (part) => block(part)],
+    ['The shops', 1, shops],
+    [
+      'The street',
+      3,
+      () => {
+        street();
+        litter();
+        pigeons();
+        furnishSidewalk();
+      },
+    ],
+    [
+      'Under the street',
+      1,
+      () => {
+        underways();
+        stationWorks();
+        indexBlock();
+      },
+    ],
+    ['Putting it all in place', 9, finish],
+    ['Light and shadow', 60, (part) => warm(part, breathe)],
+    [
+      'The neighbours',
+      13,
+      () => {
+        atmosphere();
+        reflections();
+        updateStreet = animateStreet();
+        markRoute = lastSteps();
+        updateDetails = streetScale();
+        updateDetails(0);
+        sal = person('sal', 1.73, 0, 0, 0);
+        lens.subject = sal;
+        ready = true;
+        resize();
+        newRound(0);
+        draw(0);
+      },
+    ],
+  ];
+  const whole = stages.reduce((sum, stage) => sum + stage[1], 0);
+  let done = 0;
+  for (const [name, share, work] of stages) {
+    stageName.textContent = name;
+    await breathe();
+    const began = performance.now();
+    await work(async (part) => {
+      filled((done + share * part) / whole);
+      await breathe();
+    });
+    done += share;
+    filled(done / whole);
+    buildTimes.push([name, Math.round(performance.now() - began)]);
+  }
+  await breathe();
+  buildTimes.push(['In all', Math.round(performance.now())]);
   $('#loading').remove();
   if (matchMedia('(pointer:coarse)').matches) notify('Left pad to walk · Swipe to look · Tap Sal to tag him');
   else if (innerWidth < 980) notify('WASD to walk · Q/E to change size · F to tag Sal');
@@ -988,6 +1109,6 @@ async function init() {
 }
 const gameReady = init();
 gameReady.catch((e) => {
-  $('#loading').textContent = e.message;
+  $('#loading').textContent = 'Could not build the street. ' + e.message;
   console.error(e);
 });

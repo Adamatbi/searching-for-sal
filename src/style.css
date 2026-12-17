@@ -557,8 +557,42 @@ dialog strong {
   background: #221f1a;
   display: grid;
   place-content: center;
+  text-align: center;
   color: #ffcf63;
   font: 24px Georgia;
+}
+#loading p {
+  margin: 0 0 18px;
+}
+#loading i {
+  display: block;
+  width: min(320px, 70vw);
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: #ffcf6326;
+  overflow: hidden;
+}
+#loading b {
+  display: block;
+  height: 100%;
+  background: #ffcf63;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease-out;
+}
+#loading small {
+  display: block;
+  margin-top: 14px;
+  min-height: 1.3em;
+  color: #cbb58a;
+  font: 14px Georgia;
+  letter-spacing: 0.02em;
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading b {
+    transition: none;
+  }
 }
 #aim {
   position: absolute;
@@ -572,6 +606,22 @@ dialog strong {
   box-shadow: 0 0 5px #0009;
   border-radius: 50%;
   pointer-events: none;
+}
+/* The narrowed view: the dot opens into a ring, with its power beside it. */
+#aim.zoomed {
+  width: 26px;
+  height: 26px;
+  background: none;
+  border: 1.5px solid #fff9e4cc;
+}
+#aim.zoomed::after {
+  content: attr(data-power);
+  position: absolute;
+  left: 34px;
+  top: 4px;
+  color: #fff9e4dd;
+  font: 13px Georgia;
+  text-shadow: 0 0 4px #000;
 }
 #zoom #ratio {
   font-size: 15px;

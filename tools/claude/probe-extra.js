@@ -57,8 +57,10 @@ import { stairsPath as claudeStairsPath, entryPaths as claudeEntryPaths } from '
     Object.defineProperty(fn, k, { get: () => tryGet(get), enumerable: true });
 
   window.claude = {
-    version: 3,
+    version: 4,
     fn,
+    // Anything in main.js scope, by name: claude.peek('buildTimes').
+    peek: (expression) => eval(expression),
     errors: () => window.__claudeErrors || [],
     ready: () => tryGet(() => ready, false),
     // Freeze the game loop so only our draws reach the canvas.

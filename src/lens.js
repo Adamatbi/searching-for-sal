@@ -3,7 +3,9 @@ import * as T from 'three';
 // Keep the focal plane in two one-pixel buffers. Encoding a logarithm in
 // two channels covers the few millimetres between the camera and a letter
 // as well as the far skyline without a blocking readPixels or a float FBO.
-export const lens = { height: 1.75, enabled: true, quality: 1, cut: true };
+// 'zoom' is the magnification of a narrowed view (1 is the plain view) and
+// 'reading' the point that view is looking at, or null.
+export const lens = { height: 1.75, enabled: true, quality: 1, cut: true, zoom: 1, reading: null };
 const reading = `
  uniform sampler2D previous;
  uniform float ease;
