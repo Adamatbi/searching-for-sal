@@ -1,0 +1,134 @@
+[
+ {
+  "name": "y02-44-bottle-8mm-0350",
+  "file": "tools/claude/shots/r0350-yards-recheck/y02-44-bottle-8mm-0350.jpg",
+  "ms": 986,
+  "xyz": [
+   -19.928,
+   0.007,
+   15.086
+  ],
+  "yaw": 0.988,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.086499999999999,
+   "depth": 15.9283
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.3
+  },
+  "errors": []
+ },
+ {
+  "name": "y04-47-fig-7cm-0350",
+  "file": "tools/claude/shots/r0350-yards-recheck/y04-47-fig-7cm-0350.jpg",
+  "ms": 984,
+  "xyz": [
+   30.629,
+   0.065,
+   4.063
+  ],
+  "yaw": -1.484,
+  "pitch": 0.38,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.0629999999999997,
+   "depth": 15.279000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 125.8
+  },
+  "errors": []
+ },
+ {
+  "name": "y08-48-ailanthus-7cm-0350",
+  "file": "tools/claude/shots/r0350-yards-recheck/y08-48-ailanthus-7cm-0350.jpg",
+  "ms": 979,
+  "xyz": [
+   -20.612,
+   0.065,
+   -5.665
+  ],
+  "yaw": 2.083,
+  "pitch": 0.55,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.335,
+   "depth": 16.612
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 125.9
+  },
+  "errors": []
+ },
+ {
+  "name": "z01-51-tabby-7cm-close-0350",
+  "file": "tools/claude/shots/r0350-yards-recheck/z01-51-tabby-7cm-close-0350.jpg",
+  "ms": 988,
+  "xyz": [
+   31.598,
+   0.065,
+   -16.789
+  ],
+  "yaw": -1.124,
+  "pitch": 0.42,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.2105999999999995,
+   "depth": 16.247799999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.6
+  },
+  "errors": []
+ }
+]

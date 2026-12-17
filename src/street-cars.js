@@ -1,6 +1,12 @@
+import { glassworks, roofLight, lampSet } from './fascia.js';
+import { tooling, mechanics } from './drivetrain.js';
+import { foundry, wheel } from './wheels.js';
+import { cabin, instruments } from './cabin.js';
+import { greenhouse, presses } from './coachwork.js';
+import { eased } from './edges.js';
 import * as T from 'three';
 import { add, box, ball, plane, solid, line, group, pi, canvas, shapes } from './render.js';
-import { glow, label, iron, cream } from './block.js';
+import { label, iron, cream } from './block.js';
 
 const tau = 2 * pi,
   chrome = 0xd7d5c8,
@@ -79,6 +85,25 @@ function makeBody() {
       k = (z - u) / (v - u);
     return [a + (c - a) * k, b + (d - b) * k];
   }
+  presses(profile);
+  // Let paint hug the flanks, even when viewed from below the sill.
+  for (const s of [-1, 1])
+    for (const [key, zc, yc, d, h] of [
+      ['band', 0.014, 0.694, 2.072, 0.129],
+      ['badge', 0.468, 0.479, 0.24, 0.24],
+      ['name', -0.557, 0.476, 0.567, 0.172],
+    ]) {
+      const geo = (shapes['cab-' + key + s] = new T.PlaneGeometry(1, 1, 22, 3));
+      const p = geo.attributes.position;
+      for (let k = 0; k < p.count; k++) {
+        const z = zc - s * d * p.getX(k),
+          y = yc + h * p.getY(k);
+        const [w, H] = profile(z);
+        const x = w - 0.009 + (0.009 * (y - 0.284)) / (0.786 * H + 0.207 * 0.24 - 0.284);
+        p.setXYZ(k, (x + 0.00143) * s, y, z);
+      }
+      geo.computeVertexNormals();
+    }
   const slices = stations.map(([z]) => z);
   for (const s of [-1, 1])
     for (let i = 0; i <= 18; i++) slices.push(s * (1.454 + 0.4 * Math.cos((i * pi) / 18)));
@@ -259,73 +284,11 @@ export function chassis() {
   shapes.rod = new T.CylinderGeometry(0.5, 0.5, 1, 6, 1, true);
   shapes.hub = new T.CylinderGeometry(0.5, 0.5, 1, 24);
   shapes.nut = new T.CylinderGeometry(0.5, 0.5, 1, 6);
-  // Tire sidewalls, shoulder roll-off and grooves occupy one reusable mesh.
-  const tire = [
-    [0.218, 0.098],
-    [0.231, 0.116],
-    [0.3, 0.117],
-    [0.314, 0.106],
-    [0.332, 0.093],
-    [0.34, 0.079],
-  ];
-  for (const z of [0.051, 0.013, -0.023, -0.062])
-    tire.push([0.34, z + 0.003], [0.333, z + 0.002], [0.333, z - 0.003], [0.34, z - 0.004]);
-  tire.push(
-    [0.34, -0.079],
-    [0.332, -0.093],
-    [0.314, -0.106],
-    [0.3, -0.117],
-    [0.231, -0.116],
-    [0.218, -0.098],
-  );
-  shapes.tire = new T.LatheGeometry(
-    tire.map((p) => new T.Vector2(...p)),
-    34,
-  );
+  foundry();
+  tooling();
   makeBody();
-  canvas('rubber', 512, 184, (c, w, h) => {
-    c.fillStyle = '#211f20';
-    c.fillRect(0, 0, w, h);
-    for (let i = -2; i < 19; i++) {
-      c.strokeStyle = '#0d0e10';
-      c.lineWidth = 8;
-      c.beginPath();
-      c.moveTo(i * 32, 38);
-      c.lineTo(i * 32 + 12, 85);
-      c.lineTo(i * 32 + 10, 106);
-      c.lineTo(i * 32 + 20, 148);
-      c.stroke();
-      c.strokeStyle = '#504849';
-      c.lineWidth = 2;
-      c.stroke();
-    }
-  });
-  // Embossing follows the outer annulus, independent of the curved tread UVs.
-  canvas('sidewall', 512, 512, (c) => {
-    c.translate(256, 256);
-    c.fillStyle = '#544e47';
-    c.font = 'bold 21px Arial';
-    c.textAlign = 'center';
-    const words = ['HUDSON', '225 / 55 R17', 'ALL SEASON', 'RADIAL'];
-    words.forEach((word, i) => {
-      [...word].forEach((ch, k) => {
-        c.save();
-        c.rotate((i * pi) / 2 + (k - (word.length - 1) / 2) * 0.102);
-        c.fillText(ch, 0, -196);
-        c.restore();
-      });
-    });
-    for (const r of [185, 221]) {
-      c.strokeStyle = '#3e3631';
-      c.lineWidth = 2;
-      c.beginPath();
-      c.arc(0, 0, r, 0, tau);
-      c.stroke();
-    }
-  });
+  instruments();
   canvas('checker', 512, 32, (c, w, h) => {
-    c.fillStyle = '#ffbd28';
-    c.fillRect(0, 0, w, h);
     c.fillStyle = '#241d18';
     for (let i = 0; i < 32; i++) c.fillRect(i * 16, (i % 2) * 16, 16, 16);
   });
@@ -353,81 +316,7 @@ export function chassis() {
     c.textAlign = 'center';
     c.fillText('T', 112, 179);
   });
-  // Fluted glass follows two separate convex reflector cups.
-  const lens = (shapes.headlamp = new T.PlaneGeometry(1, 1, 19, 6));
-  const vertex = lens.attributes.position;
-  for (let i = 0; i < vertex.count; i++) {
-    const x = vertex.getX(i),
-      y = vertex.getY(i),
-      dx = Math.min(Math.abs(x + 0.276), Math.abs(x + 0.047));
-    const d = Math.max(0, 1 - 19.3 * dx * dx - 4 * y * y);
-    vertex.setZ(i, 0.002 + 0.021 * d);
-  }
-  lens.computeVertexNormals();
-  canvas('lowbeam', 192, 64, (c, w, h) => {
-    c.fillStyle = '#353436';
-    c.fillRect(0, 0, w, h);
-    for (const x of [43, 105]) {
-      const g = c.createRadialGradient(x, 32, 2, x, 32, 30);
-      g.addColorStop(0, '#ffffff');
-      g.addColorStop(0.34, '#ffefd0');
-      g.addColorStop(0.53, '#e5c486');
-      g.addColorStop(0.72, '#6f5d45');
-      g.addColorStop(0.95, '#fffad4');
-      g.addColorStop(1, '#827560');
-      c.fillStyle = g;
-      c.beginPath();
-      c.arc(x, 32, 30, 0, tau);
-      c.fill();
-    }
-    c.fillStyle = '#f99729';
-    c.fillRect(146, 3, 42, 58);
-    for (let j = 0; j < w; j += 4) {
-      c.fillStyle = '#ffffff24';
-      c.fillRect(j, 0, 1, h);
-    }
-  });
-}
-function wheel(s, z, style) {
-  const x = s * 0.837;
-  add('tire', x, 0.336, z, 1, 1, 1, 0xffffff, 'rubber', 0, 0, (s * pi) / 2);
-  plane(x + s * 0.118, 0.336, z, 0.668, 0.668, 0xffffff, 'sidewall', (s * pi) / 2);
-  axle(x, 0.336, z, 0.45, 0.209, 0x3e3933);
-  axle(x + s * 0.107, 0.336, z, 0.421, 0.008, chrome);
-  axle(x + s * 0.113, 0.336, z, 0.393, 0.005, 0x201e1d);
-  axle(x + s * 0.119, 0.336, z, 0.291, 0.004, 0x574f48);
-  axle(x + s * 0.136, 0.336, z, 0.155, 0.037, chrome);
-  axle(x + s * 0.157, 0.336, z, 0.07, 0.004, iron);
-  const spokes = style === 0 ? 9 : style === 1 ? 6 : 5;
-  for (let j = 0; j < spokes; j++) {
-    const a = (tau * j) / spokes;
-    bits(
-      x + s * 0.129,
-      0.336 + 0.132 * Math.cos(a),
-      z + 0.132 * Math.sin(a),
-      0.027,
-      0.13,
-      0.038,
-      chrome,
-      'metal',
-      a,
-    );
-  }
-  for (let j = 0; j < 5; j++) {
-    const a = (tau * j) / 5;
-    axle(
-      x + s * 0.161,
-      0.336 + 0.059 * Math.cos(a),
-      z + 0.059 * Math.sin(a),
-      0.016,
-      0.017,
-      0x756c61,
-      pi / 2,
-      'white',
-      'nut',
-    );
-  }
-  solid(s * 0.844, 0.335, z, 0.24, 0.67, 0.68);
+  glassworks();
 }
 function underbody(taxi) {
   const steel = 0x736e62,
@@ -553,7 +442,111 @@ function underbody(taxi) {
   }
   for (const z of [-1.06, -0.49, 0.392, 0.752]) bits(-0.425, 0.154, z, 0.236, 0.017, 0.026, steel);
 }
-export function car(x, z, c, turn, taxi, index) {
+function registration(id, text, taxi) {
+  // Enamel, pressed letters and a scalloped outline under a chrome frame.
+  canvas(id, 384, 192, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    const gold = taxi || id === 'plate1' || id === 'plate5';
+    g.addColorStop(0, gold ? '#ffcd57' : '#fcf9d3');
+    g.addColorStop(1, gold ? '#dc8a27' : '#bec8c5');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.textAlign = 'center';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#996b4054';
+    ctx.beginPath();
+    ctx.roundRect(7, 6, w - 14, h - 12, 13);
+    ctx.stroke();
+    ctx.font = 'bold 29px Georgia';
+    ctx.fillStyle = '#293347';
+    ctx.fillText('NEW YORK', 192, 37);
+    ctx.font = 'bold 98px Arial';
+    ctx.fillStyle = '#fff0b080';
+    ctx.fillText(text, 193.5, 137.5, 332);
+    ctx.fillStyle = '#182238';
+    ctx.fillText(text, 192, 135, 332);
+    ctx.font = 'bold 19px Arial';
+    ctx.fillText(taxi ? 'TAXI' : 'EMPIRE STATE', 192, 173);
+  });
+}
+function negativeCase() {
+  // A film vault shipping label, airline remnants and fresh gaffer tape.
+  // The slate number identifies the loose trim down by the differential.
+  canvas(
+    'returnPrint',
+    512,
+    226,
+    (c) => {
+      c.fillStyle = '#d3bc86';
+      c.fillRect(0, 0, 512, 226);
+      c.strokeStyle = c.fillStyle = '#372d21';
+      c.lineWidth = 6;
+      c.strokeRect(14, 13, 484, 199);
+      c.font = 'bold 39px Georgia';
+      c.fillText('BIJOU   /   PRINT  2', 26, 62, 362);
+      c.fillRect(24, 74, 462, 4);
+      c.font = '30px Courier';
+      c.fillText('R. ELLISON  •  44 HUDSON', 26, 113, 452);
+      c.fillText('NIGHT FARE    B / 37', 26, 152, 444);
+      c.fillStyle = '#963417';
+      c.fillRect(26, 166, 460, 35);
+      c.fillStyle = '#dfc69b';
+      c.font = 'bold 24px Arial';
+      c.fillText('DO NOT X-RAY     •     RETURN TO BOOTH', 33, 192, 442);
+      c.fillStyle = '#963417';
+      c.beginPath();
+      c.arc(454, 45, 21, 0, tau);
+      c.fill();
+      for (let j = 0; j < 145; j++) {
+        c.fillStyle = j % 3 === 0 ? '#34241542' : '#ffefc042';
+        c.fillRect((j * 87.8) % 512, (j * 27.318) % 226, 1 + (j % 11), j % 6);
+      }
+    },
+    false,
+    72800,
+  );
+  // Moulded vulcanized fibre, with a raised piping seam and pressed corners.
+  const y = 1.702;
+  group(0, y, -0.735, 0, () => {
+    eased(0, 0.112, 0, 0.916, 0.223, 1.16, 0x733c25, 0, 0, 0, 'lit', 'white', 0.111);
+    eased(0, 0.263, 0, 0.921, 0.099, 1.165, 0x884928, 0, 0, 0, 'lit', 'white', 0.169);
+    eased(0, 0.218, 0, 0.928, 0.034, 1.17, 0x402419);
+    for (const s of [-1, 1]) {
+      for (const a of [-1, 1]) {
+        for (const h of [0.036, 0.276]) {
+          eased(s * 0.421, h, 0.543 * a, 0.087, 0.078, 0.087, 0xaf813e, 0, 0, 0, 'metal', 'white', 0.258);
+          ball(0.464 * s, h, 0.532 * a, 0.008, 0.014, 0.014, 0xc4ab72);
+          ball(0.413 * s, h, 0.587 * a, 0.014, 0.014, 0.008, 0xc4ab72);
+        }
+      }
+      const z = s * 0.393;
+      for (const a of [-1, 1]) {
+        bits(a * 0.463, 0.159, z, 0.012, 0.307, 0.056, 0x362116);
+        eased(a * 0.471, 0.172, z, 0.015, 0.096, 0.076, 0xb88e4c, 0, 0, 0, 'metal');
+        bits(a * 0.482, 0.154, z, 0.012, 0.047, 0.044, 0x60422a);
+        ball(a * 0.49, 0.17, z, 0.011, 0.023, 0.012, 0x251d15);
+        for (let j = 0; j < 4; j++) ball(a * 0.471, 0.098 - 0.018 * j, z, 0.007, 0.008, 0.008, black);
+      }
+      bits(0, 0.314, z, 0.917, 0.012, 0.057, 0x392014);
+      bits(0, 0.008, z, 0.915, 0.018, 0.057, 0x392014);
+      for (const q of [-1, 1]) bits(0, 0.321, z + q * 0.021, 0.918, 0.002, 0.002, 0xae8c5e);
+      const grip = 0.594 * s;
+      for (const q of [-1, 1]) {
+        bits(0.141 * q, 0.126, grip, 0.082, 0.062, 0.016, 0xae864e, 'metal');
+        line(0.139 * q, 0.135, grip, 0.095 * q, 0.164, s * 0.667, 0.019, 0x34231a);
+      }
+      line(-0.106, 0.163, s * 0.667, 0.106, 0.163, s * 0.667, 0.027, 0x302017);
+    }
+    plane(-0.294, 0.111, -0.586, 0.219, 0.101, 0xfff2d0, 'returnPrint', pi, 0, 0.044, 'sign');
+    plane(-0.464, 0.116, 0.087, 0.271, 0.12, 0xfff2db, 'returnPrint', -pi / 2, 0, -0.08, 'sign');
+    for (const x of [-0.317, 0.205]) {
+      bits(x, 0.316, 0.11, 0.082, 0.004, 0.365, 0x413c35, 'lit', 0, x * 0.377);
+    }
+    plane(0.058, 0.316, -0.167, 0.429, 0.19, cream, 'returnPrint', -0.068, -pi / 2, 0, 'sign');
+  });
+}
+export function car(x, z, c, turn, taxi, index, plate) {
+  registration('plate' + index, plate, taxi);
   group(
     x,
     -0.12,
@@ -561,86 +554,68 @@ export function car(x, z, c, turn, taxi, index) {
     turn,
     () => {
       const type = taxi ? 0 : index % 3,
-        suffix = ['', 'W', 'C'][type],
         wagon = type === 1,
         coupe = type === 2;
-      for (const kind of ['bonnet', 'nose', 'tail', 'roof' + suffix, 'flank'])
-        add(kind, 0, 0, 0, 1, 1, 1, c, 'white', 0, 0, 0, 'metal');
+      for (const kind of ['nose', 'tail', 'flank'])
+        add(kind, 0, 0, 0, 1, 1, 1, c, 'white', 0, 0, 0, 'enamel');
+      greenhouse(type, c, taxi ? 0x443d39 : 0x67635b);
       add('lip', 0, 0, 0, 1, 1, 1, 0x4f4134, 'white', 0, 0, 0, 'metal');
-      for (const kind of ['windows', 'sideglass'])
-        add(kind + suffix, 0, 0, 0, 1, 1, 1, 0xffffff, 'carGlass', 0, 0, 0, 'glass');
       for (const z of [-1.454, 1.454]) add('wheelTub', 0, 0, z, 1, 1, 1, 0x2b2926);
-      solid(0, 0.652, 0, 1.812, 0.89, 4.72);
+      solid(0, 0.652, 0, 1.89, 0.89, 4.962);
       solid(0, 1.19, -0.179, 1.687, 0.648, 2.71);
       underbody(taxi);
+      mechanics(index);
+      cabin(index, type, taxi);
       if (wagon) {
         for (let s of [-1, 1]) {
+          for (const [z, h, a] of [
+            [-1.607, 1.588, -0.029],
+            [0.122, 1.564, 0.081],
+          ]) {
+            // Gasket follows the transverse crown. Its cast foot carries
+            // the long rail and the little end cap covers the clamping nut.
+            eased(0.547 * s, h, z, 0.136, 0.052, 0.228, rubber, 0, a, -s * 0.087, 'lit', 'white', 0.237);
+            eased(
+              0.552 * s,
+              h + 0.035,
+              z,
+              0.112,
+              0.048,
+              0.167,
+              0x383a37,
+              0,
+              a,
+              -s * 0.087,
+              'metal',
+              'white',
+              0.196,
+            );
+            line(0.548 * s, h + 0.03, z, 0.544 * s, 1.68, z - Math.sign(z) * 0.105, 0.032, rubber);
+            axle(0.603 * s, h + 0.041, z, 0.029, 0.01, 0x978978);
+          }
           pipe(
             [
-              [s * 0.533, 1.54, -1.636],
-              [s * 0.538, 1.681, -1.518],
-              [s * 0.546, 1.691, 0.028],
-              [s * 0.562, 1.55, 0.116],
+              [s * 0.548, 1.656, -1.556],
+              [s * 0.544, 1.69, -1.457],
+              [s * 0.544, 1.691, 0.005],
+              [s * 0.55, 1.649, 0.061],
             ],
             0.028,
             rubber,
           );
-          bits(0, 1.658, -0.73 + s * 0.524, 1.288, 0.046, 0.072, black);
+          eased(0, 1.679, -0.73 + s * 0.515, 1.219, 0.046, 0.076, black);
         }
         bits(0, 1.541, -1.936, 1.522, 0.074, 0.213, c, 'metal');
         bits(0, 1.512, -2.053, 0.347, 0.033, 0.017, 0xfe4b26, 'glow');
         bits(0.19, 1.029, -2.227, 0.639, 0.033, 0.024, iron, 'lit', 0, 0, 0.1);
-        if (index === 4) {
-          // A scuffed leather trunk, belted tightly to the rear rails.
-          bits(0, 1.845, -0.735, 0.916, 0.314, 1.16, 0x854522);
-          bits(0, 1.924, -0.735, 0.923, 0.032, 1.167, 0x442318);
-          for (let s of [-1, 1]) {
-            bits(0, 1.84, -0.735 + s * 0.4, 0.932, 0.352, 0.051, 0x40291c);
-            for (let a of [-1, 1]) {
-              bits(s * 0.426, 1.969, -0.735 + a * 0.552, 0.072, 0.081, 0.068, 0xb58944, 'metal');
-              bits(s * 0.466, 1.866, -0.735 + a * 0.426, 0.023, 0.084, 0.063, 0xb58944, 'metal');
-            }
-          }
-        }
+        if (index === 4) negativeCase();
       }
       if (coupe) {
         bits(0, 0.926, -2.194, 1.682, 0.047, 0.187, c, 'metal');
         for (let s of [-1, 1]) bits(s * 0.527, 0.894, -2.162, 0.054, 0.11, 0.098, iron);
       }
       for (const s of [-1, 1]) {
-        for (const z of [-1.454, 1.454]) wheel(s, z, type);
-        const posts = wagon
-          ? [
-              [-2.102, 0.887, -1.877, 1.504, 0.07, c],
-              [-1.142, 0.917, -1.072, 1.534, 0.034, black],
-              [-0.213, 0.891, -0.246, 1.524, 0.036, black],
-              [1.106, 0.871, 0.371, 1.427, 0.045, c],
-            ]
-          : coupe
-            ? [
-                [-1.627, 0.927, -0.931, 1.278, 0.064, c],
-                [-0.562, 0.915, -0.524, 1.349, 0.034, black],
-                [1.037, 0.877, 0.153, 1.294, 0.041, c],
-              ]
-            : [
-                [-1.522, 0.947, -1.01, 1.39, 0.062, c],
-                [-0.22, 0.891, -0.248, 1.46, 0.042, black],
-                [1.095, 0.871, 0.365, 1.399, 0.038, c],
-              ];
-        for (const [Z, Y, h, end, rad, col] of posts) {
-          const topX = (wagon && Z < 0 ? 0.758 : 0.733) * s;
-          ball(topX, end, h, rad * 2, rad * 2, rad * 2, col);
-          ball(0.827 * s, (Y + end) * 0.5, (Z + h) * 0.5, rad * 2, rad * 2, rad * 2, col);
-          pipe(
-            [
-              [0.892 * s, Y, Z],
-              [0.827 * s, (Y + end) * 0.5, (Z + h) * 0.5],
-              [topX, end, h],
-            ],
-            rad,
-            col,
-          );
-        }
+        for (const z of [-1.454, 1.454]) wheel(s, z, type, index);
         const doors = coupe
           ? [
               [0.913, 0.829],
@@ -664,29 +639,14 @@ export function car(x, z, c, turn, taxi, index) {
           );
         }
         for (const Z of coupe ? [-0.388] : [0.035, -0.888]) {
-          bits(0.948 * s, 0.799, Z, 0.016, 0.054, 0.187, 0x453e33);
-          bits(0.962 * s, 0.8, Z, 0.027, 0.026, 0.169, chrome, 'metal');
+          eased(0.943 * s, 0.798, Z, 0.019, 0.046, 0.209, 0x3b3029, 0, 0, 0, 'lit', 'white', 0.234);
+          eased(0.972 * s, 0.802, Z, 0.021, 0.022, 0.179, chrome, 0, 0, 0, 'alloy');
+          for (const t of [-1, 1])
+            ball(0.958 * s, 0.802, Z + 0.082 * t, 0.046, 0.022, 0.027, 0xa4a19b, 'white', 'metal');
         }
         if (wagon) {
           bits(0.939 * s, 0.487, 0.012, 0.027, 0.061, 2.129, black);
-          pipe(
-            [
-              [0.89 * s, 0.867, -2.122],
-              [0.906 * s, 0.91, -1.417],
-            ],
-            0.017,
-            nickel,
-          );
         }
-        pipe(
-          [
-            [0.905 * s, 0.917, -1.406],
-            [0.917 * s, 0.893, -0.12],
-            [0.901 * s, 0.85, 1.154],
-          ],
-          0.013,
-          nickel,
-        );
         pipe(
           [
             [0.84 * s, 0.93, 0.801],
@@ -696,69 +656,36 @@ export function car(x, z, c, turn, taxi, index) {
           black,
         );
         ball(1.005 * s, 1.006, 0.785, 0.254, 0.126, 0.169, c, 'white', 'metal');
-        ball(1.012 * s, 1.008, 0.722, 0.212, 0.11, 0.065, 0x43423f, 'white', 'glass');
-        bits(0.926 * s, 0.289, 0, 0.034, 0.053, 2.045, c, 'metal');
+        ball(1.012 * s, 1.008, 0.722, 0.212, 0.11, 0.065, 0x838886, 'white', 'mirror');
+        eased(0.926 * s, 0.289, 0, 0.034, 0.053, 2.045, c, 0, 0, 0, 'enamel');
         if (taxi) {
-          plane(0.95 * s, 0.694, 0.014, 2.072, 0.129, 0xffffff, 'checker', (s * pi) / 2);
-          plane(0.951 * s, 0.479, 0.468, 0.24, 0.24, 0xffffff, 'medallion', (s * pi) / 2);
-          plane(
-            0.951 * s,
-            0.476,
-            -0.557,
-            0.567,
-            0.172,
-            0xffffff,
-            label('taxiText', 'N.Y.C. TAXI', null, '#211d15', 'Arial', 3.55),
-            (s * pi) / 2,
-          );
+          for (const [key, texture] of [
+            ['band', 'checker'],
+            ['badge', 'medallion'],
+            ['name', label('taxiText', 'N.Y.C. TAXI', null, '#211d15', 'Arial', 3.55)],
+          ]) {
+            // Only the cab doing the period insert wears the removable
+            // checker stripe. The other driver is still on his shift.
+            if (key === 'band' && index) continue;
+            add('cab-' + key + s, 0, 0, 0, 1, 1, 1, 0xffffff, texture, 0, 0, 0, 'sign');
+          }
+          if (!index && s === 1) {
+            plane(
+              0.9417,
+              0.624,
+              -0.964,
+              0.105,
+              0.019,
+              0xffffff,
+              label('filmTab', 'NIGHT FARE    37B', '#ded0b9', '#382722', 'Arial', 6),
+              pi / 2,
+              0,
+              -0.039,
+              'sign',
+            );
+          }
         }
-        // Sealed headlamp housing, individual mirrored bulbs, amber marker and fog lamps.
-        bits(0.58 * s, 0.564, 2.379, 0.431, 0.177, 0.073, iron, 'metal', 0, 0.168 * s);
-        add(
-          'headlamp',
-          0.583 * s,
-          0.566,
-          2.425,
-          0.416,
-          0.144,
-          1,
-          0xffffff,
-          'lowbeam',
-          0,
-          s * 0.168,
-          s < 0 ? pi : 0,
-          'glow',
-        );
-        glow(s * 0.576, 0.564, 2.444, 0.5);
-        bits(0.537 * s, 0.336, 2.397, 0.268, 0.091, 0.06, iron, 'lit', 0, s * 0.157);
-        bits(0.539 * s, 0.328, 2.429, 0.124, 0.029, 0.022, cream, 'glow', 0, s * 0.157);
-        bits(0.553 * s, 0.687, -2.437, 0.401, 0.132, 0.048, 0x98231c, 'metal', 0, -s * 0.139);
-        for (let j = 0; j < 4; j++)
-          bits(
-            0.548 * s,
-            0.645 + 0.024 * j,
-            -2.467,
-            0.365,
-            0.009,
-            0.016,
-            j === 1 ? 0xffad40 : 0xed493c,
-            'metal',
-            0,
-            -s * 0.139,
-          );
-        // Paired wipers lie just above the curve of the parked windshield.
-        const wy = coupe ? 0.974 : 1.026,
-          wz = coupe ? 1.035 : 1.077;
-        pipe(
-          [
-            [s * 0.58, wy - 0.045, wz + 0.064],
-            [s * 0.336, wy + 0.035, wz - 0.03],
-            [s * 0.129, wy + 0.048, wz - 0.04],
-          ],
-          0.007,
-          iron,
-        );
-        bits(0.339 * s, wy + 0.045, wz - 0.033, 0.563, 0.011, 0.018, black, 'lit', 0, 0.038 * s, 0.024 * s);
+        lampSet(s, type, taxi, c, index);
       }
       bits(0, 0.491, 2.431, 0.821, 0.312, 0.036, chrome, 'metal');
       bits(0, 0.49, 2.456, 0.796, 0.284, 0.027, rubber);
@@ -772,48 +699,31 @@ export function car(x, z, c, turn, taxi, index) {
       bits(0, 0.287, 2.405, 1.174, 0.031, 0.028, rubber);
       bits(0, 0.317, -2.454, 1.279, 0.026, 0.026, chrome, 'metal');
       for (const s of [-1, 1]) {
-        let Z = s > 0 ? 2.486 : -2.48,
+        let Z = s > 0 ? 2.492 : -2.492,
           Y = s > 0 ? 0.412 : 0.495;
         bits(0, Y, Z, 0.368, 0.191, 0.021, black);
-        plane(
-          0,
-          Y,
-          Z + s * 0.014,
-          0.339,
-          0.167,
-          0xffffff,
-          label(
-            'plate' + index,
-            'NEW YORK|' + ['3D87', 'N62 9K8', 'MV 926', '2S41', 'GHO 98', 'BGY 42'][index],
-            '#ecab3e',
-            '#262424',
-            'Arial',
-            2.11,
-          ),
-          s === 1 ? 0 : pi,
-          0,
-          0,
-          'label',
-        );
+        bits(0, Y, Z + s * 0.011, 0.348, 0.173, 0.002, chrome, 'metal');
+        for (const u of [-1, 1])
+          for (const v of [-1, 1])
+            add(
+              'nut',
+              u * 0.117,
+              Y + v * 0.064,
+              Z + s * 0.0145,
+              0.009,
+              0.004,
+              0.009,
+              chrome,
+              'white',
+              pi / 2,
+              0,
+              0,
+              'metal',
+            );
+        plane(0, Y, Z + s * 0.014, 0.339, 0.167, 0xffffff, 'plate' + index, s === 1 ? 0 : pi, 0, 0, 'label');
       }
-      if (taxi) {
-        bits(0, 1.548, -0.116, 0.759, 0.072, 0.439, black);
-        bits(0, 1.671, -0.116, 0.667, 0.214, 0.32, black);
-        for (const s of [-1, 1])
-          plane(
-            0,
-            1.675,
-            -0.116 + 0.163 * s,
-            0.606,
-            0.184,
-            0xffffff,
-            label('cab', 'TAXI', '#ffca36', '#1f170e', 'Arial', 3.31),
-            s > 0 ? 0 : pi,
-            0,
-            0,
-            'glow',
-          );
-      } else {
+      if (taxi) roofLight(index);
+      else {
         const y = wagon ? 1.593 : 1.412;
         pipe(
           [
@@ -828,4 +738,3 @@ export function car(x, z, c, turn, taxi, index) {
     1,
   );
 }
-const nickel = 0xc3beb3;

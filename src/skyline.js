@@ -1,5 +1,48 @@
+import { walkHead } from './street-furniture.js';
+import { whiteHorse } from './neighbors.js';
+import { skyPaint } from './weather.js';
+import { solarTime, sun } from './render.js';
+import { horizon, distantTank } from './horizon.js';
 import * as T from 'three';
-import { box, add, plane, canvas, line, group, rand, pick, scene, pi, textures } from './render.js';
+import { box, add, plane, canvas, line, group, rand, pick, scene, pi, textures, shapes } from './render.js';
+
+// Clamps attach the short edge of each blade to an actual signal mast.
+// The green faces read in both directions, along the street they name.
+function streetBlades(x, z, end) {
+  const frame = 0xd1ccba;
+  const blade = (name, y, angle, width) =>
+    group(x, y, z, angle, () => {
+      const key = 'blade-' + name;
+      if (!textures[key])
+        canvas(key, 576, Math.round((576 * 0.288) / width), (c, w, h) => {
+          const g = c.createLinearGradient(0, 0, w * 0.1, h);
+          g.addColorStop(0, '#15614f');
+          g.addColorStop(1, '#065039');
+          c.fillStyle = g;
+          c.fillRect(0, 0, w, h);
+          c.lineWidth = 2.4;
+          c.strokeStyle = c.fillStyle = '#fcf8df';
+          c.beginPath();
+          c.roundRect(4, 4, w - 8, h - 8, 6);
+          c.stroke();
+          c.font = 'bold ' + Math.floor(h * 0.8) + 'px Arial';
+          c.fillText(name, w * 0.09, h * 0.79, w * 0.645);
+          c.font = 'bold ' + Math.floor(h * 0.61) + 'px Arial';
+          c.fillText('St', w * 0.77, h * 0.66, w * 0.167);
+        });
+      const cx = width / 2 + 0.104;
+      box(cx, 0, 0, width, 0.292, 0.024, frame);
+      for (const s of [-1, 1]) {
+        plane(cx, 0, s * 0.0135, width - 0.004, 0.288, 0xffffff, key, s > 0 ? 0 : pi, 0, 0, 'sign');
+        box(0, s * 0.099, 0, 0.18, 0.039, 0.17, 0x898880);
+        box(0.117, s * 0.099, 0, 0.106, 0.048, 0.038, frame);
+        for (const side of [-1, 1])
+          add('pole', 0.14, s * 0.099, side * 0.02, 0.023, 0.009, 0.023, 0x595b58, 'white', pi / 2);
+      }
+    });
+  blade(end < 0 ? 'Perry' : 'Charles', 3.18, end < 0 ? 0 : pi, end < 0 ? 1.21 : 1.528);
+  blade('Hudson', 3.51, (end * pi) / 2, 1.494);
+}
 
 // Every tower is solid. Window spacing is evaluated in metres, independent
 // of the size of the tower or the street's position relative to it.
@@ -8,19 +51,24 @@ export function skyline() {
   function tower(x, z, w, d, y, h, col, style = 'city') {
     box(x, y + h * 0.5, z, w, h, d, col, 'white', 0, 0, 0, style);
   }
+  shapes.tankCap ??= new T.CylinderGeometry(0.052, 0.5, 1, 40);
   for (const dir of [-1, 1]) {
     moreStreet(dir);
     // Receding cross streets, gaps at intersections, staggered roof lines.
-    // Leave an actual opening for the underpasses instead of running the
-    // distant pavement through the sloped roadway.
+    // The pavement beyond each crossing ends at the next corner.
     const start = dir < 0 ? 31.19 : 25.29;
     tower(5, dir * (start + 100), 145, 200, -0.43, 0.19, 0x5a504a, 'ledge');
     for (let s of [-1, 1])
-      for (let j = 0; j < 15; j++) {
+      for (let j = 0; j < 13; j++) {
         const x = 5.5 + s * (17.65 + rand(-0.5, 2.8)),
           z = dir * (dir < 0 ? 36 + j * 11.4 : 31 + j * 11.4),
-          h = rand(9, 20);
-        if (j % 5 === 1) continue;
+          h = rand(8.94, j < 4 ? 14.65 : j < 10 ? 13.61 : 18.22);
+        if (j % 5 === 1 && j !== 1) continue;
+        if (j === 1) {
+          tower(x + s * 2.74, z, 16.23, 10.19, 0, h * 0.82, 0x815c48);
+          tower(x + s * 2.74, z, 16.73, 10.51, h * 0.82, 0.45, 0x504642, 'ledge');
+          continue;
+        }
         tower(x, z, 15, 10.8, 0, h, pick(palette));
         tower(x, z, 15.45, 11, h, 0.78, 0x574943, 'ledge');
         if (j < 5) {
@@ -28,27 +76,25 @@ export function skyline() {
             tower(x, z, 15.21, 11, dy, 0.127, 0x755b48, 'ledge');
           }
           tower(x, z, 15.5, 11.05, 3.26, 0.35, 0x413c3b, 'ledge');
-          corner(x, z, dir, s, j, h);
+          if (j === 4 && dir === -1 && s === -1) whiteHorse(x + 7.535, z);
+          else corner(x, z, dir, s, j, h);
         }
-        if (j % 4 === 0) {
-          tower(x, z, 3.5, 4, h, 3, 0x534233, 'ledge');
-          add('pole', x, h + 4.5, z, 3.6, 4, 3.6, 0x58463a, 'white', 0, 0, 0, 'ledge');
-          add('cap', x, h + 7, z, 4, 1, 4, 0x473d39, 'white', 0, 0, 0, 'ledge');
+        if ((j + (s === -1 ? 2 : 0) + (dir === -1 ? 1 : 0)) % 4 === 0)
+          distantTank(x + s * 1.928, z - 0.934, h + 0.722, j < 5);
+        else {
+          tower(x + s * 3.664, z + dir * 2.24, 3.459, 4.278, h, 2.244, 0x735c4b, 'ledge');
+          for (let k = 0; k < 3; k++)
+            tower(
+              x - s * 4.41,
+              z + dir * (0.751 + k * 0.45),
+              0.341,
+              0.291,
+              h + 0.418,
+              1.314,
+              0x734331,
+              'ledge',
+            );
         }
-      }
-    for (let j = 0; j < 5; j++)
-      for (let i = -18; i <= 18; i++) {
-        let x = i * 15.4 + rand(-4, 5),
-          z = dir * rand(84 + j * 36, 110 + j * 36);
-        if (j < 2 && Math.abs(x - 6) < 22) continue;
-        let h = rand(11, 35 + 10 * j),
-          w = rand(9, 18),
-          d = rand(8, 17);
-        if (Math.abs(x / z) < 0.14) h *= 0.42;
-        let c = pick(palette);
-        tower(x, z, w, d, 0, h, c);
-        if (rand() < 0.6) tower(x, z, w * 0.71, d * 0.83, h, rand(2, 9), c);
-        if (rand() < 0.36) tower(x, z, 0.27, 0.27, h, rand(8, 24), 0x312e2c, 'ledge');
       }
     // Two avenue lanes well beyond the walkable block. Keep the
     // sightline between the cars open all the way to the towers.
@@ -59,15 +105,17 @@ export function skyline() {
       // Still consume the original placement samples for the distant
       // towers, while leaving gaps between cars outside this block.
       if (j >= 10) continue;
-      const X = (j % 2 ? 8.526 : 2.742) + 0.036 * (x - 5);
+      const X = (j % 2 ? 8.546 : 4.376) + 0.036 * (x - 5);
       const Z = dir * ((dir < 0 ? 35.47 : 29.651) + Math.floor(j / 2) * 8.946 + Math.abs(z) * 0.024);
       const taxi = c === 0xe19327;
-      parked(X, Z, j % 2 ? pi : 0, taxi ? 0xffad1a : j === 3 ? 0xb7c1c2 : c, taxi ? 0 : j % 3, taxi);
+      parked(X, Z, pi, taxi ? 0xffad1a : j === 3 ? 0xb7c1c2 : c, taxi ? 0 : j % 3, taxi);
     }
     for (let s of [-1, 1]) {
       const x = 5.6 + s * 5.3,
         z = dir * (dir < 0 ? 23.71 : 17.78);
       tower(x, z, 0.145, 0.145, -0.1, 5.795, 0x332f2e, 'ledge');
+      if (s === dir) streetBlades(x, z, dir);
+      walkHead(x, z, s);
       tower(x - 1.59 * s, z, 3.23, 0.115, 5.47, 0.071, 0x292829, 'ledge');
       line(x, 4.86, z, x - s * 1.11, 5.448, z, 0.058, 0x352e26);
       tower(x - s * 3, z, 0.389, 0.375, 4.39, 1.094, 0xd07c19, 'ledge');
@@ -91,45 +139,7 @@ export function skyline() {
     for (let j = 0; j < 8; j++)
       box(2.27 + j * 0.968, -0.115, dir * (dir < 0 ? 23.9 : 18.03), 0.54, 0.007, 1.63, 0xe7dbc7);
   }
-  // Setbacks, limestone piers and a tapering mooring mast.
-  const X = -2.08,
-    Z = -158;
-  let base = 0;
-  for (const [w, h] of [
-    [20, 10],
-    [16, 4],
-    [12, 5],
-    [10, 18],
-    [8, 4],
-    [6.5, 3],
-    [4, 2],
-    [2.35, 2],
-  ]) {
-    tower(X, Z, w, w * 0.84, base, h, 0x977864);
-    for (let i = -4; i <= 4; i++)
-      tower(X + i * w * 0.117, Z, w * 0.028, w * 0.88, base, h + 0.16, 0xe1bea2, 'ledge');
-    tower(X, Z, w + 0.24, w * 0.9, base + h - 0.32, 0.32, 0xf3ceb0, 'ledge');
-    base += h;
-  }
-  for (const [w, h] of [
-    [1.6, 4],
-    [0.72, 2.1],
-    [0.31, 4.5],
-    [0.14, 3],
-  ]) {
-    tower(X, Z, w, w, base, h, 0x654d42, 'ledge');
-    base += h;
-  }
-  for (const [x, z, h] of [
-    [-11, -139, 33],
-    [28, -181, 42],
-    [9, 125, 42],
-    [-1, 199, 74],
-  ]) {
-    tower(x, z, 10, 11, 0, h, 0x998976);
-    for (let j = 0; j < 8; j++) tower(x, z, 9 - j, 10 - j, h + j, 1, 0xd2a66d);
-    tower(x, z, 0.36, 0.38, h + 8, 12, 0x826f6a, 'ledge');
-  }
+  horizon();
 }
 
 // The far block shares its silhouettes with the vehicles on Hudson Street.
@@ -200,6 +210,14 @@ const storefronts = [
   ['HARBOR   CLEANERS', 0x305954, '#748f8b'],
   ['VILLAGE    ANTIQUES', 0x503831, '#956440'],
   ['BROOME     FLORAL', 0x355344, '#466853'],
+  ['PETIT   DÉJEUNER', 0x343a46, '#bd955f'],
+  ['SANTOS    FRAMING', 0x373e25, '#614337'],
+  ['DOROTHY’S    PIES', 0x733729, '#844331'],
+  ['EDWARDS    PHARMACY', 0x215554, '#577171'],
+  ['BOULEVARD    PRINT', 0x323045, '#7e5a6d'],
+  ['M. TSUI   •   TAILOR', 0x3b3031, '#807264'],
+  ['THE    LAST   WORD', 0x531c21, '#573b26'],
+  ['PRIMROSE    WINES', 0x39283e, '#62422c'],
 ];
 // Painted stock and lamps sit behind the three-dimensional bay frames.
 // Each window uses a separate stream so it never moves trees or cars.
@@ -209,7 +227,12 @@ function display(id) {
   const [title, colour, back] = storefronts[id];
   let seed = id + 19;
   const next = () => ((seed = Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  canvas(key, 640, 288, (g, w, h) => {
+  canvas(key, id < 8 ? 640 : 480, id < 8 ? 288 : 216, (g, w, h) => {
+    if (id >= 8) {
+      g.scale(0.75, 0.75);
+      w = 640;
+      h = 288;
+    }
     const fade = g.createLinearGradient(0, 0, 0, h);
     fade.addColorStop(0, '#191620');
     fade.addColorStop(0.59, back);
@@ -223,7 +246,32 @@ function display(id) {
       g.ellipse(x, y, a, b, angle, 0, pi * 2);
       g.fill();
     };
-    if (id === 3) {
+    if (id >= 8) {
+      for (let r = 0; r < 3; r++) {
+        let y = 128 + r * 60;
+        g.fillStyle = '#402719';
+        g.fillRect(0, y, w, 7);
+        for (let i = 0, x = -3; x < w; i++) {
+          const dx = 16 + next() * 35;
+          g.fillStyle = ['#813330', '#2d5748', '#b9754a', '#e9cd94', '#7a8ca3'][Math.floor(next() * 5)];
+          const dy = 10 + next() * 20;
+          if (id === 8 || id === 10)
+            disk(x + dx * 0.5, y - 10, dx * 0.45, 9 + next() * 6, next() > 0.5 ? '#9c4f1c' : '#edad49');
+          else if (id === 15) {
+            g.fillStyle = next() > 0.5 ? '#482626' : '#133325';
+            g.fillRect(x + 8, y - 37, 18, 37);
+            g.fillRect(x + 14, y - 52, 6, 18);
+            g.fillStyle = '#e5c994';
+            g.fillRect(x + 8, y - 21, 18, 14);
+          } else {
+            g.fillRect(x, y - dy - 16, dx - 3, dy + 16);
+            g.fillStyle = '#ede6cb';
+            g.fillRect(x + 3, y - dy - 10, dx - 8, id === 9 ? dy : 5);
+          }
+          x += Math.max(id === 15 ? 29 : 14, dx);
+        }
+      }
+    } else if (id === 3) {
       g.fillStyle = '#233242';
       g.fillRect(0, 72, w, 216);
       for (let k = 0; k < 5; k++) {
@@ -407,7 +455,9 @@ function corner(x, z, dir, s, j, h) {
   }
   group(x - s * 7.512, 0, z, (-s * pi) / 2, () => {
     for (const t of [-1, 1])
-      group(2.681 * t, 0, 0, 0, () => bay(5.349, (id + 4 + (t > 0 ? 1 : 0)) % 8, j < 3 && t < 0, j !== 0));
+      group(2.681 * t, 0, 0, 0, () =>
+        bay(5.349, 8 + ((id + 4 + (t > 0 ? 1 : 0)) % 8), j < 3 && t < 0, j !== 0),
+      );
   });
 }
 function moreStreet(dir) {
@@ -466,29 +516,13 @@ export function atmosphere() {
     new T.ShaderMaterial({
       side: T.BackSide,
       depthWrite: false,
-      uniforms: { noiseTex: { value: textures.grain }, reflected: { value: false } },
+      uniforms: { noiseTex: { value: textures.grain }, sun: { value: sun }, time: solarTime },
       vertexShader: `varying vec3 D;
    void main(){D=position;vec4 p=projectionMatrix*viewMatrix*vec4(cameraPosition+position,1.);gl_Position=p.xyww;}`,
-      fragmentShader: `varying vec3 D;
-  uniform sampler2D noiseTex;uniform bool reflected;
-  void main(){
-   vec3 d=normalize(D),s=normalize(vec3(.355,.358,-1.));
-   if(reflected)d.y=-d.y;
-   float h=max(d.y,.0),a=length(s-d);
-   vec3 sky=mix(vec3(1.,.645,.385),vec3(.99,.815,.653),smoothstep(.0,.18,h));
-   sky=mix(sky,vec3(.275,.515,.725),smoothstep(.12,.78,h));
-   vec2 p=d.xz/max(.09,h);
-   p.y*=1.94;
-   float n=texture2D(noiseTex,p*.107).r*.56+texture2D(noiseTex,p*.233).r*.29+texture2D(noiseTex,p*.52).r*.15;
-   sky=mix(sky,vec3(1.,.84,.735),smoothstep(.51,.76,n)*.76*smoothstep(.035,.33,h));
-   sky+=vec3(1.,.6,.32)*(.034/(.027+a*a*3.)+.13*exp(-a*3.));
-   sky+=vec3(1.)*(1.-smoothstep(.015,.017,a));
-   gl_FragColor=vec4(sky,1.);
-  }`,
+      fragmentShader: skyPaint,
     }),
   );
   sky.layers.enable(1);
-  sky.onBeforeRender = (_r, _s, c) => (sky.material.uniforms.reflected.value = c.layers.mask === 2);
   sky.frustumCulled = false;
   sky.renderOrder = 999;
   scene.add(sky);

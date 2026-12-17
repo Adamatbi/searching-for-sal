@@ -1,0 +1,266 @@
+[
+ {
+  "name": "b04-bezel-8mm-above",
+  "file": "tools/claude/shots/r0450-clock-bezel/b04-bezel-8mm-above.jpg",
+  "ms": 990,
+  "xyz": [
+   17.099,
+   0.962,
+   -20.42
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.955,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4200000000000017,
+   "depth": 1.7490000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.1
+  },
+  "errors": []
+ },
+ {
+  "name": "b05-bezel-8mm-side",
+  "file": "tools/claude/shots/r0450-clock-bezel/b05-bezel-8mm-side.jpg",
+  "ms": 978,
+  "xyz": [
+   17.134,
+   0.955,
+   -20.375
+  ],
+  "yaw": 0,
+  "pitch": -0.45,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.948,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.375,
+   "depth": 1.7840000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 125.9
+  },
+  "errors": []
+ },
+ {
+  "name": "c01-7cm-up",
+  "file": "tools/claude/shots/r0450-clock-bezel/c01-7cm-up.jpg",
+  "ms": 716,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": 0,
+  "pitch": 0.95,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 125.8
+  },
+  "errors": []
+ },
+ {
+  "name": "c02-7cm-e",
+  "file": "tools/claude/shots/r0450-clock-bezel/c02-7cm-e.jpg",
+  "ms": 672,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": -1.571,
+  "pitch": 0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c03-7cm-s",
+  "file": "tools/claude/shots/r0450-clock-bezel/c03-7cm-s.jpg",
+  "ms": 675,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": 3.142,
+  "pitch": 0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127.3
+  },
+  "errors": []
+ },
+ {
+  "name": "c04-7cm-w",
+  "file": "tools/claude/shots/r0450-clock-bezel/c04-7cm-w.jpg",
+  "ms": 716,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": 1.571,
+  "pitch": 0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 125.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c05-8mm-key",
+  "file": "tools/claude/shots/r0450-clock-bezel/c05-8mm-key.jpg",
+  "ms": 674,
+  "xyz": [
+   19.13,
+   0.007,
+   -13.967
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.0329999999999995,
+   "depth": 3.7799999999999994
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c06-8mm-up",
+  "file": "tools/claude/shots/r0450-clock-bezel/c06-8mm-up.jpg",
+  "ms": 679,
+  "xyz": [
+   18.998,
+   0.007,
+   -13.868
+  ],
+  "yaw": 0,
+  "pitch": 1.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.4
+  },
+  "errors": []
+ }
+]

@@ -34,7 +34,7 @@ Dot could remember the whole first year of exercises in order, right down to the
 
 Celeste went down on her hands and knees to see what the audience in the school auditorium could hope to make out under all that net.
 
-From down there she could see the little swan on its stand under her worktable. She’d made it up to show the benefit committee where she proposed to spend their eighty dollars. Five spools of thread stood across the front like the five ladies on the committee.
+From down there she could see the little swan on its stand in the crook of a dress form’s arm. She’d made it up to show the benefit committee where she proposed to spend their eighty dollars. Five spools of thread stood across the front like the five ladies on the committee.
 
 She pulled the long skirt off Dot.
 

@@ -1,0 +1,146 @@
+[
+  {
+    "name": "01-street-spawn-fps-check",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-tinytown-overview-175m",
+    "x": 16.4,
+    "z": 12.2,
+    "yaw": -1.65,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "03-tinytown-dollhouse-34cm",
+    "x": 19.95,
+    "z": 10.53,
+    "yaw": -1.57,
+    "pitch": 0.1,
+    "size": 1,
+    "floor": 0
+  },
+  {
+    "name": "04-tinytown-dollhouse-interior-7cm",
+    "x": 20.78,
+    "z": 10.53,
+    "yaw": -1.57,
+    "pitch": 0.06,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "05-tinytown-dollhouse-8mm",
+    "x": 21.05,
+    "z": 10.45,
+    "yaw": -1.35,
+    "pitch": 0.14,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "06-hudson-market-overview-175m",
+    "x": -4.8,
+    "z": 2.0,
+    "yaw": 1.65,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "07-hudson-market-biscuit-cat-175m",
+    "x": -5.6,
+    "z": 2.75,
+    "yaw": -1.79,
+    "pitch": -0.45,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "08-hudson-market-mousehole-7cm",
+    "x": -11.2,
+    "z": 4.35,
+    "yaw": 2.35,
+    "pitch": 0.05,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "09-hudson-market-readingroom-8mm",
+    "x": -11.28,
+    "z": 4.46,
+    "yaw": 1.57,
+    "pitch": 0.06,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "10-lucas-pizza-overview-175m",
+    "x": 16.4,
+    "z": 2.2,
+    "yaw": -1.57,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "11-lucas-woodbox-order-7cm",
+    "x": 21.26,
+    "z": -1.5,
+    "yaw": 0.05,
+    "pitch": -0.08,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "12-lucas-woodbox-slip-8mm",
+    "x": 21.24,
+    "z": -1.86,
+    "yaw": 0.25,
+    "pitch": -0.18,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "13-village-coffee-overview-175m",
+    "x": -4.8,
+    "z": -8.0,
+    "yaw": 1.57,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "14-village-coffee-seam-8mm",
+    "x": -10.18,
+    "z": -12.08,
+    "yaw": 0.78,
+    "pitch": -0.14,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "15-night-owl-overview-175m",
+    "x": 16.4,
+    "z": -8.0,
+    "yaw": -1.57,
+    "pitch": -0.05,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "16-night-owl-stage-bar-34cm",
+    "x": 18.6,
+    "z": -7.8,
+    "yaw": -0.7,
+    "pitch": 0.1,
+    "size": 1,
+    "floor": 0
+  }
+]

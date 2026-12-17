@@ -1,0 +1,68 @@
+[
+ {
+  "name": "g05-door-full-gap",
+  "file": "tools/claude/shots/r0222-doorgap2/g05-door-full-gap.jpg",
+  "ms": 974,
+  "xyz": [
+   -13.45,
+   7.071,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.55,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 5.455,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 9.45
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 103.6
+  },
+  "errors": []
+ },
+ {
+  "name": "g06-door-full-34cm",
+  "file": "tools/claude/shots/r0222-doorgap2/g06-door-full-34cm.jpg",
+  "ms": 982,
+  "xyz": [
+   -12.9,
+   4.414,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.15,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 8.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 103.5
+  },
+  "errors": []
+ }
+]

@@ -1,57 +1,34 @@
 import { box, wall, solid, add, plane, pole, ring, line, group, point, pi, ball } from './render.js';
 import { brass, iron, cream, label, glow, steam } from './block.js';
 
-// Both side streets run continuously underneath the rail viaducts. Cars
-// descend below street level there, out of view before the loop turns.
+import { neighbors } from './neighbors.js';
 export const crossingsAt = [-27.6, 21.7];
 export const center = 5.65;
-export const dip = (x) => Math.max(0, Math.abs(x) - 24) * 0.124;
 const safety = 0xd75a19,
   aluminum = 0x9e9a91,
   dark = 0x28292b;
 function crosstown(lane) {
   const sign = Math.sign(lane);
   for (const side of [-1, 1]) {
-    const x = center + side * 28;
-    // Bridge abutments and flanged girders above a sloping road.
     for (const j of [-1, 1]) {
-      box(center + side * 46, 1.05, lane + j * 5.965, 48, 8.4, 4.68, 0x706354, 'brick');
-      box(x, 7.83, lane + j * 9.4, 11, 15.96, 11.99, 0xb3967d, 'white', 0, 0, 0, 'city');
-      box(center + side * 14, 0.024, lane + j * 3.67, 20, 0.282, 0.25, 0x807564, 'stone');
-      for (const y of [3.66, 4.92]) box(x, y, lane + j * 4.17, 9, 0.2, 11, 0x494542);
-      for (let k = 0; k < 9; k++) box(x - 4 + 0.997 * k, 4.25, lane + j * 3.54, 0.153, 1.39, 8, 0x42403f);
+      // End the cross-street sidewalk at the actual lot line. A flag
+      // extending into the block roofs over dig sites and covers the
+      // lowered tactile ramps, even though collision is clear below.
+      if (j === sign)
+        box(center + side * 26.78, -0.107, lane + j * 5.755, 44.21, 0.195, 4.273, 0xab9a87, 'stone');
+      else {
+        box(center + side * 39.55, -0.107, lane + j * 5.755, 18.67, 0.195, 4.273, 0xab9a87, 'stone');
+        box(center + side * 19.904, -0.107, lane + j * 4.187, 20.623, 0.195, 1.144, 0xab9a87, 'stone');
+      }
+      box(center + side * 26.785, -0.057, lane + j * 3.677, 44.23, 0.098, 0.193, 0x93816e, 'stone');
+      box(center + side * 26.73, -0.134, lane + j * 3.427, 43.26, 0.006, 0.108, 0xdac9a0);
     }
-    box(x, 4.29, lane, 8.86, 1.16, 11.77, 0x4f514b);
-    for (let i = 0; i < 4; i++) {
-      const y = 3.29 - i * 0.38;
-      box(center + side * (25 + i * 4), (y + 3.43) / 2, lane, 0.18, 3.43 - y, 0.752, iron);
-      box(center + side * (25 + i * 4), y, lane, 0.352, 0.082, 1.6, 0xffdb82, 'white', 0, 0, 0, 'glow');
-    }
-    for (const j of [-1, 1]) {
-      box(center + side * 14.51, -0.046, lane + j * 4.3, 18.99, 0.095, 1.42, 0xab9a87, 'stone');
-      box(center + side * 14.5, -0.11, lane + j * 3.317, 18.9, 0.006, 0.116, 0xdac9a0);
-      for (let k = -2; k <= 2; k++)
-        box(center + side * 7.52, -0.11, lane + k * 1.13, 2.19, 0.01, 0.582, cream);
-    }
-    box(
-      center + side * 44.5,
-      -0.241 - dip(44.5),
-      lane,
-      41.316,
-      0.2,
-      7.23,
-      0x605851,
-      'road',
-      0,
-      0,
-      -side * Math.atan(0.124),
-    );
-    // Side walls extend well beyond the perspective of any apartment window.
-    for (const edge of [-1, 1]) box(center + side * 49, 1, lane + edge * 3.73, 49.9, 16, 0.32, dark);
-    box(center + side * 49, 3.55, lane, 48.9, 0.24, 7.76, iron);
+    for (let k = -2; k <= 2; k++)
+      box(center + side * 7.52, -0.128, lane + k * 1.13, 2.19, 0.01, 0.582, cream);
   }
-  box(center, -0.239, lane, 48, 0.2, 7.26, 0xa4978e, 'road', 0, 0, 0, 'ground');
+  box(center, -0.239, lane, 112.5, 0.2, 7.26, 0x958379, 'road', 0, 0, 0, 'ground');
   box(center, -0.118, lane - sign * 3.36, 7.87, 0.006, 0.186, cream);
+  neighbors(center, lane);
 }
 
 // Two ends of an on-location shoot. The concrete water-main enclosure
@@ -229,6 +206,9 @@ export function ends() {
   for (const [i, lane] of crossingsAt.entries()) {
     crosstown(lane);
     const z = i ? 16.745 : -22.711;
+    // The crew levelled the barrier with timber cribbing at the four
+    // curb cuts. The lower toe spans the full dip, including the lip.
+    for (const x of [0.875, 10.425]) wall(x, -0.064, z, 1.57, 0.124, 0.516, 0x68482f, 'wood');
     // Continuous, visible feet across the pavement and the lower road bed.
     barricade(-4.079, 1.66, 0, z, safety, 3, !!i);
     barricade(1.66, 9.64, -0.12, z, safety, 4, !!i);

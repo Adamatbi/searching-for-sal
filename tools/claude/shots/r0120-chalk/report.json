@@ -1,0 +1,101 @@
+[
+ {
+  "name": "c01-45-chalk-lane-7cm",
+  "file": "tools/claude/shots/r0120-chalk/c01-45-chalk-lane-7cm.jpg",
+  "ms": 991,
+  "xyz": [
+   30.14,
+   0.065,
+   12.306
+  ],
+  "yaw": 1.153,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.30599999999999916,
+   "depth": 14.790000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 426,
+   "textures": 912,
+   "programs": 49,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 74.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c02-45-chalk-lane-8mm",
+  "file": "tools/claude/shots/r0120-chalk/c02-45-chalk-lane-8mm.jpg",
+  "ms": 982,
+  "xyz": [
+   30.14,
+   0.007,
+   12.306
+  ],
+  "yaw": 1.153,
+  "pitch": 0.02,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.30599999999999916,
+   "depth": 14.790000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 426,
+   "textures": 912,
+   "programs": 49,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 74.5
+  },
+  "errors": []
+ },
+ {
+  "name": "c03-45-finish-7cm",
+  "file": "tools/claude/shots/r0120-chalk/c03-45-finish-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   27.95,
+   0.065,
+   12.2
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.1999999999999993,
+   "depth": 12.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 426,
+   "textures": 912,
+   "programs": 49,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 74.5
+  },
+  "errors": []
+ }
+]

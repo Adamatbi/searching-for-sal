@@ -1,0 +1,167 @@
+[
+ {
+  "name": "k01-shelf-7cm",
+  "file": "tools/claude/shots/r0312-phone/k01-shelf-7cm.jpg",
+  "ms": 1022,
+  "xyz": [
+   10.72,
+   1.037,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.629999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 108.7
+  },
+  "errors": []
+ },
+ {
+  "name": "k02-flap-8mm",
+  "file": "tools/claude/shots/r0312-phone/k02-flap-8mm.jpg",
+  "ms": 1013,
+  "xyz": [
+   10.63,
+   0.979,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.719999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 110
+  },
+  "errors": []
+ },
+ {
+  "name": "k03-inside-8mm",
+  "file": "tools/claude/shots/r0312-phone/k03-inside-8mm.jpg",
+  "ms": 1016,
+  "xyz": [
+   10.585,
+   0.979,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.764999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 108.8
+  },
+  "errors": []
+ },
+ {
+  "name": "k04-deep-8mm",
+  "file": "tools/claude/shots/r0312-phone/k04-deep-8mm.jpg",
+  "ms": 983,
+  "xyz": [
+   10.555,
+   0.979,
+   -9.165
+  ],
+  "yaw": 1.871,
+  "pitch": -0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.1649999999999991,
+   "depth": -4.795
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 109.7
+  },
+  "errors": []
+ },
+ {
+  "name": "k05-phone-full",
+  "file": "tools/claude/shots/r0312-phone/k05-phone-full.jpg",
+  "ms": 987,
+  "xyz": [
+   11.4,
+   1.615,
+   -9.1
+  ],
+  "yaw": 1.571,
+  "pitch": -0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.0999999999999996,
+   "depth": -3.9499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 110.1
+  },
+  "errors": []
+ }
+]

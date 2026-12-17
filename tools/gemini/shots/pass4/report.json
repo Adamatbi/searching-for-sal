@@ -1,0 +1,458 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T04:39:45.757Z",
+  "sourceBytes": 1430844,
+  "capturedAt": "2026-12-17T04:41:20.866Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 9138364,
+    "geometries": 276,
+    "textures": 828,
+    "clock": 0.10829999999999927
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.67,
+    "maxFrameMs": 16.8,
+    "approxFps": 60
+  },
+  "checks": {
+    "totalHides": 85,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-sun-start-view",
+      "file": "tools/gemini/shots/pass4/01-sun-start-view.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-sun-avenue-north",
+      "file": "tools/gemini/shots/pass4/02-sun-avenue-north.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          5.6,
+          1.49525,
+          14
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-sun-avenue-south",
+      "file": "tools/gemini/shots/pass4/03-sun-avenue-south.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          5.6,
+          1.49525,
+          -16
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 3.14,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-sun-east-facade-lit",
+      "file": "tools/gemini/shots/pass4/04-sun-east-facade-lit.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.5,
+          1.61525,
+          4
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.2,
+        "pitch": 0.22,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-sun-west-facade-shade",
+      "file": "tools/gemini/shots/pass4/05-sun-west-facade-shade.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.8,
+          1.61525,
+          4
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.2,
+        "pitch": 0.22,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-sun-tinytown-slab",
+      "file": "tools/gemini/shots/pass4/06-sun-tinytown-slab.png",
+      "locationLabel": "Tiny Town Toys",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-sun-lucas-slab",
+      "file": "tools/gemini/shots/pass4/07-sun-lucas-slab.png",
+      "locationLabel": "Luca’s Pizza",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-verify-49-nightowl-sign",
+      "file": "tools/gemini/shots/pass4/08-verify-49-nightowl-sign.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-verify-51-bell-sign-clock",
+      "file": "tools/gemini/shots/pass4/09-verify-51-bell-sign-clock.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10,
+          1.61525,
+          -16.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.15,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-verify-47-lucas-sign",
+      "file": "tools/gemini/shots/pass4/10-verify-47-lucas-sign.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.61525,
+          3.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-verify-48-attic-soffit",
+      "file": "tools/gemini/shots/pass4/11-verify-48-attic-soffit.png",
+      "locationLabel": "The Costume Shop",
+      "state": {
+        "xyz": [
+          -9.5,
+          12.01525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-apt-49-f4-mansard-mel",
+      "file": "tools/gemini/shots/pass4/12-apt-49-f4-mansard-mel.png",
+      "locationLabel": "Hal’s studio",
+      "state": {
+        "xyz": [
+          20.5,
+          12.01525,
+          -10.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.45,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-apt-49-f4-mansard-hal",
+      "file": "tools/gemini/shots/pass4/13-apt-49-f4-mansard-hal.png",
+      "locationLabel": "Mel’s studio",
+      "state": {
+        "xyz": [
+          20.5,
+          12.01525,
+          -5.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.45,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-apt-51-f4-asha-skylight",
+      "file": "tools/gemini/shots/pass4/14-apt-51-f4-asha-skylight.png",
+      "locationLabel": "The Observatory",
+      "state": {
+        "xyz": [
+          20.2,
+          12.01525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.2,
+        "pitch": 0.42,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-roof-west-south-vista",
+      "file": "tools/gemini/shots/pass4/15-roof-west-south-vista.png",
+      "locationLabel": "44 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -7.5,
+          15.16525,
+          10
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -0.42,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-roof-west-mid-46-48",
+      "file": "tools/gemini/shots/pass4/16-roof-west-mid-46-48.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -7.5,
+          15.16525,
+          0
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -0.25,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "17-roof-west-north-50",
+      "file": "tools/gemini/shots/pass4/17-roof-west-north-50.png",
+      "locationLabel": "50 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -7.5,
+          15.16525,
+          -16
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -0.9,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "18-roof-east-south-45-47",
+      "file": "tools/gemini/shots/pass4/18-roof-east-south-45-47.png",
+      "locationLabel": "45 Hudson · Roof",
+      "state": {
+        "xyz": [
+          19,
+          15.16525,
+          10
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.35,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "19-roof-east-north-51",
+      "file": "tools/gemini/shots/pass4/19-roof-east-north-51.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          19,
+          15.16525,
+          -16.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.65,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "20-roof-west-7cm-detail",
+      "file": "tools/gemini/shots/pass4/20-roof-west-7cm-detail.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -7.5,
+          13.61461,
+          2
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -0.3,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "21-roof-east-7cm-watertower",
+      "file": "tools/gemini/shots/pass4/21-roof-east-7cm-watertower.png",
+      "locationLabel": "47 Hudson · Roof",
+      "state": {
+        "xyz": [
+          18.8,
+          13.61461,
+          2
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0.3,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "22-street-clock-closeup",
+      "file": "tools/gemini/shots/pass4/22-street-clock-closeup.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.4,
+          1.61525,
+          -19.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -2.5,
+        "pitch": 0.25,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      15,
+      20,
+      50
+    ],
+    "meshes": 2070,
+    "frames": 39
+  }
+}

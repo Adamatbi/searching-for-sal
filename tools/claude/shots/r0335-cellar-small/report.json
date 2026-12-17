@@ -1,0 +1,200 @@
+[
+ {
+  "name": "c01-ladder-foot-7cm-west",
+  "file": "tools/claude/shots/r0335-cellar-small/c01-ladder-foot-7cm-west.jpg",
+  "ms": 998,
+  "xyz": [
+   12.95,
+   -2.615,
+   9.95
+  ],
+  "yaw": 1.571,
+  "pitch": 0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.0500000000000007,
+   "depth": -2.4000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 641,
+   "textures": 1054,
+   "programs": 70,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 144.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c02-ladder-foot-7cm-east",
+  "file": "tools/claude/shots/r0335-cellar-small/c02-ladder-foot-7cm-east.jpg",
+  "ms": 972,
+  "xyz": [
+   12.7,
+   -2.615,
+   9.95
+  ],
+  "yaw": -1.571,
+  "pitch": 0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.0500000000000007,
+   "depth": -2.6500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 641,
+   "textures": 1054,
+   "programs": 70,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 144
+  },
+  "errors": []
+ },
+ {
+  "name": "c03-bins-foot-7cm",
+  "file": "tools/claude/shots/r0335-cellar-small/c03-bins-foot-7cm.jpg",
+  "ms": 979,
+  "xyz": [
+   12.4,
+   -2.615,
+   12.3
+  ],
+  "yaw": 2.415,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.3000000000000007,
+   "depth": -2.9499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 641,
+   "textures": 1054,
+   "programs": 70,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 144
+  },
+  "errors": []
+ },
+ {
+  "name": "c04-coal-door-7cm",
+  "file": "tools/claude/shots/r0335-cellar-small/c04-coal-door-7cm.jpg",
+  "ms": 984,
+  "xyz": [
+   14.6,
+   -2.615,
+   13.5
+  ],
+  "yaw": -1.951,
+  "pitch": 0.2,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.5,
+   "depth": -0.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 641,
+   "textures": 1054,
+   "programs": 70,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 144.3
+  },
+  "errors": []
+ },
+ {
+  "name": "c05-ladder-foot-8mm",
+  "file": "tools/claude/shots/r0335-cellar-small/c05-ladder-foot-8mm.jpg",
+  "ms": 981,
+  "xyz": [
+   12.86,
+   -2.673,
+   9.92
+  ],
+  "yaw": 1.571,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.08,
+   "depth": -2.49
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 641,
+   "textures": 1054,
+   "programs": 70,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 144.8
+  },
+  "errors": []
+ },
+ {
+  "name": "c06-oven-foot-8mm",
+  "file": "tools/claude/shots/r0335-cellar-small/c06-oven-foot-8mm.jpg",
+  "ms": 983,
+  "xyz": [
+   12.3,
+   -2.673,
+   9.6
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.4000000000000004,
+   "depth": -3.049999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 641,
+   "textures": 1054,
+   "programs": 70,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 144.4
+  },
+  "errors": []
+ }
+]

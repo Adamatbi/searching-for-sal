@@ -1,0 +1,496 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T03:33:37.942Z",
+  "sourceBytes": 893395,
+  "capturedAt": "2026-12-17T03:35:25.103Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 109410592,
+    "geometries": 225,
+    "textures": 751,
+    "clock": 0.16669999999999982
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.67,
+    "maxFrameMs": 16.8,
+    "approxFps": 60
+  },
+  "checks": {
+    "totalHides": 85,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-hud",
+      "file": "tools/gemini/shots/pass1/01-street-hud.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-street-north-worksite",
+      "file": "tools/gemini/shots/pass1/02-street-north-worksite.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          5.2,
+          1.49525,
+          -16.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.02,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-street-south-film-manny",
+      "file": "tools/gemini/shots/pass1/03-street-south-film-manny.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          2.2,
+          1.49525,
+          11.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 3.35,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-shop-sideb",
+      "file": "tools/gemini/shots/pass1/04-shop-sideb.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-shop-market",
+      "file": "tools/gemini/shots/pass1/05-shop-market.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          3.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.35,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-shop-coffee",
+      "file": "tools/gemini/shots/pass1/06-shop-coffee.png",
+      "locationLabel": "Village Coffee Co.",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          -8.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-shop-lenox",
+      "file": "tools/gemini/shots/pass1/07-shop-lenox.png",
+      "locationLabel": "Lenox Books",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-shop-tinytown",
+      "file": "tools/gemini/shots/pass1/08-shop-tinytown.png",
+      "locationLabel": "Tiny Town Toys",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-shop-lucas",
+      "file": "tools/gemini/shots/pass1/09-shop-lucas.png",
+      "locationLabel": "Luca’s Pizza",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-shop-nightowl",
+      "file": "tools/gemini/shots/pass1/10-shop-nightowl.png",
+      "locationLabel": "The Night Owl",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-shop-brassbell",
+      "file": "tools/gemini/shots/pass1/11-shop-brassbell.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-apt-44-f2-ruth",
+      "file": "tools/gemini/shots/pass1/12-apt-44-f2-ruth.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -9.5,
+          5.715249999999999,
+          12.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-apt-50-f2-artie",
+      "file": "tools/gemini/shots/pass1/13-apt-50-f2-artie.png",
+      "locationLabel": "The Writer",
+      "state": {
+        "xyz": [
+          -9.5,
+          5.715249999999999,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": -0.1,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-apt-51-f4-asha",
+      "file": "tools/gemini/shots/pass1/14-apt-51-f4-asha.png",
+      "locationLabel": "The Observatory",
+      "state": {
+        "xyz": [
+          20.5,
+          12.01525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.45,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-apt-45-f3-parks",
+      "file": "tools/gemini/shots/pass1/15-apt-45-f3-parks.png",
+      "locationLabel": "The Parks",
+      "state": {
+        "xyz": [
+          20.5,
+          8.86525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.45,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-apt-46-f2-bath",
+      "file": "tools/gemini/shots/pass1/16-apt-46-f2-bath.png",
+      "locationLabel": "The Painter",
+      "state": {
+        "xyz": [
+          -10.4,
+          5.715249999999999,
+          0.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.9,
+        "pitch": -0.25,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "17-cafe-table-closeup",
+      "file": "tools/gemini/shots/pass1/17-cafe-table-closeup.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.45,
+          1.61525,
+          -8.9
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.65,
+        "pitch": -0.45,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "18-pedestrian-sal",
+      "file": "tools/gemini/shots/pass1/18-pedestrian-sal.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.4,
+          1.61525,
+          4.1
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -0.55,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "19-micro-mousehole",
+      "file": "tools/gemini/shots/pass1/19-micro-mousehole.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -11.2,
+          0.06461000000000001,
+          4.46
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "20-micro-cab-under",
+      "file": "tools/gemini/shots/pass1/20-micro-cab-under.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          2.9,
+          -0.05538999999999998,
+          3.5
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0.1,
+        "pitch": 0.22,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "21-micro-tree-garden",
+      "file": "tools/gemini/shots/pass1/21-micro-tree-garden.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.67,
+          0.06461000000000001,
+          0.1
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": -0.25,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "22-nano-post-chute",
+      "file": "tools/gemini/shots/pass1/22-nano-post-chute.png",
+      "locationLabel": "Luca’s Pizza",
+      "state": {
+        "xyz": [
+          22.45,
+          0.007384000000000001,
+          -1.64
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.42,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "23-nano-post-chamber",
+      "file": "tools/gemini/shots/pass1/23-nano-post-chamber.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          22.88,
+          -0.147616,
+          -1.64
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "24-rooftop-view",
+      "file": "tools/gemini/shots/pass1/24-rooftop-view.png",
+      "locationLabel": "The Winter Garden",
+      "state": {
+        "xyz": [
+          -6,
+          12.01525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.2,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      15,
+      20,
+      50
+    ],
+    "meshes": 1958,
+    "frames": 37
+  }
+}

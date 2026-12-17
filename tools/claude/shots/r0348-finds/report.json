@@ -1,0 +1,68 @@
+[
+ {
+  "name": "g01-finds-west-face-7cm",
+  "file": "tools/claude/shots/r0348-finds/g01-finds-west-face-7cm.jpg",
+  "ms": 991,
+  "xyz": [
+   -19.12,
+   -0.233,
+   15.72
+  ],
+  "yaw": 1.571,
+  "pitch": 0.32,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.7200000000000006,
+   "depth": 15.120000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 125.8
+  },
+  "errors": []
+ },
+ {
+  "name": "g02-finds-south-7cm",
+  "file": "tools/claude/shots/r0348-finds/g02-finds-south-7cm.jpg",
+  "ms": 984,
+  "xyz": [
+   -19.05,
+   -0.233,
+   15.78
+  ],
+  "yaw": 2.67,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.7799999999999994,
+   "depth": 15.05
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.2
+  },
+  "errors": []
+ }
+]

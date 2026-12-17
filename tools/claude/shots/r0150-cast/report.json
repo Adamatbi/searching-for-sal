@@ -1,0 +1,266 @@
+[
+ {
+  "name": "p01-smoke-7cm",
+  "file": "tools/claude/shots/r0150-cast/p01-smoke-7cm.jpg",
+  "ms": 993,
+  "xyz": [
+   -2.45,
+   0.065,
+   -2.68
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4.68,
+   "depth": -1.5499999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 409,
+   "textures": 916,
+   "programs": 51,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 96.9
+  },
+  "errors": []
+ },
+ {
+  "name": "p02-smoke-8mm",
+  "file": "tools/claude/shots/r0150-cast/p02-smoke-8mm.jpg",
+  "ms": 966,
+  "xyz": [
+   -2.86,
+   0.007,
+   -2.62
+  ],
+  "yaw": 1.571,
+  "pitch": 0.18,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4.62,
+   "depth": -1.1400000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 409,
+   "textures": 916,
+   "programs": 51,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 97.7
+  },
+  "errors": []
+ },
+ {
+  "name": "p03-edition-7cm",
+  "file": "tools/claude/shots/r0150-cast/p03-edition-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   11.75,
+   0.065,
+   -0.05
+  ],
+  "yaw": -1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -2.05,
+   "depth": -3.5999999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 428,
+   "textures": 916,
+   "programs": 51,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 97.2
+  },
+  "errors": []
+ },
+ {
+  "name": "p04-commuter-7cm",
+  "file": "tools/claude/shots/r0150-cast/p04-commuter-7cm.jpg",
+  "ms": 967,
+  "xyz": [
+   -2.25,
+   0.065,
+   -15.46
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -2.539999999999999,
+   "depth": -1.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 428,
+   "textures": 916,
+   "programs": 51,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 97.4
+  },
+  "errors": []
+ },
+ {
+  "name": "p05-writer-7cm",
+  "file": "tools/claude/shots/r0150-cast/p05-writer-7cm.jpg",
+  "ms": 982,
+  "xyz": [
+   -1,
+   0.065,
+   -9.36
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 1.3599999999999994,
+   "depth": -3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 428,
+   "textures": 916,
+   "programs": 51,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 98.7
+  },
+  "errors": []
+ },
+ {
+  "name": "p06-manny-7cm",
+  "file": "tools/claude/shots/r0150-cast/p06-manny-7cm.jpg",
+  "ms": 984,
+  "xyz": [
+   -0.2,
+   0.065,
+   16.2
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.199999999999999,
+   "depth": -3.8
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 435,
+   "textures": 918,
+   "programs": 53,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 97.4
+  },
+  "errors": []
+ },
+ {
+  "name": "v04-bezel-8mm-above",
+  "file": "tools/claude/shots/r0150-cast/v04-bezel-8mm-above.jpg",
+  "ms": 994,
+  "xyz": [
+   17.099,
+   0.962,
+   -20.42
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.955,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4200000000000017,
+   "depth": 1.7490000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 436,
+   "textures": 918,
+   "programs": 54,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 98.1
+  },
+  "errors": []
+ },
+ {
+  "name": "v05-bezel-8mm-side",
+  "file": "tools/claude/shots/r0150-cast/v05-bezel-8mm-side.jpg",
+  "ms": 976,
+  "xyz": [
+   17.134,
+   0.955,
+   -20.375
+  ],
+  "yaw": 0,
+  "pitch": -0.45,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.948,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.375,
+   "depth": 1.7840000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 436,
+   "textures": 918,
+   "programs": 54,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 98.2
+  },
+  "errors": []
+ }
+]

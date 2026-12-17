@@ -1,0 +1,101 @@
+[
+ {
+  "name": "ken-8-to-case",
+  "file": "tools/claude/shots/r0540-gold-codexfix/ken-8-to-case.jpg",
+  "ms": 735,
+  "xyz": [
+   -6.55,
+   10.411,
+   8.33
+  ],
+  "yaw": 2.74,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.67,
+   "depth": 2.55
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 774,
+   "textures": 1346,
+   "programs": 78,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 183.3
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-7-pillow",
+  "file": "tools/claude/shots/r0540-gold-codexfix/ken-7-pillow.jpg",
+  "ms": 722,
+  "xyz": [
+   -6.5,
+   10.468,
+   8.36
+  ],
+  "yaw": 2.356,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.6400000000000006,
+   "depth": 2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 774,
+   "textures": 1346,
+   "programs": 78,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.2
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-8-front",
+  "file": "tools/claude/shots/r0540-gold-codexfix/ken-8-front.jpg",
+  "ms": 726,
+  "xyz": [
+   -6.66,
+   10.411,
+   8.4
+  ],
+  "yaw": -2.505,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.5999999999999996,
+   "depth": 2.66
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 806,
+   "textures": 1346,
+   "programs": 78,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.3
+  },
+  "errors": []
+ }
+]

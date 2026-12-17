@@ -1,159 +1,460 @@
+import { capsuleZ, below } from './conduit.js';
+import { trio } from './trio.js';
+import { trainTime } from './time.js';
+
+// All field recordings are included in the page. See docs/field-recordings.md.
+// Separate the acoustic spaces so the listener can hear through an open
+// shop door, or through the masonry above the tracks, without a music switch.
 export function soundscape() {
+  let responseBytes = 0;
   let ac,
     master,
-    bed,
-    playing = false;
-  function tone(hz, delay, duration, volume = 0.075, type = 'sine') {
-    if (!playing) return;
-    const o = ac.createOscillator(),
-      g = ac.createGain(),
-      start = ac.currentTime + delay;
-    o.type = type;
-    o.frequency.value = hz;
-    g.gain.setValueAtTime(0, start);
-    g.gain.linearRampToValueAtTime(volume, start + 0.035);
-    g.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-    o.connect(g).connect(master);
-    o.start(start);
-    o.stop(start + duration);
-  }
-  const layers = [];
+    verb,
+    playing = false,
+    paused = false;
   let lastMix = -1,
-    level = 0;
-  // A single low-rate PCM loop for each source. Varying the transport
-  // changes event spacing, pitch, and the length of each decay together.
-  function loop(x, z, distance, seconds, paint) {
-    const hz = 22050,
-      buffer = ac.createBuffer(1, hz * seconds, hz),
-      data = buffer.getChannelData(0);
-    const note = (start, f, length, decay, volume, slide = 0, rough = 0) => {
-      for (let i = 0; i < length * hz; i++) {
-        const t = i / hz;
-        data[(Math.round(start * hz) + i) % data.length] +=
-          volume *
-          Math.min(1, t * 250) *
-          Math.exp(-t * decay) *
-          (Math.sin(6.283185 * t * (f + t * slide)) + rough * (Math.random() - 0.5));
-      }
-    };
-    paint(note);
-    const src = ac.createBufferSource(),
-      amp = ac.createGain(),
-      pan = ac.createStereoPanner();
-    src.buffer = buffer;
-    src.loop = true;
-    amp.gain.value = 0;
-    src.connect(amp).connect(pan).connect(master);
-    src.start();
-    layers.push({ src, amp, pan, x, z, distance });
-  }
+    level = 0,
+    now = 0,
+    rate = 1,
+    streetTime = 0,
+    previous = null;
+  const samples = {},
+    voices = new Set(),
+    beds = [],
+    due = new Map();
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
+  const ease = (p, value, time = 0.17) => p.setTargetAtTime(value, now, time);
+
   function init() {
     ac = new AudioContext();
     master = ac.createGain();
-    master.gain.value = 0.55;
-    master.connect(ac.destination);
-    bed = ac.createGain();
-    bed.connect(master);
-    const buffer = ac.createBuffer(1, ac.sampleRate * 3, ac.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    for (const [hz, level, period] of [
-      [112, 0.45, 14],
-      [430, 0.065, 7],
-      [1620, 0.022, 11],
-    ]) {
-      const src = ac.createBufferSource(),
-        filter = ac.createBiquadFilter(),
-        amp = ac.createGain();
-      src.buffer = buffer;
-      src.loop = true;
-      filter.type = 'lowpass';
-      filter.frequency.value = hz;
-      amp.gain.value = level;
-      const lfo = ac.createOscillator(),
-        depth = ac.createGain();
-      lfo.frequency.value = 1 / period;
-      depth.gain.value = level * 0.6;
-      lfo.connect(depth).connect(amp.gain);
-      lfo.start();
-      layers.push({ src, lfo, period });
-      src.connect(filter).connect(amp).connect(bed);
-      src.start();
-    }
-    loop(6, -14, 34, 19, (note) => {
-      for (const f of [391, 493]) for (const start of [2.1, 2.32, 14]) note(start, f, 0.32, 11, 0.033);
-      for (let k = 0; k < 8; k++) note(8 + k * 0.087, 2600 + 350 * Math.cos(k * 2), 0.094, 19, 0.025, 4200);
-    });
-    loop(21.4, 2 - 20, 6, 8, (note) => {
-      for (let k = 0; k < 16; k++) {
-        note(0.5 * k, k % 2 ? 1860 : 1055, 0.056, 122, 0.22, 0, 2);
-        note(0.5 * k + 0.053, 821, 0.048, 99, 0.09, 0, 1);
+    master.gain.value = 0.73;
+    const limit = ac.createDynamicsCompressor();
+    limit.threshold.value = -9;
+    limit.knee.value = 8;
+    limit.ratio.value = 5;
+    master.connect(limit).connect(ac.destination);
+    // A short stereo room response. No noise source plays on its own.
+    const response = ac.createBuffer(2, Math.ceil(ac.sampleRate * 1.29), ac.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const data = response.getChannelData(c);
+      for (let j = 0; j < data.length; j++) {
+        const t = j / ac.sampleRate;
+        data[j] = t < 0.014 ? 0 : rand(-1, 1) * Math.exp(-5.42 * t);
       }
-      [660, 990, 1690, 3981].forEach((hz, i) => note(6, hz, 2.48, 2, 0.032 / (i + 1)));
+    }
+    responseBytes = response.length * response.numberOfChannels * 4;
+    const room = ac.createConvolver(),
+      warm = ac.createBiquadFilter();
+    room.buffer = response;
+    warm.frequency.value = 3720;
+    verb = ac.createGain();
+    verb.gain.value = 0.036;
+    verb.connect(warm).connect(room).connect(master);
+    for (const [key, str] of Object.entries(window.field || {})) {
+      const bytes = Uint8Array.from(atob(str), (c) => c.charCodeAt(0));
+      ac.decodeAudioData(bytes.buffer)
+        .then((sound) => (samples[key] = sound))
+        .catch(() => {});
+    }
+    addBeds();
+    // Keep the first input frame responsive while assembling the trio.
+    const render = () => (samples.trio = trio(ac));
+    if (window.requestIdleCallback) requestIdleCallback(render, { timeout: 2100 });
+    else setTimeout(render, 521);
+    samples.tick = impact(0.077, 1480, 74, 0.22);
+    samples.tock = impact(0.098, 1097, 88, 0.36);
+    samples.landing = impact(0.122, 104, 38, 0.26);
+    samples.catch = impact(0.266, 187, 21, 0.76);
+  }
+  function impact(length, hz, decay, noise) {
+    const sample = ac.createBuffer(1, Math.round(length * 22050), 22050);
+    const d = sample.getChannelData(0);
+    for (let j = 0; j < d.length; j++) {
+      const t = j / 22050,
+        a = 6.283185 * t * hz;
+      d[j] =
+        Math.min(1, 2351 * t) *
+        Math.exp(-decay * t) *
+        (0.174 * Math.sin(a) + 0.073 * Math.sin(1.7 * a) + noise * rand(-1, 1));
+    }
+    return sample;
+  }
+  function chime(freq, offset, length, volume, type = 'sine', pan = 0) {
+    if (!playing) return;
+    const o = ac.createOscillator(),
+      g = ac.createGain(),
+      side = ac.createStereoPanner();
+    const start = ac.currentTime + offset;
+    side.pan.value = pan;
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(volume, start + 0.017);
+    g.gain.exponentialRampToValueAtTime(0.00001, start + length);
+    o.connect(g).connect(side).connect(master);
+    side.connect(verb);
+    o.start(start);
+    o.stop(start + length);
+    o.onended = () => {
+      o.disconnect();
+      g.disconnect();
+      side.disconnect();
+    };
+  }
+  function ring(root, delay, vol, pan = 0, scale = 1) {
+    for (const [partial, loud, decay] of [
+      [1, 1, 2.45],
+      [2.01, 0.29, 1.5],
+      [3.081, 0.19, 0.79],
+      [5.74, 0.05, 0.39],
+    ])
+      chime(root * partial * scale, delay / scale, decay / scale, loud * vol, 'sine', pan);
+  }
+  // A voice is a source in metres or an ambient bed with no position.
+  // One-shots keep moving through the field after the listener turns.
+  function start(key, space, volume, point = null, range = 1, pitch = 1, loop = false, offset = 0) {
+    const clip = samples[key];
+    if (!playing || !clip) return;
+    const src = ac.createBufferSource(),
+      filter = ac.createBiquadFilter(),
+      amp = ac.createGain(),
+      pan = ac.createStereoPanner();
+    src.buffer = clip;
+    src.loop = loop;
+    filter.Q.value = -0.4;
+    filter.frequency.value = 2800;
+    amp.gain.value = 0;
+    src.connect(filter).connect(amp).connect(pan).connect(master);
+    pan.connect(verb);
+    const voice = { key, space, src, volume, point, range, pitch, filter, amp, pan };
+    voices.add(voice);
+    src.playbackRate.value = rate * pitch;
+    src.start(0, offset % clip.duration);
+    src.onended = () => {
+      voices.delete(voice);
+      for (const v of [src, filter, amp, pan]) v.disconnect();
+    };
+    return voice;
+  }
+  function addBeds() {
+    beds.push(
+      ['avenue', 'road', 0.395, null, 1, 0.964, true, rand(0, 7)],
+      ['motors', 'road', 0.287, null, 1, 0.876, true, rand(0, 6)],
+      ['footsteps', 'cafe', 0.223, [-7.84, 1.4, -8.79], 4.21, 0.91, true],
+      ['footsteps', 'telly', 0.178, [17.176, 11.356, 11.337], 2.35, 1.074, true, 3.6],
+      ['oven', 'pizza', 0.463, [21.29, 1.41, -1.26], 3.44, 1, true],
+      ['trio', 'radio', 0.25, [-6.578, 14.121, -16.743], 2.821, 0.993, true, 18.67],
+      ['trio', 'club', 0.379, [19.72, 1.16, -10.28], 5.74, 1, true],
+      ['motors', 'duct', 0.252, null, 1, 0.46, true, 3.47],
+    );
+  }
+  function occasional(key, early, late, first, fn) {
+    if (!due.has(key)) due.set(key, streetTime + first);
+    if (streetTime < due.get(key)) return;
+    due.set(key, streetTime + rand(early, late));
+    fn();
+  }
+  function events(p, pipe, vault, yaw) {
+    occasional('car', 26, 44, 1.7, () => start('traffic', 'road', 0.41, null, 1, rand(0.927, 1.078)));
+    occasional('turn', 16, 37, 18, () =>
+      start('turn', 'road', 0.63, [6, 1, Math.random() < 0.5 ? 20.78 : -26], 17, rand(0.89, 1.1)),
+    );
+    occasional('milk', 26, 57, 6.5, () =>
+      start('wand', 'cafe', 0.174, [-7, 1.1, -5.37], 3.71, rand(0.937, 1.05)),
+    );
+    occasional('cup', 10, 27, 2.27, () =>
+      start('cup', 'cafe', 0.222, [-7.3, 1, -7.1], 4.82, rand(0.91, 1.14)),
+    );
+    occasional('oven', 9.2, 14.1, 5.99, () =>
+      start('oven', 'pizza', 0.26, [21.31, 1.7, -1.38], 2.5, rand(0.671, 1.27)),
+    );
+    occasional('dove', 9, 26, 3.66, () => {
+      const point = p.y > 12 ? [-6.635, 14.1, 5.06] : p.x < 6 ? [-1.02, 0.29, 1.33] : [11.79, 0.33, -3.11];
+      start('dove', 'bird', 0.442, point, 4.6, rand(0.868, 1.064));
     });
-    loop(21.16, -1.4, 4, 6, (note) => {
-      for (let i = 0; i < 110; i++)
-        note(
-          Math.random() * 6,
-          112 + Math.random() * 330,
-          0.127,
-          29 + Math.random() * 95,
-          0.02 + Math.random() * 0.052,
-          0,
-          3,
-        );
-    });
-    loop(19, -8, 8, 16, (note) => {
-      [110, 130.81, 146.83, 98, 123.47, 87.31, 92.5, 103.83].forEach((f, i) => {
-        note(i * 2, f, 1.38, 3, 0.144);
-        note(i * 2 + 1.26, f * 1.5, 0.61, 5, 0.079);
-        for (const q of [2, 2.38, 3, 3.56]) {
-          note(i * 2 + 0.416, f * q, 1.21, 3, 0.034);
-          note(i * 2 + 0.416, f * q * 2.005, 0.56, 7, 0.01);
-        }
+    if (previous && p.y > 10) {
+      const phase = (t + 2) % 27.72,
+        old = (previous.t + 2) % 27.72;
+      if ((phase >= 7.5 && old < 7.5) || (phase >= 19.52 && old < 19.52))
+        start('wings', 'bird', 0.51, [-7.254, 14.931, 5.133], 5.165, 1.21);
+      if ((t - 0.351) % 2.419 < (previous.t - 0.351) % 2.419)
+        start('drip', 'bird', 0.193, [18.456, 13.557, -15.243], 1.532, 1.22);
+    }
+    if (vault || pipe)
+      occasional('water', 2.48, 9.36, 1.22, () =>
+        start(
+          'drip',
+          'water',
+          0.258,
+          [p.x + rand(-0.4, 0.4), p.y, p.z + rand(-0.32, 0.32)],
+          0.52,
+          rand(0.77, 1.31),
+        ),
+      );
+    if (p.y >= 13.4)
+      occasional('boat', 73, 116, 5, () => {
+        for (let f of [97.917, 146.83, 195.83]) chime(f * rate, 0.13, 3.25 / rate, 0.007, 'sine', -0.623);
       });
-    });
+    const a = trainTime(streetTime);
+    if (
+      a >= 0 &&
+      samples.local &&
+      ![...voices].some((v) => v.key === 'local') &&
+      (!previous || trainTime(previous.t) < 0 || previous.t < streetTime - a)
+    ) {
+      start('local', 'train', 0.776, null, 1, 1, false, a);
+    }
+    if (previous) {
+      const { t, x, z } = previous;
+      if (Math.floor(t * 2) !== Math.floor(streetTime * 2)) {
+        const key = Math.floor(streetTime * 2) % 2 ? 'tick' : 'tock';
+        if (p.y > 10.32 && p.x < -4 && Math.hypot(p.x + 6.47, p.z - 8.19, p.y - 10.46) < 2.2)
+          start(key, 'heirloom', 0.115, [-6.47, 10.46, 8.19], 0.37, rate < 0.45 ? 0.732 : 1.13);
+        if (p.x > 11 && p.z < -11 && p.y < 4 && !pipe) {
+          // The metronome crosses four quarter beats in two seconds.
+          start(key, 'watch', 0.157, [17.227, 1.418, -15.095], 1.891, rate < 0.4 ? 0.83 : 1.035);
+          if (Math.floor(t) !== Math.floor(streetTime)) {
+            const side = Math.floor(streetTime) % 2;
+            start(
+              side ? 'tick' : 'tock',
+              'watch',
+              0.321,
+              [18.98, 1.434, -13.91],
+              2.679,
+              rate < 0.4 ? 0.572 : 0.704,
+            );
+          }
+        }
+      }
+      if (Math.floor(t / 60) !== Math.floor(streetTime / 60)) {
+        const vol = 0.042 / (1 + (Math.hypot(p.x - 20.1, p.z + 18, p.y - 1.2) / 3.15) ** 3);
+        if (vol > 0.0005) [493.88, 392, 440, 293.66].forEach((n, i) => ring(n, i * 0.385, vol, 0.18, rate));
+      }
+      if (vault && p.y < -3.4) {
+        const distance = Math.hypot(p.x - 4.43, p.y + 4.717, p.z + 2.944);
+        const phase = (streetTime + 15) % 60;
+        const lastPhase = (t + 15) % 60;
+        if (distance < 11)
+          for (const strike of [7.88, 9.03, 10.27, 12.65, 14.14, 15.33]) {
+            if (lastPhase <= strike && phase > strike)
+              ring(
+                1441,
+                0.008,
+                0.032 / (1 + 0.49 * distance),
+                (0.61 * ((4.43 - p.x) * Math.cos(yaw) + (2.944 + p.z) * Math.sin(yaw))) / (distance + 0.08),
+                Math.sqrt(rate),
+              );
+          }
+      }
+      const side = +(p.x > 0);
+      const last = capsuleZ(side, t) - z,
+        next = capsuleZ(side, streetTime) - p.z;
+      if (
+        pipe &&
+        Math.abs(next) < 0.181 &&
+        last * next <= 0 &&
+        last !== next &&
+        Math.abs(last - next) < 0.55
+      ) {
+        start('catch', 'water', 0.151);
+        start('wand', 'water', 0.099, null, 1, 1.624, false, 2.07);
+      }
+      if (level === 0 && p.y < 3) {
+        for (const [u, v] of [
+          [-0.941, 1.44],
+          [11.73, -3.101],
+        ]) {
+          if (Math.hypot(u - p.x, v - p.z) < 1.283 && Math.hypot(u - x, v - z) >= 1.283)
+            occasional('wings' + v, 13, 15, 0, () =>
+              start('wings', 'bird', 0.373, [u, 0.9, v], 3.65, rand(0.92, 1.17)),
+            );
+        }
+      }
+    }
+    previous = { x: p.x, z: p.z, t: streetTime };
+  }
+  function listen(p, feet, speed, yaw, t, animate) {
+    if (!playing || paused || ac.currentTime - lastMix < 0.037) return;
+    now = lastMix = ac.currentTime;
+    streetTime = t;
+    rate = speed;
+    const depth = Math.max(0, -4 - p.x, p.x - 15.35);
+    const vault = feet < -0.404,
+      pipe = below(p.x, feet);
+    const roof = p.y > 13.49,
+      room = roof ? 0 : clamp(depth / 2.98) * (1 - 0.68 * clamp((depth - 10.502) / 1.438));
+    const quiet = vault || pipe,
+      up = p.y > 3.94 && !roof;
+    for (let i = beds.length - 1; i >= 0; i--) if (start(...beds[i])) beds.splice(i, 1);
+    if (animate) events(p, pipe, vault, yaw);
+    else previous = null;
+    ease(verb.gain, quiet ? 0.48 : 0.049 + room * 0.112 + 0.074 * level, 0.39);
+    for (const { key, space, src, volume, point, range, pitch, filter, amp, pan } of voices) {
+      let dx = 0,
+        dz = 0,
+        d = 0,
+        gain = volume,
+        lp = 15600,
+        side = 0;
+      if (point) {
+        dx = point[0] - p.x;
+        dz = point[2] - p.z;
+        d = Math.hypot(dx, dz, (p.y - point[1]) * 1.21);
+        gain /= 1 + (d / range) ** 2.88;
+        side = (Math.cos(yaw) * dx - Math.sin(yaw) * dz) / (d + 0.17);
+      }
+      if (space === 'road' || space === 'bird') {
+        const m =
+          key === 'avenue'
+            ? 0.844 + 0.228 * Math.sin(0.221 * t) + 0.081 * Math.sin(0.809 * t)
+            : key === 'motors'
+              ? 0.83 + 0.277 * Math.sin(0.137 * t)
+              : 1;
+        gain *=
+          m * (quiet ? 0.041 : roof ? 0.698 : (1 - 0.741 * room) * (up ? 0.74 : 1)) * (1 - 0.113 * level);
+        lp = quiet ? 263 : 15350 / (1 + room * (up ? 17 : 11) + level * 0.32);
+        if (!point)
+          side = key === 'motors' ? -0.263 + 0.16 * Math.cos(0.127 * t) : 0.229 * Math.sin(0.19 * t);
+      } else if (space === 'radio') {
+        gain *= roof ? 1 : 0.019;
+        lp = roof ? 2038 : 351;
+      } else if (space === 'train') {
+        const distance = Math.hypot(p.x - 5.4, p.y + 1.53);
+        gain *= vault ? 0.937 : pipe ? 0.487 : 0.239 / (1 + (distance / 8.41) ** 2);
+        lp = vault ? 11570 : pipe ? 396 : 191;
+        side = 0.842 * Math.sin(0.215 * trainTime(t) - 1.49) * Math.sin(yaw);
+      } else if (space === 'duct') {
+        gain *= pipe ? 0.981 : vault ? 0.577 : 0;
+        lp = 551;
+      } else if (space === 'water') {
+        gain *= quiet ? 1 : 0;
+        lp = pipe ? 3240 : 10600;
+      } else {
+        const open = space === 'telly' || space === 'heirloom' ? up : !up && !roof;
+        const outside = depth === 0 || !open;
+        const wall = quiet || (depth > 0 && p.x * point[0] < 0) || Math.abs(p.z - point[2]) > 5.24;
+        gain *= wall ? 0.015 : !open ? 0.063 : outside ? 0.42 : 1;
+        lp = wall
+          ? 507
+          : !open
+            ? 650
+            : outside
+              ? 2060
+              : space === 'heirloom'
+                ? 1527
+                : space === 'telly'
+                  ? 2510
+                  : 12900;
+      }
+      ease(src.playbackRate, rate * pitch, 0.098);
+      ease(amp.gain, gain, src.loop ? 0.194 : 0.021);
+      ease(filter.frequency, lp, 0.189);
+      ease(pan.pan, clamp(side, -0.934, 0.934), 0.065);
+    }
+  }
+  function sync() {
+    if (ac) (playing && !paused ? ac.resume() : ac.suspend()).catch(() => {});
   }
   return {
+    listen,
+    piano(midi) {
+      const f = 440 * 2 ** ((midi - 69) / 12),
+        pan = (midi - 64) * 0.011;
+      const hold = Math.min(4.2, (2.61 * 440) / Math.max(297, f) + 0.48);
+      // Two slightly detuned strings and a short felt impact.
+      for (let [ratio, weight, len] of [
+        [1, 0.063, 1],
+        [1.00167, 0.046, 0.81],
+        [2.002, 0.033, 0.56],
+        [3.006, 0.023, 0.34],
+        [4.021, 0.013, 0.239],
+        [6.073, 0.009, 0.18],
+      ]) {
+        if (f * ratio < 11500) chime(f * ratio, 0, hold * len, weight, 'sine', pan);
+      }
+      chime(112 + 0.345 * f, 0, 0.081, 0.008, 'triangle', pan);
+    },
+    bytes() {
+      return (
+        responseBytes + Object.values(samples).reduce((n, b) => n + b.length * b.numberOfChannels * 4, 0)
+      );
+    },
     toggle() {
+      if (!window.AudioContext) return false;
       if (!ac) init();
       playing = !playing;
-      if (playing) ac.resume();
-      else ac.suspend();
+      lastMix = -1;
+      previous = null;
+      sync();
       return playing;
     },
-    pause(paused) {
-      if (playing) paused ? ac.suspend() : ac.resume();
+    pause(state) {
+      paused = state;
+      sync();
     },
     depth(n) {
       level = n;
       lastMix = -1;
     },
-    listen(p, feet, rate, yaw) {
-      if (!playing || ac.currentTime - lastMix < 0.045) return;
-      const t = (lastMix = ac.currentTime);
-      const room = Math.max(0, -4 - p.x, p.x - 15.35);
-      bed.gain.setTargetAtTime([1, 0.88, 0.68, 0.46][level] / (1 + room * 0.53), t, 0.22);
-      for (const { src, lfo, period, x, z, distance, amp, pan } of layers) {
-        src.playbackRate.setTargetAtTime(rate, t, 0.11);
-        if (lfo) {
-          lfo.frequency.setTargetAtTime(rate / period, t, 0.12);
-          continue;
-        }
-        const dx = x - p.x,
-          dz = z - p.z,
-          d = Math.hypot(dx, dz, feet * 2);
-        const gain = 1 / (1 + (d / distance) ** 3);
-        amp.gain.setTargetAtTime(gain * (x < 10 ? 1 / (1 + room) : 1), t, 0.16);
-        pan.pan.setTargetAtTime((Math.cos(yaw) * dx - Math.sin(yaw) * dz) / (d + 1), t, 0.07);
-      }
+    land(force) {
+      if (!playing) return;
+      const sound = ac.createBufferSource(),
+        weight = ac.createGain();
+      sound.buffer = samples.landing;
+      sound.playbackRate.value = 0.93 + rand(0, 0.13);
+      weight.gain.value = 0.116 + 0.169 * force;
+      sound.connect(weight).connect(master);
+      sound.start();
     },
     travel(up) {
-      tone(up ? 490 : 330, 0, 0.33);
-      tone(up ? 330 : 490, 0.085, 0.4);
+      // A brushed resonance follows the change of scale.
+      if (!playing) return;
+      const f = up ? 523.25 : 392;
+      chime(f, 0, 0.317, 0.021);
+      chime(f * (up ? 1.334 : 0.75), 0.083, 0.58, 0.012);
+    },
+    buzzer(index) {
+      for (let j = 1; j <= 5; j++) chime((103 + index * 11) * j, 0, 0.694, 0.019 / j, 'triangle');
+      chime(959, 0.423, 0.063, 0.004, 'square');
+    },
+    bicycle() {
+      for (let t of [0, 0.124]) {
+        chime(1580, t, 1.23, 0.023);
+        chime(1591, t, 0.835, 0.016);
+        chime(3229, t, 0.363, 0.009);
+      }
+    },
+    keypad(row, column, calling) {
+      if (!playing) return;
+      // Each key closes a row and column at once. The old film phone
+      // only talks to a small playback box inside the pedestal.
+      for (const f of [[697, 770, 852, 941][row], [1209, 1336, 1477][column]]) chime(f, 0, 0.247, 0.033);
+      if (calling) for (const f of [440, 480]) chime(f, 0.241, 0.671, 0.021);
+    },
+    receipt() {
+      if (!playing) return;
+      for (let j = 0; j < 11; j++) {
+        const t = j * 0.047;
+        chime(392 + (j % 3) * 101, t, 0.023, 0.019, 'triangle');
+        chime(1152, t + 0.009, 0.02, 0.005, 'square');
+      }
+      chime(316, 0.635, 0.061, 0.016, 'triangle');
+    },
+    counter(twice) {
+      ring(1271.5, 0, 0.038);
+      ring(1281, 0.011, 0.017);
+      if (!twice) return;
+      for (let d of [0.671, 1.921]) {
+        chime(752, d, 0.65, 0.054, 'sine', -0.67);
+        chime(1482, d, 0.34, 0.009, 'sine', -0.67);
+        chime(618, d + 0.316, 0.706, 0.049, 'sine', -0.67);
+        chime(1223, d + 0.342, 0.323, 0.008, 'sine', -0.67);
+      }
     },
     win() {
-      [329, 415, 493, 659, 830].forEach((n, i) => tone(n, i * 0.12, 0.74, 0.12, 'triangle'));
+      [329, 415, 493, 659, 830].forEach((n, i) => ring(n, i * 0.122, 0.044));
     },
   };
 }

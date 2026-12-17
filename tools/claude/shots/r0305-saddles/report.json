@@ -1,0 +1,233 @@
+[
+ {
+  "name": "d01-saddle-edge-8mm",
+  "file": "tools/claude/shots/r0305-saddles/d01-saddle-edge-8mm.jpg",
+  "ms": 1037,
+  "xyz": [
+   -12.07,
+   4.107,
+   12.7
+  ],
+  "yaw": -1.571,
+  "pitch": -0.02,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6999999999999993,
+   "depth": 8.07
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 578,
+   "textures": 1024,
+   "programs": 65,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 108.1
+  },
+  "errors": []
+ },
+ {
+  "name": "d02-underside-8mm",
+  "file": "tools/claude/shots/r0305-saddles/d02-underside-8mm.jpg",
+  "ms": 982,
+  "xyz": [
+   -11.94,
+   4.12,
+   12.55
+  ],
+  "yaw": -1.571,
+  "pitch": 0.9,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.113,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.5500000000000007,
+   "depth": 7.9399999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 578,
+   "textures": 1024,
+   "programs": 65,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 108.4
+  },
+  "errors": []
+ },
+ {
+  "name": "d03-dust-8mm",
+  "file": "tools/claude/shots/r0305-saddles/d03-dust-8mm.jpg",
+  "ms": 970,
+  "xyz": [
+   -12.1,
+   4.107,
+   12.95
+  ],
+  "yaw": -2.549,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.9499999999999993,
+   "depth": 8.1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 578,
+   "textures": 1024,
+   "programs": 65,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 109
+  },
+  "errors": []
+ },
+ {
+  "name": "d04-paint-layers-8mm",
+  "file": "tools/claude/shots/r0305-saddles/d04-paint-layers-8mm.jpg",
+  "ms": 985,
+  "xyz": [
+   -12.02,
+   4.109,
+   12.235
+  ],
+  "yaw": -1.571,
+  "pitch": 0.85,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.101,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.23499999999999943,
+   "depth": 8.02
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 578,
+   "textures": 1024,
+   "programs": 65,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 108.4
+  },
+  "errors": []
+ },
+ {
+  "name": "d05-swing-arc-7cm",
+  "file": "tools/claude/shots/r0305-saddles/d05-swing-arc-7cm.jpg",
+  "ms": 988,
+  "xyz": [
+   -11.45,
+   4.165,
+   12.64
+  ],
+  "yaw": 1.571,
+  "pitch": -0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 7.449999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 110
+  },
+  "errors": []
+ },
+ {
+  "name": "d06-menu-46-7cm",
+  "file": "tools/claude/shots/r0305-saddles/d06-menu-46-7cm.jpg",
+  "ms": 980,
+  "xyz": [
+   -11.2,
+   4.165,
+   1
+  ],
+  "yaw": 1.571,
+  "pitch": -0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1,
+   "depth": 7.199999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 109.3
+  },
+  "errors": []
+ },
+ {
+  "name": "d07-mat-7cm",
+  "file": "tools/claude/shots/r0305-saddles/d07-mat-7cm.jpg",
+  "ms": 976,
+  "xyz": [
+   -12.35,
+   4.165,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.6,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 8.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 579,
+   "textures": 1024,
+   "programs": 66,
+   "children": 3054,
+   "pixelRatio": 1,
+   "heapMB": 109.8
+  },
+  "errors": []
+ }
+]

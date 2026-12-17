@@ -1,0 +1,146 @@
+[
+  {
+    "name": "01-street-spawn-fps-check",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-verify-payphone-plates-fixed",
+    "x": 11.65,
+    "z": -9.09,
+    "yaw": 1.57,
+    "pitch": -0.05,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "03-treepit-0-belgian-blocks-175m",
+    "x": -0.25,
+    "z": 0.35,
+    "yaw": -2.4,
+    "pitch": -0.45,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "04-micro-snail-beetle-7cm",
+    "x": 0.55,
+    "z": -0.22,
+    "yaw": -2.4,
+    "pitch": -0.22,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "05-micro-snail-face-8mm",
+    "x": 0.72,
+    "z": -0.42,
+    "yaw": -1.6,
+    "pitch": -0.05,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "06-micro-beetle-bridge-7cm",
+    "x": 0.52,
+    "z": -0.95,
+    "yaw": -1.65,
+    "pitch": -0.18,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "07-micro-october-herb-pot-7cm",
+    "x": 0.62,
+    "z": -10.54,
+    "yaw": -1.57,
+    "pitch": -0.18,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "08-micro-october-skiff-puddle-7cm",
+    "x": 10.95,
+    "z": 9.58,
+    "yaw": 1.57,
+    "pitch": -0.22,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "09-micro-october-straps-metrocard-7cm",
+    "x": 10.98,
+    "z": 2.52,
+    "yaw": 1.57,
+    "pitch": -0.22,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "10-micro-october-nest-7cm",
+    "x": 10.98,
+    "z": -16.48,
+    "yaw": 1.57,
+    "pitch": -0.22,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "11-kiosk-newsstand-175m",
+    "x": 11.4,
+    "z": -0.6,
+    "yaw": -1.75,
+    "pitch": -0.15,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "12-kiosk-under-counter-7cm",
+    "x": 12.15,
+    "z": -0.95,
+    "yaw": -1.57,
+    "pitch": -0.06,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "13-usps-mailbox-175m",
+    "x": 11.65,
+    "z": 13.85,
+    "yaw": 1.4,
+    "pitch": -0.15,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "14-missing-wheel-bike-frame-175m",
+    "x": -0.2,
+    "z": -13.5,
+    "yaw": -1.57,
+    "pitch": -0.18,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "15-door-saddle-44-2f-8mm",
+    "x": -12.18,
+    "z": 12.64,
+    "yaw": -1.57,
+    "pitch": -0.04,
+    "size": 3,
+    "floor": 4.1
+  },
+  {
+    "name": "16-intercom-48-doorway-175m",
+    "x": -2.8,
+    "z": -4.85,
+    "yaw": 1.57,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 0
+  }
+]

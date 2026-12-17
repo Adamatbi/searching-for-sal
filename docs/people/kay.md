@@ -40,7 +40,7 @@ Kay’s mother came in last. She had walked over from the bus with her ballot fo
 
 Her mother drew out a chair. “I’ll sit here and watch you print it.”
 
-Under Kay’s table there’s a little row of wooden printing blocks. The twins from down the street like to ink them with a stamp pad and make tickets for the morning meeting. Admission is one piece of toast. For years now the first ticket off the line has gone to the chair of the tenants’ association.
+Kay keeps a row of wooden printing blocks in an old cigar box. The twins from down the street like to ink them with a stamp pad and make tickets for the morning meeting. Admission is one piece of toast. For years now the first ticket off the line has gone to the chair of the tenants’ association.
 
 She likes hers burnt.
 <!-- keepsake ["THE OTHER SEVEN","Good for one vote","Admit the chair","ticket","#B44726"] -->

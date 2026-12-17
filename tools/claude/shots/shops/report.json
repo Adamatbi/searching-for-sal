@@ -1,0 +1,530 @@
+[
+ {
+  "name": "b-sideb-in",
+  "file": "tools/claude/shots/shops/b-sideb-in.jpg",
+  "ms": 971,
+  "xyz": [
+   -5,
+   1.615,
+   12.6
+  ],
+  "yaw": 1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.5999999999999996,
+   "depth": 1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 51.9
+  },
+  "errors": []
+ },
+ {
+  "name": "b-sideb-out",
+  "file": "tools/claude/shots/shops/b-sideb-out.jpg",
+  "ms": 983,
+  "xyz": [
+   -11,
+   1.615,
+   11.4
+  ],
+  "yaw": -1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0.5999999999999996,
+   "depth": 7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.2
+  },
+  "errors": []
+ },
+ {
+  "name": "b-market-in",
+  "file": "tools/claude/shots/shops/b-market-in.jpg",
+  "ms": 987,
+  "xyz": [
+   -5,
+   1.615,
+   2.6
+  ],
+  "yaw": 1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -0.6000000000000001,
+   "depth": 1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 53.3
+  },
+  "errors": []
+ },
+ {
+  "name": "b-market-out",
+  "file": "tools/claude/shots/shops/b-market-out.jpg",
+  "ms": 976,
+  "xyz": [
+   -11,
+   1.615,
+   1.4
+  ],
+  "yaw": -1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.6000000000000001,
+   "depth": 7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52
+  },
+  "errors": []
+ },
+ {
+  "name": "b-coffee-in",
+  "file": "tools/claude/shots/shops/b-coffee-in.jpg",
+  "ms": 979,
+  "xyz": [
+   -5,
+   1.615,
+   -7.4
+  ],
+  "yaw": 1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -0.5999999999999996,
+   "depth": 1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.1
+  },
+  "errors": []
+ },
+ {
+  "name": "b-coffee-out",
+  "file": "tools/claude/shots/shops/b-coffee-out.jpg",
+  "ms": 990,
+  "xyz": [
+   -11,
+   1.615,
+   -8.6
+  ],
+  "yaw": -1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5999999999999996,
+   "depth": 7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.6
+  },
+  "errors": []
+ },
+ {
+  "name": "b-books-in",
+  "file": "tools/claude/shots/shops/b-books-in.jpg",
+  "ms": 976,
+  "xyz": [
+   -5,
+   1.615,
+   -17.4
+  ],
+  "yaw": 1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -0.6000000000000014,
+   "depth": 1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.7
+  },
+  "errors": []
+ },
+ {
+  "name": "b-books-out",
+  "file": "tools/claude/shots/shops/b-books-out.jpg",
+  "ms": 974,
+  "xyz": [
+   -11,
+   1.615,
+   -18.6
+  ],
+  "yaw": -1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0.6000000000000014,
+   "depth": 7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.2
+  },
+  "errors": []
+ },
+ {
+  "name": "b-tinytown-in",
+  "file": "tools/claude/shots/shops/b-tinytown-in.jpg",
+  "ms": 995,
+  "xyz": [
+   16.35,
+   1.615,
+   11.4
+  ],
+  "yaw": -1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -0.5999999999999996,
+   "depth": 1.0000000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.5
+  },
+  "errors": []
+ },
+ {
+  "name": "b-tinytown-out",
+  "file": "tools/claude/shots/shops/b-tinytown-out.jpg",
+  "ms": 989,
+  "xyz": [
+   22.3,
+   1.615,
+   12.6
+  ],
+  "yaw": 1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.5999999999999996,
+   "depth": 6.950000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 53.6
+  },
+  "errors": []
+ },
+ {
+  "name": "b-lucas-in",
+  "file": "tools/claude/shots/shops/b-lucas-in.jpg",
+  "ms": 993,
+  "xyz": [
+   16.35,
+   1.615,
+   1.4
+  ],
+  "yaw": -1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.6000000000000001,
+   "depth": 1.0000000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.3
+  },
+  "errors": []
+ },
+ {
+  "name": "b-lucas-out",
+  "file": "tools/claude/shots/shops/b-lucas-out.jpg",
+  "ms": 989,
+  "xyz": [
+   22.3,
+   1.615,
+   2.6
+  ],
+  "yaw": 1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.6000000000000001,
+   "depth": 6.950000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 52.7
+  },
+  "errors": []
+ },
+ {
+  "name": "b-nightowl-in",
+  "file": "tools/claude/shots/shops/b-nightowl-in.jpg",
+  "ms": 973,
+  "xyz": [
+   16.35,
+   1.615,
+   -8.6
+  ],
+  "yaw": -1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.5999999999999996,
+   "depth": 1.0000000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 53
+  },
+  "errors": []
+ },
+ {
+  "name": "b-nightowl-out",
+  "file": "tools/claude/shots/shops/b-nightowl-out.jpg",
+  "ms": 977,
+  "xyz": [
+   22.3,
+   1.615,
+   -7.4
+  ],
+  "yaw": 1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0.5999999999999996,
+   "depth": 6.950000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 53.3
+  },
+  "errors": []
+ },
+ {
+  "name": "b-brassbell-in",
+  "file": "tools/claude/shots/shops/b-brassbell-in.jpg",
+  "ms": 971,
+  "xyz": [
+   16.35,
+   1.615,
+   -18.6
+  ],
+  "yaw": -1.571,
+  "pitch": -0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.6000000000000014,
+   "depth": 1.0000000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 53.3
+  },
+  "errors": []
+ },
+ {
+  "name": "b-brassbell-out",
+  "file": "tools/claude/shots/shops/b-brassbell-out.jpg",
+  "ms": 977,
+  "xyz": [
+   22.3,
+   1.615,
+   -17.4
+  ],
+  "yaw": 1.571,
+  "pitch": -0.03,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 0.6000000000000014,
+   "depth": 6.950000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 53.6
+  },
+  "errors": []
+ }
+]

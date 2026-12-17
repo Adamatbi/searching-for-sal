@@ -1,0 +1,200 @@
+[
+ {
+  "name": "sol-8-chain",
+  "file": "tools/claude/shots/r0540-newp0/sol-8-chain.jpg",
+  "ms": 833,
+  "xyz": [
+   15.99,
+   4.107,
+   -1.2
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.2,
+   "depth": 0.6400000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 778,
+   "textures": 1311,
+   "programs": 79,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 139
+  },
+  "errors": []
+ },
+ {
+  "name": "sol-7-chain",
+  "file": "tools/claude/shots/r0540-newp0/sol-7-chain.jpg",
+  "ms": 725,
+  "xyz": [
+   15.88,
+   4.165,
+   -1.2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.2,
+   "depth": 0.5300000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 778,
+   "textures": 1311,
+   "programs": 79,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 149.5
+  },
+  "errors": []
+ },
+ {
+  "name": "sol-175-ctx",
+  "file": "tools/claude/shots/r0540-newp0/sol-175-ctx.jpg",
+  "ms": 731,
+  "xyz": [
+   15.6,
+   5.715,
+   -0.6
+  ],
+  "yaw": -0.695,
+  "pitch": -0.7,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -2.6,
+   "depth": 0.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 782,
+   "textures": 1311,
+   "programs": 79,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 137
+  },
+  "errors": []
+ },
+ {
+  "name": "dance-8-disc",
+  "file": "tools/claude/shots/r0540-newp0/dance-8-disc.jpg",
+  "ms": 737,
+  "xyz": [
+   19.36,
+   7.257,
+   -18.135
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.13500000000000156,
+   "depth": 4.01
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 782,
+   "textures": 1311,
+   "programs": 79,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 146.6
+  },
+  "errors": []
+ },
+ {
+  "name": "dance-7-disc",
+  "file": "tools/claude/shots/r0540-newp0/dance-7-disc.jpg",
+  "ms": 743,
+  "xyz": [
+   19.25,
+   7.315,
+   -18.135
+  ],
+  "yaw": -1.571,
+  "pitch": -0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.13500000000000156,
+   "depth": 3.9000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 782,
+   "textures": 1311,
+   "programs": 79,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 151
+  },
+  "errors": []
+ },
+ {
+  "name": "dance-175-ctx",
+  "file": "tools/claude/shots/r0540-newp0/dance-175-ctx.jpg",
+  "ms": 746,
+  "xyz": [
+   18.6,
+   8.865,
+   -17.6
+  ],
+  "yaw": -1.008,
+  "pitch": -0.6,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 0.3999999999999986,
+   "depth": 3.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 783,
+   "textures": 1311,
+   "programs": 79,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 157.2
+  },
+  "errors": []
+ }
+]

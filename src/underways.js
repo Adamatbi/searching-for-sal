@@ -1,5 +1,36 @@
-import { box, group, solid, plane, ring, line, ball, add, canvas, pi } from './render.js';
-import { invert, slot, end, track, stops } from './conduit.js';
+import {
+  box,
+  group,
+  solid,
+  plane,
+  ring,
+  line,
+  ball,
+  add,
+  canvas,
+  pi,
+  animateParts,
+  section,
+  pole,
+} from './render.js';
+import {
+  invert,
+  slot,
+  end,
+  track,
+  stops,
+  lip,
+  crossing,
+  westJunction,
+  eastJunction,
+  feederY,
+  bridgeLength,
+  hatchX,
+} from './conduit.js';
+import { profiledSurface } from './contact.js';
+import { flat, paperOnWall as signboard, print } from './printshop.js';
+import { stalls } from './post-houses.js';
+import { capsuleZ } from './conduit.js';
 const brass = 0xe8ac59,
   iron = 0x413937,
   cream = 0xffebca,
@@ -30,41 +61,64 @@ function sign(id) {
     c.fillText(messages[id], 240, 145, 420);
   });
 }
-// A cutaway in the plinth, a brass vent cover and bent staples down a chute.
+
+// Screw heads serve as bollards. A single flared sheet slopes under a
+// raised envelope-shaped rain cowl. The mouth is open for 8 mm travellers.
 function chute(id) {
   const length = end - slot,
-    mid = (end + slot) / 2;
-  box(
-    mid,
-    -0.078,
-    0,
-    Math.hypot(length, invert),
-    0.0015,
-    0.042,
-    0xb7936b,
-    'white',
-    0,
-    0,
-    Math.atan2(invert, length),
-    'metal',
-  );
+    mid = (end + slot) / 2,
+    angle = Math.atan2(invert, length);
+  box(mid, -0.07828, 0, Math.hypot(length, invert), 0.0015, 0.074, 0xa2683c, 'white', 0, 0, angle, 'metal');
   for (const s of [-1, 1]) {
-    box(mid, -0.077, s * 0.021, length, 0.155, 0.002, 0x96502c, 'brick');
-    box(mid, 0.00075, s * 0.023, length + 0.008, 0.0015, 0.006, brass);
-    for (let i = 0; i < 6; i++)
-      add('pole', slot + (length * i) / 5, 0.0016, s * 0.023, 0.0035, 0.0005, 0.0035, iron);
-    line(slot, 0.002, s * 0.016, end, invert + 0.002, s * 0.016, 0.00068, brass);
+    const edges = [slot, slot + 0.058, end - 0.049, end];
+    for (let k = 1; k < edges.length; k++) {
+      const a = edges[k - 1],
+        b = edges[k],
+        u = s * (lip(a) + 0.002),
+        v = s * (lip(b) + 0.002);
+      const rot = Math.atan2(u - v, b - a),
+        w = Math.hypot(b - a, u - v) + 0.00046;
+      box((a + b) * 0.5, -0.077, (u + v) * 0.5, w, 0.155, 0.002, 0x86502c, 'brick', rot);
+      box((a + b) * 0.5, 0.00075, (u + v) * 0.5, w, 0.0015, 0.005, brass, 'white', rot, 0, 0, 'metal');
+      line(
+        a,
+        0.0019 + (invert * (a - slot)) / length,
+        u - s * 0.002,
+        b,
+        0.0019 + (invert * (b - slot)) / length,
+        v - s * 0.002,
+        0.00077,
+        brass,
+        'pole',
+        'white',
+        'metal',
+      );
+    }
+    for (let i = 0; i < 6; i++) {
+      const d = slot + (length * i) / 5;
+      pole(d, 0.00174, s * (lip(d) + 0.002), 0.00191, 0.00064, iron);
+      box(d, 0.0021, s * (lip(d) + 0.002), 0.0024, 0.00012, 0.00032, 0x181412, 'white', 0.36 * i);
+    }
+    line(slot - 0.029, 0.00065, s * 0.049, slot, 0.00065, s * 0.035, 0.00083, brass);
   }
-  for (let i = 1; i < 33; i++)
-    box(slot + (length * i) / 33, (invert * i) / 33, 0, 0.0011, 0.0009, 0.039, iron, 'white', 0, 0, -0.585);
-  for (let i = 0; i < 26; i++) box(slot + 0.046 + i * 0.0076, 0.0004, 0, 0.003, 0.001, 0.042, iron);
-  box(mid + 0.021, -0.008, 0, length - 0.043, 0.001, 0.04, iron);
-  // One screw missing. The raised lip only admits the smallest visitor.
-  box(slot + 0.031, 0.013, 0, 0.036, 0.002, 0.049, 0x825239, 'white', 0, 0, -0.139);
-  for (const s of [-1, 1]) box(slot + 0.031, 0.006, s * 0.021, 0.038, 0.012, 0.002, brass);
-  // A brass envelope mark, smaller than a fingernail.
+  for (let i = 1; i < 28; i++) {
+    const a = i / 28,
+      x = slot + length * a;
+    box(x, invert * a, 0, 0.0011, 0.0009, 2 * lip(x), iron, 'white', 0, 0, angle);
+    if (i % 3 === 2)
+      for (const s of [-1, 1])
+        line(x - 0.004, invert * a + 0.0038, 0, x + 0.002, invert * a - 0.00047, s * 0.0062, 0.00061, cream);
+    if (i % 3 === 0)
+      for (const s of [-1, 1])
+        ball(x, 0.004 + invert * a, s * lip(x), 0.0026, 0.00196, 0.0029, 0xffcf7a, 'white', 'glow');
+  }
+  for (let i = 0; i < 25; i++) box(slot + 0.047 + i * 0.00761, 0.0004, 0, 0.003, 0.001, 0.056, iron);
+  box(mid + 0.021, -0.008, 0, length - 0.043, 0.001, 0.071, 0x503c33);
+  // The opened vent tab and enamel emboss.
+  box(slot + 0.031, 0.013, 0, 0.036, 0.002, 0.066, 0x823329, 'white', 0, 0, -0.139, 'metal');
   for (const s of [-1, 1]) {
-    ball(slot + 0.013, 0.009, s * 0.019, 0.0026, 0.0031, 0.0026, 0xffbd52, 'white', 'glow');
+    box(slot + 0.032, 0.006, s * 0.0307, 0.038, 0.012, 0.002, brass, 'white', s * 0.16);
+    ball(slot + 0.013, 0.009, s * 0.029, 0.0026, 0.0031, 0.0026, 0xffbd52, 'white', 'glow');
     line(slot + 0.012, 0.016, s * 0.008, slot + 0.012, 0.012, 0, 0.00037, brass);
     line(slot + 0.012, 0.01, s * 0.008, slot + 0.012, 0.016, s * 0.008, 0.00032, brass);
   }
@@ -72,7 +126,7 @@ function chute(id) {
   group(slot - 0.073, 0.00014, 0.018, -0.23, () => {
     box(0, 0, 0, 0.024, 0.00024, 0.014, cream);
     for (const s of [-1, 1]) box(0.0095 * s, 0.00018, 0, 0.001, 0.00014, 0.013, red);
-    plane(0, 0.00024, 0, 0.016, 0.007, 0xffffff, 'tube' + id, 0, -pi / 2, 0, 'sign');
+    print(0, 0.00024, 0, 0.016, 0.007, 'tube' + id, 0, -pi / 2);
   });
   for (let k = 0; k < 18; k++) {
     const u = Math.sin(k * 23 + id),
@@ -81,149 +135,164 @@ function chute(id) {
       'pebble',
       slot - 0.011 - k * 0.0068,
       r * 0.242,
-      0.026 * u,
+      0.036 * u,
       r * 1.2,
       r,
       r * 1.4,
       k % 2 ? 0xb38139 : 0xeec782,
     );
   }
-  for (let k = 0; k < 11; k++) {
-    const a = 0.13 + k * 0.069;
-    ball(slot + length * a, 0.003 + invert * a, 0.019, 0.002, 0.002, 0.002, 0xffb546, 'white', 'glow');
-  }
-
-  for (const s of [-1, 1]) {
-    box(end - 0.001, invert + 0.022, s * 0.068, 0.002, 0.05, 0.096, 0xc28150, 'wood');
-    box(end - 0.001, invert + 0.035, 0, 0.002, 0.025, 0.041, iron);
-  }
-}
-// At this scale a matchbox is a bed, a sewing bobbin a table, a red
-// button a stool. Model in centimetres inside this local frame.
-function lodgings(id) {
-  const color = [0x4997aa, 0xffac29, 0x7c9034, 0xee532e, 0x356257, 0x865675, 0xbe7537, 0x6cacb1][id];
-  box(0, 2.16, -0.11, 23, 4.72, 0.24, 0xb57253, 'brick');
-  plane(0, 2.98, 0.027, 6.32, 2.51, cream, 'tube' + id, 0, 0, 0, 'sign');
-  group(id % 2 ? -7 : 7, 0, 1.67, 0.054, () => {
-    solid(0, 0.5, 0, 5, 1, 2.7);
-    box(0, 0.36, 0, 5, 0.72, 2.7, 0xe2b470, 'wood');
-    box(0, 0.41, 1.368, 4.85, 0.52, 0.054, color);
-    for (let j = 0; j < 27; j++)
-      box(-2.32 + 0.178 * j, 0.41, 1.403, 0.041, 0.35, 0.029, iron, 'white', 0, 0, -0.45);
-    ball(0, 0.78, 0, 5.27, 0.62, 2.96, cream);
-    box(-0.62, 1.025, 0, 3.43, 0.24, 2.78, color);
-    for (let j = 0; j < 16; j++) box(-2.21 + j * 0.212, 1.16, 0, 0.04, 0.035, 2.78, cream);
-    ball(1.58, 1.19, 0, 1.34, 0.57, 2.58, cream);
-  });
-  const x = id % 2 ? 6.7 : -6.7;
-  for (const s of [-1, 1]) {
-    solid(s * 1.6, 0.576, 2.45, 1.45, 1.15, 1.45);
-    solid(x + s * 2.9, 0.26, 2.99, 1.41, 0.52, 1.41);
-    solid(x + s * 2.77, 0.7, 0.947, 0.18, 1.4, 0.18);
-    line(x + s * 2.77, 0, 0.947, x + s * 2.77, 1.47, 0.947, 0.086, brass);
-    for (let j = 0; j < 2; j++) {
-      add('pole', x + s * 2.9, 0.135 + 0.265 * j, 2.99, 1.41, 0.246, 1.41, j ? red : cream);
-      ring(x + s * 2.9, 0.508, 2.99, 0.522, 0.054, brass, pi / 2);
-    }
-    for (const h of [0.085, 1.109]) add('pole', s * 1.6, h, 2.45, 1.5, 0.17, 1.5, 0xb07541);
-    for (let j = 0; j < 10; j++) add('pole', s * 1.6, 0.225 + 0.09 * j, 2.45, 1.179, 0.095, 1.179, color);
-  }
-  solid(x, 1.43, 1.425, 6.1, 0.184, 2.1);
-  box(x, 1.43, 1.425, 6.1, 0.184, 2.1, 0xf3cb8e, 'wood');
-  group(x, 1.526, 1.52, 0.12, () => {
-    if (id === 3) {
-      for (let i = -1; i <= 1; i++) {
-        add('pole', i * 1.83, 0.064, 0, 1.68, 0.13, 1.68, 0xffbb47);
-        ring(i * 1.83, 0.126, 0, 0.756, 0.084, 0xbe722c, pi / 2);
-        for (let k = 0; k < 7; k++)
-          add(
-            'pole',
-            i * 1.83 + 0.48 * Math.sin(k * 2),
-            0.15,
-            0.48 * Math.cos(k * 2),
-            0.274,
-            0.04,
-            0.274,
-            red,
-          );
-      }
-    } else if (id === 0 || id === 5) {
-      box(0, 0.22, 0, 2.7, 0.44, 1.89, 0x90502e);
-      add('pole', -0.31, 0.493, 0, 1.682, 0.12, 1.682, 0x151316);
-      add('pole', -0.31, 0.579, 0, 0.62, 0.04, 0.62, red);
-      line(0.871, 0.826, -0.7, 0.067, 0.619, 0.463, 0.068, brass);
-      if (id === 5) add('cap', 1.43, 0.962, 0, 0.56, 1.862, 1.741, brass, 'white', 0, 0, -1.22);
-    } else if (id === 1 || id === 6) {
-      for (let j = 0; j < 12; j++) {
-        const h = 0.641 + 0.61 * Math.abs(Math.cos(j));
-        box(-1.63 + 0.295 * j, h / 2, 0, 0.28, h, 0.764, [red, brass, green, cream][j % 4]);
-        if (id === 1) box(-1.63 + 0.295 * j, h + 0.32, 0, 0.295, 0.394, 0.763, color, 'white', 0, 0, 0.166);
-      }
-    } else if (id === 7) {
-      for (let k = 0; k < 3; k++) {
-        ring((k - 1) * 1.233, 0.69, 0, 0.614, 0.07, brass);
-        for (let j = 0; j < 8; j++)
-          box((k - 1) * 1.233, 0.69, 0, 1.36, 0.052, 0.07, brass, 'white', 0, 0, (j * pi) / 8);
-      }
-    } else
-      for (let j = -2; j <= 2; j++) {
-        add('cap', j, 0.399, 0, 0.682, 0.8, 0.682, 0xb95322, 'white', pi);
-        for (let a = -2; a <= 2; a++)
-          add('ball', j + a * 0.128, 1.147, 0, 0.207, 0.986, 0.294, 0x73972e, 'white', 0, 0, -a * 0.47);
-      }
-  });
-  // A row of lanterns with low points between the hooks.
-  for (let k = 0; k < 13; k++) {
-    const y = 4.26 + 0.239 * Math.cos((k * pi) / 2);
-    if (k)
-      line(
-        -10.5 + 1.75 * (k - 1),
-        4.26 + 0.239 * Math.cos(((k - 1) * pi) / 2),
-        3.37,
-        -10.5 + 1.75 * k,
-        y,
-        3.37,
-        0.024,
-        iron,
-      );
-    ball(-10.5 + 1.75 * k, y - 0.112, 3.37, 0.22, 0.34, 0.22, 0xffaf36, 'white', 'glow');
-  }
+  for (const s of [-1, 1]) box(end - 0.001, invert + 0.022, s * 0.076, 0.002, 0.05, 0.084, 0xaa643c, 'wood');
+  box(end - 0.001, invert + 0.035, 0, 0.002, 0.025, 0.069, iron);
+  signboard(
+    'upFrom' + id,
+    '↑  ' + (44 + id) + '   ' + shops[id],
+    end + 0.00012,
+    invert + 0.029,
+    0,
+    0.052,
+    0.0107,
+    '#254548',
+    '#ffe7bc',
+    'Georgia',
+    pi / 2,
+  );
 }
 function chamber(id) {
-  box(-0.011, -0.001, 0, 0.144, 0.002, 0.235, 0xb57a48, 'wood');
-  box(-0.011, 0.047, 0, 0.144, 0.003, 0.235, 0x815733, 'wood');
+  const east = id % 2;
+  box(
+    -0.011,
+    -0.001,
+    0,
+    0.144,
+    0.002,
+    0.235,
+    [0xa97759, 0xdaa564, 0x866a4b, 0xae5e42, 0x755438, 0x472625, 0x8e5d40, 0x455555][id],
+    'wood',
+  );
+  box(-0.011, 0.047, 0, 0.144, 0.003, 0.235, 0x68402c, 'wood');
   for (const s of [-1, 1]) {
-    const terminal = s === (id % 2 ? -1 : 1) ? id >= 6 : id <= 1;
-    if (terminal) box(-0.011, 0.022, s * 0.116, 0.144, 0.05, 0.003, iron);
+    const next = id + s * (east ? -2 : 2),
+      terminal = next < 0 || next >= 8;
+    if (terminal) box(-0.011, 0.022, s * 0.116, 0.144, 0.05, 0.003, 0x3a3331, 'wood');
     else {
-      box(-0.05, 0.022, s * 0.116, 0.064, 0.05, 0.003, 0x866648);
-      box(0.04, 0.022, s * 0.116, 0.044, 0.05, 0.003, 0x866648);
+      box(-0.05, 0.022, s * 0.116, 0.064, 0.05, 0.003, 0x75553c, 'wood');
+      box(0.04, 0.022, s * 0.116, 0.044, 0.05, 0.003, 0x684431, 'wood');
       box(0, 0.041, s * 0.116, 0.037, 0.012, 0.003, iron);
-      ring(0, 0.017, s * 0.114, 0.018, 0.002, brass);
+      ring(0, 0.017, s * 0.114, 0.018, 0.0018, brass);
     }
-    for (let i = 0; i < 5; i++) box(-0.047, 0.00011, s * (0.027 + 0.017 * i), 0.054, 0.0002, 0.002, brass);
-    solid(-0.054, 0.018, s * 0.099, 0.015, 0.036, 0.026);
-    for (let i = 0; i < 5; i++)
-      box(-0.054, 0.006 + i * 0.007, s * 0.099, 0.015, 0.006, 0.026, 0xdaa65b, 'wood');
+    const nextName = terminal ? 'END OF LINE' : 44 + next + '   ' + shops[next];
+    signboard(
+      'branch' + id + ':' + s,
+      nextName,
+      0,
+      0.04,
+      s * 0.11421,
+      0.044,
+      0.0091,
+      terminal ? '#6b221b' : '#1f343c',
+      '#ffebb0',
+      'Georgia',
+      s === 1 ? pi : 0,
+    );
+    for (let j = 0; j < 8; j++) {
+      const z = s * (0.0186 + j * 0.012);
+      box(-0.012, 0.00004, z, 0.00063, 0.00008, 0.0094, cream);
+      box(0.012, 0.00004, z, 0.00063, 0.00008, 0.0094, cream);
+    }
+    // Visible from the slope in both directions.
+    const arrow = terminal ? '●' : s > 0 ? '→' : '←';
+    if (!terminal)
+      signboard(
+        'relay' + id + ':' + s,
+        arrow + '  ' + nextName,
+        0.05542,
+        0.0405,
+        s * 0.076,
+        0.056,
+        0.0091,
+        '#1c393c',
+        '#ffe7b0',
+        'Georgia',
+        -pi / 2,
+      );
+    box(-0.061, 0.0033, s * 0.079, 0.004, 0.0066, 0.056, 0x432317, 'wood');
+    for (let j = -1; j < 2; j++) {
+      const z = s * (0.079 + 0.016 * j);
+      line(-0.057, 0.0034, z, -0.057, 0.034, z, 0.00056, brass);
+      ring(-0.057, 0.032, z, 0.002, 0.00034, iron, pi / 2);
+      pole(-0.057, 0.028, z, 0.00163, 0.0056, j === 0 ? red : cream);
+    }
   }
-  group(0.056, 0, 0, -pi / 2, () => lodgings(id), 0.01);
-  for (let j = 0; j < 10; j++) {
-    box(-0.072 + 0.006 * j, 0.00032, 0, 0.0035, 0.0004, 0.029, j % 2 ? 0xb95124 : cream);
+  group(
+    0.056,
+    0,
+    0,
+    -pi / 2,
+    () => {
+      box(0, 2.16, -0.11, 23, 4.72, 0.24, 0xb57253, 'brick');
+      print(0, 3.28, 0.027, 6.32, 2.51, 'tube' + id);
+      stalls(id);
+    },
+    0.01,
+  );
+  for (let i = 0; i < 4; i++) {
+    const x = -0.071 + i * 0.015;
+    for (const s of [-1, 1]) line(x, 0.00024, 0, x + 0.006, 0.00024, 0.0079 * s, 0.000434, 0xffce77);
   }
 }
-function tube(len) {
-  // Copper staves and periodically spaced coupling rings share geometry.
-  box(0, -0.001, 0, 0.043, 0.002, len, 0xb5743f, 'wood');
-  for (let i = -6; i <= 6; i++) {
-    const a = i * 0.355;
+// Carriers run overhead in a second transparent pipe. Two leather packing
+// rings, a brass port with the address roll visible and a jewel pilot.
+function express(side) {
+  const x = (side ? eastJunction : westJunction) + (side ? -0.0062 : 0.0062),
+    y = invert + 0.0274;
+  const start = stops[side] + 0.111,
+    finish = stops[side + 6] - 0.111;
+  line(x, y, start, x, y, finish, 0.00475, 0xffffff, 'pole', 'white', 'vitrine');
+  for (let z = finish; z < start; z += 0.302) {
+    ring(x, y, z, 0.00499, 0.00048, brass);
+    line(x, y + 0.0049, z, x, y + 0.0074, z, 0.00059, iron);
+  }
+  group(x, y, 0, 0, () =>
+    animateParts(
+      0,
+      0,
+      0,
+      (m, t) => m.makeTranslation(0, 0, capsuleZ(side, t)),
+      () => {
+        const body = (z, r, h, c, metal) =>
+          add('pole', 0, 0, z, r * 2, h, r * 2, c, 'white', pi / 2, 0, 0, metal ? 'metal' : 'lit');
+        body(0, 0.00292, 0.0146, cream);
+        for (const s of [-1, 1]) {
+          body(s * 0.011, 0.00378, 0.0084, brass, true);
+          body(s * 0.0138, 0.00414, 0.0022, 0x632a1b);
+          body(s * 0.007, 0.00397, 0.0012, 0xffd276, true);
+          body(s * 0.0157, 0.00338, 0.00163, iron);
+          for (let j = 0; j < 4; j++) body(s * (0.0081 + 0.00086 * j), 0.00386, 0.00024, 0x844121);
+          for (const a of [-1, 1])
+            line(a * 0.00249, s * 0.00239, -0.007, a * 0.00249, s * 0.00239, 0.007, 0.00053, brass);
+          ball(0, 0, s * 0.0167, 0.0045, 0.0045, 0.002, 0xffcf7a, 'white', 'glow');
+          for (let j = -2; j <= 2; j++)
+            box(s * 0.00293, 0, j * 0.00195, 0.00011, 0.00295, 0.00017, j ? iron : red);
+        }
+      },
+      21,
+    ),
+  );
+}
+function tube(len, skip = 0) {
+  box(0, -0.001, 0, 0.043, 0.002, len, 0x8e562c, 'wood');
+  for (let i = -11; i <= 11; i++) {
+    const a = i * 0.19;
+    if (skip * Math.sin(a) > 0.641) continue;
     box(
       0.022 * Math.sin(a),
       0.013 + 0.022 * Math.cos(a),
       0,
-      0.0082,
+      0.00435,
       0.0017,
       len,
-      [0x885638, 0x995536, 0x965f42][(6 + i) % 3],
+      [0x895c41, 0x945239, 0x935539][(12 + i) % 3],
       'white',
       0,
       0,
@@ -232,30 +301,111 @@ function tube(len) {
     );
   }
   for (const s of [-1, 1]) {
-    box(s * 0.019, 0.004, 0, 0.003, 0.01, len, iron);
+    if (skip !== s) box(s * 0.019, 0.004, 0, 0.003, 0.01, len, iron);
     box(s * 0.009, 0.00011, 0, 0.00068, 0.00022, len, brass);
   }
   for (let i = 0; i < len / 0.153; i++) {
     const z = -len / 2 + i * 0.153;
-    ring(0, 0.013, z, 0.021, 0.00148, i % 3 ? iron : brass);
+    if (!skip) ring(0, 0.013, z, 0.021, 0.00148, i % 3 ? iron : brass);
     box(0, 0.00025, z, 0.031, 0.0005, 0.002, brass);
     const s = i % 2 ? 1 : -1;
+    box(0.01925 * s, 0.019, z, 0.0042, 0.00298, 0.00315, brass, 'white', 0, 0, 0, 'metal');
     ball(0.016 * s, 0.019, z, 0.004, 0.004, 0.004, 0xffc958, 'white', 'glow');
   }
+}
+function exchange() {
+  const mid = (westJunction + eastJunction) / 2;
+  for (const side of [0, 1]) {
+    const x = side ? eastJunction : westJunction,
+      s = side ? -1 : 1;
+    group(x, invert, crossing, (s * pi) / 2, () => {
+      const dz = bridgeLength,
+        dy = feederY - invert,
+        len = Math.hypot(dy, dz);
+      group(0, dy * 0.5, 0.025 + dz * 0.5, 0, () => tube(len + 0.006, 0), 1, -Math.atan2(dy, dz));
+      signboard(
+        'crossPost' + side,
+        side ? '← WEST  •  CROSS POST' : 'EAST  •  CROSS POST →',
+        0,
+        0.025,
+        0.018,
+        0.036,
+        0.0084,
+        '#17353d',
+        '#f6e6bf',
+        'Georgia',
+        pi,
+      );
+      signboard(
+        'branchTo' + side,
+        side ? 'ODD    45 — 51' : 'EVEN    44 — 50',
+        0,
+        0.025,
+        0.0182,
+        0.036,
+        0.0084,
+        '#43271f',
+        '#ffefb6',
+        'Georgia',
+      );
+    });
+  }
+  const left = westJunction + 0.025 + bridgeLength,
+    right = eastJunction - 0.025 - bridgeLength;
+  for (const [a, b] of [
+    [left, hatchX - 0.035],
+    [hatchX + 0.035, right],
+  ])
+    group((a + b) / 2, feederY, crossing, pi / 2, () => tube(b - a, 0));
+  // Boiler maker's inspection hatch. The centre of the tin floor opens
+  // into a narrow ladder shaft that runs down the west wall of the gallery.
+  group(hatchX, feederY, crossing, 0, () => {
+    for (const s of [-1, 1]) {
+      box(0.024 * s, -0.0009, 0, 0.023, 0.0018, 0.041, brass);
+      box(0, -0.0009, s * 0.0165, 0.027, 0.0018, 0.009, iron);
+      box(0, 0.017, s * 0.02, 0.07, 0.035, 0.002, 0x6b4732, 'wood');
+      signboard(
+        'upCross' + s,
+        '↓   TO  THE  LOCAL',
+        0,
+        0.016,
+        s * 0.0189,
+        0.043,
+        0.01,
+        '#73331b',
+        '#fff6be',
+        'Georgia',
+        s > 0 ? pi : 0,
+      );
+    }
+    box(0, 0.036, 0, 0.071, 0.003, 0.041, iron);
+    ring(0, 0, 0, 0.014, 0.0014, brass, pi / 2);
+  });
 }
 export function underways() {
   for (const [id, z] of stops.entries()) {
     const east = id % 2,
-      facing = east ? 0 : pi;
-    const x = east ? 15.35 : -4;
+      x = east ? 15.35 : -4,
+      X = east ? eastJunction : westJunction;
     sign(id);
-    group(x, 0, z, facing, () => {
-      chute(id);
-      group(track, invert, 0, 0, () => chamber(id));
+    group(x, 0, z, east ? 0 : pi, () => profiledSurface(() => chute(id)));
+    section(Math.floor(id / 2) - 1, !east, 'post', () => {
+      group(X, invert, z, east ? 0 : pi, () => chamber(id));
+      if (id < 6) {
+        const end = stops[id + 2] + 0.1145,
+          top = z - 0.1145;
+        const run = (a, b, s = 0) => group(X, invert, (a + b) / 2, 0, () => tube(b - a, s));
+        if (end < crossing && top > crossing) {
+          run(end, crossing - 0.021);
+          run(crossing - 0.021, crossing + 0.021, east ? -1 : 1);
+          run(crossing + 0.021, top);
+        } else run(end, top);
+      }
     });
-    if (id < 6) {
-      const length = z - stops[id + 2];
-      group(x + (east ? track : -track), invert, z - length / 2, 0, () => tube(length - 0.229));
-    }
   }
+  section(0, true, 'post', () => {
+    exchange();
+    express(0);
+    express(1);
+  });
 }

@@ -1,0 +1,8 @@
+[
+ {"name":"e1-west-roof-rear-edge-down","mode":"fly","x":-11.4,"y":15.2,"z":2,"yaw":1.5708,"pitch":-0.55,"n":0},
+ {"name":"e2-east-roof-rear-edge-down","mode":"fly","x":22.8,"y":15.2,"z":-3,"yaw":-1.5708,"pitch":-0.55,"n":0},
+ {"name":"e3-44-roof-south-to-charles","mode":"fly","x":-8,"y":15.2,"z":16.3,"yaw":3.14159,"pitch":-0.35,"n":0},
+ {"name":"e4-51-roof-north-to-perry","mode":"fly","x":19.5,"y":15.2,"z":-22.3,"yaw":0,"pitch":-0.35,"n":0},
+ {"name":"e5-west-roof-rear-level","mode":"fly","x":-11.4,"y":15.2,"z":-8,"yaw":1.5708,"pitch":-0.05,"n":0},
+ {"name":"e6-east-roof-rear-level","mode":"fly","x":22.8,"y":15.2,"z":8,"yaw":-1.5708,"pitch":-0.05,"n":0}
+]

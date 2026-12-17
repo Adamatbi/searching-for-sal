@@ -36,7 +36,7 @@ She tries to picture him at the bar. About halfway through the second set he cam
 
 Oh.
 
-She gets on the floor under her worktable. Down here on a little red stage she’s been working out how to fit the three of them and a singer into the space downstairs. She tips the tiny brass cymbal back on its stand. There’s a good view now from the drums to the street door.
+She opens her old music case. On the back of the seating plan she’s been working out how to fit the three of them and a singer into the space downstairs. She tips the tiny brass cymbal back on its stand. There’s a good view now from the drums to the street door.
 
 She calls Frankie, the drummer. “Who came in while we were playing my father’s thing?”
 

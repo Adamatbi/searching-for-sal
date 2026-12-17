@@ -1,0 +1,266 @@
+[
+ {
+  "name": "p01-market-sign-close",
+  "file": "tools/claude/shots/r2328-probe1/p01-market-sign-close.jpg",
+  "ms": 979,
+  "xyz": [
+   0.2,
+   1.615,
+   6.5
+  ],
+  "yaw": 1.25,
+  "pitch": 0.42,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.5,
+   "depth": -4.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54
+  },
+  "errors": []
+ },
+ {
+  "name": "p02-shop-ceiling-bars",
+  "file": "tools/claude/shots/r2328-probe1/p02-shop-ceiling-bars.jpg",
+  "ms": 984,
+  "xyz": [
+   -7.5,
+   1.615,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0.55,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54
+  },
+  "errors": []
+ },
+ {
+  "name": "p03-north-corner-side",
+  "file": "tools/claude/shots/r2328-probe1/p03-north-corner-side.jpg",
+  "ms": 981,
+  "xyz": [
+   -1.5,
+   1.7,
+   -22.2
+  ],
+  "yaw": 2.2,
+  "pitch": 0.25,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.085,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 4.199999999999999,
+   "depth": -2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.5
+  },
+  "errors": []
+ },
+ {
+  "name": "p04-south-corner-side",
+  "file": "tools/claude/shots/r2328-probe1/p04-south-corner-side.jpg",
+  "ms": 984,
+  "xyz": [
+   -1.5,
+   1.7,
+   16.3
+  ],
+  "yaw": 0.95,
+  "pitch": 0.25,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.085,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.300000000000001,
+   "depth": -2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.8
+  },
+  "errors": []
+ },
+ {
+  "name": "p05-top-floor-windows",
+  "file": "tools/claude/shots/r2328-probe1/p05-top-floor-windows.jpg",
+  "ms": 983,
+  "xyz": [
+   9.4,
+   1.495,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0.78,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -5.949999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.6
+  },
+  "errors": []
+ },
+ {
+  "name": "p06-rear-of-block-air",
+  "file": "tools/claude/shots/r2328-probe1/p06-rear-of-block-air.jpg",
+  "ms": 981,
+  "xyz": [
+   -30,
+   18,
+   -3
+  ],
+  "yaw": -1.571,
+  "pitch": -0.35,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 16.385,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -5,
+   "depth": 26
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.7
+  },
+  "errors": []
+ },
+ {
+  "name": "p07-stairhall-rear-window",
+  "file": "tools/claude/shots/r2328-probe1/p07-stairhall-rear-window.jpg",
+  "ms": 972,
+  "xyz": [
+   -14,
+   7.142,
+   -6.5
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 5.527,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -1.5,
+   "depth": 10
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.1
+  },
+  "errors": []
+ },
+ {
+  "name": "p08-aerial-block",
+  "file": "tools/claude/shots/r2328-probe1/p08-aerial-block.jpg",
+  "ms": 979,
+  "xyz": [
+   5.6,
+   42,
+   30
+  ],
+  "yaw": 0,
+  "pitch": -0.72,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 40.385,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -18,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.1
+  },
+  "errors": []
+ }
+]

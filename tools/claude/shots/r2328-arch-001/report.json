@@ -1,0 +1,761 @@
+[
+ {
+  "name": "t44-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t44-threshold-34cm.jpg",
+  "ms": 978,
+  "xyz": [
+   -3.45,
+   0.314,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": -0.5499999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55
+  },
+  "errors": []
+ },
+ {
+  "name": "t45-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t45-threshold-34cm.jpg",
+  "ms": 986,
+  "xyz": [
+   14.8,
+   0.314,
+   11.7
+  ],
+  "yaw": -1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -0.3000000000000007,
+   "depth": -0.5499999999999989
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56.8
+  },
+  "errors": []
+ },
+ {
+  "name": "t46-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t46-threshold-34cm.jpg",
+  "ms": 982,
+  "xyz": [
+   -3.45,
+   0.314,
+   4.58
+  ],
+  "yaw": 1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.58,
+   "depth": -0.5499999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.4
+  },
+  "errors": []
+ },
+ {
+  "name": "t47-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t47-threshold-34cm.jpg",
+  "ms": 988,
+  "xyz": [
+   14.8,
+   0.314,
+   2.3
+  ],
+  "yaw": -1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.2999999999999998,
+   "depth": -0.5499999999999989
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.7
+  },
+  "errors": []
+ },
+ {
+  "name": "t48-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t48-threshold-34cm.jpg",
+  "ms": 982,
+  "xyz": [
+   -3.45,
+   0.314,
+   -8.22
+  ],
+  "yaw": 1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.22000000000000064,
+   "depth": -0.5499999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56.3
+  },
+  "errors": []
+ },
+ {
+  "name": "t49-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t49-threshold-34cm.jpg",
+  "ms": 979,
+  "xyz": [
+   14.8,
+   0.314,
+   -7.92
+  ],
+  "yaw": -1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0.08000000000000007,
+   "depth": -0.5499999999999989
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.1
+  },
+  "errors": []
+ },
+ {
+  "name": "t50-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t50-threshold-34cm.jpg",
+  "ms": 983,
+  "xyz": [
+   -3.45,
+   0.314,
+   -18
+  ],
+  "yaw": 1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": -0.5499999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56.2
+  },
+  "errors": []
+ },
+ {
+  "name": "t51-threshold-34cm",
+  "file": "tools/claude/shots/r2328-arch-001/t51-threshold-34cm.jpg",
+  "ms": 984,
+  "xyz": [
+   14.8,
+   0.314,
+   -18.25
+  ],
+  "yaw": -1.571,
+  "pitch": -0.42,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.25,
+   "depth": -0.5499999999999989
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.5
+  },
+  "errors": []
+ },
+ {
+  "name": "c44-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c44-shop-ceiling.jpg",
+  "ms": 985,
+  "xyz": [
+   -7.2,
+   1.615,
+   12.6
+  ],
+  "yaw": 1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.5999999999999996,
+   "depth": 3.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c45-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c45-shop-ceiling.jpg",
+  "ms": 980,
+  "xyz": [
+   18.6,
+   1.615,
+   12.6
+  ],
+  "yaw": -1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.5999999999999996,
+   "depth": 3.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.9
+  },
+  "errors": []
+ },
+ {
+  "name": "c46-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c46-shop-ceiling.jpg",
+  "ms": 986,
+  "xyz": [
+   -7.2,
+   1.615,
+   2.6
+  ],
+  "yaw": 1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -0.6000000000000001,
+   "depth": 3.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56.8
+  },
+  "errors": []
+ },
+ {
+  "name": "c47-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c47-shop-ceiling.jpg",
+  "ms": 981,
+  "xyz": [
+   18.6,
+   1.615,
+   2.6
+  ],
+  "yaw": -1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.6000000000000001,
+   "depth": 3.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.5
+  },
+  "errors": []
+ },
+ {
+  "name": "c48-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c48-shop-ceiling.jpg",
+  "ms": 982,
+  "xyz": [
+   -7.2,
+   1.615,
+   -7.4
+  ],
+  "yaw": 1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -0.5999999999999996,
+   "depth": 3.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c49-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c49-shop-ceiling.jpg",
+  "ms": 967,
+  "xyz": [
+   18.6,
+   1.615,
+   -7.4
+  ],
+  "yaw": -1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0.5999999999999996,
+   "depth": 3.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56
+  },
+  "errors": []
+ },
+ {
+  "name": "c50-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c50-shop-ceiling.jpg",
+  "ms": 982,
+  "xyz": [
+   -7.2,
+   1.615,
+   -17.4
+  ],
+  "yaw": 1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -0.6000000000000014,
+   "depth": 3.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c51-shop-ceiling",
+  "file": "tools/claude/shots/r2328-arch-001/c51-shop-ceiling.jpg",
+  "ms": 972,
+  "xyz": [
+   18.6,
+   1.615,
+   -17.4
+  ],
+  "yaw": -1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 0.6000000000000014,
+   "depth": 3.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56.4
+  },
+  "errors": []
+ },
+ {
+  "name": "r1-west-roofs-north",
+  "file": "tools/claude/shots/r2328-arch-001/r1-west-roofs-north.jpg",
+  "ms": 976,
+  "xyz": [
+   -7.5,
+   15.4,
+   17.5
+  ],
+  "yaw": 0,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.785,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -5.5,
+   "depth": 3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.5
+  },
+  "errors": []
+ },
+ {
+  "name": "r2-west-roofs-south",
+  "file": "tools/claude/shots/r2328-arch-001/r2-west-roofs-south.jpg",
+  "ms": 985,
+  "xyz": [
+   -7.5,
+   15.4,
+   -23.5
+  ],
+  "yaw": 3.142,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.785,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 5.5,
+   "depth": 3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 56.3
+  },
+  "errors": []
+ },
+ {
+  "name": "r3-east-roofs-north",
+  "file": "tools/claude/shots/r2328-arch-001/r3-east-roofs-north.jpg",
+  "ms": 982,
+  "xyz": [
+   19.5,
+   15.4,
+   17.5
+  ],
+  "yaw": 0,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.785,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 5.5,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.1
+  },
+  "errors": []
+ },
+ {
+  "name": "r4-east-roofs-south",
+  "file": "tools/claude/shots/r2328-arch-001/r4-east-roofs-south.jpg",
+  "ms": 983,
+  "xyz": [
+   19.5,
+   15.4,
+   -23.5
+  ],
+  "yaw": 3.142,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.785,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -5.5,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55
+  },
+  "errors": []
+ },
+ {
+  "name": "r5-aerial-high",
+  "file": "tools/claude/shots/r2328-arch-001/r5-aerial-high.jpg",
+  "ms": 983,
+  "xyz": [
+   5.6,
+   58,
+   0
+  ],
+  "yaw": 0,
+  "pitch": -1.52,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 56.385,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.9
+  },
+  "errors": []
+ },
+ {
+  "name": "r6-west-roofs-from-east-roof",
+  "file": "tools/claude/shots/r2328-arch-001/r6-west-roofs-from-east-roof.jpg",
+  "ms": 984,
+  "xyz": [
+   21,
+   16.5,
+   -3
+  ],
+  "yaw": 1.571,
+  "pitch": -0.25,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 14.885,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 5,
+   "depth": 5.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.1
+  },
+  "errors": []
+ },
+ {
+  "name": "f46-brick-seam",
+  "file": "tools/claude/shots/r2328-arch-001/f46-brick-seam.jpg",
+  "ms": 985,
+  "xyz": [
+   13.2,
+   1.615,
+   2.6
+  ],
+  "yaw": 1.571,
+  "pitch": 0.52,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.6000000000000001,
+   "depth": -2.1500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 57.2
+  },
+  "errors": []
+ }
+]

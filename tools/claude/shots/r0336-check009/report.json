@@ -1,0 +1,299 @@
+[
+ {
+  "name": "v01-overhead-canopies",
+  "file": "tools/claude/shots/r0336-check009/v01-overhead-canopies.jpg",
+  "ms": 1005,
+  "xyz": [
+   5.6,
+   24,
+   -3
+  ],
+  "yaw": 0,
+  "pitch": -1.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 22.385,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -5,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 676,
+   "textures": 1054,
+   "programs": 70,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 145.7
+  },
+  "errors": []
+ },
+ {
+  "name": "v02-sewer-cover-7cm",
+  "file": "tools/claude/shots/r0336-check009/v02-sewer-cover-7cm.jpg",
+  "ms": 1179,
+  "xyz": [
+   7.18,
+   -0.046,
+   -1.92
+  ],
+  "yaw": -0.885,
+  "pitch": -0.95,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.11,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.92,
+   "depth": -8.17
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 677,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 146.2
+  },
+  "errors": []
+ },
+ {
+  "name": "v03-stripped-bike-34cm",
+  "file": "tools/claude/shots/r0336-check009/v03-stripped-bike-34cm.jpg",
+  "ms": 999,
+  "xyz": [
+   10.95,
+   0.314,
+   -13.75
+  ],
+  "yaw": 0.756,
+  "pitch": 0.05,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.25,
+   "depth": -4.4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 677,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 146.2
+  },
+  "errors": []
+ },
+ {
+  "name": "v04-mailbox-full",
+  "file": "tools/claude/shots/r0336-check009/v04-mailbox-full.jpg",
+  "ms": 986,
+  "xyz": [
+   11.45,
+   1.615,
+   13.3
+  ],
+  "yaw": 2.182,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.3000000000000007,
+   "depth": -3.9000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 683,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 145
+  },
+  "errors": []
+ },
+ {
+  "name": "k01-shelf-7cm-0336",
+  "file": "tools/claude/shots/r0336-check009/k01-shelf-7cm-0336.jpg",
+  "ms": 1012,
+  "xyz": [
+   10.72,
+   1.037,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.629999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 684,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 145.3
+  },
+  "errors": []
+ },
+ {
+  "name": "k02-flap-8mm-0336",
+  "file": "tools/claude/shots/r0336-check009/k02-flap-8mm-0336.jpg",
+  "ms": 1016,
+  "xyz": [
+   10.63,
+   0.979,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.719999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 684,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 145.7
+  },
+  "errors": []
+ },
+ {
+  "name": "k03-inside-8mm-0336",
+  "file": "tools/claude/shots/r0336-check009/k03-inside-8mm-0336.jpg",
+  "ms": 1016,
+  "xyz": [
+   10.585,
+   0.979,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.764999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 684,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 146.2
+  },
+  "errors": []
+ },
+ {
+  "name": "k04-deep-8mm-0336",
+  "file": "tools/claude/shots/r0336-check009/k04-deep-8mm-0336.jpg",
+  "ms": 968,
+  "xyz": [
+   10.555,
+   0.979,
+   -9.165
+  ],
+  "yaw": 1.871,
+  "pitch": -0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.1649999999999991,
+   "depth": -4.795
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 145
+  },
+  "errors": []
+ },
+ {
+  "name": "k05-phone-full-0336",
+  "file": "tools/claude/shots/r0336-check009/k05-phone-full-0336.jpg",
+  "ms": 988,
+  "xyz": [
+   11.4,
+   1.615,
+   -9.1
+  ],
+  "yaw": 1.571,
+  "pitch": -0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.0999999999999996,
+   "depth": -3.9499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 145.9
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,35 @@
+[
+ {
+  "name": "v04-bezel-8mm-above",
+  "file": "tools/claude/shots/r0152-bezel-nolens/v04-bezel-8mm-above.jpg",
+  "ms": 983,
+  "xyz": [
+   17.099,
+   0.962,
+   -20.42
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.955,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4200000000000017,
+   "depth": 1.7490000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 436,
+   "textures": 918,
+   "programs": 54,
+   "children": 2634,
+   "pixelRatio": 1,
+   "heapMB": 97.7
+  },
+  "errors": []
+ }
+]

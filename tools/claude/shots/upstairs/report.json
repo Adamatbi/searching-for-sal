@@ -1,0 +1,1586 @@
+[
+ {
+  "name": "c-f2-the-projectionists-workbench-above-side--towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-projectionists-workbench-above-side--towin.jpg",
+  "ms": 979,
+  "xyz": [
+   -8.27,
+   5.715,
+   8.04
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.960000000000001,
+   "depth": 4.27
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-projectionists-workbench-above-side--fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-projectionists-workbench-above-side--fromwin.jpg",
+  "ms": 972,
+  "xyz": [
+   -4.7,
+   5.715,
+   8.04
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.960000000000001,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-among-minas-tiny-buildings-above-side-b--towin",
+  "file": "tools/claude/shots/upstairs/c-f3-among-minas-tiny-buildings-above-side-b--towin.jpg",
+  "ms": 976,
+  "xyz": [
+   -7.874,
+   8.865,
+   13.47
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -1.4700000000000006,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 47.8
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-among-minas-tiny-buildings-above-side-b--fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-among-minas-tiny-buildings-above-side-b--fromwin.jpg",
+  "ms": 973,
+  "xyz": [
+   -4.7,
+   8.865,
+   13.47
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -1.4700000000000006,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-beneath-kens-type-case-above-side-b-reco-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-beneath-kens-type-case-above-side-b-reco-towin.jpg",
+  "ms": 977,
+  "xyz": [
+   -7.874,
+   12.015,
+   10.75
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.25,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-beneath-kens-type-case-above-side-b-reco-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-beneath-kens-type-case-above-side-b-reco-fromwin.jpg",
+  "ms": 972,
+  "xyz": [
+   -4.7,
+   12.015,
+   10.75
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.25,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-navigators-workbench-above-tiny-town-towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-navigators-workbench-above-tiny-town-towin.jpg",
+  "ms": 979,
+  "xyz": [
+   19.215,
+   5.715,
+   9.912
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.088000000000001,
+   "depth": 3.865
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-navigators-workbench-above-tiny-town-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-navigators-workbench-above-tiny-town-fromwin.jpg",
+  "ms": 972,
+  "xyz": [
+   16.05,
+   5.715,
+   9.912
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.088000000000001,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-at-the-twins-wooden-fort-above-tiny-town-towin",
+  "file": "tools/claude/shots/upstairs/c-f3-at-the-twins-wooden-fort-above-tiny-town-towin.jpg",
+  "ms": 978,
+  "xyz": [
+   19.224,
+   8.865,
+   13.375
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.375,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-at-the-twins-wooden-fort-above-tiny-town-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-at-the-twins-wooden-fort-above-tiny-town-fromwin.jpg",
+  "ms": 978,
+  "xyz": [
+   16.05,
+   8.865,
+   13.375
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.375,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-by-mrs-parks-patchwork-samples-above-tin-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-by-mrs-parks-patchwork-samples-above-tin-towin.jpg",
+  "ms": 975,
+  "xyz": [
+   19.224,
+   12.015,
+   14.284
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.283999999999999,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-by-mrs-parks-patchwork-samples-above-tin-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-by-mrs-parks-patchwork-samples-above-tin-fromwin.jpg",
+  "ms": 974,
+  "xyz": [
+   16.05,
+   12.015,
+   14.284
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.283999999999999,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-painters-workbench-above-hudson-mark-towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-painters-workbench-above-hudson-mark-towin.jpg",
+  "ms": 976,
+  "xyz": [
+   -8.423,
+   5.715,
+   4.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.6400000000000006,
+   "depth": 4.423
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-painters-workbench-above-hudson-mark-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-painters-workbench-above-hudson-mark-fromwin.jpg",
+  "ms": 995,
+  "xyz": [
+   -4.7,
+   5.715,
+   4.64
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.6400000000000006,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-beside-imanis-birthday-candles-above-hud-towin",
+  "file": "tools/claude/shots/upstairs/c-f3-beside-imanis-birthday-candles-above-hud-towin.jpg",
+  "ms": 987,
+  "xyz": [
+   -7.874,
+   8.865,
+   0.75
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.25,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.3
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-beside-imanis-birthday-candles-above-hud-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-beside-imanis-birthday-candles-above-hud-fromwin.jpg",
+  "ms": 978,
+  "xyz": [
+   -4.7,
+   8.865,
+   0.75
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.25,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-under-ferns-seed-table-above-hudson-mark-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-under-ferns-seed-table-above-hudson-mark-towin.jpg",
+  "ms": 988,
+  "xyz": [
+   -8.1,
+   12.015,
+   2.357
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -0.3570000000000002,
+   "depth": 4.1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-under-ferns-seed-table-above-hudson-mark-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-under-ferns-seed-table-above-hudson-mark-fromwin.jpg",
+  "ms": 981,
+  "xyz": [
+   -4.7,
+   12.015,
+   2.357
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -0.3570000000000002,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-watchmakers-workbench-above-lucas-pi-towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-watchmakers-workbench-above-lucas-pi-towin.jpg",
+  "ms": 984,
+  "xyz": [
+   20.13,
+   5.715,
+   -2.06
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.0600000000000005,
+   "depth": 4.780000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-watchmakers-workbench-above-lucas-pi-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-watchmakers-workbench-above-lucas-pi-fromwin.jpg",
+  "ms": 977,
+  "xyz": [
+   16.05,
+   5.715,
+   -2.06
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.0600000000000005,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.9
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-by-otiss-model-schooner-above-lucas-pizz-towin",
+  "file": "tools/claude/shots/upstairs/c-f3-by-otiss-model-schooner-above-lucas-pizz-towin.jpg",
+  "ms": 990,
+  "xyz": [
+   19.224,
+   8.865,
+   0.53
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -1.47,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.3
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-by-otiss-model-schooner-above-lucas-pizz-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-by-otiss-model-schooner-above-lucas-pizz-fromwin.jpg",
+  "ms": 967,
+  "xyz": [
+   16.05,
+   8.865,
+   0.53
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -1.47,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.5
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-under-veras-chart-table-above-lucas-pizz-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-under-veras-chart-table-above-lucas-pizz-towin.jpg",
+  "ms": 980,
+  "xyz": [
+   19.32,
+   12.015,
+   -1.17
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.17,
+   "depth": 3.9700000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-under-veras-chart-table-above-lucas-pizz-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-under-veras-chart-table-above-lucas-pizz-fromwin.jpg",
+  "ms": 978,
+  "xyz": [
+   16.05,
+   12.015,
+   -1.17
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.17,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-tailors-workbench-above-village-coff-towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-tailors-workbench-above-village-coff-towin.jpg",
+  "ms": 976,
+  "xyz": [
+   -7.984,
+   5.715,
+   -10.62
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.620000000000001,
+   "depth": 3.984
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.9
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-tailors-workbench-above-village-coff-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-tailors-workbench-above-village-coff-fromwin.jpg",
+  "ms": 990,
+  "xyz": [
+   -4.7,
+   5.715,
+   -10.62
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.620000000000001,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-by-the-sheet-music-at-the-duet-above-vil-towin",
+  "file": "tools/claude/shots/upstairs/c-f3-by-the-sheet-music-at-the-duet-above-vil-towin.jpg",
+  "ms": 976,
+  "xyz": [
+   -7.874,
+   8.865,
+   -10.284
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.283999999999999,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-by-the-sheet-music-at-the-duet-above-vil-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-by-the-sheet-music-at-the-duet-above-vil-fromwin.jpg",
+  "ms": 991,
+  "xyz": [
+   -4.7,
+   8.865,
+   -10.284
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.283999999999999,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-by-the-little-dress-form-above-village-c-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-by-the-little-dress-form-above-village-c-towin.jpg",
+  "ms": 975,
+  "xyz": [
+   -7.987,
+   12.015,
+   -11.602
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.6020000000000003,
+   "depth": 3.987
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-by-the-little-dress-form-above-village-c-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-by-the-little-dress-form-above-village-c-fromwin.jpg",
+  "ms": 968,
+  "xyz": [
+   -4.7,
+   12.015,
+   -11.602
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.6020000000000003,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.8
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-pianists-workbench-above-the-night-o-towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-pianists-workbench-above-the-night-o-towin.jpg",
+  "ms": 993,
+  "xyz": [
+   19.186,
+   5.715,
+   -10.185
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -2.1850000000000005,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-pianists-workbench-above-the-night-o-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-pianists-workbench-above-the-night-o-fromwin.jpg",
+  "ms": 973,
+  "xyz": [
+   16.05,
+   5.715,
+   -10.185
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -2.1850000000000005,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.3
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-between-kays-printing-blocks-above-the-n-towin",
+  "file": "tools/claude/shots/upstairs/c-f3-between-kays-printing-blocks-above-the-n-towin.jpg",
+  "ms": 982,
+  "xyz": [
+   19.224,
+   8.865,
+   -9.47
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.4700000000000006,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-between-kays-printing-blocks-above-the-n-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-between-kays-printing-blocks-above-the-n-fromwin.jpg",
+  "ms": 992,
+  "xyz": [
+   16.05,
+   8.865,
+   -9.47
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.4700000000000006,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-under-mels-newspaper-desk-above-the-nigh-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-under-mels-newspaper-desk-above-the-nigh-towin.jpg",
+  "ms": 975,
+  "xyz": [
+   19.224,
+   12.015,
+   -6.75
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 1.25,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-under-mels-newspaper-desk-above-the-nigh-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-under-mels-newspaper-desk-above-the-nigh-fromwin.jpg",
+  "ms": 990,
+  "xyz": [
+   16.05,
+   12.015,
+   -6.75
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 1.25,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.5
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-writers-workbench-above-lenox-books-towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-writers-workbench-above-lenox-books-towin.jpg",
+  "ms": 976,
+  "xyz": [
+   -8.49,
+   5.715,
+   -21.834
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 3.8339999999999996,
+   "depth": 4.49
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-writers-workbench-above-lenox-books-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-writers-workbench-above-lenox-books-fromwin.jpg",
+  "ms": 985,
+  "xyz": [
+   -4.7,
+   5.715,
+   -21.834
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 3.8339999999999996,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-at-the-pocket-chessboard-above-lenox-boo-towin",
+  "file": "tools/claude/shots/upstairs/c-f3-at-the-pocket-chessboard-above-lenox-boo-towin.jpg",
+  "ms": 984,
+  "xyz": [
+   -7.874,
+   8.865,
+   -20.284
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.283999999999999,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.5
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-at-the-pocket-chessboard-above-lenox-boo-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-at-the-pocket-chessboard-above-lenox-boo-fromwin.jpg",
+  "ms": 988,
+  "xyz": [
+   -4.7,
+   8.865,
+   -20.284
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.283999999999999,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-beside-dees-camera-above-lenox-books-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-beside-dees-camera-above-lenox-books-towin.jpg",
+  "ms": 975,
+  "xyz": [
+   -8.625,
+   12.015,
+   -18.305
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0.3049999999999997,
+   "depth": 4.625
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-beside-dees-camera-above-lenox-books-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-beside-dees-camera-above-lenox-books-fromwin.jpg",
+  "ms": 990,
+  "xyz": [
+   -4.7,
+   12.015,
+   -18.305
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0.3049999999999997,
+   "depth": 0.7000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 50.8
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-conductors-workbench-above-brass--be-towin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-conductors-workbench-above-brass--be-towin.jpg",
+  "ms": 977,
+  "xyz": [
+   19.365,
+   5.715,
+   -19.2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.1999999999999993,
+   "depth": 4.015000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f2-the-conductors-workbench-above-brass--be-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f2-the-conductors-workbench-above-brass--be-fromwin.jpg",
+  "ms": 990,
+  "xyz": [
+   16.05,
+   5.715,
+   -19.2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.1999999999999993,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 50.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-behind-ninas-miniature-proscenium-above--towin",
+  "file": "tools/claude/shots/upstairs/c-f3-behind-ninas-miniature-proscenium-above--towin.jpg",
+  "ms": 976,
+  "xyz": [
+   19.224,
+   8.865,
+   -19.47
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.4699999999999989,
+   "depth": 3.8740000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f3-behind-ninas-miniature-proscenium-above--fromwin",
+  "file": "tools/claude/shots/upstairs/c-f3-behind-ninas-miniature-proscenium-above--fromwin.jpg",
+  "ms": 975,
+  "xyz": [
+   16.05,
+   8.865,
+   -19.47
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.4699999999999989,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 50.2
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-among-ashas-planets-above-brass--bell-towin",
+  "file": "tools/claude/shots/upstairs/c-f4-among-ashas-planets-above-brass--bell-towin.jpg",
+  "ms": 975,
+  "xyz": [
+   19.355,
+   12.015,
+   -21.309
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.309000000000001,
+   "depth": 4.005000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 51.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c-f4-among-ashas-planets-above-brass--bell-fromwin",
+  "file": "tools/claude/shots/upstairs/c-f4-among-ashas-planets-above-brass--bell-fromwin.jpg",
+  "ms": 976,
+  "xyz": [
+   16.05,
+   12.015,
+   -21.309
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.309000000000001,
+   "depth": 0.7000000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 49.5
+  },
+  "errors": []
+ }
+]

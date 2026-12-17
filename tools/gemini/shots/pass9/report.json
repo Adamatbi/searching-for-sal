@@ -1,0 +1,306 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T06:47:05.397Z",
+  "sourceBytes": 1690825,
+  "capturedAt": "2026-12-17T06:49:14.107Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 16300060,
+    "geometries": 394,
+    "textures": 913,
+    "clock": 0.09170000000000027
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.67,
+    "maxFrameMs": 16.7,
+    "approxFps": 60
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-cast-check",
+      "file": "tools/gemini/shots/pass9/01-street-spawn-cast-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-verify-writer-shoulders-front",
+      "file": "tools/gemini/shots/pass9/02-verify-writer-shoulders-front.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.94,
+          1.61525,
+          -8.85
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0,
+        "pitch": -0.26,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-verify-writer-tea-manuscript",
+      "file": "tools/gemini/shots/pass9/03-verify-writer-tea-manuscript.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.42,
+          1.61525,
+          -9.05
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.72,
+        "pitch": -0.42,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-micro-writer-shoes-8mm",
+      "file": "tools/gemini/shots/pass9/04-micro-writer-shoes-8mm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.94,
+          0.007384000000000001,
+          -9.15
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-verify-smoker-shoulders-front",
+      "file": "tools/gemini/shots/pass9/05-verify-smoker-shoulders-front.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -2.55,
+          1.61525,
+          -2.68
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": 0.02,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-verify-smoker-hands-3q",
+      "file": "tools/gemini/shots/pass9/06-verify-smoker-hands-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -2.75,
+          1.61525,
+          -1.95
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.78,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-micro-smoker-sneakers-8mm",
+      "file": "tools/gemini/shots/pass9/07-micro-smoker-sneakers-8mm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -3.05,
+          0.007384000000000001,
+          -2.55
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.35,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-verify-reader-gazette-grocer",
+      "file": "tools/gemini/shots/pass9/08-verify-reader-gazette-grocer.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.9,
+          1.61525,
+          0.22
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.32,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-micro-reader-shoes-8mm",
+      "file": "tools/gemini/shots/pass9/09-micro-reader-shoes-8mm.png",
+      "locationLabel": "Newsstand",
+      "state": {
+        "xyz": [
+          12.42,
+          0.007384000000000001,
+          0.08
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.35,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-micro-reader-shoes-7cm",
+      "file": "tools/gemini/shots/pass9/10-micro-reader-shoes-7cm.png",
+      "locationLabel": "Newsstand",
+      "state": {
+        "xyz": [
+          12.15,
+          0.06461000000000001,
+          0.15
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.35,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-verify-manny-shoulders-front",
+      "file": "tools/gemini/shots/pass9/11-verify-manny-shoulders-front.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.21,
+          1.61525,
+          15.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 3.14,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-verify-manny-neck-3q",
+      "file": "tools/gemini/shots/pass9/12-verify-manny-neck-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.5,
+          1.61525,
+          15.72
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.4,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-verify-992b-metal-8mm",
+      "file": "tools/gemini/shots/pass9/13-verify-992b-metal-8mm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          17.05,
+          0.945644,
+          -20.42
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-street-east-walkers-new-wardrobe",
+      "file": "tools/gemini/shots/pass9/14-street-east-walkers-new-wardrobe.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.8,
+          1.61525,
+          7.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.08,
+        "pitch": 0,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 2634,
+    "frames": 33
+  }
+}

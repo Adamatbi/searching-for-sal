@@ -1,0 +1,200 @@
+[
+ {
+  "name": "s01-7cm-facing-6cm-off",
+  "file": "tools/claude/shots/r0500-skirting/s01-7cm-facing-6cm-off.jpg",
+  "ms": 745,
+  "xyz": [
+   15.62,
+   4.165,
+   9.5
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.5,
+   "depth": 0.2699999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 779,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 219.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s02-7cm-in-board-facing",
+  "file": "tools/claude/shots/r0500-skirting/s02-7cm-in-board-facing.jpg",
+  "ms": 716,
+  "xyz": [
+   15.5,
+   4.165,
+   9.5
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.5,
+   "depth": 0.15000000000000036
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 779,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 146.9
+  },
+  "errors": []
+ },
+ {
+  "name": "s03-7cm-in-board-along",
+  "file": "tools/claude/shots/r0500-skirting/s03-7cm-in-board-along.jpg",
+  "ms": 713,
+  "xyz": [
+   15.5,
+   4.165,
+   9.5
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.5,
+   "depth": 0.15000000000000036
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 848,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 147.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s04-8mm-in-shoe-facing",
+  "file": "tools/claude/shots/r0500-skirting/s04-8mm-in-shoe-facing.jpg",
+  "ms": 718,
+  "xyz": [
+   15.535,
+   4.107,
+   9.5
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.5,
+   "depth": 0.1850000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 848,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 146.4
+  },
+  "errors": []
+ },
+ {
+  "name": "s05-8mm-in-shoe-along",
+  "file": "tools/claude/shots/r0500-skirting/s05-8mm-in-shoe-along.jpg",
+  "ms": 699,
+  "xyz": [
+   15.535,
+   4.107,
+   9.5
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.5,
+   "depth": 0.1850000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 144.5
+  },
+  "errors": []
+ },
+ {
+  "name": "s06-7cm-along-ok",
+  "file": "tools/claude/shots/r0500-skirting/s06-7cm-along-ok.jpg",
+  "ms": 685,
+  "xyz": [
+   15.75,
+   4.165,
+   9.5
+  ],
+  "yaw": 0.25,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.5,
+   "depth": 0.40000000000000036
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 138.6
+  },
+  "errors": []
+ }
+]

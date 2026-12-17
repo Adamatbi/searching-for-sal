@@ -1,0 +1,184 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T05:31:04.729Z",
+  "sourceBytes": 1484511,
+  "capturedAt": "2026-12-17T05:34:47.971Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 9138556,
+    "geometries": 309,
+    "textures": 877,
+    "clock": 0.0915999999999999
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.66,
+    "maxFrameMs": 16.8,
+    "approxFps": 60
+  },
+  "checks": null,
+  "shots": [
+    {
+      "name": "01-roof-46-pigeon-loft-garden",
+      "file": "tools/gemini/shots/pass6b/01-roof-46-pigeon-loft-garden.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -5.8,
+          15.17825,
+          1.6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.95,
+        "pitch": 0.02,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-roof-50-sunset-chairs-thermos",
+      "file": "tools/gemini/shots/pass6b/02-roof-50-sunset-chairs-thermos.png",
+      "locationLabel": "50 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -4.8,
+          15.16525,
+          -17
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-roof-49-worldseries-34cm",
+      "file": "tools/gemini/shots/pass6b/03-roof-49-worldseries-34cm.png",
+      "locationLabel": "49 Hudson · Roof",
+      "state": {
+        "xyz": [
+          18.2,
+          13.86382,
+          -6.3
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -2.35,
+        "pitch": -0.35,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-roof-51-skylight-glass-turret",
+      "file": "tools/gemini/shots/pass6b/04-roof-51-skylight-glass-turret.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          19.2,
+          15.16525,
+          -14.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.35,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-roof-51-sparrow-nest-7cm",
+      "file": "tools/gemini/shots/pass6b/05-roof-51-sparrow-nest-7cm.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          17.55,
+          13.61461,
+          -14.18
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-roof-51-sparrow-nest-8mm",
+      "file": "tools/gemini/shots/pass6b/06-roof-51-sparrow-nest-8mm.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          17.92,
+          13.557384,
+          -14.18
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-roof-44-ball-cap-7cm",
+      "file": "tools/gemini/shots/pass6b/07-roof-44-ball-cap-7cm.png",
+      "locationLabel": "44 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -6.15,
+          13.61461,
+          8.45
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -0.6,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-roof-46-rear-coping-yards",
+      "file": "tools/gemini/shots/pass6b/08-roof-46-rear-coping-yards.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -11.7,
+          15.16525,
+          5.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.35,
+        "won": false,
+        "spot": "Behind the espresso bar at Village Coffee",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 2407,
+    "frames": 33
+  }
+}

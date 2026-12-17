@@ -1,0 +1,6 @@
+[
+ {"name":"g1-west-roof-mid-look-rear","mode":"fly","x":-6.5,"y":15.2,"z":-2.8,"yaw":1.5708,"pitch":-0.28,"n":0},
+ {"name":"g2-east-roof-mid-look-rear","mode":"fly","x":17.8,"y":15.2,"z":7.2,"yaw":-1.5708,"pitch":-0.28,"n":0},
+ {"name":"g3-west-roof-mid-look-rear-high","mode":"fly","x":-6.5,"y":16.8,"z":12.5,"yaw":1.2,"pitch":-0.42,"n":0},
+ {"name":"g4-east-roof-mid-look-rear-high","mode":"fly","x":17.8,"y":16.8,"z":-13,"yaw":-1.9,"pitch":-0.42,"n":0}
+]

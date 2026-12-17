@@ -1,0 +1,134 @@
+[
+ {
+  "name": "g1-west-roof-mid-look-rear",
+  "file": "tools/claude/shots/r0005-roof-rear/g1-west-roof-mid-look-rear.jpg",
+  "ms": 1034,
+  "xyz": [
+   -6.5,
+   15.2,
+   -2.8
+  ],
+  "yaw": 1.571,
+  "pitch": -0.28,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4.8,
+   "depth": 2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "g2-east-roof-mid-look-rear",
+  "file": "tools/claude/shots/r0005-roof-rear/g2-east-roof-mid-look-rear.jpg",
+  "ms": 1032,
+  "xyz": [
+   17.8,
+   15.2,
+   7.2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.28,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4.8,
+   "depth": 2.450000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "g3-west-roof-mid-look-rear-high",
+  "file": "tools/claude/shots/r0005-roof-rear/g3-west-roof-mid-look-rear-high.jpg",
+  "ms": 1026,
+  "xyz": [
+   -6.5,
+   16.8,
+   12.5
+  ],
+  "yaw": 1.2,
+  "pitch": -0.42,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 15.185,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.5,
+   "depth": 2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "g4-east-roof-mid-look-rear-high",
+  "file": "tools/claude/shots/r0005-roof-rear/g4-east-roof-mid-look-rear-high.jpg",
+  "ms": 1034,
+  "xyz": [
+   17.8,
+   16.8,
+   -13
+  ],
+  "yaw": -1.9,
+  "pitch": -0.42,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 15.185,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 5,
+   "depth": 2.450000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.1
+  },
+  "errors": []
+ }
+]

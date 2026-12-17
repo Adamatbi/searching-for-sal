@@ -1,0 +1,431 @@
+[
+ {
+  "name": "m01-moss-8mm-0341",
+  "file": "tools/claude/shots/r0345-verify/m01-moss-8mm-0341.jpg",
+  "ms": 1208,
+  "xyz": [
+   18.456,
+   13.557,
+   -14.99
+  ],
+  "yaw": 0,
+  "pitch": 0.06,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.009999999999998,
+   "depth": 3.106
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 117.6
+  },
+  "errors": []
+ },
+ {
+  "name": "m02-moss-7cm-down-0341",
+  "file": "tools/claude/shots/r0345-verify/m02-moss-7cm-down-0341.jpg",
+  "ms": 983,
+  "xyz": [
+   18.456,
+   13.66,
+   -14.86
+  ],
+  "yaw": 0,
+  "pitch": -0.75,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.595,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.1400000000000006,
+   "depth": 3.106
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.1
+  },
+  "errors": []
+ },
+ {
+  "name": "m03-moss-34cm-0341",
+  "file": "tools/claude/shots/r0345-verify/m03-moss-34cm-0341.jpg",
+  "ms": 1015,
+  "xyz": [
+   18.456,
+   13.864,
+   -14.45
+  ],
+  "yaw": 0,
+  "pitch": -0.35,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.5500000000000007,
+   "depth": 3.106
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.8
+  },
+  "errors": []
+ },
+ {
+  "name": "y02-44-bottle-8mm-0341b",
+  "file": "tools/claude/shots/r0345-verify/y02-44-bottle-8mm-0341b.jpg",
+  "ms": 992,
+  "xyz": [
+   -19.928,
+   0.007,
+   15.086
+  ],
+  "yaw": 0.988,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.086499999999999,
+   "depth": 15.9283
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.2
+  },
+  "errors": []
+ },
+ {
+  "name": "y04-47-fig-7cm-0341b",
+  "file": "tools/claude/shots/r0345-verify/y04-47-fig-7cm-0341b.jpg",
+  "ms": 981,
+  "xyz": [
+   30.629,
+   0.065,
+   4.063
+  ],
+  "yaw": -1.484,
+  "pitch": 0.38,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.0629999999999997,
+   "depth": 15.279000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 117.9
+  },
+  "errors": []
+ },
+ {
+  "name": "y08-48-ailanthus-7cm-0341b",
+  "file": "tools/claude/shots/r0345-verify/y08-48-ailanthus-7cm-0341b.jpg",
+  "ms": 988,
+  "xyz": [
+   -20.612,
+   0.065,
+   -5.665
+  ],
+  "yaw": 2.083,
+  "pitch": 0.55,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.335,
+   "depth": 16.612
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119
+  },
+  "errors": []
+ },
+ {
+  "name": "z01-51-tabby-7cm-close-0341b",
+  "file": "tools/claude/shots/r0345-verify/z01-51-tabby-7cm-close-0341b.jpg",
+  "ms": 994,
+  "xyz": [
+   31.598,
+   0.065,
+   -16.789
+  ],
+  "yaw": -1.124,
+  "pitch": 0.42,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.2105999999999995,
+   "depth": 16.247799999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119
+  },
+  "errors": []
+ },
+ {
+  "name": "d02-ramp-top-7cm-0341",
+  "file": "tools/claude/shots/r0345-verify/d02-ramp-top-7cm-0341.jpg",
+  "ms": 989,
+  "xyz": [
+   -18.56,
+   0.065,
+   15.64
+  ],
+  "yaw": 1.571,
+  "pitch": -0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.6400000000000006,
+   "depth": 14.559999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.2
+  },
+  "errors": []
+ },
+ {
+  "name": "d03-bottom-west-7cm-0341",
+  "file": "tools/claude/shots/r0345-verify/d03-bottom-west-7cm-0341.jpg",
+  "ms": 985,
+  "xyz": [
+   -19,
+   -0.226,
+   15.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.291,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.6400000000000006,
+   "depth": 15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.6
+  },
+  "errors": []
+ },
+ {
+  "name": "d07-toothbrush-8mm-0341",
+  "file": "tools/claude/shots/r0345-verify/d07-toothbrush-8mm-0341.jpg",
+  "ms": 981,
+  "xyz": [
+   -19.135,
+   -0.291,
+   15.86
+  ],
+  "yaw": 3.142,
+  "pitch": 0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.8599999999999994,
+   "depth": 15.135000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.9
+  },
+  "errors": []
+ },
+ {
+  "name": "g01-finds-west-face-7cm-0341",
+  "file": "tools/claude/shots/r0345-verify/g01-finds-west-face-7cm-0341.jpg",
+  "ms": 987,
+  "xyz": [
+   -19.12,
+   -0.233,
+   15.72
+  ],
+  "yaw": 1.571,
+  "pitch": 0.32,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.7200000000000006,
+   "depth": 15.120000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119.1
+  },
+  "errors": []
+ },
+ {
+  "name": "g02-finds-south-7cm-0341",
+  "file": "tools/claude/shots/r0345-verify/g02-finds-south-7cm-0341.jpg",
+  "ms": 983,
+  "xyz": [
+   -19.05,
+   -0.233,
+   15.78
+  ],
+  "yaw": 2.67,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.7799999999999994,
+   "depth": 15.05
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 614,
+   "textures": 1062,
+   "programs": 70,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119.1
+  },
+  "errors": []
+ },
+ {
+  "name": "t01-51-tank-drip-8mm",
+  "file": "tools/claude/shots/r0345-verify/t01-51-tank-drip-8mm.jpg",
+  "ms": 1017,
+  "xyz": [
+   18.25,
+   13.557,
+   -15.103
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.8969999999999985,
+   "depth": 2.9000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 671,
+   "textures": 1063,
+   "programs": 71,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119.1
+  },
+  "errors": []
+ }
+]

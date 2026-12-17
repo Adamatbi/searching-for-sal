@@ -1,0 +1,27 @@
+[
+  { "name": "01-verify-spawn-plaque", "x": -0.474, "z": 9.43, "yaw": 0.239, "pitch": 0.024, "size": 0, "floor": 0 },
+  { "name": "02-verify-47-lucas-struts", "x": 10.2, "z": 3.4, "yaw": -1.35, "pitch": 0.1, "size": 0, "floor": 0 },
+  { "name": "03-verify-49-nightowl-struts", "x": 10.2, "z": -8.0, "yaw": -1.57, "pitch": 0.08, "size": 0, "floor": 0 },
+  { "name": "04-verify-48-attic-soffit", "x": -9.5, "z": -8.0, "yaw": -1.45, "pitch": 0.08, "size": 0, "floor": 10.4 },
+  { "name": "05-verify-49-mansard-pips", "x": 20.5, "z": -10.2, "yaw": 1.45, "pitch": 0.08, "size": 0, "floor": 10.4 },
+
+  { "name": "06-yard-44-west", "x": -16.8, "z": 12.0, "yaw": 1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+  { "name": "07-yard-46-west", "x": -16.8, "z": 2.0, "yaw": 1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+  { "name": "08-yard-48-west-open", "x": -16.8, "z": -8.0, "yaw": 1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+  { "name": "09-yard-50-west", "x": -16.8, "z": -18.0, "yaw": 1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+  { "name": "10-yard-45-east-open", "x": 28.2, "z": 12.0, "yaw": -1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+  { "name": "11-yard-47-east", "x": 28.2, "z": 2.0, "yaw": -1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+  { "name": "12-yard-49-east", "x": 28.2, "z": -8.0, "yaw": -1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+  { "name": "13-yard-51-east", "x": 28.2, "z": -18.0, "yaw": -1.57, "pitch": -0.08, "size": 0, "floor": 0 },
+
+  { "name": "14-yard-west-look-back-up", "x": -20.5, "z": -8.0, "yaw": -1.57, "pitch": 0.25, "size": 0, "floor": 0 },
+  { "name": "15-yard-east-look-back-up", "x": 31.8, "z": 12.0, "yaw": 1.57, "pitch": 0.25, "size": 0, "floor": 0 },
+  { "name": "16-yard-48-7cm-micro", "x": -18.5, "z": -8.2, "yaw": 0.8, "pitch": -0.18, "size": 2, "floor": 0 },
+  { "name": "17-yard-45-7cm-bike-chalk", "x": 30.8, "z": 10.6, "yaw": -1.2, "pitch": -0.18, "size": 2, "floor": 0 },
+  { "name": "18-yard-fence-gap-7cm", "x": -18.8, "z": -3.6, "yaw": 0.0, "pitch": -0.1, "size": 2, "floor": 0 },
+
+  { "name": "19-roof-46-over-rear-yard", "x": -11.5, "z": 2.0, "yaw": 1.57, "pitch": -0.42, "size": 0, "floor": 13.55 },
+  { "name": "20-roof-47-over-rear-yard", "x": 23.0, "z": 2.0, "yaw": -1.57, "pitch": -0.42, "size": 0, "floor": 13.55 },
+  { "name": "21-roof-46-7cm-ballast-drain", "x": -7.8, "z": 2.0, "yaw": 0.4, "pitch": -0.22, "size": 2, "floor": 13.55 },
+  { "name": "22-roof-47-7cm-drain", "x": 19.2, "z": 1.5, "yaw": -0.4, "pitch": -0.2, "size": 2, "floor": 13.55 }
+]

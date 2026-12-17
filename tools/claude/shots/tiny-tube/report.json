@@ -1,0 +1,332 @@
+[
+ {
+  "name": "t01-slot-west-sideb",
+  "file": "tools/claude/shots/tiny-tube/t01-slot-west-sideb.jpg",
+  "ms": 982,
+  "xyz": [
+   -11.18,
+   0.007,
+   8.16
+  ],
+  "yaw": 1.571,
+  "pitch": -0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.84,
+   "depth": 7.18
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 49.9
+  },
+  "errors": []
+ },
+ {
+  "name": "t02-chute-west-sideb",
+  "file": "tools/claude/shots/tiny-tube/t02-chute-west-sideb.jpg",
+  "ms": 979,
+  "xyz": [
+   -11.33,
+   -0.056,
+   8.16
+  ],
+  "yaw": 1.571,
+  "pitch": -0.35,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.064,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.84,
+   "depth": 7.33
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.6
+  },
+  "errors": []
+ },
+ {
+  "name": "t03-chamber-west-sideb",
+  "file": "tools/claude/shots/tiny-tube/t03-chamber-west-sideb.jpg",
+  "ms": 967,
+  "xyz": [
+   -11.5,
+   -0.148,
+   8.12
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.880000000000001,
+   "depth": 7.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50
+  },
+  "errors": []
+ },
+ {
+  "name": "t04-tube-north-from-sideb",
+  "file": "tools/claude/shots/tiny-tube/t04-tube-north-from-sideb.jpg",
+  "ms": 983,
+  "xyz": [
+   -11.547,
+   -0.148,
+   7.6
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 4.4,
+   "depth": 7.547000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.3
+  },
+  "errors": []
+ },
+ {
+  "name": "t05-tube-south-to-sideb",
+  "file": "tools/claude/shots/tiny-tube/t05-tube-south-to-sideb.jpg",
+  "ms": 986,
+  "xyz": [
+   -11.547,
+   -0.148,
+   5
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -3,
+   "depth": 7.547000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.1
+  },
+  "errors": []
+ },
+ {
+  "name": "t06-tube-mid-market",
+  "file": "tools/claude/shots/tiny-tube/t06-tube-mid-market.jpg",
+  "ms": 977,
+  "xyz": [
+   -11.547,
+   -0.148,
+   0.9
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.1,
+   "depth": 7.547000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.4
+  },
+  "errors": []
+ },
+ {
+  "name": "t07-chamber-coffee",
+  "file": "tools/claude/shots/tiny-tube/t07-chamber-coffee.jpg",
+  "ms": 967,
+  "xyz": [
+   -11.5,
+   -0.148,
+   -10.05
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.0500000000000007,
+   "depth": 7.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.6
+  },
+  "errors": []
+ },
+ {
+  "name": "t08-slot-east-toys",
+  "file": "tools/claude/shots/tiny-tube/t08-slot-east-toys.jpg",
+  "ms": 969,
+  "xyz": [
+   22.53,
+   0.007,
+   14.66
+  ],
+  "yaw": -1.571,
+  "pitch": -0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.66,
+   "depth": 7.1800000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.2
+  },
+  "errors": []
+ },
+ {
+  "name": "t09-chamber-east-lucas",
+  "file": "tools/claude/shots/tiny-tube/t09-chamber-east-lucas.jpg",
+  "ms": 969,
+  "xyz": [
+   22.85,
+   -0.148,
+   -1.6
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.6,
+   "depth": 7.500000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.4
+  },
+  "errors": []
+ },
+ {
+  "name": "t10-tube-east-bell",
+  "file": "tools/claude/shots/tiny-tube/t10-tube-east-bell.jpg",
+  "ms": 982,
+  "xyz": [
+   22.897,
+   -0.148,
+   -14.5
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.5,
+   "depth": 7.546999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.5
+  },
+  "errors": []
+ }
+]

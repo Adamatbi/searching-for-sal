@@ -1,0 +1,200 @@
+[
+ {
+  "name": "m1-48-roof-from-above",
+  "file": "tools/claude/shots/r2328-promenade/m1-48-roof-from-above.jpg",
+  "ms": 981,
+  "xyz": [
+   3.5,
+   20,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": -0.75,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 18.385,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -7.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.9
+  },
+  "errors": []
+ },
+ {
+  "name": "m2-49-roof-from-above",
+  "file": "tools/claude/shots/r2328-promenade/m2-49-roof-from-above.jpg",
+  "ms": 981,
+  "xyz": [
+   11.5,
+   20,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": -0.75,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 18.385,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -3.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.2
+  },
+  "errors": []
+ },
+ {
+  "name": "m3-p04-175-north",
+  "file": "tools/claude/shots/r2328-promenade/m3-p04-175-north.jpg",
+  "ms": 966,
+  "xyz": [
+   -4.254,
+   15.165,
+   -5.075
+  ],
+  "yaw": 0.015,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.925,
+   "depth": 0.25399999999999956
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.7
+  },
+  "errors": []
+ },
+ {
+  "name": "m4-p04-175-west",
+  "file": "tools/claude/shots/r2328-promenade/m4-p04-175-west.jpg",
+  "ms": 971,
+  "xyz": [
+   -4.254,
+   15.165,
+   -5.075
+  ],
+  "yaw": 1.571,
+  "pitch": -0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.925,
+   "depth": 0.25399999999999956
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.7
+  },
+  "errors": []
+ },
+ {
+  "name": "m5-p04-34-north",
+  "file": "tools/claude/shots/r2328-promenade/m5-p04-34-north.jpg",
+  "ms": 981,
+  "xyz": [
+   -4.254,
+   13.864,
+   -5.075
+  ],
+  "yaw": 0.015,
+  "pitch": -0.05,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.925,
+   "depth": 0.25399999999999956
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.2
+  },
+  "errors": []
+ },
+ {
+  "name": "m6-p04-7-up",
+  "file": "tools/claude/shots/r2328-promenade/m6-p04-7-up.jpg",
+  "ms": 964,
+  "xyz": [
+   -4.254,
+   13.615,
+   -5.075
+  ],
+  "yaw": 0.015,
+  "pitch": 0.6,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.925,
+   "depth": 0.25399999999999956
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53
+  },
+  "errors": []
+ }
+]

@@ -1,4 +1,4 @@
-import { crossingsAt, center, dip } from './ends.js';
+import { crossingsAt, center } from './ends.js';
 import * as T from 'three';
 import { scene, material, shapes, pi } from './render.js';
 
@@ -8,15 +8,15 @@ export function crossings() {
   const batches = new Map(),
     cars = [];
   const layouts = [
-    [crossingsAt[0], -7.75, [-48, -31, -22, 1, 13, 35, 49]],
-    [crossingsAt[1], 9.25, [-56, -28, -9, 20, 35, 44]],
+    [crossingsAt[0], -6.52, [-73, -34, 5, 22, 61]],
+    [crossingsAt[1], 6.78, [-50, -27, -16, 39]],
   ];
   const paint = [0x522b24, 0xf9b218, 0x88949c, 0x275065, 0xb9b6a9, 0x272933, 0xf8ac1d];
   const dark = 0x191a1d,
     silver = 0xb9b2a3;
   for (const [lane, speed, offsets] of layouts) {
     offsets.forEach((offset, i) => {
-      const car = { speed, offset, x: 0, y: 0, sin: 0, cos: 1 };
+      const car = { lane, speed, offset, x: 0, y: 0, sin: 0, cos: 1 };
       cars.push(car);
       const root = new T.Matrix4()
         .makeRotationY((Math.sign(speed) * pi) / 2)
@@ -108,14 +108,20 @@ export function crossings() {
   function update(t) {
     birds(t);
     for (const car of cars) {
-      // Inside each underpass the carriageway drops away from the viewer.
+      // The side street meets another avenue one block away. Follow the
+      // inside of the bend and keep driving past the last rowhouse.
       const p = car.offset + t * car.speed;
-      car.x = p - 124 * Math.floor((p + 62) / 124);
-      car.y = -dip(car.x);
-      const grade = Math.atan((dip(car.x - 1.454) - dip(car.x + 1.454)) / 2.908);
-      car.sin = Math.sin(grade);
-      car.cos = Math.cos(grade);
-      car.angle = grade - p / 0.337;
+      const u = p - 160 * Math.floor((p + 80) / 160);
+      const radius = 6.35,
+        approach = 46.114,
+        turn = Math.max(0, Math.abs(u) - approach);
+      const curve = Math.min(pi / 2, turn / radius);
+      const heading = -Math.sign(car.lane * u) * curve;
+      car.x = Math.sign(u) * (Math.min(approach, Math.abs(u)) + radius * Math.sin(curve));
+      car.z = car.lane + Math.sign(car.lane) * (radius * (1 - Math.cos(curve)) + turn - radius * curve);
+      car.sin = Math.sin(heading);
+      car.cos = Math.cos(heading);
+      car.angle = -p / 0.337;
       car.spin = Math.sin(car.angle);
       car.roll = Math.cos(car.angle);
     }
@@ -127,11 +133,16 @@ export function crossings() {
         const cos = spoke ? car.roll : car.cos,
           sin = spoke ? car.spin : car.sin;
         for (let k = 0; k < 12; k += 4) {
-          b[k] = a[k] * cos - a[k + 1] * sin;
+          const x = a[k] * cos - a[k + 1] * sin;
+          b[k] = x * car.cos + a[k + 2] * car.sin;
           b[k + 1] = a[k] * sin + a[k + 1] * cos;
+          b[k + 2] = -x * car.sin + a[k + 2] * car.cos;
         }
-        b[12] = center + car.x + (a[12] - center) * car.cos - a[13] * car.sin;
-        b[13] = car.y + (a[12] - center) * car.sin + a[13] * car.cos;
+        const x = a[12] - center,
+          z = a[14] - car.lane;
+        b[12] = center + car.x + x * car.cos + z * car.sin;
+        b[13] = a[13];
+        b[14] = car.z - x * car.sin + z * car.cos;
         mesh.setMatrixAt(j, pose);
       }
       mesh.instanceMatrix.needsUpdate = true;

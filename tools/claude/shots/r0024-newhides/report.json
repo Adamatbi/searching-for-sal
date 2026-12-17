@@ -1,0 +1,317 @@
+[
+ {
+  "name": "At the lookout above Lenox Books",
+  "file": "tools/claude/shots/r0024-newhides/e15-lookout-lenox.jpg",
+  "ms": 988,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   -10.377,
+   15.165,
+   -16.138
+  ],
+  "yaw": -0.829,
+  "pitch": 0.044,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -1.8618176475435853,
+   "depth": 6.377213849276394
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 309,
+   "textures": 876,
+   "programs": 42,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.7
+  },
+  "errors": []
+ },
+ {
+  "name": "In the grape arbor behind Village Coffee",
+  "file": "tools/claude/shots/r0024-newhides/e16-arbor-coffee.jpg",
+  "ms": 987,
+  "ok": true,
+  "k": 2,
+  "xyz": [
+   -18.365,
+   1.615,
+   -11.699
+  ],
+  "yaw": 3.054,
+  "pitch": 0.043,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.6991407372322698,
+   "depth": 14.365484903520883
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 330,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 71.1
+  },
+  "errors": []
+ },
+ {
+  "name": "Beside the marigolds on the market roof",
+  "file": "tools/claude/shots/r0024-newhides/m20-marigolds-market-roof.jpg",
+  "ms": 973,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -4.466,
+   13.864,
+   -0.961
+  ],
+  "yaw": 1.571,
+  "pitch": 0.021,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2.961,
+   "depth": 0.4660000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 330,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.7
+  },
+  "errors": []
+ },
+ {
+  "name": "By the bicycle behind Tiny Town",
+  "file": "tools/claude/shots/r0024-newhides/m21-bicycle-tinytown.jpg",
+  "ms": 978,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   31.33,
+   0.314,
+   10.702
+  ],
+  "yaw": -0.829,
+  "pitch": 0.02,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.2977782856201028,
+   "depth": 15.9795241664263
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 330,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 71.3
+  },
+  "errors": []
+ },
+ {
+  "name": "At the laundry basket on the roof at 45",
+  "file": "tools/claude/shots/r0024-newhides/h50-laundry-45-roof.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   18.46,
+   13.615,
+   14.037
+  ],
+  "yaw": -0.829,
+  "pitch": 0.014,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.0371927059017434,
+   "depth": 3.1104314460289455
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 330,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 71.4
+  },
+  "errors": []
+ },
+ {
+  "name": "By the sparrow’s nest on the watchmaker’s roof",
+  "file": "tools/claude/shots/r0024-newhides/h51-sparrow-nest-51-roof.jpg",
+  "ms": 987,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   18.171,
+   13.615,
+   -13.959
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.041,
+   "depth": 2.820500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.9
+  },
+  "errors": []
+ },
+ {
+  "name": "In the narrow brick shaft behind Luca’s",
+  "file": "tools/claude/shots/r0024-newhides/h52-shaft-lucas.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   28.703,
+   0.065,
+   5.909
+  ],
+  "yaw": -0.829,
+  "pitch": 0.014,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 3.9091927059017433,
+   "depth": 13.353431446028944
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.9
+  },
+  "errors": []
+ },
+ {
+  "name": "By the sparrow’s nest on the watchmaker’s roof",
+  "file": "tools/claude/shots/r0024-newhides/h51-sparrow-nest-8mm.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   18.003,
+   13.557,
+   -13.959
+  ],
+  "yaw": 1.571,
+  "pitch": 1.392,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.041,
+   "depth": 2.652800000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.9
+  },
+  "errors": []
+ },
+ {
+  "name": "At the laundry basket on the roof at 45",
+  "file": "tools/claude/shots/r0024-newhides/h50-laundry-8mm.jpg",
+  "ms": 986,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   18.607,
+   13.557,
+   13.913
+  ],
+  "yaw": 1.571,
+  "pitch": 1.392,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.9130000000000003,
+   "depth": 3.2568
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 72.2
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,266 @@
+[
+ {
+  "name": "w1-45-rear-facade-full",
+  "file": "tools/claude/shots/r0005-yards2/w1-45-rear-facade-full.jpg",
+  "ms": 1049,
+  "xyz": [
+   32.8,
+   1.615,
+   12.5
+  ],
+  "yaw": 1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.5,
+   "depth": 17.449999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "w2-48-rear-facade-full",
+  "file": "tools/claude/shots/r0005-yards2/w2-48-rear-facade-full.jpg",
+  "ms": 1042,
+  "xyz": [
+   -21.3,
+   1.615,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": 0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 17.3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "w3-east-rear-facades-from-yard",
+  "file": "tools/claude/shots/r0005-yards2/w3-east-rear-facades-from-yard.jpg",
+  "ms": 1063,
+  "xyz": [
+   32.5,
+   1.615,
+   -2
+  ],
+  "yaw": 2.2,
+  "pitch": 0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4,
+   "depth": 17.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58
+  },
+  "errors": []
+ },
+ {
+  "name": "w4-west-rear-facades-from-yard",
+  "file": "tools/claude/shots/r0005-yards2/w4-west-rear-facades-from-yard.jpg",
+  "ms": 1034,
+  "xyz": [
+   -21.5,
+   1.615,
+   2
+  ],
+  "yaw": -0.9,
+  "pitch": 0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 17.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58
+  },
+  "errors": []
+ },
+ {
+  "name": "w5-fence-gap-45-7cm",
+  "file": "tools/claude/shots/r0005-yards2/w5-fence-gap-45-7cm.jpg",
+  "ms": 1033,
+  "xyz": [
+   31.28,
+   0.065,
+   7.35
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4.65,
+   "depth": 15.930000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.3
+  },
+  "errors": []
+ },
+ {
+  "name": "w6-fence-gap-47-side-7cm",
+  "file": "tools/claude/shots/r0005-yards2/w6-fence-gap-47-side-7cm.jpg",
+  "ms": 1029,
+  "xyz": [
+   31.28,
+   0.065,
+   6.62
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4.62,
+   "depth": 15.930000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.2
+  },
+  "errors": []
+ },
+ {
+  "name": "w7-west-roof-over-coping",
+  "file": "tools/claude/shots/r0005-yards2/w7-west-roof-over-coping.jpg",
+  "ms": 1038,
+  "xyz": [
+   -9.8,
+   15.2,
+   -15.5
+  ],
+  "yaw": 1.571,
+  "pitch": -0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -2.5,
+   "depth": 5.800000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.3
+  },
+  "errors": []
+ },
+ {
+  "name": "w8-east-roof-over-coping",
+  "file": "tools/claude/shots/r0005-yards2/w8-east-roof-over-coping.jpg",
+  "ms": 1036,
+  "xyz": [
+   21,
+   15.2,
+   10.5
+  ],
+  "yaw": -1.571,
+  "pitch": -0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.5,
+   "depth": 5.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.2
+  },
+  "errors": []
+ }
+]

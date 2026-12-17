@@ -14,7 +14,7 @@ Al kept the twists in his shirt pocket. At the end of a game we’d sit on the l
 
 Sometimes she had a beautiful idea. Sometimes she wanted me to sit up straight so the pretty back of my dress would show.
 
-I got the little set under the desk from Al the summer he moved to Yonkers. He’d made the men himself out of the pegs from a cribbage board. You can work out a whole different ending to a game on the windowsill of a city bus, provided you keep a thumb on one end of the board.
+I got the little traveling set from Al the summer he moved to Yonkers. He’d made the men himself out of the pegs from a cribbage board. You can work out a whole different ending to a game on the windowsill of a city bus, provided you keep a thumb on one end of the board.
 
 I played my mother all the way up to see him once on the Broadway local. She had a very good attack going by 116th Street. Around Columbia she started giving me hints on how to get out of it.
 

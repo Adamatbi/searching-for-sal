@@ -1,0 +1,306 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T06:23:16.272Z",
+  "sourceBytes": 1670997,
+  "capturedAt": "2026-12-17T06:24:56.786Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 11305472,
+    "geometries": 371,
+    "textures": 908,
+    "clock": 0.10830000000000017
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.67,
+    "maxFrameMs": 16.7,
+    "approxFps": 60
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-walker-new-cast",
+      "file": "tools/gemini/shots/pass8/01-street-spawn-walker-new-cast.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-portrait-writer-front",
+      "file": "tools/gemini/shots/pass8/02-portrait-writer-front.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.94,
+          1.61525,
+          -8.85
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0,
+        "pitch": -0.26,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-portrait-writer-3q",
+      "file": "tools/gemini/shots/pass8/03-portrait-writer-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.2,
+          1.61525,
+          -9.05
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.85,
+        "pitch": -0.24,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-portrait-smoker-front",
+      "file": "tools/gemini/shots/pass8/04-portrait-smoker-front.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -2.55,
+          1.61525,
+          -2.68
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": 0.02,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-portrait-smoker-3q",
+      "file": "tools/gemini/shots/pass8/05-portrait-smoker-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -2.75,
+          1.61525,
+          -1.95
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.78,
+        "pitch": 0.02,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-micro-smoker-shoes-8mm",
+      "file": "tools/gemini/shots/pass8/06-micro-smoker-shoes-8mm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -3.05,
+          0.007384000000000001,
+          -2.55
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.35,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-portrait-reader-front",
+      "file": "tools/gemini/shots/pass8/07-portrait-reader-front.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.9,
+          1.61525,
+          0.22
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.32,
+        "pitch": 0,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-micro-reader-shoes-7cm",
+      "file": "tools/gemini/shots/pass8/08-micro-reader-shoes-7cm.png",
+      "locationLabel": "Newsstand",
+      "state": {
+        "xyz": [
+          12.15,
+          0.06461000000000001,
+          0.15
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.35,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-portrait-manny-front",
+      "file": "tools/gemini/shots/pass8/09-portrait-manny-front.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -1.21,
+          1.61525,
+          15.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 3.14,
+        "pitch": -0.25,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-portrait-manny-3q",
+      "file": "tools/gemini/shots/pass8/10-portrait-manny-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.5,
+          1.61525,
+          15.72
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.4,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-street-east-walkers",
+      "file": "tools/gemini/shots/pass8/11-street-east-walkers.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.8,
+          1.61525,
+          7.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.08,
+        "pitch": 0,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-verify-clock-hide12-7cm",
+      "file": "tools/gemini/shots/pass8/12-verify-clock-hide12-7cm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          19.25,
+          0.06461000000000001,
+          -14.27
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": 0.15,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-verify-shaft-no-triplets-7cm",
+      "file": "tools/gemini/shots/pass8/13-verify-shaft-no-triplets-7cm.png",
+      "locationLabel": "47 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          27.78,
+          0.06461000000000001,
+          5.64
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-verify-992b-metal-8mm",
+      "file": "tools/gemini/shots/pass8/14-verify-992b-metal-8mm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          17.05,
+          0.945644,
+          -20.42
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 2628,
+    "frames": 33
+  }
+}

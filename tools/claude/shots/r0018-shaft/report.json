@@ -1,0 +1,167 @@
+[
+ {
+  "name": "sh1-aerogram-7cm",
+  "file": "tools/claude/shots/r0018-shaft/sh1-aerogram-7cm.jpg",
+  "ms": 1040,
+  "xyz": [
+   28.4,
+   0.065,
+   6
+  ],
+  "yaw": -2.44,
+  "pitch": -0.38,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4,
+   "depth": 13.049999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.1
+  },
+  "errors": []
+ },
+ {
+  "name": "sh2-tin-toy-7cm",
+  "file": "tools/claude/shots/r0018-shaft/sh2-tin-toy-7cm.jpg",
+  "ms": 1027,
+  "xyz": [
+   28.4,
+   0.065,
+   6
+  ],
+  "yaw": 0.7,
+  "pitch": -0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4,
+   "depth": 13.049999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.1
+  },
+  "errors": []
+ },
+ {
+  "name": "sh3-up-the-shaft-7cm",
+  "file": "tools/claude/shots/r0018-shaft/sh3-up-the-shaft-7cm.jpg",
+  "ms": 1036,
+  "xyz": [
+   28.4,
+   0.065,
+   6
+  ],
+  "yaw": 1.571,
+  "pitch": 1.2,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4,
+   "depth": 13.049999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.1
+  },
+  "errors": []
+ },
+ {
+  "name": "sh4-aerogram-34cm",
+  "file": "tools/claude/shots/r0018-shaft/sh4-aerogram-34cm.jpg",
+  "ms": 1053,
+  "xyz": [
+   28.2,
+   0.314,
+   5.8
+  ],
+  "yaw": -2.44,
+  "pitch": -0.7,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 3.8,
+   "depth": 12.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58
+  },
+  "errors": []
+ },
+ {
+  "name": "sh5-aerogram-8mm",
+  "file": "tools/claude/shots/r0018-shaft/sh5-aerogram-8mm.jpg",
+  "ms": 1045,
+  "xyz": [
+   28.6,
+   0.007,
+   6.2
+  ],
+  "yaw": -2.44,
+  "pitch": -0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4.2,
+   "depth": 13.250000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ }
+]

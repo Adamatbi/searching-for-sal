@@ -1,3 +1,6 @@
+import { profiledSurface } from './contact.js';
+import { bed, soilAssets, slate } from './soil.js';
+import { puddle, pot, bulbs, straps, nest, skiff } from './october.js';
 import * as T from 'three';
 import {
   add,
@@ -12,10 +15,11 @@ import {
   pole,
   ring,
   shapes,
+  textures,
   solid,
 } from './render.js';
 import { iron, cream, brass, glow, label } from './block.js';
-import { beds, bridge, deckHeight, soil } from './garden-height.js';
+import { beds, bridge, deckHeight, soil, loam } from './garden-height.js';
 import { variation } from './street-trees.js';
 
 const tau = 2 * pi,
@@ -53,30 +57,6 @@ function groundTextures() {
     c.fillRect(14, 0, 2, h);
     c.fillStyle = '#332c1136';
     c.fillRect(17, 0, 1, h);
-  });
-  canvas('rainwater', 256, 256, (c, w, h) => {
-    const g = c.createLinearGradient(0, h, w, 0);
-    g.addColorStop(0, '#477d79');
-    g.addColorStop(0.48, '#28474c');
-    g.addColorStop(1, '#7c9a6f');
-    c.fillStyle = g;
-    c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 480; i++) {
-      const x = rand(0, w),
-        y = rand(0, h);
-      c.fillStyle = '#ffddb031';
-      c.fillRect(x, y, rand(1, 12), rand(0.33, 1.3));
-    }
-    for (let i = 0; i < 5; i++) {
-      const x = rand(0, w),
-        y = rand(0, h);
-      for (let j = 0; j < 3; j++) {
-        c.beginPath();
-        c.ellipse(x, y, 5 + j * 8, 10 + j * 16, 0, 0, tau);
-        c.strokeStyle = '#f5ecc675';
-        c.stroke();
-      }
-    }
   });
 }
 
@@ -124,7 +104,7 @@ function snailArt() {
 function mantle() {
   // One smooth, tapered surface runs from the tail to the head.
   const profile = [
-    [-0.078, 0.001, 0.001, 0.002],
+    [-0.078, 0.001, 0, 0],
     [-0.069, 0.002, 0.002, 0.005],
     [-0.058, 0.003, 0.003, 0.009],
     [-0.042, 0.006, 0.006, 0.011],
@@ -138,7 +118,8 @@ function mantle() {
     [0.058, 0.034, 0.01, 0.01],
     [0.064, 0.036, 0.009, 0.012],
     [0.071, 0.036, 0.007, 0.008],
-    [0.074, 0.035, 0.002, 0.002],
+    [0.073, 0.035, 0.004, 0.005],
+    [0.074, 0.035, 0, 0],
   ];
   const m = (shapes.mantle = new T.BufferGeometry()),
     p = [],
@@ -150,7 +131,7 @@ function mantle() {
     for (let j = 0; j <= n; j++) {
       const a = (tau * j) / n;
       const k = p.length / 3;
-      p.push(x, y - h * Math.cos(a), d * Math.sin(a));
+      p.push(x, y - h * Math.cos(a), d * Math.sin(a) * (1 + 0.18 * Math.cos(a)));
       uv.push((x + 0.078) / 0.152, j / n);
       if (i && j) ix.push(k - n - 2, k - n - 1, k, k - n - 2, k, k - 1);
     }
@@ -187,23 +168,50 @@ function snail(x, z, yaw, scale) {
     z,
     yaw,
     () => {
-      add('mantle', 0, 0, 0, 1, 1, 1, 0xffffff, 'snailSkin');
-      ball(0.001, 0.004, 0, 0.147, 0.0075, 0.035, 0xb29869);
+      add('mantle', 0, 0, 0, 1, 1, 1, 0xffffff, 'snailSkin', 0, 0, 0, 'dew');
+      solid(0, 0.014, 0, 0.081, 0.028, 0.032);
+      ball(-0.009, 0.0024, 0, 0.112, 0.0047, 0.033, 0xcdb98a, 'white', 'dew');
+      for (let k = 0; k < 25; k++) {
+        const u = k / 24,
+          w = Math.sin(pi * u) ** 0.64;
+        for (let s of [-1, 1])
+          add(
+            'seed',
+            -0.069 + 0.124 * u,
+            0.00226,
+            0.01546 * w * s,
+            0.007,
+            0.0041,
+            0.0064,
+            0xbaa677,
+            'white',
+            0,
+            0.18 * s + 0.047 * Math.sin(k * 0.81),
+            0.19,
+            'dew',
+          );
+      }
+      for (let k = 0; k < 48; k++) {
+        let p = (t) => [-0.051 - t * 0.094, 0.00044, 0.011 * Math.sin(t * 4.2)];
+        stem(p(k / 48), p((k + 1) / 48), 0.0017, 0xc1b192);
+      }
       add('whorl', 0.004, 0.038, 0, 0.035, 0.032, 0.024, 0xffffff, 'shellStripe', 0, 0, -0.12, 'metal');
       for (const s of [-1, 1]) {
-        const eye = [0.079, 0.062, 0.014 * s];
+        const eye = [0.079, 0.062, 0.016 * s];
         animateParts(
           0.064,
           0.038,
           0.005 * s,
           (m, t) => m.makeRotationZ(0.152 * Math.sin(t * 1.87 + yaw + s)),
           () => {
-            line(0.064, 0.038, 0.005 * s, ...eye, 0.002, 0x68472b, 'twig');
-            ball(...eye, 0.0047, 0.0052, 0.0049, iron);
-            seed(eye[0] + 0.0011, eye[1] + 0.0017, eye[2] + s * 0.0012, 0.0012, 0.0012, 0.0012, cream);
+            const bend = [0.071, 0.051, 0.008 * s];
+            line(0.064, 0.038, 0.005 * s, ...bend, 0.00198, 0x9c7649, 'twig');
+            line(...bend, ...eye, 0.00137, 0x916d42, 'twig');
+            ball(...eye, 0.0033, 0.0036, 0.0033, 0x493020, 'white', 'dew');
+            seed(eye[0] + 0.00094, eye[1] + 0.0011, eye[2] + s * 0.00115, 0.0008, 0.0008, 0.0008, 0x110d0e);
           },
         );
-        line(0.07, 0.035, 0.004 * s, 0.081, 0.038, 0.013 * s, 0.0014, 0xb38b5d, 'twig');
+        line(0.07, 0.035, 0.004 * s, 0.081, 0.032, 0.013 * s, 0.00087, 0xb38b5d, 'twig');
       }
     },
     scale,
@@ -264,7 +272,7 @@ function footbridge() {
 }
 function creek() {
   const z = bridge.z;
-  add('hub', 0.738, soil + 0.001, z, 0.457, 0.002, 0.178, 0xffffff, 'rainwater', 0, 0, 0, 'metal');
+  puddle(0.738, soil + 0.0019, z, 0.436, 0.182);
   for (let j = 0; j < 59; j++) {
     const a = (tau * j) / 59,
       size = rand(0.012, 0.033);
@@ -282,30 +290,46 @@ function creek() {
       a,
     );
   }
-  for (const [x, v] of [
-    [0.817, -0.595],
-    [0.852, -0.619],
-    [0.547, -0.589],
-    [0.545, -0.633],
-  ]) {
-    pole(x, soil + 0.0026, v, 0.017, 0.001, 0x638548);
-    if (x < 0.54 || x > 0.843) continue;
-    for (let j = 0; j < 10; j++)
+  // Honey-locust pinnules form rafts against the damp west bank.
+  for (let k = 0; k < 16; k++) {
+    const a = 2.4 * k;
+    add(
+      'seed',
+      0.842 + 0.041 * Math.sin(a),
+      soil + 0.0023 + 0.0004 * Math.sin(a * 4),
+      -0.594 + 0.047 * Math.cos(a),
+      0.009,
+      0.00154,
+      0.026,
+      [0xc59021, 0xefac13, 0x986728][k % 3],
+      'white',
+      0.044,
+      a,
+    );
+  }
+  const cap = [0.568, soil + 0.0022, -0.616];
+  group(...cap, 0.031, () => {
+    pole(0, 0.0012, 0, 0.0143, 0.0027, 0xa6280e, 'white', 'metal');
+    pole(0, 0.00244, 0, 0.012, 0.00084, 0xc5b390);
+    for (let i = 0; i < 21; i++) {
+      const a = (tau * i) / 21;
       add(
         'seed',
-        x + 0.006 * Math.sin(2.4 * j),
-        0.026,
-        v + 0.006 * Math.cos(2.4 * j),
-        0.01,
-        0.007,
-        0.023,
-        j % 2 ? cream : 0xffafab,
+        0.0143 * Math.sin(a),
+        0.0036,
+        0.0143 * Math.cos(a),
+        0.0039,
+        0.006,
+        0.0024,
+        0xd19a73,
         'white',
-        -0.6,
-        2.4 * j,
+        0.24,
+        a,
+        0,
+        'metal',
       );
-    seed(x, 0.032, v, 0.01, 0.006, 0.01, brass);
-  }
+    }
+  });
 }
 function grass(i) {
   const archbed = i === 0;
@@ -324,12 +348,14 @@ function grass(i) {
       continue;
     if (!archbed && Math.abs(x) < 0.19 && Math.abs(z) > 0.488) continue;
     const u = (1 + Math.sin(16 * x + 3 * z) * Math.cos(9 * z + x)) * 0.41;
-    const h = rand(0.21, 0.65) + u * (edge > 0.94 ? 0.45 : 1.07);
+    const h =
+      (rand(0.21, 0.65) + u * (edge > 0.94 ? 0.31 : 1.07)) * [0.73, 1, 0.52, 1.17, 0.68, 0.53, 0.87, 0.99][i];
+    const layer = loam(x, z);
     if (j % 3 || edge > 0.86) {
       add(
         'sedge',
         x,
-        soil,
+        layer,
         z,
         rand(0.38, 1.17),
         h,
@@ -343,21 +369,23 @@ function grass(i) {
       );
     } else {
       const d = rand(0.006, 0.056);
-      add('pebble', x, soil, z, d, d * 0.53, d * 0.77, pick(grit), 'white', rand(-0.4, 0.4), rand(0, tau));
+      add('pebble', x, layer, z, d, d * 0.53, d * 0.77, pick(grit), 'white', rand(-0.4, 0.4), rand(0, tau));
       if (j % 9 === 0) {
         const k = rand(0.058, 0.138);
         add(
           'planeLeaf',
           x,
-          soil + 0.007,
+          layer + 0.001,
           z,
           k,
           0.048,
           k,
           pick([0xd77e16, 0xc54716, 0xdab136, 0xde7521]),
           'veins',
-          rand(-0.32, 0.07),
+          rand(-0.097, 0.027),
           rand(0, tau),
+          0,
+          'petal',
         );
       }
     }
@@ -449,6 +477,7 @@ function mushroomArt() {
 function mushroom(x, z, h, tint) {
   const size = h * rand(0.628, 1.024);
   add('fungusStem', x, soil, z, h, h, h, 0xf3d492);
+  solid(x, soil + h * 0.339, z, h * 0.157, h * 0.676, h * 0.157);
   add(
     'toadstool',
     x,
@@ -542,20 +571,83 @@ function web() {
       stem([s * 0.011, legY, 0.009], [s * 0.02, 0.118 + 0.021 * (k - 1.5), 0.001], 0.00084, iron);
     }
 }
-function beetle(x, y, z, yaw) {
-  group(x, y, z, yaw, () => {
-    const dark = 0x1c1720;
-    seed(0.012, 0.008, 0, 0.014, 0.012, 0.017, dark);
-    ball(0, 0.007, 0, 0.031, 0.015, 0.025, dark);
-    for (let s of [-1, 1]) {
-      ball(-0.002, 0.011, s * 0.0058, 0.026, 0.014, 0.012, 0xc42210, 'white', 'metal');
-      for (let k = -1; k <= 1; k++) {
-        seed(-0.003 + k * 0.007, 0.017, 0.006 * s, 0.003, 0.002, 0.003, dark);
-        stem([0.006 * k, 0.006, 0], [0.01 * k, 0.001, s * 0.016], 0.001, dark);
-      }
-      seed(0.016, 0.013, 0.005 * s, 0.0025, 0.0025, 0.0025, cream);
+// A seven-spot ladybird has one black spot across the elytral suture.
+export function beetle(x, y, z, yaw, morph = 0, scale = 0.327) {
+  if (!shapes.elytra) {
+    const g = (shapes.elytra = new T.SphereGeometry(0.5, 34, 24));
+    const p = g.attributes.position,
+      uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) {
+      const u = p.getX(i),
+        v = p.getZ(i),
+        h = p.getY(i);
+      p.setXYZ(i, u, h * (h < 0 ? 0.316 : 1 - 0.131 * Math.exp(-2100 * v * v)), v * (1 - 0.16 * u));
+      uv.setXY(i, u + 0.5, v + 0.5);
     }
-  });
+    g.computeVertexNormals();
+    canvas('ladybird', 256, 256, (c) => {
+      c.fillStyle = '#db250b';
+      c.fillRect(0, 0, 256, 256);
+      c.fillStyle = '#1c1311';
+      c.fillRect(0, 126, 256, 4);
+      for (const [x, z, r] of [
+        [210, 128, 17],
+        [48, 82, 17],
+        [48, 175, 18],
+        [113, 41, 19],
+        [108, 213, 19],
+        [165, 83, 21],
+        [164, 175, 22],
+      ]) {
+        c.beginPath();
+        c.arc(x, z, r, 0, tau);
+        c.fill();
+      }
+    });
+  }
+  const key = morph ? 'harlequin' + morph : 'ladybird';
+  if (morph && !textures[key])
+    canvas(key, 192, 192, (c, w, h) => {
+      c.scale(w / 256, h / 256);
+      c.fillStyle = ['', '#ee7921', '#ee4319', '#ffa536', '#de3016'][morph];
+      c.fillRect(0, 0, 256, 256);
+      c.fillStyle = '#1d1311';
+      c.fillRect(0, 126, 256, 4);
+      const r = variation(morph + 291);
+      for (let s of [-1, 1])
+        for (let j = 0; j < [0, 2, 9, 0, 5][morph]; j++) {
+          const x = 56 + (j % 3) * 62 + r(-12, 15),
+            y = 128 + s * (31 + Math.floor(j / 3) * 31 + r(-6, 5));
+          c.beginPath();
+          c.arc(x, y, r(8, 16), 0, tau);
+          c.fill();
+        }
+    });
+  group(
+    x,
+    y,
+    z,
+    yaw,
+    () => {
+      const dark = 0x191414;
+      ball(0.012, 0.005, 0, 0.011, 0.009, 0.014, dark, 'white', 'dew');
+      ball(0.018, 0.004, 0, 0.006, 0.006, 0.009, iron, 'white', 'dew');
+      add('elytra', -0.003, 0.0045, 0, 0.029, 0.022, 0.024, 0xffffff, key, 0, 0, 0, 'dew');
+      for (let s of [-1, 1]) {
+        add('seed', 0.014, 0.0074, s * 0.0045, 0.006, 0.003, 0.0045, cream, 'white', 0, 0.11, 0.26);
+        stem([0.017, 0.004, s * 0.0021], [0.022, 0.006, s * 0.0076], 0.00031, dark);
+        for (let k = -1; k <= 1; k++) {
+          const hip = [0.002 + k * 0.005, 0.003, s * 0.005],
+            knee = [0.004 + k * 0.012, 0.0039, s * (k ? 0.0095 : 0.0124)],
+            tip = [0.004 + k * 0.014, 0.0001, s * 0.014];
+          stem(hip, knee, 0.00068, dark);
+          stem(knee, tip, 0.0005, dark);
+          stem(tip, [tip[0] + k * 0.002, 0.0002, tip[2] + s * 0.001], 0.00039, dark);
+        }
+      }
+    },
+    scale,
+  );
 }
 function nectar(x, z) {
   // Co-ordinates come from the actual stamens. A bee rises, backs off,
@@ -648,105 +740,6 @@ function nectar(x, z) {
       },
     );
 }
-function pot() {
-  add('cap', 0, 0.061, 0, 0.158, 0.12, 0.158, 0xab5a33, 'white', pi);
-  pole(0, 0.11, 0, 0.084, 0.024, 0xcb7044);
-  pole(0, 0.122, 0, 0.074, 0.004, 0x453327);
-  for (let j = 0; j < 14; j++) {
-    const theta = j * 2.4,
-      h = rand(0.06, 0.144);
-    add('frond', 0, 0.123, 0, 0.087, 0.075, h, 0x76a842, 'meadow', rand(-1.41, -0.049), theta, 0, 'petal');
-  }
-  box(0.026, 0.167, 0.052, 0.005, 0.11, 0.005, reed);
-  box(0.026, 0.199, 0.052, 0.073, 0.036, 0.005, cream);
-  plane(
-    0.026,
-    0.199,
-    0.055,
-    0.071,
-    0.034,
-    cream,
-    label('basilSign', 'BASIL', '#ffebaf', '#493421', 'Georgia', 2.1),
-  );
-}
-function buttonBox() {
-  pole(0.044, 0.061, 0, 0.041, 0.107, 0xb72e40);
-  for (let j = 0; j < 24; j++) pole(0.044, 0.016 + j * 0.004, 0, 0.0417, 0.0018, 0x87202e);
-  for (let y of [0.005, 0.114]) pole(0.044, y, 0, 0.054, 0.009, reed);
-  for (let i = 0; i < 3; i++) {
-    group(-0.033 - 0.033 * i, 0.006, ((i % 2) - 0.5) * 0.067, i, () => {
-      pole(0, 0, 0, 0.029, 0.007, [0xf7cca7, 0x539478, 0xd37c3d][i]);
-      for (let s of [-1, 1]) for (let t of [-1, 1]) pole(0.005 * s, 0.004, 0.005 * t, 0.002, 0.002, iron);
-    });
-  }
-  for (let j = 0; j < 24; j++) {
-    const p = (t) => [0.044 - 0.007 * t, 0.011, 0.057 + 0.023 * Math.sin(0.34 * t)];
-    stem(p(j), p(j + 1), 0.0015, 0xb23d43);
-  }
-}
-function skiff() {
-  const sail = (shapes.sail = new T.BufferGeometry());
-  sail.setAttribute(
-    'position',
-    new T.Float32BufferAttribute([0.002, 0, 0, 0.057, 0, 0, 0.002, 0.089, 0, 0.019, 0.027, 0.013], 3),
-  );
-  sail.setAttribute('uv', new T.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0.34, 0.33], 2));
-  sail.setIndex([0, 1, 3, 1, 2, 3, 2, 0, 3]);
-  sail.computeVertexNormals();
-
-  add('hub', 0, 0.002, 0, 0.347, 0.004, 0.218, 0xffffff, 'rainwater', 0, 0, 0, 'metal');
-  animateParts(
-    0,
-    0.008,
-    0,
-    (m, t) => m.makeRotationZ(0.073 * Math.sin(1.9 * t)),
-    () => {
-      ball(0, 0.013, 0, 0.14, 0.022, 0.051, oak);
-      pole(0, 0.071, 0, 0.0019, 0.119, reed);
-      for (const s of [-1, 1]) add('sail', 0, 0.028, 0, s, 1, 1, s > 0 ? cream : 0x9e321d);
-      box(0.017, 0.128, 0, 0.031, 0.013, 0.001, 0xb32422);
-    },
-  );
-}
-function nest() {
-  for (let j = 0; j < 7; j++)
-    for (let k = 0; k < 14; k++) {
-      const u = k * 0.45 + j * 1.21;
-      const a = (t) => [0.088 * Math.sin(t), 0.007 * j + 0.004 + rand(-0.003, 0.003), 0.069 * Math.cos(t)];
-      stem(a(u), a(u + 0.71), 0.004, pick(grit));
-    }
-  for (let j = 0; j < 3; j++) {
-    const x = 0.033 * Math.sin(j * 2.1),
-      z = 0.026 * Math.cos(j * 2.1);
-    ball(x, 0.037, z, 0.046, 0.063, 0.045, 0xa5cdc1);
-    for (let i = 0; i < 9; i++) {
-      const r = rand(0.001, 0.02),
-        a = i * 2.4;
-      seed(
-        x + r * Math.sin(a),
-        0.037 + 0.0315 * Math.sqrt(1 - (r / 0.023) ** 2),
-        z + r * Math.cos(a),
-        0.003,
-        0.002,
-        0.002,
-        0x665041,
-      );
-    }
-  }
-}
-function club() {
-  // A pair of acorn stools, a milk-cap table and two unfinished cups of tea.
-  pole(0, 0.04, 0, 0.019, 0.08, 0x603017);
-  pole(0, 0.081, 0, 0.073, 0.008, 0xd1aa69);
-  for (let s of [-1, 1]) {
-    seed(0.113 * s, 0.028, 0, 0.052, 0.056, 0.056, 0x804122);
-    add('cap', 0.113 * s, 0.055, 0, 0.071, 0.025, 0.071, 0x532d15);
-    pole(0.036 * s, 0.087, 0, 0.026, 0.003, cream);
-    pole(0.036 * s, 0.099, 0, 0.017, 0.023, cream);
-    pole(0.036 * s, 0.111, 0, 0.015, 0.002, 0x9b532c);
-    ring(0.054 * s, 0.104, 0, 0.007, 0.0015, cream);
-  }
-}
 function pumpkins() {
   for (let j = 0; j < 3; j++) {
     const r = [0.053, 0.039, 0.03][j];
@@ -768,6 +761,7 @@ function pumpkins() {
         a,
       );
     }
+    solid(x, r * 0.701, z, r * 1.52, r * 1.412, r * 1.587);
     line(x, 1.52 * r, z, x + 0.011, 1.99 * r, z, 0.007, 0x59612b, 'twig');
     add('planeLeaf', x, r * 1.6, z, 0.04, 0.04, 0.061, moss, 'white', 0.161, j);
   }
@@ -775,6 +769,7 @@ function pumpkins() {
 
 function gardenAssets() {
   groundTextures();
+  soilAssets();
   snailArt();
   mantle();
   mushroomArt();
@@ -799,15 +794,14 @@ export function gardens() {
       z,
       0,
       () => {
-        box(0, 0.006, 0, 1.11, 0.024, 1.63, 0x563817, 'stone');
-        plane(0, soil + 0.00025, 0, 1.11, 1.63, 0xffffff, 'humus', 0, -pi / 2);
+        bed(i);
         grass(i);
         if (i) {
           const sign = i % 2 ? 1 : -1;
           flowers(-0.344, 0.458, 9, pick([0x8553ba, cream, 0xfbbf35, 0xff8581]));
           if (i % 2) nectar(-0.344, 0.458);
           fern(0.335, -0.46, 0.189);
-          const world = [null, pot, web, club, skiff, buttonBox, pumpkins, nest][i];
+          const world = [null, pot, web, bulbs, skiff, straps, pumpkins, nest][i];
           group(0, soil, sign * 0.664, sign === 1 ? 0 : pi, world);
           for (let j = 0; j < 6; j++)
             mushroom(
@@ -820,24 +814,12 @@ export function gardens() {
       },
       s,
     );
-  footbridge();
+  profiledSurface(footbridge);
   creek();
   for (let j = 0; j < 18; j++) {
     const z = j < 7 ? -0.041 - 0.05 * j : -0.841 - 0.049 * (j - 7);
     const x = 0.673 + 0.023 * Math.sin(j * 2.4);
-    add(
-      'hub',
-      x,
-      soil + 0.001,
-      z,
-      rand(0.049, 0.087),
-      0.003,
-      rand(0.032, 0.052),
-      pick(grit),
-      'white',
-      0,
-      rand(-0.5, 0.5),
-    );
+    slate(x, z, j);
   }
   for (let j = 0; j < 129; j++) {
     const x = rand(0.511, 0.777),
@@ -866,10 +848,10 @@ export function gardens() {
   fern(0.989, -1.451, 0.18);
   for (let j = 0; j < 8; j++)
     mushroom(0.557 + rand(-0.024, 0.029), -0.929 - 0.055 * j, rand(0.035, 0.121), 0xffffff);
-  snail(0.83, -0.426, -1.895, 1.48);
-  snail(0.559, -0.794, 0.728, 0.659);
-  snail(0.72, -1.146, -1.23, 0.91);
+  snail(0.83, -0.426, -1.895, 0.742);
+  snail(0.559, -0.794, 0.728, 0.427);
+  add('whorl', 0.728, 0.033, -1.146, 0.017, 0.016, 0.013, 0xeddec8, 'white', 0.337, 0.694, 0.12);
   nectar(0.844, -0.223);
-  beetle(0.687, 0.021, -0.314, 0.67);
+  beetle(0.701, 0.022, -0.314, 0.67);
   beetle(0.716, 0.021, -0.963, -0.329);
 }

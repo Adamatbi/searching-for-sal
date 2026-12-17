@@ -1,0 +1,101 @@
+[
+ {
+  "name": "t01-stencil-34cm",
+  "file": "tools/claude/shots/r0218-paint/t01-stencil-34cm.jpg",
+  "ms": 980,
+  "xyz": [
+   2.335,
+   0.194,
+   -1.5
+  ],
+  "yaw": 0,
+  "pitch": -0.32,
+  "size": 1,
+  "stature": 0.34,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 3.5,
+   "depth": -6.335
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 481,
+   "textures": 931,
+   "programs": 57,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 113.5
+  },
+  "errors": []
+ },
+ {
+  "name": "t02-hatch-edge-8mm",
+  "file": "tools/claude/shots/r0218-paint/t02-hatch-edge-8mm.jpg",
+  "ms": 983,
+  "xyz": [
+   2.8,
+   -0.113,
+   -6
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2,
+   "depth": -6.8
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 485,
+   "textures": 932,
+   "programs": 59,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 113.8
+  },
+  "errors": []
+ },
+ {
+  "name": "t03-lane-line-8mm",
+  "file": "tools/claude/shots/r0218-paint/t03-lane-line-8mm.jpg",
+  "ms": 980,
+  "xyz": [
+   5.25,
+   -0.113,
+   -2
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4,
+   "depth": -9.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 485,
+   "textures": 932,
+   "programs": 59,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 114.3
+  },
+  "errors": []
+ }
+]

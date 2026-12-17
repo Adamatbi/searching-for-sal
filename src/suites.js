@@ -1,3 +1,16 @@
+import { nightMail } from './homes/afterwork.js';
+import { mirror } from './homes/fortyeight.js';
+import { proofMail } from './homes/prints.js';
+import { photograph } from './printshop.js';
+import { dayMail } from './homes/family.js';
+import { riverMail } from './homes/river.js';
+import { celeste, duet, firstRecital } from './homes/fortyeight.js';
+import { caseDesk, halls, kitchenPost, ovenGap } from './homes/hall.js';
+import { friday, supper, gouge } from './homes/friday.js';
+import { handhold } from './perches.js';
+import { point } from './render.js';
+import { tv, parkTea } from './homes/channel.js';
+import { bathroom, bathtub } from './homes/plumbing.js';
 import { suiteWashroom } from './homes/washroom.js';
 import { linen } from './homes/linen.js';
 import { diningWall } from './homes/dining.js';
@@ -29,9 +42,9 @@ const paper = 0xffefb6,
   studios = 'studios';
 const homes = [
   // A tenant or a pair of tenants, their wall colour, their current projects.
-  [shared, 'Greenwich House', 0x346777, 'Mina', 'Canal Street model', 'Theo', 'Tide pool'],
+  [shared, 'Greenwich House', 0x346777, 'Clara', 'Canal Street model', 'Theo', 'Tide pool'],
   [studios, 'Grad Row', 0x955041, 'Zoe', 'String recital', 'Ken', 'Type specimens'],
-  [twins, 'The Parks', 0x984729, 'Sun & Joe', 'Our house', 'Lou & Robin', 'Block castle'],
+  [twins, 'The Parks', 0x984729, 'Sun & Joe', 'Our house', 'Little Lou & Robin', 'Block castle'],
   [flat, 'The Sewing Room', 0x477260, 'Mrs Park', 'Patchwork'],
   [studios, 'The Corner Flats', 0x466569, 'Jules', 'Night shift', 'Imani', 'Birthday cake'],
   [loft, 'The Winter Garden', 0x3c6b47, 'Fern', 'Herbarium'],
@@ -43,8 +56,8 @@ const homes = [
   [studios, 'The Newsroom', 0x534771, 'Hal', 'Press pass', 'Mel', 'Late edition'],
   [flat, 'The Gambit', 0x485736, 'Gia & Gita', 'Endgame'],
   [loft, 'Gallery West', 0x453b39, 'Dee', 'Contact sheet'],
-  [shared, 'Barre House', 0x8e4b42, 'Nina', 'Little stage', 'Sol', 'Spotlights'],
-  [loft, 'The Observatory', 0x204368, 'Asha', 'Night sky'],
+  [shared, 'Barre House', 0x8e4b42, 'Nina', 'Little stage', 'Dario', 'Spotlights'],
+  [loft, 'Asha’s place', 0x2a645f, 'Asha', 'Night sky'],
 ];
 const get = (id, level) => homes[2 * id + level - 1];
 export function suiteName(id, level, u, depth) {
@@ -56,25 +69,6 @@ export function suiteName(id, level, u, depth) {
   return name;
 }
 const frontDepth = (id) => [3.88, 3.48, 3.74, 3.81, 4, 3.61, 3.97, 3.72][id];
-const hideText = [
-  'among Mina’s tiny buildings',
-  'beneath Ken’s type case',
-  'at the twins’ wooden fort',
-  'by Mrs Park’s patchwork samples',
-  'beside Imani’s birthday candles',
-  'under Fern’s seed table',
-  'by Otis’s model schooner',
-  'under Vera’s chart table',
-  'by the sheet music at The Duet',
-  'by the little dress form',
-  'between Kay’s printing blocks',
-  'under Mel’s newspaper desk',
-  'at the pocket chessboard',
-  'beside Dee’s camera',
-  'behind Nina’s miniature proscenium',
-  'among Asha’s planets',
-];
-// The same coordinates place the desks, miniature scenes and hiding spots.
 function deskAt(n, s) {
   const layout = homes[n][0];
   const workspaces = {
@@ -97,13 +91,6 @@ function deskAt(n, s) {
     -0.977,
   ];
 }
-export function suiteHide(id, level) {
-  const n = id * 2 + level - 1,
-    s = [0, 6, 10, 14].includes(n) ? -1 : 1;
-  const [x, z] = deskAt(n, s);
-  return [hideText[n], x + 0.053, -z + 0.297];
-}
-
 let seed;
 const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
 const colors = [walnut, ink, brass, tea, scarlet, enamel, navy, rose];
@@ -248,7 +235,8 @@ function partition(x, z, angle, length, c, opening) {
         X = (a + b) / 2;
       if (w < 0.001) return;
       wall(X, 1.5, 0, w, 3, 0.117, c);
-      for (const y of [0.089, 2.94]) box(X, y, 0, w, 0.117, 0.163, birch, 'wood');
+      wall(X, 0.074, 0, w, 0.148, 0.163, birch, 'wood');
+      box(X, 2.94, 0, w, 0.117, 0.163, birch, 'wood');
     }
     if (opening === undefined) return panel(-length / 2, length / 2);
     const a = opening - 0.589,
@@ -256,7 +244,7 @@ function partition(x, z, angle, length, c, opening) {
     panel(-length / 2, a);
     panel(b, length / 2);
     wall(opening, 2.637, 0, 1.18, 0.726, 0.117, c);
-    for (const X of [a, b]) box(X, 1.136, 0, 0.063, 2.272, 0.154, walnut, 'wood');
+    for (const X of [a, b]) wall(X, 1.136, 0, 0.063, 2.272, 0.154, walnut, 'wood');
     box(opening, 2.277, 0, 1.265, 0.068, 0.167, walnut, 'wood');
   });
 }
@@ -328,16 +316,9 @@ function bath(s, c) {
   const X = s * 3.655;
   partition(X, -5.418, 0, 2.436, 0xe3d0b5);
   partition(s * 2.44, -6.645, half, 2.468, 0xe3d0b5, -0.154);
-  plane(X, 0.006, -6.642, 2.35, 2.375, 0xffffff, 'mosaic', 0, -half);
-  plane(X, 1.269, -7.805, 2.321, 2.514, 0xffffff, 'mosaic');
   const tub = s * 4.343;
   // Hollow enamel tub, soap tray, mixer taps and riser.
-  wall(tub, 0.139, -6.609, 0.81, 0.278, 1.984, porcelain);
-  for (const t of sides) {
-    box(tub + t * 0.389, 0.364, -6.609, 0.073, 0.237, 1.96, porcelain);
-    box(tub, 0.364, -6.609 + t * 0.959, 0.813, 0.237, 0.072, porcelain);
-  }
-  rod(tub, 0.284, -7.367, 0.041, 0.011, steel);
+  bathtub(tub, -6.609, s, 1.984, 2, residence);
   rod(tub, 0.993, -7.689, 0.021, 1.926, steel);
   rod(tub, 1.941, -7.543, 0.017, 0.321, steel, half);
   rod(tub, 1.877, -7.391, 0.078, 0.095, steel);
@@ -346,35 +327,15 @@ function bath(s, c) {
   round(tub, 0.522, -6.62, 0.113, 0.051, 0.088, tea);
   // Sink and tiled medicine cabinet.
   const sink = s * 2.917;
-  wall(sink, 0.403, -7.531, 0.754, 0.806, 0.48, c);
-  box(sink, 0.824, -7.515, 0.827, 0.091, 0.564, enamel);
-  round(sink, 0.874, -7.453, 0.513, 0.035, 0.269, steel);
-  rod(sink, 0.964, -7.683, 0.019, 0.243, steel);
-  rod(sink, 1.063, -7.601, 0.017, 0.174, steel, half);
-  box(sink, 0.563, -7.281, 0.222, 0.029, 0.022, brass);
-  box(sink, 1.537, -7.757, 0.731, 0.894, 0.064, brass);
-  box(sink, 1.537, -7.715, 0.684, 0.842, 0.024, 0xa9c9cc);
-  add('bead', sink, 2.131, -7.644, 0.503, 0.129, 0.127, 0xfff6dc, 'white', 0, 0, 0, 'glow');
-  // WC, towel rail and folded washcloth.
   const seat = s * 3.593;
-  suiteWashroom(
-    sink,
-    tub,
-    seat,
-    s,
-    c,
-    homes[residence][0] === studios ? household(residence, s) : upper[residence],
-  );
-  solid(seat, 0.344, -7.342, 0.442, 0.688, 0.697);
-  pad(seat, 0.557, -7.6, 0.441, 0.461, 0.212, porcelain);
-  round(seat, 0.294, -7.26, 0.456, 0.317, 0.579, porcelain);
-  rod(seat, 0.131, -7.315, 0.149, 0.256, porcelain);
-  add('loop', seat, 0.441, -7.236, 0.181, 0.219, 0.167, porcelain, 'white', half);
+  const people = homes[residence][0] === studios ? household(residence, s) : upper[residence];
+  bathroom(people[0], s, sink, seat, tub, X, -6.642, 2.35, 2.375);
+  suiteWashroom(sink, tub, seat, s, c, people);
   rod(s * 3.348, 1.472, -5.557, 0.019, 0.91, brass, 0, half);
   box(s * 3.361, 1.129, -5.592, 0.611, 0.728, 0.043, c, 'pinetwill');
   for (let j = 0; j < 2; j++) box(s * 3.361, 0.837 + j * 0.059, -5.618, 0.607, 0.027, 0.009, enamel);
 }
-function kitchen(width, accent, n) {
+function kitchen(width, accent, n, occupant = 0) {
   // A range, cold storage, sink, shelving and preparation space. Reversing
   // the run and changing the joinery distinguishes the different buildings.
   const w = width / 5,
@@ -383,7 +344,9 @@ function kitchen(width, accent, n) {
   for (let j = -2; j <= 2; j++) {
     const x = j * w * k;
     if (j === -2) {
-      solid(x, 1, 0, w, 2, 0.635);
+      solid(x, 1.001, 0, w - 0.024, 1.961, 0.661);
+      for (let a of sides)
+        for (let b of sides) rod(x + a * (w * 0.5 - 0.074), 0.014, b * 0.236, 0.016, 0.028, steel);
       box(x, 0.993, -0.028, w - 0.036, 1.955, 0.618, 0x535555);
       for (const [y, h] of [
         [0.732, 1.424],
@@ -400,8 +363,10 @@ function kitchen(width, accent, n) {
       }
       continue;
     }
-    wall(x, 0.454, 0, w, 0.908, 0.611, ink);
-    box(x, 0.473, 0.307, w - 0.019, 0.809, 0.024, j === 1 ? steel : accent);
+    const opening = residence === 4 && occupant > 0 && j === 1 ? 0.11 : 0;
+    if (opening) group(x, 0, 0, 0, () => ovenGap(w));
+    wall(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink);
+    box(x, 0.473 + opening * 0.5, 0.307, w - 0.019, 0.809 - opening, 0.024, j === 1 ? steel : accent);
     if (j === 1) {
       box(x, 0.469, 0.325, w * 0.822, 0.497, 0.02, ink);
       box(x, 0.477, 0.342, w * 0.708, 0.307, 0.017, 0x465050);
@@ -430,7 +395,8 @@ function kitchen(width, accent, n) {
           rod(X, 0.95 + h * 0.5, 0.074, 0.066, h, i === 0 ? walnut : enamel);
           rod(X, 0.956 + h, 0.074, 0.071, 0.029, brass);
         }
-      } else {
+      } else if (residence === 4) kitchenPost(residence, occupant);
+      else {
         box(x, 0.957, 0.034, 0.373, 0.027, 0.271, birch, 'wood', -0.17);
         for (let i = 0; i < 3; i++)
           round(x + (i - 1) * 0.119, 1.026, 0.056, 0.105, 0.1, 0.106, i % 2 ? tea : scarlet);
@@ -498,7 +464,7 @@ function sideboard(x, z, r, c, n) {
 function sofa(x, z, s, c) {
   group(x, 0, z, s * half, () => {
     supports(0, 0, 2.44, 0.78, 0.26);
-    solid(0, 0.433, 0, 2.476, 0.591, 0.913);
+    solid(0, 0.443, 0, 2.476, 0.448, 0.862);
     pad(0, 0.377, 0, 2.475, 0.317, 0.841, c);
     pad(0, 0.77, -0.328, 2.421, 0.76, 0.233, c, 0, -0.106);
     for (const t of sides) {
@@ -523,14 +489,13 @@ function meal(x, z, n, w = 1.23) {
     rod(x + 0.219, 0.873, z + t * 0.209, 0.059, 0.165, col);
     for (const s of sides) box(x + 0.166 * s, 0.803, z + t * 0.173, 0.012, 0.01, 0.127, steel);
   }
-  roller(x - 0.352, 0.787, z, 0.646, col);
+  if (n !== 2) roller(x - 0.352, 0.787, z, 0.646, col);
   hanging(x, z, brass, 2.08);
 }
 
-// Keepsakes are built twice, in different arrangements. The model below each
-// worktable is the resident's imagined project. Its full-size parts are above.
-function project(title, c, mini = false) {
-  const ink2 = mini ? brass : ink;
+// Work in progress at the window.
+function project(title, c) {
+  const ink2 = ink;
   switch (title) {
     case 'Canal Street model':
     case 'Our house':
@@ -686,7 +651,7 @@ function project(title, c, mini = false) {
     case 'Schooner':
     case 'Signal flags':
     case 'North Atlantic': {
-      if (title === 'North Atlantic' && mini) {
+      if (title === 'North Atlantic') {
         rod(0, 0.031, 0, 0.231, 0.062, brass);
         rod(0, 0.065, 0, 0.21, 0.019, navy);
         plane(0, 0.076, 0, 0.311, 0.226, enamel, 'soundings', 0, -half);
@@ -749,52 +714,25 @@ function project(title, c, mini = false) {
         add('cap', 0.095 * q, 0.204, 0.024, 0.149, 0.061, 0.149, q === 1 ? rose : porcelain);
       }
       break;
-    case 'Night sky':
-      rod(0, 0.021, 0, 0.182, 0.042, walnut);
-      rod(0, 0.183, 0, 0.018, 0.35, brass);
-      bulb(0, 0.354, 0, 0.138);
-      function orbit() {
-        for (let i = 0; i < 5; i++) {
-          const a = i * 2.141,
-            r = 0.103 + i * 0.056,
-            y = 0.31 - 0.047 * i;
-          const x = r * Math.cos(a),
-            z = -r * Math.sin(a);
-          box(x / 2, y, z / 2, r, 0.009, 0.007, brass, 'white', a);
-          round(x, y, z, 0.074, 0.074, 0.074, [tea, rose, navy, scarlet, brass][i]);
-          if (i === 4) add('loop', x, y, z, 0.061, 0.061, 0.046, enamel, 'white', 1.26);
-        }
-      }
-      if (mini) animateParts(0, 0, 0, (m, t) => m.makeRotationY(t * 0.464), orbit);
-      else orbit();
-      break;
   }
 }
 const milkColor = 0xffe5b4;
 function workshop(n, s, c, title) {
   const [x, z] = deskAt(n, s);
   group(x, 0, z, pi, () => {
+    handhold('window desk', point(0, 0, 0), point(1, 0, 0), 1.494, 0.793, 0.799, false, 0.239);
     worktop(0, 0, 1.494, 0.793, 0.799);
-    // The maquette is under the desk. Above it is the work in progress.
     if (
       [
-        'Canal Street model',
-        'Birthday cake',
-        'String recital',
-        'Schooner',
-        'Night sky',
-        'Tide pool',
-        'Patchwork',
-        'Block castle',
-        'Type specimens',
-        'Letterpress',
-        'Picket signs',
-        'Little stage',
         'Swan costume',
+        'Little stage',
+        'String recital',
         'Herbarium',
-        'Contact sheet',
         'Endgame',
         'Press pass',
+        'Schooner',
+        'Our house',
+        'Picket signs',
       ].includes(title)
     ) {
       box(-0.012, 0.811, -0.013, 0.695, 0.018, 0.488, tea);
@@ -829,11 +767,19 @@ function workshop(n, s, c, title) {
       lamp(-0.542, 0.801, -0.114, c);
       books(0.421, 0.803, -0.153, 4);
     }
+    caseDesk(n, s);
     const residents = household(n, s);
     residents.forEach((key, j) =>
       group(j ? 0.514 : -0.526, 0.802, 0.155, j ? 0.16 : -0.081, () => keepsake(key, 0, 0, 0), 0.87),
     );
-    if (residents.length === 1)
+    if (
+      !riverMail(n, s) &&
+      !dayMail(n, s) &&
+      !proofMail(n, s) &&
+      !nightMail(n, s) &&
+      residents.length === 1 &&
+      ![1, 4, 11].includes(n)
+    )
       for (let i = 0; i < 3; i++)
         plane(
           0.437 - i * 0.046,
@@ -846,37 +792,6 @@ function workshop(n, s, c, title) {
           0.19 * i,
           -half,
         );
-    box(0, 0.012, -0.05, 0.738, 0.021, 0.459, walnut, 'wood');
-    group(0, 0.024, -0.05, 0, () => project(title, c, true), 0.583);
-    for (const a of sides) {
-      rod(a * 0.351, 0.237, -0.207, 0.006, 0.452, brass);
-      bulb(a * 0.351, 0.477, -0.207, 0.036);
-    }
-    if (n % 3 === 0) {
-      box(0, 0.166, -0.223, 0.68, 0.316, 0.018, 0xd2af7f, 'wood');
-      for (let j = 0; j < 9; j++) box(0.079 * j - 0.318, 0.183, -0.201, 0.018, 0.349, 0.013, walnut, 'wood');
-      return;
-    }
-    if (n % 3 === 1) {
-      for (const t of sides) {
-        rod(t * 0.336, 0.111, 0, 0.009, 0.223, brass);
-        box(t * 0.336, 0.224, -0.016, 0.022, 0.029, 0.372, brass);
-      }
-      return;
-    }
-    // A scalloped theatre valance and a paper backdrop make the models
-    // into miniature displays. Their tall sign hangs from a brass crossbar.
-    box(0, 0.235, -0.231, 0.709, 0.423, 0.012, c);
-    box(0, 0.449, -0.206, 0.716, 0.016, 0.018, brass);
-    for (let k = -5; k <= 5; k++)
-      box(k * 0.059, 0.432, -0.201, 0.058, 0.037 + (k % 2 === 0 ? 0.014 : 0), 0.016, brass);
-    for (const a of sides) {
-      box(a * 0.314, 0.238, -0.151, 0.063, 0.403, 0.134, c, 'pinetwill');
-      for (let i = 0; i < 3; i++) rod(a * 0.314 + 0.019 * (i - 1), 0.237, -0.084, 0.012, 0.396, c);
-    }
-    for (const t of sides) box(0.059 * t, 0.533, -0.116, 0.003, 0.414, 0.003, brass);
-    box(0, 0.564, -0.117, 0.174, 0.214, 0.014, birch);
-    plane(0, 0.564, -0.105, 0.15, 0.187, 0xffffff, sketch(title, c), 0, 0, 0, 'label');
   });
   stool(x + 0.373 * s, z - 0.864, c);
 }
@@ -949,11 +864,12 @@ function studio(n, s) {
   const c = s < 0 ? homes[n][2] : [navy, scarlet, tea, rose][Math.floor(n / 2) % 4];
   bath(s, c);
 
-  group(0.426 * s, 0, -4.57, s * half, () => kitchen(3.016, c, n + s));
+  group(0.426 * s, 0, -4.57, s * half, () => kitchen(3.016, c, n + s, s));
   workshop(n, s, c, title);
+  halls(n, s);
   bed(s * 3.633, -1.632, s, 1.283, c, n + (s > 0 ? 1 : 0));
   runner(s * 2.611, -3.804, 2.683, 2.222, n + (s > 0 ? 3 : 0));
-  picture(s * 4.801, 1.895, -3.625, -s * half, artFor(household(n, s)[0]), 0.814, 1.036);
+  if (n !== 11) picture(s * 4.801, 1.895, -3.625, -s * half, artFor(household(n, s)[0]), 0.814, 1.036);
   coatRack(s * 4.491, -4.651, -s * half, c, 1.105);
   if (n === 1 && s === -1) {
     upright(-4.402, -3.092, half, c);
@@ -961,8 +877,8 @@ function studio(n, s) {
     sideboard(s * 4.516, -3.149, -s * half, c, n);
     worktop(s * 2.736, -3.657, 1.042, 0.664, 0.701);
     stool(s * 2.695, -4.331, c);
-    roller(s * 2.414, 0.708, -3.656, 0.623, rose);
-    rod(s * 2.948, 0.721, -3.637, 0.137, 0.025, porcelain);
+    if (n !== 1) roller(s * 2.414, 0.708, -3.656, 0.623, rose);
+    if (n !== 1) rod(s * 2.948, 0.721, -3.637, 0.137, 0.025, porcelain);
   }
   hanging(s * 2.46, -3.29, c);
 }
@@ -998,7 +914,7 @@ function twoBedrooms(id, n) {
   group(0, 0, -d - 0.099, pi, () => {
     if (id === 7) {
       box(0, 1.528, 0, 1.124, 2.31, 0.057, walnut, 'wood');
-      box(0, 1.528, 0.041, 1.033, 2.208, 0.036, 0x8697a2);
+      mirror(0, 1.528, 0.056, 0, 1.033, 2.208);
       for (const q of sides) for (let k = 0; k < 6; k++) bulb(q * 0.543, 0.621 + k * 0.381, 0.093, 0.063);
       return;
     }
@@ -1063,7 +979,7 @@ function twoBedrooms(id, n) {
   if (id === 7) {
     // Portable dance barre and long studio mirror.
     box(3.611, 1.433, -5.324, 2.031, 1.732, 0.035, brass);
-    box(3.611, 1.433, -5.294, 1.972, 1.662, 0.035, 0xa4bfc4);
+    mirror(3.611, 1.433, -5.273, 0, 1.972, 1.662);
     rod(3.603, 1.072, -5.081, 0.034, 2.124, birch, 0, half);
     for (const a of sides) rod(3.603 + a * 0.976, 0.534, -5.081, 0.019, 1.069, ink);
   } else if (id === 1) {
@@ -1080,7 +996,7 @@ function gallery(n, c, title) {
   // lofts trade the extra room for space to work by the street windows.
   if (homes[n][0] === loft) {
     feature(n, c);
-    workshop(n, 1, c, title);
+    if (n !== 15) workshop(n, 1, c, title);
     penthouse(n, c, title);
     return;
   }
@@ -1120,8 +1036,20 @@ function gallery(n, c, title) {
     sofa(4.219, -2.716, -1, c);
     runner(2.331, -3.282, 2.872, 3.041, n);
   }
+  handhold(
+    'coffee table',
+    point(2.177, 0, -3.536),
+    point(3.177, 0, -3.536),
+    1.731,
+    0.823,
+    0.468,
+    false,
+    n === 12 ? 0.515 : -0.195,
+  );
   worktop(2.177, -3.536, 1.731, 0.823, 0.468);
-  if (n === 12) group(2.161, 0.471, -3.524, 0.176, () => project(title, c), 1.391);
+  if (n === 8) firstRecital();
+  else if (n === 3) parkTea();
+  else if (n === 12) group(2.161, 0.471, -3.524, 0.176, () => project(title, c), 1.391);
   else {
     for (let i = 0; i < 3; i++)
       plane(
@@ -1138,21 +1066,23 @@ function gallery(n, c, title) {
     roller(2.648, 0.471, -3.621, 0.756, walnut);
     rod(2.327, 0.543, -3.324, 0.068, 0.141, enamel);
   }
-  for (let i = 0; i < 3; i++)
-    picture(
-      4.808,
-      1.812,
-      -1.751 - 0.908 * i,
-      -half,
-      i === 1
-        ? sketch(title, c)
-        : artFor(upper[n][i === 0 ? 0 : upper[n].length - 1], i === 2 && upper[n].length === 1 ? 2 : 0),
-      0.711,
-      0.951,
-    );
+  if (n !== 8)
+    for (let i = 0; i < 3; i++)
+      picture(
+        4.808,
+        1.812,
+        -1.751 - 0.908 * i,
+        -half,
+        i === 1
+          ? sketch(title, c)
+          : artFor(upper[n][i === 0 ? 0 : upper[n].length - 1], i === 2 && upper[n].length === 1 ? 2 : 0),
+        0.711,
+        0.951,
+      );
   hanging(2.345, -3.297, brass);
   if (n === 8) upright(-0.83, -1.537, half, c);
-  else archive(-1.004, -1.646, half, n, title);
+  else if (n === 3) tv();
+  else if (n !== 12) archive(-1.004, -1.646, half, n, title);
   if (n !== 8) sideboard(1.375, -7.492, 0, c, n);
   feature(n, c);
 }
@@ -1247,6 +1177,7 @@ function feature(n, c) {
       rod(0, 2.987, -3.064, 0.024, 9.734, walnut, 0, half);
       break;
     case 8:
+      duet();
       // Acoustic strips and a wall of gold records above the piano.
       for (let i = 0; i < 9; i++)
         box(2.635 + i * 0.251, 1.481, -5.325, 0.161, 2.799, 0.056, i % 2 ? birch : walnut, 'wood');
@@ -1260,17 +1191,7 @@ function feature(n, c) {
       break;
     case 9:
       coatRack(3.576, -5.026, 0, c, 1.939);
-      // The dress forms are still pinned at two different hemlines.
-      for (const t of sides)
-        group(-0.994, 0, -3.44 + t * 0.481, 0, () => {
-          rod(0, 0.041, 0, 0.214, 0.081, walnut);
-          rod(0, 0.796, 0, 0.034, 1.593, brass);
-          round(0, 1.284, 0, 0.485, 0.778, 0.322, enamel);
-          round(0, 1.742, 0, 0.156, 0.154, 0.148, walnut);
-          add('cap', 0, 0.811, 0, 0.704, 0.669 + t * 0.166, 0.662, t > 0 ? c : tea);
-          rod(0, 1.124, 0, 0.216, 0.038, brass);
-          solid(0, 0.859, 0, 0.548, 1.718, 0.543);
-        });
+      celeste();
       break;
     case 12:
       // Tournament wall, with the last move still marked by a brass disk.
@@ -1289,24 +1210,22 @@ function feature(n, c) {
       for (let j = 0; j < 3; j++) {
         const X = 3.162 + j * 0.517;
         box(X, 0.933, -4.896, 0.411, 0.062, 0.381, ink);
-        plane(X, 0.968, -4.891, 0.267, 0.316, 0xaca89a, artFor('dee', j + 1), 0.09 * j, -half);
+        photograph([7, 4, 8][j], X, 0.968, -4.891, 0.279, 0.09 * j, -half);
       }
       for (let j = 0; j < 2; j++) {
         const y = 2.411 - j * 0.559;
         rod(3.568, y, -5.092, 0.011, 2.21, ink, 0, half);
         for (let k = 0; k < 5; k++) {
           const X = 2.784 + 0.397 * k;
-          plane(
+          photograph(
+            [7, 10, 14, 11, 15, 8, 9, 5, 12, 4][k + j * 5],
             X,
-            y - 0.222,
+            y - 0.181,
             -5.08,
-            0.328,
-            0.444,
-            0xd7c2ae,
-            artFor('dee', (k + j * 5) % 8),
+            0.352,
             0,
             0,
-            0.093 * Math.cos(k),
+            0.045 * Math.cos(k),
           );
           box(X, y, -5.059, 0.026, 0.092, 0.031, birch);
         }
@@ -1316,7 +1235,7 @@ function feature(n, c) {
       break;
     case 15:
       // A brass refractor points above the opposite roofs, on a survey tripod.
-      group(0.854, 0, -1.923, 0.36, refractor);
+      group(0.854, 0, -1.923, 0.174, refractor);
       if (!textures.skywheel)
         canvas('skywheel', 520, 396, (g, w, h) => {
           g.fillStyle = '#18253a';
@@ -1344,7 +1263,7 @@ function feature(n, c) {
             g.fill();
           }
         });
-      picture(3.638, 1.579, -5.317, 0, 'skywheel', 2.011, 1.554);
+      picture(3.638, 1.579, -5.317, 0, 'skywheel', 1.107, 0.862);
       break;
   }
 }
@@ -1369,27 +1288,6 @@ function floorcloth(x, z, w, d, style, tint, angle = 0) {
           g.fillStyle = '#75543255';
           g.fillRect(0, 70, 1, 184);
           g.rotate(pi / 86);
-        }
-      } else if (style === 'orbit') {
-        g.translate(256, 256);
-        g.fillStyle = '#233047';
-        g.beginPath();
-        g.arc(0, 0, 254, 0, pi * 2);
-        g.fill();
-        for (let r of [32, 77, 98, 129, 164, 203, 209, 237, 249]) {
-          g.strokeStyle = '#e5ab68';
-          g.lineWidth = r > 198 ? 3 : 1;
-          g.beginPath();
-          g.arc(0, 0, r, 0, pi * 2);
-          g.stroke();
-        }
-        for (let i = 0; i < 60; i++) {
-          g.fillStyle = '#f8d69f';
-          g.fillRect(-1, 214, 2, i % 5 === 0 ? 19 : 7);
-          g.beginPath();
-          g.arc(0, 36 + ((i * 79) % 144), 1 + (i % 5), 0, pi * 2);
-          g.fill();
-          g.rotate(pi / 30);
         }
       } else {
         g.fillStyle = '#fff0d2';
@@ -1459,12 +1357,17 @@ function penthouse(n, c, title) {
         });
       floorcloth(2.718, -3.326, 3.227, 2.266, 'tartan', 0xeab990, 0.068);
       // Cutting table with a roll of satin and a row of swatches.
+      handhold(
+        'cutting table',
+        point(2.744, 0, -3.473),
+        point(3.744, 0, -3.473),
+        2.097,
+        1.052,
+        0.914,
+        false,
+        0.566,
+      );
       worktop(2.744, -3.473, 2.097, 1.052, 0.914);
-      box(2.714, 0.921, -3.331, 1.752, 0.012, 0.634, rose, 'velvet');
-      rod(2.716, 1.043, -3.712, 0.141, 1.751, c, 0, half);
-      for (let i = 0; i < 8; i++)
-        box(2.098 + 0.157 * i, 0.932, -3.333, 0.12, 0.013, 0.297, color(), 'velvet', 0.073);
-      for (let t of sides) rod(0.812 * t + 2.716, 1.043, -3.712, 0.056, 0.287, birch, 0, half);
       for (let i = 0; i < 6; i++)
         box(4.764, 1.61, -4.19 + 0.436 * i, 0.041, 1.762, 0.424, color(), 'pinetwill');
       club(-3.927, -4.017, 1.143, rose);
@@ -1502,39 +1405,20 @@ function penthouse(n, c, title) {
       bed(3.644, -3.911, 1, 1.407, 0x39597b, n);
       partition(3.789, -2.697, 0, 2.183, 0x3c4649);
       for (let j = 0; j < 5; j++) box(2.931 + j * 0.429, 1.409, -2.624, 0.016, 2.802, 0.023, brass);
-      picture(3.737, 1.729, -2.781, pi, 'skywheel', 1.548, 1.215);
+      friday(c);
       group(3.409, 0, -2.051, -half, () => sofa(0, 0, -1, c));
       archive(-4.56, -4.109, half, n, title);
-      archive(-4.56, -6.085, half, n, 'Chart no. 4');
-      club(-1.921, -3.82, 2.426, 0x703331);
-      pedestal(-1.882, -2.697, 0.591, 0.351, walnut);
-      lamp(-1.867, 0.591, -2.699, brass);
-      floorcloth(-0.346, -3.608, 4.31, 4.31, 'orbit', 0xffffed);
+
       // Separate counter seating leaves the telescope sight line clear.
+      handhold('breakfast counter', point(-2.388, 0, -5.719), point(-1.388, 0, -5.719), 1.932, 0.688, 0.899);
       worktop(-2.388, -5.719, 1.932, 0.688, 0.899);
       for (let s of sides) {
         stool(-2.334 + s * 0.484, -5.102, c);
-        rod(-2.301 + s * 0.478, 0.914, -5.638, 0.137, 0.018, enamel);
       }
+      supper();
       hanging(-2.283, -5.706, brass);
       coatRack(1.437, -7.406, 0, c);
-      // Orbiting planets on a fine suspended armature.
-      group(-0.366, 0, -3.883, 0, () => {
-        rod(0, 2.743, 0, 0.021, 0.511, brass);
-        bulb(0, 2.497, 0, 0.161);
-        for (let i = 0; i < 8; i++) {
-          const t = 2.399 * i,
-            r = 0.321 + i * 0.172,
-            y = 2.742 + 0.021 * i;
-          box(r * 0.5 * Math.cos(t), y, -r * 0.5 * Math.sin(t), r, 0.009, 0.009, brass, 'white', t);
-          const x = r * Math.cos(t),
-            z = -r * Math.sin(t);
-          rod(x, y - 0.132, z, 0.004, 0.264, brass);
-          const d = 0.094 + (i % 4) * 0.039;
-          round(x, y - 0.29, z, d, d, d, [rose, enamel, tea, 0xc99d70][i % 4]);
-          if (i === 6) add('loop', x, y - 0.29, z, 0.123, 0.123, 0.082, brass, 'white', 1.261);
-        }
-      });
+      // Daylight from the ribbed glass over the reading chair.
       break;
   }
 }
@@ -1543,6 +1427,7 @@ function refractor() {
   // coaxial with the same tilted frame. Caps and eyepieces are recessed.
   for (let j = 0; j < 3; j++)
     group(0, 0, 0, (j * 2 * pi) / 3, () => {
+      gouge();
       rod(0.431, 0.213, 0, 0.023, 0.45, brass, 0, 0.336);
       for (const t of sides) rod(0.217, 0.858, 0.024 * t, 0.023, 1.184, walnut, 0, 0.336);
       for (const h of [0.358, 1.187])
@@ -1574,7 +1459,7 @@ function refractor() {
   tube(-0.106, 0.041, 0.091, brass, 0.179);
   tube(-0.547, 0.022, 0.067, brass, 0.179);
   for (let j of [-0.417, -0.181]) rod(0, 1.834 + Math.sin(tilt) * j, Math.cos(tilt) * j, 0.014, 0.106, brass);
-  solid(0, 0.761, 0, 0.719, 1.573, 0.741);
+  solid(0, 1.221, 0, 0.331, 0.681, 0.35);
 }
 
 function conservatory(c) {

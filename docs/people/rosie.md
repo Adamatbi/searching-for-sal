@@ -46,7 +46,7 @@ For the next two weeks the ladies from Hosiery took turns walking up and down Ei
 
 The boy who worked nights sent up a thank-you note on a guest check. Kay put it in the file between their bedrooms under H for Hosiery, where Rosie can generally find it in a minute or two if you’d care to see it.
 
-Bernice comes over most Sundays with the twins. There’s a little red placard under Rosie’s worktable that she made for them out of a shirt box and a stick from a Good Humor bar. The girls take turns carrying it around the apartment while their mother and Rosie work out the lettering for a new job.
+Bernice comes over most Sundays with the twins. There’s a little red placard on Rosie’s door that she made for them out of a shirt box and a stick from a Good Humor bar. The girls take turns carrying it around the apartment while their mother and Rosie work out the lettering for a new job.
 
 They’ve got a nice long route. Out one door, across the landing, in the other, past Kay at the press and all the way back to the window.
 

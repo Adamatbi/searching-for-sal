@@ -44,7 +44,7 @@ function sunsetPark() {
   for (const x of [-0.853, -0.69]) disc(x, 1.144, 0.23, 0.043, ink);
 }
 
-// Mina's five windows and the tangerines she ate in the O.
+// Clara's five windows and the tangerines she ate in the O.
 function canalStreet() {
   box(0, 1.72, 0.03, 2.25, 0.87, 0.06, wood, 'wood');
   // Each pair of digits indexes a point on a small sign painter's grid.

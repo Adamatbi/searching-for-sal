@@ -1,5 +1,10 @@
+import { pierMatch } from './pier-match.js';
+import { scarf } from './pavement-cafe.js';
 // Furthest chair faces down the block. The keyboard and seated rig share
 // one reference point so the writer's fingers actually meet the keycaps.
+import { manuscript } from './manuscript.js';
+import { gazette } from './gazette.js';
+import { pocketPrint } from './parcels.js';
 import * as T from 'three';
 import { canvas, solid, group, line, pole, box, plane, pi, textures } from './render.js';
 const steel = 0x25282d,
@@ -25,11 +30,14 @@ const copy = [
 ];
 let screen,
   letters = -1;
-export const writingTime = (t) => t % 14.5;
+export const writingTime = (t) => t % 21.6;
 export function typePage(t) {
-  const count = Math.min(98, Math.floor(writingTime(t) * 9));
-  if (!screen || count === letters) return;
-  letters = count;
+  const u = writingTime(t);
+  const count = u > 20.31 ? 0 : Math.min(95, Math.floor(u * 8.68));
+  const marked = u > 19.42 && u <= 20.31;
+  const key = marked ? 'select' : count;
+  if (!screen || key === letters) return;
+  letters = key;
   const c = screen;
   c.fillStyle = '#a3b5bf';
   c.fillRect(0, 0, 576, 360);
@@ -42,9 +50,21 @@ export function typePage(t) {
   c.fillRect(72, 56, 432, 304);
   c.fillStyle = '#3e3437';
   c.font = '16px Georgia';
-  copy.forEach((text, j) =>
-    c.fillText(j < 10 ? text : text.slice(0, Math.max(0, count - 35 * (j - 10))), 112, 94 + 19 * j),
-  );
+  let n = Math.min(95, count);
+  copy.forEach((text, j) => {
+    const y = 94 + 19 * j,
+      part = j < 10 ? text : text.slice(0, Math.max(0, n));
+    if (marked && j >= 10) {
+      c.fillStyle = '#bdcfea';
+      c.fillRect(109, y - 15, c.measureText(text).width + 5, 19);
+    }
+    c.fillStyle = '#3e3437';
+    c.fillText(part, 112, y);
+    if (j >= 10) {
+      if (n >= 0 && n < text.length) c.fillRect(113 + c.measureText(part).width, y - 14, 1.86, 17);
+      n -= text.length;
+    }
+  });
   textures.chapter.needsUpdate = true;
 }
 function chair() {
@@ -65,88 +85,42 @@ function chair() {
   solid(0, 0.696, -0.212, 0.4, 0.422, 0.034);
 }
 function stories() {
-  canvas('chapter', 576, 360, (c) => (screen = c));
+  canvas('chapter', 576, 360, (c) => (screen = c), false, 210000, true);
   typePage(0);
-  canvas('eveningPaper', 1280, 864, (c, w, h) => {
-    c.fillStyle = '#e8dabd';
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = '#272421';
-    c.textAlign = 'center';
-    c.font = 'bold 68px Georgia';
-    c.fillText('Village Gazette', 320, 88, 590);
-    c.fillRect(25, 107, 590, 4);
-    c.font = 'bold 17px Georgia';
-    c.fillText('TUESDAY    •    NEW YORK    •    EVENING EDITION', 320, 136);
-    c.fillRect(25, 150, 590, 2);
-    c.font = 'bold 49px Georgia';
-    c.fillText('Where did Sal go?', 320, 212);
-    c.fillStyle = '#625846';
-    c.fillRect(25, 235, 365, 308);
-    c.drawImage(textures.sal.image, 92, 0, 176, 155, 32, 242, 352, 295);
-    c.textAlign = 'left';
-    c.fillStyle = '#2f2e2a';
-    c.font = '13px Georgia';
-    for (let k = 0; k < 3; k++)
-      for (let j = k === 2 ? 0 : 20; j < 38; j++) {
-        c.fillText(copy[(k * 3 + j) % copy.length] || '     HUDSON STREET', 26 + 196 * k, 255 + j * 15, 178);
-      }
-    c.fillRect(25, 828, 590, 3);
-    c.fillRect(666, 39, 574, 3);
-    c.font = 'bold 54px Georgia';
-    c.fillText('Arts   &   Culture', 666, 108);
-    c.fillRect(666, 128, 574, 2);
-    for (let k = 0; k < 3; k++) {
-      const x = 668 + 194 * k;
-      c.drawImage(textures['print' + (2 * k + 1)]?.image || textures.sal.image, x, 166, 172, 216);
-      c.fillStyle = '#2f2e2a';
-      c.font = '14px Georgia';
-      for (let j = 0; j < 25; j++)
-        c.fillText(copy[(k * 3 + j) % copy.length] || '     HUDSON STREET', x, 426 + j * 16, 174);
-    }
-  });
+  gazette();
 }
 export function furnishSidewalk() {
+  pocketPrint();
   stories();
   puzzleCorner();
   group(writer[0], 0, writer[1], 0, () => {
     chair();
-    group(0.103, 0, 1.39, pi + 0.32, chair);
+    group(0.103, 0, 1.39, pi + 0.32, () => {
+      chair();
+      scarf();
+    });
     solid(0, 0.95, 0.025, 0.443, 0.926, 0.367);
     for (let s of [-1, 1]) solid(0.112 * s, 0.313, 0.407, 0.112, 0.602, 0.165);
     // Notebook, key matrix and illuminated manuscript.
     box(0, 0.794, 0.476, 0.343, 0.016, 0.237, silver);
-    box(0, 0.803, 0.415, 0.104, 0.002, 0.064, 0x87898f);
-    for (let i = 0; i < 14; i++)
-      for (let j = 0; j < 5; j++)
-        box(-0.146 + i * 0.0224, 0.805, 0.465 + j * 0.022, 0.019, 0.005, 0.018, steel);
-    box(0, 0.805, 0.458, 0.112, 0.004, 0.012, steel);
+    manuscript();
     box(0, 0.914, 0.619, 0.343, 0.225, 0.011, steel, 'white', 0, 0.218);
     box(0, 0.914, 0.624, 0.341, 0.222, 0.006, silver, 'white', 0, 0.218);
-    plane(0, 0.916, 0.612, 0.317, 0.201, 0xccced1, 'chapter', pi, -0.218, 0, 'label');
+    plane(0, 0.916, 0.612, 0.317, 0.201, 0xdfe7ec, 'chapter', pi, -0.218, 0, 'display');
     solid(0, 0.911, 0.62, 0.342, 0.24, 0.03);
-    pole(0.269, 0.789, 0.646, 0.091, 0.006, 0xd2bd9a);
-    pole(0.269, 0.843, 0.646, 0.058, 0.101, 0x38766c);
-    pole(0.269, 0.894, 0.646, 0.054, 0.003, 0x492c1a);
-    for (let j = 0; j < 8; j++)
-      line(
-        0.318 + 0.031 * Math.sin(j * 0.45),
-        0.844 + 0.029 * Math.cos(j * 0.45),
-        0.646,
-        0.318 + 0.031 * Math.sin((j + 1) * 0.45),
-        0.844 + 0.029 * Math.cos((j + 1) * 0.45),
-        0.646,
-        0.007,
-        0x38766c,
-      );
+    pole(0.252, 0.789, 0.493, 0.084, 0.006, 0xd6c9a7);
   });
   solid(phone[0] - 0.034, 0.85, phone[1], 0.43, 1.7, 0.39);
   solid(reader[0], 0.87, reader[1], 0.338, 1.74, 0.432);
+}
+function sinWave(x, y, s, t, flutter) {
+  return -8.3 + 3.91 * Math.sin(s + 4.21 * t + 3 * x) + 13.41 * flutter * Math.sin(17 * t - 3.3 * y + s);
 }
 export function paperMesh(chess = false) {
   const paper = new T.Group();
   for (let sign of [-1, 1]) {
     const sheet = new T.Mesh(
-      new T.PlaneGeometry(253, 341, 12, 2),
+      new T.PlaneGeometry(253, 341, 16, 7),
       new T.MeshBasicMaterial({ map: textures.eveningPaper, color: 0xe2d1b3 }),
     );
     const p = sheet.geometry.attributes.position;
@@ -170,6 +144,25 @@ export function paperMesh(chess = false) {
     for (let j = 0; j < uv.count; j++) uv.setX(j, 1 - uv.getX(j));
     paper.add(inner);
   }
+  let last = -1;
+  paper.userData.rustle = (t) => {
+    if (Math.floor(t * 24) === last) return;
+    last = Math.floor(t * 24);
+    const beat = t % 11;
+    const flutter = Math.exp(-(((beat - 8.39) / 0.51) ** 2));
+    for (let i = 0; i < 4; i++) {
+      const p = paper.children[i].geometry.attributes.position;
+      const sign = i < 2 ? -1 : 1;
+      for (let k = 0; k < p.count; k++) {
+        const u = p.getX(k) / 126.5;
+        const rise = Math.max(0, (p.getY(k) + 28) / 198);
+        const leaf = Math.max(0, (u * sign + 1) * 0.5);
+        const wave = sinWave(u, rise, sign, t, flutter);
+        p.setZ(k, 9 * Math.cos(u * 1.57) - 9 + rise * rise * leaf * wave);
+      }
+      p.needsUpdate = true;
+    }
+  };
   return paper;
 }
 
@@ -182,7 +175,7 @@ export function greetManny(x, z) {
   if (d > 2.5 || z < 13.3) saidHello = false;
   if (!saidHello && d < 1.04 && z > 15.27) {
     saidHello = true;
-    return '“White to move,” Manny says. You make awkward eye contact and stop short of stepping over his things.';
+    return '“White to move. Mate in one.” Manny nods at the board by his feet.';
   }
 }
 function puzzleCorner() {
@@ -225,6 +218,7 @@ function puzzleCorner() {
       [7, 1, '♟'],
       [4, 6, '♖'],
       [6, 7, '♔'],
+      [1, 7, '♘'],
     ])
       c.fillText(p, 30 + x * 28, 118 + y * 28);
     c.fillRect(255, 10, 1, 335);
@@ -238,7 +232,7 @@ function puzzleCorner() {
       'have all been claimed.',
       '',
       'Manny Ortiz brings a spare set.',
-      'White has two bishops and one',
+      'In the box, marbles, dice and a',
       'bottle cap for a missing knight.',
       'The cap came from a ginger ale',
       'shared in a rain delay last May.',
@@ -253,6 +247,7 @@ function puzzleCorner() {
   group(manny[0], 0, manny[1], pi, () => {
     solid(0, 0.9, -0.305, 1.925, 1.82, 0.36);
     solid(0, 0.725, 0.19, 0.55, 1.45, 0.79);
+    pierMatch();
     const crate = 0x3a4c59;
     box(0, 0.408, 0, 0.42, 0.042, 0.39, crate);
     for (const a of [-1, 1]) {

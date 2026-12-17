@@ -1,0 +1,134 @@
+[
+ {
+  "name": "f01-approach-7cm",
+  "file": "tools/claude/shots/r0250-flowers/f01-approach-7cm.jpg",
+  "ms": 1067,
+  "xyz": [
+   10.779,
+   0.081,
+   -16.459
+  ],
+  "yaw": -1.832,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.5410495022772857,
+   "depth": -4.5713670533871085
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 547,
+   "textures": 980,
+   "programs": 60,
+   "children": 2868,
+   "pixelRatio": 1,
+   "heapMB": 105.6
+  },
+  "errors": []
+ },
+ {
+  "name": "f02-at-petal-7cm",
+  "file": "tools/claude/shots/r0250-flowers/f02-at-petal-7cm.jpg",
+  "ms": 981,
+  "xyz": [
+   10.846,
+   0.081,
+   -16.441
+  ],
+  "yaw": -1.832,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.5590990045545752,
+   "depth": -4.503734106774216
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 547,
+   "textures": 980,
+   "programs": 60,
+   "children": 2868,
+   "pixelRatio": 1,
+   "heapMB": 105.7
+  },
+  "errors": []
+ },
+ {
+  "name": "f03-past-petal-7cm",
+  "file": "tools/claude/shots/r0250-flowers/f03-past-petal-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   10.866,
+   0.081,
+   -16.436
+  ],
+  "yaw": -1.832,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.5642560052052268,
+   "depth": -4.4844104077419615
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 547,
+   "textures": 980,
+   "programs": 60,
+   "children": 2868,
+   "pixelRatio": 1,
+   "heapMB": 106.6
+  },
+  "errors": []
+ },
+ {
+  "name": "f04-bed-34cm",
+  "file": "tools/claude/shots/r0250-flowers/f04-bed-34cm.jpg",
+  "ms": 984,
+  "xyz": [
+   10.373,
+   0.331,
+   -16.567
+  ],
+  "yaw": -1.832,
+  "pitch": -0.45,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.4327524886135663,
+   "depth": -4.9771647330644555
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 547,
+   "textures": 980,
+   "programs": 60,
+   "children": 2868,
+   "pixelRatio": 1,
+   "heapMB": 106.8
+  },
+  "errors": []
+ }
+]

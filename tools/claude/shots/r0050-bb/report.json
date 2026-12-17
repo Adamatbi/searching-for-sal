@@ -1,0 +1,101 @@
+[
+ {
+  "name": "bb1-inside-east",
+  "file": "tools/claude/shots/r0050-bb/bb1-inside-east.jpg",
+  "ms": 980,
+  "xyz": [
+   16.2,
+   1.615,
+   -18.25
+  ],
+  "yaw": -1.571,
+  "pitch": -0.25,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.25,
+   "depth": 0.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 891,
+   "programs": 45,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 73.9
+  },
+  "errors": []
+ },
+ {
+  "name": "bb2-inside-northeast",
+  "file": "tools/claude/shots/r0050-bb/bb2-inside-northeast.jpg",
+  "ms": 984,
+  "xyz": [
+   16.2,
+   1.615,
+   -18.25
+  ],
+  "yaw": -0.971,
+  "pitch": -0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.25,
+   "depth": 0.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 891,
+   "programs": 45,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 73.6
+  },
+  "errors": []
+ },
+ {
+  "name": "bb3-inside-southeast",
+  "file": "tools/claude/shots/r0050-bb/bb3-inside-southeast.jpg",
+  "ms": 981,
+  "xyz": [
+   16.2,
+   1.615,
+   -18.25
+  ],
+  "yaw": -2.171,
+  "pitch": -0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.25,
+   "depth": 0.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 891,
+   "programs": 45,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 74
+  },
+  "errors": []
+ }
+]

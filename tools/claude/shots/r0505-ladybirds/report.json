@@ -1,0 +1,200 @@
+[
+ {
+  "name": "lb1-8mm-party8",
+  "file": "tools/claude/shots/r0505-ladybirds/lb1-8mm-party8.jpg",
+  "ms": 785,
+  "xyz": [
+   17.87,
+   13.557,
+   -15.23
+  ],
+  "yaw": 1.052,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.7699999999999996,
+   "depth": 2.5200000000000014
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 857,
+   "textures": 1231,
+   "programs": 79,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127.2
+  },
+  "errors": []
+ },
+ {
+  "name": "lb2-8mm-party8-side",
+  "file": "tools/claude/shots/r0505-ladybirds/lb2-8mm-party8-side.jpg",
+  "ms": 789,
+  "xyz": [
+   17.805,
+   13.557,
+   -15.22
+  ],
+  "yaw": -0.785,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.780000000000001,
+   "depth": 2.455
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 857,
+   "textures": 1231,
+   "programs": 79,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.5
+  },
+  "errors": []
+ },
+ {
+  "name": "lb3-8mm-party3",
+  "file": "tools/claude/shots/r0505-ladybirds/lb3-8mm-party3.jpg",
+  "ms": 826,
+  "xyz": [
+   18.08,
+   13.557,
+   -15.12
+  ],
+  "yaw": 2.159,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.8800000000000026,
+   "depth": 2.730000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 858,
+   "textures": 1231,
+   "programs": 79,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127
+  },
+  "errors": []
+ },
+ {
+  "name": "lb4-8mm-flange",
+  "file": "tools/claude/shots/r0505-ladybirds/lb4-8mm-flange.jpg",
+  "ms": 784,
+  "xyz": [
+   17.805,
+   13.557,
+   -15.06
+  ],
+  "yaw": 1.571,
+  "pitch": 0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.9399999999999977,
+   "depth": 2.455
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 858,
+   "textures": 1231,
+   "programs": 79,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.2
+  },
+  "errors": []
+ },
+ {
+  "name": "lb5-7cm-party8",
+  "file": "tools/claude/shots/r0505-ladybirds/lb5-7cm-party8.jpg",
+  "ms": 783,
+  "xyz": [
+   17.975,
+   13.615,
+   -15.17
+  ],
+  "yaw": 1.052,
+  "pitch": -0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.8299999999999983,
+   "depth": 2.6250000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 858,
+   "textures": 1231,
+   "programs": 79,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127.4
+  },
+  "errors": []
+ },
+ {
+  "name": "lb6-7cm-flange",
+  "file": "tools/claude/shots/r0505-ladybirds/lb6-7cm-flange.jpg",
+  "ms": 782,
+  "xyz": [
+   17.93,
+   13.615,
+   -15.04
+  ],
+  "yaw": 1.446,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.960000000000001,
+   "depth": 2.58
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 858,
+   "textures": 1231,
+   "programs": 79,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.2
+  },
+  "errors": []
+ }
+]

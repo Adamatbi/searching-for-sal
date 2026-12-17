@@ -1,0 +1,398 @@
+[
+ {
+  "name": "st-175-overview-south",
+  "file": "tools/claude/shots/r0603-station/st-175-overview-south.jpg",
+  "ms": 1062,
+  "xyz": [
+   5.2,
+   -3.905,
+   -11.5
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.5,
+   "depth": -9.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 829,
+   "textures": 1383,
+   "programs": 86,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 281.1
+  },
+  "errors": []
+ },
+ {
+  "name": "st-175-gallery-south",
+  "file": "tools/claude/shots/r0603-station/st-175-gallery-south.jpg",
+  "ms": 885,
+  "xyz": [
+   2,
+   -3.905,
+   -9
+  ],
+  "yaw": 3.142,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 1,
+   "depth": -6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 829,
+   "textures": 1383,
+   "programs": 86,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 272.4
+  },
+  "errors": []
+ },
+ {
+  "name": "st-7-shrine",
+  "file": "tools/claude/shots/r0603-station/st-7-shrine.jpg",
+  "ms": 898,
+  "xyz": [
+   3.35,
+   -5.455,
+   -3.46
+  ],
+  "yaw": -1.571,
+  "pitch": 0.2,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.54,
+   "depth": -7.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 264.6
+  },
+  "errors": []
+ },
+ {
+  "name": "st-8-altar",
+  "file": "tools/claude/shots/r0603-station/st-8-altar.jpg",
+  "ms": 885,
+  "xyz": [
+   4.45,
+   -5.252,
+   -3.46
+  ],
+  "yaw": 1.571,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.54,
+   "depth": -8.45
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 274.6
+  },
+  "errors": []
+ },
+ {
+  "name": "st-8-altar-close",
+  "file": "tools/claude/shots/r0603-station/st-8-altar-close.jpg",
+  "ms": 883,
+  "xyz": [
+   4.05,
+   -5.252,
+   -3.4
+  ],
+  "yaw": 1.821,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.6,
+   "depth": -8.05
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 257.8
+  },
+  "errors": []
+ },
+ {
+  "name": "st-7-channel-north",
+  "file": "tools/claude/shots/r0603-station/st-7-channel-north.jpg",
+  "ms": 883,
+  "xyz": [
+   2.45,
+   -5.455,
+   0.262
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.738,
+   "depth": -6.45
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 268.2
+  },
+  "errors": []
+ },
+ {
+  "name": "st-8-channel-lip",
+  "file": "tools/claude/shots/r0603-station/st-8-channel-lip.jpg",
+  "ms": 884,
+  "xyz": [
+   2.52,
+   -5.529,
+   3
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.536,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -1,
+   "depth": -6.52
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 277.4
+  },
+  "errors": []
+ },
+ {
+  "name": "st-7-platform-south",
+  "file": "tools/claude/shots/r0603-station/st-7-platform-south.jpg",
+  "ms": 879,
+  "xyz": [
+   6.2,
+   -5.455,
+   -7
+  ],
+  "yaw": 3.142,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 1,
+   "depth": -9.149999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 261.8
+  },
+  "errors": []
+ },
+ {
+  "name": "st-7-to-track",
+  "file": "tools/claude/shots/r0603-station/st-7-to-track.jpg",
+  "ms": 888,
+  "xyz": [
+   9.45,
+   -5.455,
+   -2
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4,
+   "depth": -5.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 267.8
+  },
+  "errors": []
+ },
+ {
+  "name": "st-8-to-track",
+  "file": "tools/claude/shots/r0603-station/st-8-to-track.jpg",
+  "ms": 882,
+  "xyz": [
+   9.66,
+   -5.513,
+   -2
+  ],
+  "yaw": -1.571,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4,
+   "depth": -5.6899999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 273.4
+  },
+  "errors": []
+ },
+ {
+  "name": "st-7-grate-up",
+  "file": "tools/claude/shots/r0603-station/st-7-grate-up.jpg",
+  "ms": 884,
+  "xyz": [
+   2.3,
+   -5.455,
+   6.15
+  ],
+  "yaw": -1.571,
+  "pitch": 1.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.15,
+   "depth": -6.3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 256.3
+  },
+  "errors": []
+ },
+ {
+  "name": "st-8-floor",
+  "file": "tools/claude/shots/r0603-station/st-8-floor.jpg",
+  "ms": 877,
+  "xyz": [
+   7,
+   -5.513,
+   -5
+  ],
+  "yaw": 0.6,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 3,
+   "depth": -8.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1386,
+   "programs": 89,
+   "children": 4573,
+   "pixelRatio": 1,
+   "heapMB": 263.6
+  },
+  "errors": []
+ }
+]

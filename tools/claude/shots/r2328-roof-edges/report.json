@@ -1,0 +1,200 @@
+[
+ {
+  "name": "e1-west-roof-rear-edge-down",
+  "file": "tools/claude/shots/r2328-roof-edges/e1-west-roof-rear-edge-down.jpg",
+  "ms": 984,
+  "xyz": [
+   -11.4,
+   15.2,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.55,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 7.4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.7
+  },
+  "errors": []
+ },
+ {
+  "name": "e2-east-roof-rear-edge-down",
+  "file": "tools/claude/shots/r2328-roof-edges/e2-east-roof-rear-edge-down.jpg",
+  "ms": 976,
+  "xyz": [
+   22.8,
+   15.2,
+   -3
+  ],
+  "yaw": -1.571,
+  "pitch": -0.55,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 5,
+   "depth": 7.450000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.7
+  },
+  "errors": []
+ },
+ {
+  "name": "e3-44-roof-south-to-charles",
+  "file": "tools/claude/shots/r2328-roof-edges/e3-44-roof-south-to-charles.jpg",
+  "ms": 967,
+  "xyz": [
+   -8,
+   15.2,
+   16.3
+  ],
+  "yaw": 3.142,
+  "pitch": -0.35,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.300000000000001,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.8
+  },
+  "errors": []
+ },
+ {
+  "name": "e4-51-roof-north-to-perry",
+  "file": "tools/claude/shots/r2328-roof-edges/e4-51-roof-north-to-perry.jpg",
+  "ms": 967,
+  "xyz": [
+   19.5,
+   15.2,
+   -22.3
+  ],
+  "yaw": 0,
+  "pitch": -0.35,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -4.300000000000001,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.6
+  },
+  "errors": []
+ },
+ {
+  "name": "e5-west-roof-rear-level",
+  "file": "tools/claude/shots/r2328-roof-edges/e5-west-roof-rear-level.jpg",
+  "ms": 966,
+  "xyz": [
+   -11.4,
+   15.2,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 7.4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.4
+  },
+  "errors": []
+ },
+ {
+  "name": "e6-east-roof-rear-level",
+  "file": "tools/claude/shots/r2328-roof-edges/e6-east-roof-rear-level.jpg",
+  "ms": 973,
+  "xyz": [
+   22.8,
+   15.2,
+   8
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.585,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4,
+   "depth": 7.450000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.3
+  },
+  "errors": []
+ }
+]

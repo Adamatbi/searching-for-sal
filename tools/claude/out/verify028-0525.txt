@@ -1,0 +1,98 @@
+[claude] world built in 2.9 s
+index.html 2031343 B, 05:23; src newest 05:25 src/homes/family.js
+== hides 7 cm (r 0.45, ring 0)
+measured 53 of 53 hides (the visitor fits at one or more origins)
+0 of 53 hides (d=2, h=0.07, r=0.45, ring=0): 0 ray hits on 0 distinct objects
+== hides 8 mm (r 0.1, ring 6)
+measured 53 of 53 hides (the visitor fits at one or more origins)
+0 of 53 hides (d=2, h=0.008, r=0.1, ring=6): 0 ray hits on 0 distinct objects
+== hides 7 cm wide ring (r 0.6, ring 6)
+12    7   1 Inside the tall-case clock at Brass & Bell [["#997965",7]]
+13    2   2 With the little basil pot in the tree bed near the café [["#ffffff",1],["#b5c081",1]]
+14    2   2 With the daffodil bulbs near the record shop [["#ffffff",1],["#b5c081",1]]
+15    3   3 Among the bundle straps at the tree by the newsstand [["#f4d679",2],["#ffffff",1]]
+19    4   4 By the snail garden at the tree past the bicycle [["#b5c081",2],["#f7f0e5",1]]
+measured 52 of 53 hides (the visitor fits at one or more origins)
+5 of 53 hides (d=2, h=0.07, r=0.6, ring=6): 18 ray hits on 12 distinct objects
+== door gaps (14 rows of 8mm 1111111111111 is a pass)
+14 of 14 pass
+== 021 privy
+2485 (2484 of them instances) meshes reach the area
+h=0.07: visitor stands at 317 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 356 grid points, 0 see a walk-through surface; 0 objects
+== 025 front skirting, 45 floor 2
+90 (89 of them instances) meshes reach the area
+h=0.07: visitor stands at 459 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 510 grid points, 0 see a walk-through surface; 0 objects
+== 025 front skirting, 48 floor 3
+59 (58 of them instances) meshes reach the area
+h=0.07: visitor stands at 510 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 510 grid points, 0 see a walk-through surface; 0 objects
+== 027 #49 Asha's tripod foot
+37 (36 of them instances) meshes reach the area
+h=0.07: visitor stands at 1104 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 1110 grid points, 0 see a walk-through surface; 0 objects
+== invisible walls 45f2
+797 meshes reach the area; whatBlocks function
+h=0.07: 24903 stands, 3887 blocked steps, 260 with nothing visible in front; 77 colliders
+    23  solid [22.5661,4.1,8.6275,22.9439,4.142,8.9205]  e.g. [x, z, heading°, feet] [22.55,8.6,45,4.1]
+    12  case {"x":20.061,"y":4.784,"z":7.492999999999999,"ex":0.04900000000000007,"ez":0.321,"low":4.154,"high":5.414,"u":2.220446049  e.g. [x, z, heading°, feet] [20,7.25,45,4.1]
+    10  case {"x":19.188,"y":4.13,"z":9.780999999999999,"ex":0.18100000000000002,"ez":0.18100000000000002,"low":4.1049999999999995,"h  e.g. [x, z, heading°, feet] [19,9.7,0,4.1]
+     8  case {"x":21.070999999999998,"y":4.128,"z":13.236999999999998,"ex":0.1538426702641022,"ez":0.14346896326007766,"low":4.107,"h  e.g. [x, z, heading°, feet] [20.95,13.25,0,4.1]
+     8  case {"x":22.840999999999998,"y":4.130999999999999,"z":9.537999999999998,"ex":0.15400000000000003,"ez":0.15400000000000003,"l  e.g. [x, z, heading°, feet] [22.7,9.45,135,4.1]
+     6  case {"x":18.02330156641966,"y":4.3065,"z":13.116627796212704,"ex":0.057502508176954,"ez":0.056997766224483354,"low":4.092354  e.g. [x, z, heading°, feet] [18,13.05,0,4.1]
+h=0.008: 26827 stands, 2465 blocked steps, 115 with nothing visible in front; 37 colliders
+    30  solid [22.5661,4.1,8.6275,22.9439,4.142,8.9205]  e.g. [x, z, heading°, feet] [22.55,8.6,45,4.1]
+     8  case {"x":21.313,"y":4.128,"z":13.049,"ex":0.15088054922581984,"ez":0.06838842279302632,"low":4.107,"high":4.149,"u":0.039989  e.g. [x, z, heading°, feet] [21.25,13,45,4.1]
+     4  case {"x":19.188,"y":4.13,"z":9.780999999999999,"ex":0.18100000000000002,"ez":0.18100000000000002,"low":4.1049999999999995,"h  e.g. [x, z, heading°, feet] [19.05,9.95,180,4.1]
+     4  solid [19.4399,4.099,7.892,19.5063,4.211,7.9523]  e.g. [x, z, heading°, feet] [19.4,7.9,90,4.1]
+     4  solid [19.5009,4.099,8.1992,19.5716,4.211,8.2519]  e.g. [x, z, heading°, feet] [19.45,8.25,90,4.1]
+     4  solid [19.5874,4.099,7.8506,19.6605,4.211,7.8945]  e.g. [x, z, heading°, feet] [19.55,7.85,90,4.1]
+== invisible walls 48f3
+764 meshes reach the area; whatBlocks function
+h=0.07: 35784 stands, 6951 blocked steps, 428 with nothing visible in front; 103 colliders
+    29  solid [-8.6954,7.25,-12.4418,-8.3626,7.356,-12.1462]  e.g. [x, z, heading°, feet] [-8.75,-12.45,90,7.25]
+    26  solid [-11.6067,7.25,-11.749,-11.2033,7.292,-11.437]  e.g. [x, z, heading°, feet] [-11.65,-11.75,45,7.25]
+    17  solid [-14.904,5.924,-7.2695,-14.816,6.139,-6.8955]  e.g. [x, z, heading°, feet] [-14.9,-7.25,45,6.139]
+    17  solid [-14.904,5.7665,-6.8965,-14.816,5.9815,-6.5225]  e.g. [x, z, heading°, feet] [-14.9,-6.5,135,5.823]
+    16  solid [-14.904,5.609,-6.5235,-14.816,5.824,-6.1495]  e.g. [x, z, heading°, feet] [-14.9,-6.5,45,5.823]
+    16  solid [-14.159,5.7665,-6.8965,-14.071,5.9815,-6.5225]  e.g. [x, z, heading°, feet] [-14.2,-6.9,45,5.992]
+h=0.008: 36626 stands, 5146 blocked steps, 102 with nothing visible in front; 14 colliders
+    48  solid [-8.6954,7.25,-12.4418,-8.3626,7.356,-12.1462]  e.g. [x, z, heading°, feet] [-8.7,-12.45,45,7.25]
+    17  solid [-11.6067,7.25,-11.749,-11.2033,7.292,-11.437]  e.g. [x, z, heading°, feet] [-11.65,-11.75,90,7.25]
+     7  solid [-14.904,5.924,-7.2695,-14.816,6.139,-6.8955]  e.g. [x, z, heading°, feet] [-14.8,-7.2,270,6.118]
+     7  solid [-14.904,5.7665,-6.8965,-14.816,5.9815,-6.5225]  e.g. [x, z, heading°, feet] [-14.8,-6.85,270,5.971]
+     6  solid [-14.904,5.609,-6.5235,-14.816,5.824,-6.1495]  e.g. [x, z, heading°, feet] [-14.8,-6.45,270,5.802]
+     4  case {"x":-10.050235999999998,"y":7.351,"z":-12.605000000000002,"ex":0.0709785986347799,"ez":0.06642078004912526,"low":7.2501  e.g. [x, z, heading°, feet] [-10.1,-12.6,90,7.25]
+== invisible walls 48shop
+3592 meshes reach the area; whatBlocks function
+h=0.07: 50564 stands, 7619 blocked steps, 1184 with nothing visible in front; 134 colliders
+   102  solid [-16.0178,0,-9.1264,-15.4308,0.944,-8.6016]  e.g. [x, z, heading°, feet] [-16.05,-9.15,45,0]
+    92  solid [-16.142,0,-9.7105,-16.088,0.748,-8.5135]  e.g. [x, z, heading°, feet] [-16.2,-9.65,90,0]
+    68  solid [-15.9594,0,-9.6008,-15.477,0.738,-9.1752]  e.g. [x, z, heading°, feet] [-16,-9.6,45,0]
+    48  solid [-5.1181,0.0007,-4.4281,-4.8359,0.3338,-4.1459]  e.g. [x, z, heading°, feet] [-5.15,-4.45,45,0]
+    19  solid [-14.904,1.9842,-6.4374,-14.816,2.1992,-6.1495]  e.g. [x, z, heading°, feet] [-14.9,-6.1,180,2.05]
+    18  solid [-14.159,1.9842,-6.4374,-14.071,2.1992,-6.1495]  e.g. [x, z, heading°, feet] [-14.2,-6.45,45,2.215]
+h=0.008: 51324 stands, 7410 blocked steps, 780 with nothing visible in front; 61 colliders
+   126  solid [-16.0178,0,-9.1264,-15.4308,0.944,-8.6016]  e.g. [x, z, heading°, feet] [-16.05,-9.15,45,0]
+    90  solid [-16.142,0,-9.7105,-16.088,0.748,-8.5135]  e.g. [x, z, heading°, feet] [-16.15,-9.65,45,0]
+    75  solid [-16.1045,0,-9.734,-15.3895,0.788,-9.686]  e.g. [x, z, heading°, feet] [-16.05,-9.75,0,0]
+    69  solid [-15.9594,0,-9.6008,-15.477,0.738,-9.1752]  e.g. [x, z, heading°, feet] [-16,-9.6,90,0]
+    54  solid [-5.1181,0.0007,-4.4281,-4.8359,0.3338,-4.1459]  e.g. [x, z, heading°, feet] [-5.15,-4.45,45,0]
+    50  solid [-16.1045,0,-8.538,-15.3895,0.788,-8.49]  e.g. [x, z, heading°, feet] [-16.05,-8.55,0,0]
+== invisible walls 49shop
+1689 meshes reach the area; whatBlocks function
+h=0.07: 51385 stands, 6748 blocked steps, 774 with nothing visible in front; 191 colliders
+    90  solid [27.438,0,-11.3125,27.492,0.748,-10.1155]  e.g. [x, z, heading°, feet] [27.4,-11.25,45,0]
+    65  solid [26.7852,0,-10.7162,27.3512,0.944,-10.2158]  e.g. [x, z, heading°, feet] [26.75,-10.75,45,0]
+    65  solid [26.8315,0,-11.2214,27.3458,0.738,-10.7586]  e.g. [x, z, heading°, feet] [26.8,-11.25,45,0]
+    33  solid [26.7395,0,-10.14,27.4545,0.788,-10.092]  e.g. [x, z, heading°, feet] [26.7,-10.15,90,0]
+    16  solid [26.496,-0.0095,-12.831,26.662,13.5415,-12.665]  e.g. [x, z, heading°, feet] [26.45,-12.85,45,0]
+    14  solid [26.7395,0,-11.336,27.4545,0.788,-11.288]  e.g. [x, z, heading°, feet] [26.85,-11.35,45,0]
+h=0.008: 52196 stands, 6574 blocked steps, 659 with nothing visible in front; 64 colliders
+   111  solid [26.8315,0,-11.2214,27.3458,0.738,-10.7586]  e.g. [x, z, heading°, feet] [26.8,-11.25,45,0]
+   104  solid [26.7852,0,-10.7162,27.3512,0.944,-10.2158]  e.g. [x, z, heading°, feet] [26.75,-10.75,45,0]
+    91  solid [27.438,0,-11.3125,27.492,0.748,-10.1155]  e.g. [x, z, heading°, feet] [27.4,-11.25,90,0]
+    50  solid [26.7395,0,-11.336,27.4545,0.788,-11.288]  e.g. [x, z, heading°, feet] [26.8,-11.35,0,0]
+    50  solid [26.7395,0,-10.14,27.4545,0.788,-10.092]  e.g. [x, z, heading°, feet] [26.8,-10.15,0,0]
+    11  solid [26.496,-0.0095,-12.831,26.662,13.5415,-12.665]  e.g. [x, z, heading°, feet] [26.45,-12.8,90,0]

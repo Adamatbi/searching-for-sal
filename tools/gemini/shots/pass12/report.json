@@ -1,0 +1,344 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T08:02:32.526Z",
+  "sourceBytes": 1762664,
+  "capturedAt": "2026-12-17T08:03:20.777Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 16412124,
+    "geometries": 521,
+    "textures": 1025,
+    "clock": 0.125
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 20.83,
+    "maxFrameMs": 33.4,
+    "approxFps": 48
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-fps-check",
+      "file": "tools/gemini/shots/pass12/01-street-spawn-fps-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-verify-payphone-plates-fixed",
+      "file": "tools/gemini/shots/pass12/02-verify-payphone-plates-fixed.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.65,
+          1.61525,
+          -9.09
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-treepit-0-belgian-blocks-175m",
+      "file": "tools/gemini/shots/pass12/03-treepit-0-belgian-blocks-175m.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.25,
+          1.61525,
+          0.35
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -2.4,
+        "pitch": -0.45,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-micro-snail-beetle-7cm",
+      "file": "tools/gemini/shots/pass12/04-micro-snail-beetle-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.55,
+          0.07843640000000003,
+          -0.22
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -2.4,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-micro-snail-face-8mm",
+      "file": "tools/gemini/shots/pass12/05-micro-snail-face-8mm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.72,
+          0.051488380746349385,
+          -0.42
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.6,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-micro-beetle-bridge-7cm",
+      "file": "tools/gemini/shots/pass12/06-micro-beetle-bridge-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.52,
+          0.07661000000000001,
+          -0.95
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.65,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-micro-october-herb-pot-7cm",
+      "file": "tools/gemini/shots/pass12/07-micro-october-herb-pot-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.62,
+          0.09015218143598595,
+          -10.54
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-micro-october-skiff-puddle-7cm",
+      "file": "tools/gemini/shots/pass12/08-micro-october-skiff-puddle-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.95,
+          0.08135,
+          9.58
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-micro-october-straps-metrocard-7cm",
+      "file": "tools/gemini/shots/pass12/09-micro-october-straps-metrocard-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.98,
+          0.08135,
+          2.52
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-micro-october-nest-7cm",
+      "file": "tools/gemini/shots/pass12/10-micro-october-nest-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.98,
+          0.09348704988942858,
+          -16.48
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-kiosk-newsstand-175m",
+      "file": "tools/gemini/shots/pass12/11-kiosk-newsstand-175m.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.4,
+          1.61525,
+          -0.6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.75,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-kiosk-under-counter-7cm",
+      "file": "tools/gemini/shots/pass12/12-kiosk-under-counter-7cm.png",
+      "locationLabel": "Newsstand",
+      "state": {
+        "xyz": [
+          12.15,
+          0.06461000000000001,
+          -0.95
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-usps-mailbox-175m",
+      "file": "tools/gemini/shots/pass12/13-usps-mailbox-175m.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.65,
+          1.61525,
+          13.85
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.4,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-missing-wheel-bike-frame-175m",
+      "file": "tools/gemini/shots/pass12/14-missing-wheel-bike-frame-175m.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.2,
+          1.61525,
+          -13.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-door-saddle-44-2f-8mm",
+      "file": "tools/gemini/shots/pass12/15-door-saddle-44-2f-8mm.png",
+      "locationLabel": "Stair hall",
+      "state": {
+        "xyz": [
+          -12.18,
+          4.107384,
+          12.64
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-intercom-48-doorway-175m",
+      "file": "tools/gemini/shots/pass12/16-intercom-48-doorway-175m.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -2.8,
+          1.61525,
+          -4.85
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Across from the market",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 3071,
+    "frames": 39
+  }
+}

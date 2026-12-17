@@ -30,13 +30,13 @@ The calendars came downtown in a grocery bag last April. The new place his fathe
 
 “I imagine you’ll want these for something,” he said.
 
-Ed turned the desk around that afternoon. Now if you sit under it and look out toward Hudson Street you can see the windows of the apartment across the way, with a good deal of sky below them. He screwed a narrow shelf to the underside of the desk and put the calendars up there. He laid track between the legs.
+Ed turned the desk around that afternoon. From his chair he could see the windows across Hudson and a good deal of sky above them. He propped the calendars on the sill. Then he took the track out of the dispatch bag and started laying it in a long oval around the room.
 
 It took him until June to get five cars around the bend without taking the paint off the baseboard.
 
 His father comes down on the 1 for Sunday games. They listen on a little portable radio because the television people have a habit of showing a pretty girl in the stands when what you’d like to see is how far off second the runner’s getting.
 
-At the end of each inning Ed sends the train around. His father sits beside the desk with his hand up under it, attending to the score.
+At the end of each inning Ed sends the train around. His father sits beside the window with a thumb between the pages, attending to the score.
 
 Today Sal’s come up with a passenger. The painter is smaller than Ed pictured him and has a beautiful deep voice. He’s brought a folding stool in case the seating is limited.
 

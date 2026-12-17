@@ -1,0 +1,266 @@
+[
+ {
+  "name": "d44-8-hall-to-flat",
+  "file": "tools/claude/shots/r0545-doors/d44-8-hall-to-flat.jpg",
+  "ms": 818,
+  "xyz": [
+   -12.03,
+   4.107,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 8.03
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 829,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 136.7
+  },
+  "errors": []
+ },
+ {
+  "name": "d44-8-in-gap",
+  "file": "tools/claude/shots/r0545-doors/d44-8-in-gap.jpg",
+  "ms": 733,
+  "xyz": [
+   -11.94,
+   4.12,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.112,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 7.9399999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 829,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 137.1
+  },
+  "errors": []
+ },
+ {
+  "name": "d44-8-flat-to-hall",
+  "file": "tools/claude/shots/r0545-doors/d44-8-flat-to-hall.jpg",
+  "ms": 723,
+  "xyz": [
+   -11.85,
+   4.107,
+   12.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 7.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 829,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 137.2
+  },
+  "errors": []
+ },
+ {
+  "name": "d45-8-hall-to-flat",
+  "file": "tools/claude/shots/r0545-doors/d45-8-hall-to-flat.jpg",
+  "ms": 741,
+  "xyz": [
+   23.38,
+   10.407,
+   11.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -0.35999999999999943,
+   "depth": 8.03
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 137.9
+  },
+  "errors": []
+ },
+ {
+  "name": "d45-8-flat-to-hall",
+  "file": "tools/claude/shots/r0545-doors/d45-8-flat-to-hall.jpg",
+  "ms": 727,
+  "xyz": [
+   23.2,
+   10.407,
+   11.64
+  ],
+  "yaw": -1.571,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -0.35999999999999943,
+   "depth": 7.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 137.9
+  },
+  "errors": []
+ },
+ {
+  "name": "d50-8-hall-to-flat",
+  "file": "tools/claude/shots/r0545-doors/d50-8-hall-to-flat.jpg",
+  "ms": 743,
+  "xyz": [
+   -12.03,
+   4.107,
+   -18.83
+  ],
+  "yaw": -1.571,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0.8299999999999983,
+   "depth": 8.03
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 137
+  },
+  "errors": []
+ },
+ {
+  "name": "d50-8-flat-to-hall",
+  "file": "tools/claude/shots/r0545-doors/d50-8-flat-to-hall.jpg",
+  "ms": 723,
+  "xyz": [
+   -11.85,
+   4.107,
+   -18.83
+  ],
+  "yaw": 1.571,
+  "pitch": 0.04,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0.8299999999999983,
+   "depth": 7.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 137.4
+  },
+  "errors": []
+ },
+ {
+  "name": "d44-175-ctx",
+  "file": "tools/claude/shots/r0545-doors/d44-175-ctx.jpg",
+  "ms": 728,
+  "xyz": [
+   -13.2,
+   5.715,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.35,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 9.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 830,
+   "textures": 1312,
+   "programs": 82,
+   "children": 4325,
+   "pixelRatio": 1,
+   "heapMB": 138
+  },
+  "errors": []
+ }
+]

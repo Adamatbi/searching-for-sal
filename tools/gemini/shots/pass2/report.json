@@ -1,0 +1,526 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T03:53:09.044Z",
+  "sourceBytes": 900987,
+  "capturedAt": "2026-12-17T03:55:59.928Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 9138076,
+    "geometries": 237,
+    "textures": 754,
+    "clock": 0.15
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.67,
+    "maxFrameMs": 16.8,
+    "approxFps": 60
+  },
+  "checks": null,
+  "shots": [
+    {
+      "name": "01-verify-coffee-interior",
+      "file": "tools/gemini/shots/pass2/01-verify-coffee-interior.png",
+      "locationLabel": "Village Coffee Co.",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          -8.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-verify-coffee-to-glass",
+      "file": "tools/gemini/shots/pass2/02-verify-coffee-to-glass.png",
+      "locationLabel": "Village Coffee Co.",
+      "state": {
+        "xyz": [
+          -8.6,
+          1.61525,
+          -8.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-verify-sideb-interior",
+      "file": "tools/gemini/shots/pass2/03-verify-sideb-interior.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-verify-tinytown-sign",
+      "file": "tools/gemini/shots/pass2/04-verify-tinytown-sign.png",
+      "locationLabel": "Tiny Town Toys",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-verify-market-header",
+      "file": "tools/gemini/shots/pass2/05-verify-market-header.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          3.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.35,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-verify-lenox-interior",
+      "file": "tools/gemini/shots/pass2/06-verify-lenox-interior.png",
+      "locationLabel": "Lenox Books",
+      "state": {
+        "xyz": [
+          -5.5,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-verify-nightowl",
+      "file": "tools/gemini/shots/pass2/07-verify-nightowl.png",
+      "locationLabel": "The Night Owl",
+      "state": {
+        "xyz": [
+          16.8,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-verify-ruth-fascia-ac",
+      "file": "tools/gemini/shots/pass2/08-verify-ruth-fascia-ac.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -9.5,
+          5.715249999999999,
+          12.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-verify-artie-lighting",
+      "file": "tools/gemini/shots/pass2/09-verify-artie-lighting.png",
+      "locationLabel": "The Writer",
+      "state": {
+        "xyz": [
+          -9.5,
+          5.715249999999999,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-verify-asha-ac",
+      "file": "tools/gemini/shots/pass2/10-verify-asha-ac.png",
+      "locationLabel": "The Observatory",
+      "state": {
+        "xyz": [
+          20.5,
+          12.01525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.45,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-verify-wagon-shadow",
+      "file": "tools/gemini/shots/pass2/11-verify-wagon-shadow.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          2.2,
+          1.49525,
+          11.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 3.35,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-verify-puddles-street",
+      "file": "tools/gemini/shots/pass2/12-verify-puddles-street.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": -0.14,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-micro-mousehole-wide",
+      "file": "tools/gemini/shots/pass2/13-micro-mousehole-wide.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -11.08,
+          0.06461000000000001,
+          4.46
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-micro-mousehole-books",
+      "file": "tools/gemini/shots/pass2/14-micro-mousehole-books.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -11.35,
+          0.06461000000000001,
+          4.1
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 2.25,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-micro-snail-bridge",
+      "file": "tools/gemini/shots/pass2/15-micro-snail-bridge.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.67,
+          0.08261000000000002,
+          -0.15
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-micro-acorn-tea",
+      "file": "tools/gemini/shots/pass2/16-micro-acorn-tea.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.72,
+          0.08261000000000002,
+          13.1
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.5,
+        "pitch": -0.25,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "17-micro-sewing-tree",
+      "file": "tools/gemini/shots/pass2/17-micro-sewing-tree.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.1,
+          0.08135,
+          2.6
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.5,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "18-micro-mini-subway-curb",
+      "file": "tools/gemini/shots/pass2/18-micro-mini-subway-curb.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          9.85,
+          0.06461000000000001,
+          6.45
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "19-micro-chess-curb",
+      "file": "tools/gemini/shots/pass2/19-micro-chess-curb.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.61,
+          0.08261000000000002,
+          11.65
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": -0.35,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "20-micro-pearls-coupe",
+      "file": "tools/gemini/shots/pass2/20-micro-pearls-coupe.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          7.6,
+          -0.112616,
+          -1.6
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -0.9,
+        "pitch": -0.42,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "21-micro-film-offcut",
+      "file": "tools/gemini/shots/pass2/21-micro-film-offcut.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          3.05,
+          -0.112616,
+          12.8
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.03,
+        "pitch": -0.46,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "22-nano-tube-tunnel",
+      "file": "tools/gemini/shots/pass2/22-nano-tube-tunnel.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          22.897,
+          -0.147616,
+          -1.85
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "23-nano-chamber-sideb",
+      "file": "tools/gemini/shots/pass2/23-nano-chamber-sideb.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          -11.547,
+          -0.147616,
+          8.16
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "24-nano-chamber-bell",
+      "file": "tools/gemini/shots/pass2/24-nano-chamber-bell.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          22.897,
+          -0.147616,
+          -15.71
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "25-nano-under-cab-chassis",
+      "file": "tools/gemini/shots/pass2/25-nano-under-cab-chassis.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          2.9,
+          -0.05538999999999998,
+          1.6
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": 0.32,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    },
+    {
+      "name": "26-micro-spilled-letters",
+      "file": "tools/gemini/shots/pass2/26-micro-spilled-letters.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          0.9,
+          0.06461000000000001,
+          6.75
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0.1,
+        "pitch": -0.45,
+        "won": false,
+        "spot": "Beside the red coupe",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      15,
+      20,
+      50
+    ],
+    "meshes": 1966,
+    "frames": 33
+  }
+}

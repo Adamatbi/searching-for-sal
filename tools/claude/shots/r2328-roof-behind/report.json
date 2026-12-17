@@ -1,0 +1,68 @@
+[
+ {
+  "name": "h1-over-west-rear-wall",
+  "file": "tools/claude/shots/r2328-roof-behind/h1-over-west-rear-wall.jpg",
+  "ms": 975,
+  "xyz": [
+   -9.5,
+   19.5,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 17.885,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 5.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.6
+  },
+  "errors": []
+ },
+ {
+  "name": "h2-over-east-rear-wall",
+  "file": "tools/claude/shots/r2328-roof-behind/h2-over-east-rear-wall.jpg",
+  "ms": 984,
+  "xyz": [
+   21,
+   19.5,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 17.885,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": 5.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 52.5
+  },
+  "errors": []
+ }
+]

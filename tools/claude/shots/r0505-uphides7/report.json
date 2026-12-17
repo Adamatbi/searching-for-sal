@@ -1,0 +1,860 @@
+[
+ {
+  "name": "26-past_Ruths_silver_film_cans",
+  "file": "tools/claude/shots/r0505-uphides7/26-past_Ruths_silver_film_cans.jpg",
+  "ms": 703,
+  "xyz": [
+   -6.781,
+   4.165,
+   16.183
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.183,
+   "depth": 2.7809999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 797,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 127.2
+  },
+  "errors": []
+ },
+ {
+  "name": "27-beside_Claras_survey_rolls_",
+  "file": "tools/claude/shots/r0505-uphides7/27-beside_Claras_survey_rolls_.jpg",
+  "ms": 617,
+  "xyz": [
+   -7.196,
+   7.315,
+   12.372
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.3719999999999999,
+   "depth": 3.1959999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 806,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 127.5
+  },
+  "errors": []
+ },
+ {
+  "name": "28-at_Kens_specimen_library_ab",
+  "file": "tools/claude/shots/r0505-uphides7/28-at_Kens_specimen_library_ab.jpg",
+  "ms": 615,
+  "xyz": [
+   -6.65,
+   10.465,
+   8.189
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.6500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 810,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.4
+  },
+  "errors": []
+ },
+ {
+  "name": "29-by_Lous_coil_of_rope_above_",
+  "file": "tools/claude/shots/r0505-uphides7/29-by_Lous_coil_of_rope_above_.jpg",
+  "ms": 618,
+  "xyz": [
+   19.768,
+   4.165,
+   8.38
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.620000000000001,
+   "depth": 4.418000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 825,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128
+  },
+  "errors": []
+ },
+ {
+  "name": "30-at_the_end_of_the_twins_bun",
+  "file": "tools/claude/shots/r0505-uphides7/30-at_the_end_of_the_twins_bun.jpg",
+  "ms": 599,
+  "xyz": [
+   18.321,
+   7.315,
+   16.468
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 4.468,
+   "depth": 2.9709999999999983
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 825,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 127.8
+  },
+  "errors": []
+ },
+ {
+  "name": "31-by_the_red_remnants_in_Mrs_P",
+  "file": "tools/claude/shots/r0505-uphides7/31-by_the_red_remnants_in_Mrs_P.jpg",
+  "ms": 617,
+  "xyz": [
+   20.398,
+   10.465,
+   15.328
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 3.3279999999999994,
+   "depth": 5.048
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 826,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.7
+  },
+  "errors": []
+ },
+ {
+  "name": "32-behind_the_canvases_in_Iris",
+  "file": "tools/claude/shots/r0505-uphides7/32-behind_the_canvases_in_Iris.jpg",
+  "ms": 634,
+  "xyz": [
+   -5.503,
+   4.165,
+   6.351
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.351,
+   "depth": 1.5030000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 130.4
+  },
+  "errors": []
+ },
+ {
+  "name": "33-through_the_open_kick_plate_",
+  "file": "tools/claude/shots/r0505-uphides7/33-through_the_open_kick_plate_.jpg",
+  "ms": 615,
+  "xyz": [
+   -8.086,
+   7.315,
+   1.558
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 4.086
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.8
+  },
+  "errors": []
+ },
+ {
+  "name": "34-among_Ferns_plant_pots_abov",
+  "file": "tools/claude/shots/r0505-uphides7/34-among_Ferns_plant_pots_abov.jpg",
+  "ms": 618,
+  "xyz": [
+   -5.595,
+   10.465,
+   0.047
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.953,
+   "depth": 1.5949999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.1
+  },
+  "errors": []
+ },
+ {
+  "name": "35-by_Sols_brass_clock_weights",
+  "file": "tools/claude/shots/r0505-uphides7/35-by_Sols_brass_clock_weights.jpg",
+  "ms": 632,
+  "xyz": [
+   16.136,
+   4.165,
+   -1.261
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.261,
+   "depth": 0.7859999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 850,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129.1
+  },
+  "errors": []
+ },
+ {
+  "name": "36-by_Otiss_spare_sailcloth_ab",
+  "file": "tools/claude/shots/r0505-uphides7/36-by_Otiss_spare_sailcloth_ab.jpg",
+  "ms": 632,
+  "xyz": [
+   18.241,
+   7.315,
+   -2.434
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.434,
+   "depth": 2.891
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 853,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 130.9
+  },
+  "errors": []
+ },
+ {
+  "name": "37-by_Veras_sea_chest_above_Lu",
+  "file": "tools/claude/shots/r0505-uphides7/37-by_Veras_sea_chest_above_Lu.jpg",
+  "ms": 635,
+  "xyz": [
+   16.232,
+   10.465,
+   2.747
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.7469999999999999,
+   "depth": 0.8819999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 853,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129.9
+  },
+  "errors": []
+ },
+ {
+  "name": "38-by_Minas_remnants_of_silk_a",
+  "file": "tools/claude/shots/r0505-uphides7/38-by_Minas_remnants_of_silk_a.jpg",
+  "ms": 616,
+  "xyz": [
+   -4.901,
+   4.165,
+   -4.588
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -3.412,
+   "depth": 0.9009999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 854,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 131.5
+  },
+  "errors": []
+ },
+ {
+  "name": "39-beside_the_instrument_case_i",
+  "file": "tools/claude/shots/r0505-uphides7/39-beside_the_instrument_case_i.jpg",
+  "ms": 617,
+  "xyz": [
+   -8.64,
+   7.315,
+   -12.182
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 4.182,
+   "depth": 4.640000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 854,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 131.5
+  },
+  "errors": []
+ },
+ {
+  "name": "40-near_Celestes_dress_forms_a",
+  "file": "tools/claude/shots/r0505-uphides7/40-near_Celestes_dress_forms_a.jpg",
+  "ms": 599,
+  "xyz": [
+   -6.787,
+   10.465,
+   -8.531
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5310000000000006,
+   "depth": 2.787
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 854,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 130.6
+  },
+  "errors": []
+ },
+ {
+  "name": "41-beside_Junes_piano_pedals_a",
+  "file": "tools/claude/shots/r0505-uphides7/41-beside_Junes_piano_pedals_a.jpg",
+  "ms": 651,
+  "xyz": [
+   18.517,
+   4.165,
+   -11.948
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.9480000000000004,
+   "depth": 3.167
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 857,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 130.1
+  },
+  "errors": []
+ },
+ {
+  "name": "42-behind_Kays_poster_boards_a",
+  "file": "tools/claude/shots/r0505-uphides7/42-behind_Kays_poster_boards_a.jpg",
+  "ms": 634,
+  "xyz": [
+   18.416,
+   7.315,
+   -8.518
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.5180000000000007,
+   "depth": 3.0660000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 857,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 131.1
+  },
+  "errors": []
+ },
+ {
+  "name": "43-at_Mels_back_issues_of_the_",
+  "file": "tools/claude/shots/r0505-uphides7/43-at_Mels_back_issues_of_the_.jpg",
+  "ms": 572,
+  "xyz": [
+   20.258,
+   10.465,
+   -4.376
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 3.6240000000000006,
+   "depth": 4.9079999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 857,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.7
+  },
+  "errors": []
+ },
+ {
+  "name": "44-by_Arties_wastebasket_above",
+  "file": "tools/claude/shots/r0505-uphides7/44-by_Arties_wastebasket_above.jpg",
+  "ms": 627,
+  "xyz": [
+   -7.49,
+   4.165,
+   -14.254
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -3.746000000000002,
+   "depth": 3.49
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 861,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.5
+  },
+  "errors": []
+ },
+ {
+  "name": "45-by_the_bookcase_in_the_chess",
+  "file": "tools/claude/shots/r0505-uphides7/45-by_the_bookcase_in_the_chess.jpg",
+  "ms": 617,
+  "xyz": [
+   -6.055,
+   7.315,
+   -17.572
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -0.4280000000000008,
+   "depth": 2.0549999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 862,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 130.7
+  },
+  "errors": []
+ },
+ {
+  "name": "46-in_the_red_light_of_Dees_da",
+  "file": "tools/claude/shots/r0505-uphides7/46-in_the_red_light_of_Dees_da.jpg",
+  "ms": 617,
+  "xyz": [
+   -8.746,
+   10.465,
+   -20.804
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.8039999999999985,
+   "depth": 4.745999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 862,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129.3
+  },
+  "errors": []
+ },
+ {
+  "name": "47-by_Eds_dispatch_bag_above_B",
+  "file": "tools/claude/shots/r0505-uphides7/47-by_Eds_dispatch_bag_above_B.jpg",
+  "ms": 615,
+  "xyz": [
+   16.748,
+   4.165,
+   -21.626
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.6260000000000012,
+   "depth": 1.397999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 871,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 131.4
+  },
+  "errors": []
+ },
+ {
+  "name": "48-by_the_dancers_rehearsal_mi",
+  "file": "tools/claude/shots/r0505-uphides7/48-by_the_dancers_rehearsal_mi.jpg",
+  "ms": 636,
+  "xyz": [
+   19.538,
+   7.315,
+   -18.177
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.1769999999999996,
+   "depth": 4.188000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 871,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129.5
+  },
+  "errors": []
+ },
+ {
+  "name": "49-by_the_foot_of_Ashas_telesc",
+  "file": "tools/claude/shots/r0505-uphides7/49-by_the_foot_of_Ashas_telesc.jpg",
+  "ms": 630,
+  "xyz": [
+   17.638,
+   10.465,
+   -16.724
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.2759999999999998,
+   "depth": 2.2879999999999985
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 872,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 131.1
+  },
+  "errors": []
+ },
+ {
+  "name": "50-At the laundry basket on the",
+  "file": "tools/claude/shots/r0505-uphides7/50-At the laundry basket on the.jpg",
+  "ms": 618,
+  "xyz": [
+   18.776,
+   13.615,
+   13.913
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.9130000000000003,
+   "depth": 3.426
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 873,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129.9
+  },
+  "errors": []
+ },
+ {
+  "name": "51-By the sparrow’s nest on the",
+  "file": "tools/claude/shots/r0505-uphides7/51-By the sparrow’s nest on the.jpg",
+  "ms": 649,
+  "xyz": [
+   18.172,
+   13.615,
+   -13.959
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.041,
+   "depth": 2.822000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.3
+  },
+  "errors": []
+ }
+]

@@ -1,3 +1,11 @@
+import { curbFinds } from './sweepings.js';
+import { publicWorks, waterBoxes } from './street-furniture.js';
+import { benchmark, onBicycle, valveWear } from './curios.js';
+import { newsstand } from './kiosk.js';
+import { callBox } from './payphone.js';
+import { lampPedestal, bulletin, utilities } from './municipal.js';
+import { sidewalkClock } from './clockpost.js';
+import { parking, nextTo, plugs, vents } from './curb.js';
 import { gardens } from './street-gardens.js';
 import { trees } from './street-trees.js';
 import { secrets } from './street-secrets.js';
@@ -24,17 +32,17 @@ import {
 import { brass, iron, cream, red, glow, steam, label } from './block.js';
 export const streetHides = [
   ['With the little basil pot in the tree bed near the café', 1.168, -10.518],
-  ['At tea with two acorn stools by the record shop', 1.081, 13.122],
-  ['In the sewing supplies under the tree by the newsstand', 10.49, 2.581],
-  ['Beside a nest of speckled eggs on the clock shop side', 10.711, -16.477],
+  ['With the daffodil bulbs near the record shop', 1.081, 13.122],
+  ['Among the bundle straps at the tree by the newsstand', 10.49, 2.581],
+  ['By the fallen sparrow’s nest on the clock shop side', 10.711, -16.477],
   ['Beside the tiny pumpkins across from the coffee shop', 10.484, -6.765],
-  ['Near the miniature skiff across from the record shop', 10.767, 9.547],
+  ['By the paper boat across from the record shop', 10.767, 9.547],
   ['By the snail garden at the tree past the bicycle', 0.491, -0.46],
-  ['At the chessboard past the pumpkin crates', 0.49, 11.46],
-  ['By the tiny subway entrance across the street from the hydrant', 10.024, 6.453],
-  ['Beside a lost jewel case under the red car', 7.771, 5.12, [6.56, 5.12]],
-  ['At the diner beneath the wagon with luggage on top', 3.481, 12.893, [2.12, 12.89]],
-  ['With the jazz trio under the dark car behind the cab', 3.368, -11.884, [2.16, -11.47], [3.35, -11.46]],
+  ['Behind the loose slat on the pumpkin crate by the record shop', 0.745, 10.75],
+  ['On the violet vault lights by the toy shop', 12.407, 9.553],
+  ['By the broken string of pearls below the red coupe', ...nextTo('cherry', -0.425, 0.655)],
+  ['By the loose film under the wagon with luggage on top', ...nextTo('unit', -0.22, 0.413)],
+  ['Beside the oil pan on the dark car ahead of the cab', ...nextTo('estate', 0.24, -1.18)],
   ['Next to the spilled letters by the southern hydrant', 1.18, 6.299],
 ];
 const black = 0x1a1a19,
@@ -131,25 +139,6 @@ function patina() {
     attr.setXYZ(i, x * r + 0.055 * Math.sin(y * 1.9), y, z * r - 0.067 * Math.sin(y * 1.1));
   }
   shapes.trunk.computeVertexNormals();
-  shapes.sedge = new T.BufferGeometry();
-  const stems = [],
-    tex = [];
-  for (let k = 0; k < 7; k++) {
-    const a = k * 2.4,
-      x = Math.sin(a),
-      z = Math.cos(a),
-      h = rand(0.044, 0.126),
-      l = rand(0.01, 0.065);
-    const p = [-0.006 * z, 0, 0.006 * x],
-      q = [0.006 * z, 0, -0.006 * x],
-      m = [0.27 * x * l - 0.004 * z, h * 0.66, 0.27 * l * z + 0.004 * x],
-      n = [0.27 * x * l + 0.004 * z, h * 0.66, 0.27 * l * z - 0.004 * x];
-    stems.push(...p, ...m, ...q, ...q, ...m, ...n, ...m, x * l, h, z * l, ...n);
-    tex.push(0, 0, 0, 0.5, 1, 0, 1, 0, 0, 0.5, 1, 0.5, 0, 0.5, 0.5, 1, 1, 0.5);
-  }
-  shapes.sedge.setAttribute('position', new T.Float32BufferAttribute(stems, 3));
-  shapes.sedge.setAttribute('uv', new T.Float32BufferAttribute(tex, 2));
-  shapes.sedge.computeVertexNormals();
   shapes.chain = new T.TorusGeometry(1, 0.188, 5, 14);
   shapes.cast = new T.LatheGeometry(
     [
@@ -174,7 +163,9 @@ function patina() {
   );
 }
 function hydrant(x, z) {
+  benchmark(x, z);
   group(x, 0, z, 0, () => {
+    valveWear();
     solid(0, 0.5, 0, 0.412, 1.08, 0.412);
     add('cast', 0, 0, 0, 1, 1, 1, 0xffffff, 'hydrant', 0, 0, 0, 'metal');
     for (let i = 0; i < 12; i++) {
@@ -196,7 +187,21 @@ function hydrant(x, z) {
       pole(0, y, 0, r, h, 0xc98f7b, 'hydrant', 'metal');
       if (y === 0.815 || y === 0.1) ring(0, y + 0.019, 0, r, 0.004, 0x523529, pi / 2);
     }
-    add('nut', 0, 1.061, 0, 0.099, 0.078, 0.099, 0x654433, 'white', 0, 0, 0, 'metal');
+    shapes.hydrantDrive ??= new T.CylinderGeometry(0.46, 0.5, 1, 5);
+    add('hydrantDrive', 0, 1.061, 0, 0.099, 0.078, 0.099, 0x654433, 'white', 0, 0, 0, 'metal');
+    const stamp = label(
+      x > 5 ? 'bonnet49' : 'bonnet46',
+      x > 5 ? 'A. P. SMITH   /   1946' : 'O’BRIEN   /   1933',
+      '#762b18',
+      '#da8052',
+      'Times',
+      6,
+    );
+    for (let j of [-1, 1])
+      group(0, 0, 0, (j * pi) / 4, () => {
+        box(0, 0.358, 0.195, 0.168, 0.037, 0.023, 0x792710);
+        plane(0, 0.358, 0.207, 0.161, 0.028, 0xffffff, stamp, 0, 0, 0, 'sign');
+      });
     for (let a of [-1, 0, 1])
       group(0, 0, 0, (a * pi) / 2, () => {
         add('pole', 0, 0.563, 0.181, 0.194, 0.203, 0.194, 0xffffff, 'hydrant', pi / 2, 0, 0, 'metal');
@@ -255,24 +260,10 @@ function hydrant(x, z) {
   });
 }
 
-function lamp(x, z, sign) {
+function lamp(x, z, flyer) {
   group(x, 0, z, 0, () => {
-    solid(0, 1.98, 0, 0.33, 3.96, 0.33);
-    pole(0, 1.95, 0, 0.078, 3.9, iron);
-    pole(0, 0.45, 0, 0.153, 0.9, black);
-    for (const [y, r, h] of [
-      [0.084, 0.265, 0.165],
-      [0.23, 0.209, 0.115],
-      [0.82, 0.2, 0.115],
-      [0.95, 0.168, 0.09],
-      [1.16, 0.116, 0.085],
-      [3.56, 0.146, 0.19],
-      [3.84, 0.229, 0.068],
-    ])
-      pole(0, y, 0, r, h, iron);
-    for (let i = 0; i < 10; i++)
-      pole(0.15 * Math.cos(i * 0.628), 0.51, 0.15 * Math.sin(i * 0.628), 0.019, 0.54, iron);
-    add('cap', 0, 4.181, 0, 0.556, 0.616, 0.556, 0xffd882, 'white', pi, 0, 0, 'glow');
+    lampPedestal(flyer);
+    add('lanternGlass', 0, 4.181, 0, 0.556, 0.616, 0.556, 0xffffff, 'white', pi, 0, 0, 'lantern');
     for (let i = 0; i < 6; i++) {
       let dx = Math.sin((i * pi) / 3),
         dz = Math.cos((i * pi) / 3);
@@ -280,61 +271,8 @@ function lamp(x, z, sign) {
     }
     add('cap', 0, 4.62, 0, 0.706, 0.257, 0.706, iron);
     ball(0, 4.81, 0, 0.118, 0.168, 0.118, iron);
-    glow(0, 4.19, 0, 1.86);
-    if (sign) {
-      for (let i = 0; i < 2; i++)
-        group(0, 0, 0, (i * pi) / 2, () => {
-          const text = i ? 'Perry St' : 'Hudson St',
-            h = 3.16 + i * 0.31;
-          box(0, h, 0, 1.55, 0.302, 0.061, cream);
-          for (const s of [-1, 1])
-            plane(
-              0,
-              h,
-              s * 0.034,
-              1.52,
-              0.276,
-              0xffffff,
-              label(text, text, '#095343', '#fffdee', 'Arial', 5.2),
-              s === 1 ? 0 : pi,
-              0,
-              0,
-              'sign',
-            );
-        });
-    }
-    for (let i = 0; i < 8; i++)
-      add(
-        'nut',
-        0.219 * Math.sin((i * pi) / 4),
-        0.18,
-        0.219 * Math.cos((i * pi) / 4),
-        0.033,
-        0.033,
-        0.033,
-        0x665444,
-        'white',
-        0,
-        (i * pi) / 4,
-      );
-    if (sign) plane(0, 0.517, 0.173, 0.146, 0.202, 0xffffff, 'flyer', 0, 0, 0.09);
-    else if (x < 2)
-      plane(0, 0.514, 0.174, 0.146, 0.196, 0xffffff, 'edition' + (z > 0 ? 1 : z < -20 ? 0 : 2), 0, 0, -0.12);
-    else {
-      for (let i = 0; i < 3; i++) pole(0, 0.454 + i * 0.042, 0, 0.174, 0.032, i % 2 ? 0xece6b7 : 0xf1b92f);
-      plane(
-        0,
-        0.64,
-        0.172,
-        0.13,
-        0.105,
-        cream,
-        label('311', 'CALL 311', '#efe2c0', '#27231d', 'Arial', 2.2),
-        0,
-        0,
-        -0.058,
-      );
-    }
+    glow(0, 4.19, 0, 1.86, 1.86, true);
+    bulletin(x, z, flyer);
   });
 }
 function bicycle(x, z) {
@@ -503,9 +441,7 @@ function bicycle(x, z) {
       }
     }
     box(0.564, 0.763, 0, 0.231, 0.012, 0.296, 0x553720);
-    box(0.543, 0.87, 0.045, 0.146, 0.201, 0.164, 0xb0783d, 'wood');
-    box(0.543, 0.87, 0.045, 0.149, 0.204, 0.009, cream);
-    box(0.543, 0.875, 0.045, 0.15, 0.008, 0.168, cream);
+    onBicycle();
     for (let i = 0; i < 2; i++) {
       const x = 0.514 + i * 0.102;
       add(
@@ -560,8 +496,8 @@ function bicycle(x, z) {
 }
 function press() {
   const editions = [
-    ['Village Press', 'GOLDEN MILE', 'Falling leaves on Hudson Street', '#18393b'],
-    ['MUSIC WEEK', 'PARK ROW TRIO', 'Three old friends play one last show', '#912e23'],
+    ['Village Gazette', 'WHERE DID SAL GO?', 'Meter left running on Hudson • Watch missing at 51', '#18393b'],
+    ['MUSIC WEEK', 'PARK ROW TRIO', 'June Lee talks about the Night Owl', '#912e23'],
     ['WEST SIDE', 'NIGHT OWL', 'Inside the diner that never sleeps', '#242336'],
   ];
   editions.forEach(([name, head, story, ink], i) => {
@@ -576,7 +512,7 @@ function press() {
       c.fillText(name, w / 2, 70, w - 42);
       c.fillStyle = ink;
       c.font = 'bold 14px Georgia';
-      c.fillText('NEW YORK      •      OCTOBER 31      •      50¢', w / 2, 105, w - 38);
+      c.fillText('NEW YORK      •      OCTOBER 29      •      50¢', w / 2, 105, w - 38);
       c.fillRect(18, 111, w - 36, 2);
       c.font = 'bold 64px Georgia';
       c.fillText(head, w / 2, 175, w - 36);
@@ -623,132 +559,62 @@ function press() {
     });
   });
 }
-function newsstand() {
-  const teal = 0x235353,
-    rim = 0x496761;
-  // The old vending box has become a library. Leave an aisle under its coin slot.
-  group(13.25, 0, -1, -pi / 2, () => {
-    for (let s of [-1, 1]) {
-      wall(0.48 * s, 0.184, 0, 0.074, 0.368, 0.72, teal);
-      box(0.485 * s, 0.032, 0, 0.107, 0.064, 0.743, iron);
-      for (let d of [-1, 1])
-        add('nut', 0.489 * s, 0.035, 0.374 * d, 0.026, 0.022, 0.026, brass, 'white', pi / 2);
-    }
-    wall(0, 0.827, 0, 1.04, 0.964, 0.752, teal);
-    box(0, 1.315, 0, 1.075, 0.058, 0.797, rim);
-    box(0, 0.697, 0.378, 0.971, 0.689, 0.031, 0x151e22);
-    box(0, 1.168, 0.384, 0.995, 0.213, 0.019, brass);
-    plane(0, 1.168, 0.395, 0.969, 0.182, 0xffffff, label('news', 'THE VILLAGE PRESS', '#eef2df', '#192637'));
-    for (let i = -1; i <= 1; i++) {
-      plane(i * 0.313, 0.813, 0.401, 0.289, 0.436, 0xffffff, 'edition' + (i + 1), 0, 0, i * 0.013);
-      box(i * 0.313, 0.553, 0.412, 0.295, 0.038, 0.059, rim);
-      for (let j = 0; j < 2; j++)
-        add('nut', i * 0.313 + (j - 0.5) * 0.23, 0.552, 0.444, 0.016, 0.006, 0.016, nickel, 'white', pi / 2);
-    }
-    for (let s of [-1, 1]) box(0.402 * s, 0.44, 0.43, 0.054, 0.058, 0.103, nickel);
-    line(-0.405, 0.44, 0.479, 0.405, 0.44, 0.479, 0.017, nickel);
-    box(0.113, 1.308, 0.41, 0.223, 0.065, 0.04, 0x887d6b);
-    box(0.143, 1.308, 0.434, 0.103, 0.009, 0.007, black);
-    plane(
-      0.039,
-      1.308,
-      0.433,
-      0.054,
-      0.051,
-      cream,
-      label('newsCoin', '50¢', '#20252b', '#d1ac65', 'Georgia', 1),
-    );
-    solid(0, 0.115, -0.272, 0.851, 0.23, 0.188);
-    for (let i = 0; i < 8; i++) {
-      group(0.289, 0.012 + i * 0.013, 0.135, i * 0.071, () => {
-        box(0, 0, 0, 0.175, 0.012, 0.182, i % 2 ? cream : 0x94572d);
-        box(0, 0.001, 0.091, 0.152, 0.007, 0.002, i % 2 ? brass : iron);
-      });
-    }
-    plane(0.29, 0.111, 0.135, 0.165, 0.168, 0xffffff, 'edition2', 0.497, -pi / 2);
-    for (let i = 0; i < 19; i++) {
-      let h = rand(0.122, 0.224),
-        x = -0.404 + i * 0.044,
-        w = rand(0.031, 0.042);
-      box(x, h / 2, -0.266, w, h, 0.172, pick([teal, red, brass, cream, 0x533629, 0x4d5371]));
-      for (let j = 0; j < 4; j++)
-        box(x, j < 2 ? 0.018 + j * 0.009 : h - 0.018 - (j - 2) * 0.01, -0.178, w, 0.003, 0.004, brass);
-      box(x, h * 0.526, -0.177, w * 0.32, h * 0.37, 0.006, cream);
-    }
-    box(-0.196, 0.103, 0.09, 0.16, 0.204, 0.189, 0xa9442d);
-    plane(-0.196, 0.103, 0.186, 0.132, 0.169, 0xffffff, 'edition1');
-    solid(-0.196, 0.103, 0.09, 0.16, 0.204, 0.189);
-    solid(0.29, 0.056, 0.135, 0.181, 0.112, 0.17);
-    // Brass gooseneck and a porcelain teacup with a saucer.
-    pole(-0.321, 0.011, -0.005, 0.039, 0.016, brass);
-    line(-0.321, 0.018, -0.005, -0.312, 0.235, 0.007, 0.006, brass);
-    line(-0.312, 0.235, 0.007, -0.214, 0.291, 0.059, 0.005, brass);
-    add('cap', -0.214, 0.284, 0.059, 0.073, 0.043, 0.073, 0x804827);
-    ball(-0.214, 0.261, 0.059, 0.035, 0.034, 0.035, cream, 'white', 'glow');
-    glow(-0.214, 0.255, 0.059, 0.136);
-    pole(-0.195, 0.208, 0.118, 0.036, 0.005, cream);
-    pole(-0.195, 0.226, 0.118, 0.024, 0.034, cream);
-    pole(-0.195, 0.244, 0.118, 0.02, 0.002, 0x4c2314);
-    ring(-0.172, 0.229, 0.118, 0.012, 0.003, cream);
-  });
-}
 function manhole() {
-  canvas('ironwork', 512, 512, (c, w, h) => {
-    c.translate(w / 2, h / 2);
-    c.beginPath();
-    c.arc(0, 0, 255, 0, pi * 2);
-    c.clip();
-    c.fillStyle = '#423935';
-    c.fillRect(-256, -256, 512, 512);
-    for (let i = -11; i < 12; i++)
-      for (let j = -11; j < 12; j++) {
-        c.save();
-        c.translate(i * 23, j * 23);
-        c.rotate((i + j) % 2 ? pi * 0.25 : -pi * 0.25);
-        c.fillStyle = '#211e1b';
-        c.fillRect(-4, -12, 11, 28);
-        c.fillStyle = '#a3896a';
-        c.fillRect(-6, -14, 10, 27);
-        c.fillStyle = '#594e45';
-        c.fillRect(-5, -12, 9, 25);
-        c.restore();
+  for (const [index, agency] of ['C O N  E D', 'N Y C   S E W E R', 'E C S'].entries())
+    canvas('ironwork' + index, 512, 512, (c, w, h) => {
+      c.translate(w / 2, h / 2);
+      c.beginPath();
+      c.arc(0, 0, 255, 0, pi * 2);
+      c.clip();
+      c.fillStyle = '#423935';
+      c.fillRect(-256, -256, 512, 512);
+      for (let i = -11; i < 12; i++)
+        for (let j = -11; j < 12; j++) {
+          c.save();
+          c.translate(i * 23, j * 23);
+          c.rotate((i + j) % 2 ? pi * 0.25 : -pi * 0.25);
+          c.fillStyle = '#211e1b';
+          c.fillRect(-4, -12, 11, 28);
+          c.fillStyle = '#a3896a';
+          c.fillRect(-6, -14, 10, 27);
+          c.fillStyle = '#594e45';
+          c.fillRect(-5, -12, 9, 25);
+          c.restore();
+        }
+      for (let r of [103, 164, 224, 241, 249]) {
+        c.lineWidth = r === 164 ? 64 : 6;
+        c.strokeStyle = '#352d29';
+        c.beginPath();
+        c.arc(0, 0, r, 0, pi * 2);
+        c.stroke();
+        c.lineWidth = 2;
+        c.strokeStyle = '#897663';
+        c.beginPath();
+        c.arc(0, 0, r - 2, 0, pi * 2);
+        c.stroke();
       }
-    for (let r of [103, 164, 224, 241, 249]) {
-      c.lineWidth = r === 164 ? 64 : 6;
-      c.strokeStyle = '#352d29';
-      c.beginPath();
-      c.arc(0, 0, r, 0, pi * 2);
-      c.stroke();
-      c.lineWidth = 2;
-      c.strokeStyle = '#897663';
-      c.beginPath();
-      c.arc(0, 0, r - 2, 0, pi * 2);
-      c.stroke();
-    }
-    c.textAlign = 'center';
-    c.font = 'bold 38px Georgia';
-    for (let i = 0; i < 2; i++)
-      [...'N Y C   S E W E R'].forEach((ch, j) => {
-        c.save();
-        c.rotate(i * pi + (j - 8) * 0.169);
-        c.fillStyle = '#17120c';
-        c.fillText(ch, 2, -144);
-        c.fillStyle = '#98836d';
-        c.fillText(ch, 0, -147);
-        c.restore();
-      });
-    for (let k = 0; k < 32000; k++) {
-      c.fillStyle = k % 2 ? '#19120e80' : '#bca89332';
-      c.fillRect(rand(-256, 256), rand(-256, 256), rand(1, 3), rand(1, 3));
-    }
-  });
-  for (const [x, z] of [
-    [2.56, 3.51],
-    [7.4, -2.1],
-    [3.05, -15.1],
-  ]) {
+      c.textAlign = 'center';
+      c.font = 'bold 38px Georgia';
+      const stamps = [agency, ['N E W   Y O R K', 'MADE IN INDIA', 'E M P I R E   C I T Y'][index]];
+      for (let i = 0; i < 2; i++)
+        [...stamps[i]].forEach((ch, j, letters) => {
+          c.save();
+          c.rotate(i * pi + (j - 0.5 * (letters.length - 1)) * Math.min(0.227, 2.72 / letters.length));
+          c.fillStyle = '#17120c';
+          c.fillText(ch, 2, -144);
+          c.fillStyle = '#98836d';
+          c.fillText(ch, 0, -147);
+          c.restore();
+        });
+      for (let k = 0; k < [10667, 10667, 10666][index]; k++) {
+        c.fillStyle = k % 2 ? '#19120e80' : '#bca89332';
+        c.fillRect(rand(-256, 256), rand(-256, 256), rand(1, 3), rand(1, 3));
+      }
+    });
+  waterBoxes();
+  for (const [index, [x, z]] of vents.entries()) {
     pole(x, -0.119, z, 0.424, 0.017, iron);
-    plane(x, -0.108, z, 0.851, 0.851, 0xffffff, 'ironwork', rand(0, pi), -pi / 2);
+    plane(x, -0.108, z, 0.851, 0.851, 0xffffff, 'ironwork' + index, rand(0, pi), -pi / 2);
     ring(x, -0.111, z, 0.416, 0.007, 0x876951, pi / 2);
     for (let k = -2; k <= 2; k++)
       box(x + k * 0.046, -0.105, z, 0.021, 0.006, 0.242 - Math.abs(k) * 0.048, 0x181513);
@@ -763,6 +629,8 @@ export function street() {
   chassis();
   patina();
   press();
+  utilities();
+  publicWorks();
   secrets();
   trees();
   gardens();
@@ -771,15 +639,94 @@ export function street() {
     lamp(1.11, [3.15, -5.81, -14.77, -18.27][i], i === 1);
     lamp(10.26, [6, -3.31, -12.62, -20.49][i], false);
   }
+  callBox();
+  curbFinds();
   bicycle(0.596, 3.14);
-  hydrant(1.07, 5.84);
-  hydrant(10.27, -7.32);
-  car(3.55, -3.86, 0xffbb16, 0, true, 0);
-  car(3.53, -12, 0x333e46, 0, false, 1);
-  car(7.9, 4.45, 0x772719, pi, false, 2);
-  car(8.13, -9.36, 0xffc137, pi, true, 3);
-  car(3.44, 13.3, 0x5e7783, 0, false, 4);
-  car(8.22, 13.1, 0xe2ddd1, pi, false, 5);
+  for (const [x, z] of plugs) hydrant(x, z);
+  Object.values(parking).forEach(([x, z, color, plate, taxi], index) => {
+    car(x, z, color, pi, taxi, index, plate);
+  });
+  delineators();
+  sidewalkClock();
   manhole();
   newsstand();
+}
+
+// The base of each rebound post is bolted to the painted hatching.
+// A few have taken a hit, their collars following the bent stalk.
+function delineators() {
+  for (const [z, lean] of [
+    [-20.3, 0.019],
+    [-16.47, 0.173],
+    [-11.849, -0.025],
+    [-7.63, 0.037],
+    [-1.255, -0.091],
+    [2.389, 0.02],
+    [5.89, null],
+    [9.263, 0.017],
+    [15.386, 0.037],
+  ]) {
+    group(3.084, -0.12, z, 0, () => {
+      pole(0, 0.016, 0, 0.144, 0.032, 0x312f2e);
+      pole(0, 0.04, 0, 0.079, 0.045, 0x857e6f);
+      for (let j = 0; j < 3; j++) {
+        const a = (j * pi) / 1.5;
+        add(
+          'nut',
+          0.111 * Math.cos(a),
+          0.038,
+          0.111 * Math.sin(a),
+          0.022,
+          0.012,
+          0.022,
+          0xa69d8e,
+          'white',
+          0,
+          a,
+          0,
+          'metal',
+        );
+      }
+      solid(0, 0.024, 0, 0.23, 0.043, 0.23);
+      if (lean === null) {
+        pole(0, 0.071, 0, 0.041, 0.033, 0xc7bba5);
+        pole(0, 0.088, 0, 0.034, 0.004, 0x312e29);
+        for (let i = 0; i < 8; i++) {
+          const a = (i * pi) / 4;
+          add(
+            'cap',
+            0.038 * Math.sin(a),
+            0.094 + 0.004 * Math.sin(i),
+            0.038 * Math.cos(a),
+            0.019,
+            0.024 + 0.012 * Math.cos(i),
+            0.012,
+            0xded5bc,
+            'white',
+            -0.374,
+            a,
+          );
+        }
+        solid(0, 0.073, 0, 0.081, 0.063, 0.081);
+        return;
+      }
+      const a = Math.sin(lean),
+        b = Math.cos(lean);
+      const rubber = (t, h, d, c, mode) =>
+        add('hub', 0, 0.05 + b * t, a * t, d, h, d, c, 'white', lean, 0, 0, mode);
+      rubber(0.367, 0.734, 0.079, 0xe2decf);
+      rubber(0.739, 0.013, 0.075, 0xc7baa4);
+      for (const t of [0.468, 0.619]) rubber(t, 0.082, 0.082, 0xb9bbb9, 'metal');
+      for (const t of [0.032, 0.046, 0.06, 0.074, 0.088]) rubber(t, 0.012, 0.094, 0xc5baa7);
+      for (let i = 0; i < 3; i++)
+        solid(
+          0,
+          0.05 + b * (i + 0.5) * 0.245,
+          a * (i + 0.5) * 0.245,
+          0.075,
+          b * 0.245,
+          0.082 + 0.245 * Math.abs(a),
+        );
+    });
+  }
 }

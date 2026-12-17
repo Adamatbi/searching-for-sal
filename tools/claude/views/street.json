@@ -1,0 +1,149 @@
+[
+ {
+  "name": "a01-start",
+  "x": -0.474,
+  "z": 9.43,
+  "yaw": 0.239,
+  "pitch": 0.024
+ },
+ {
+  "name": "a02-left-sidewalk-north",
+  "x": 0.5,
+  "z": 0,
+  "yaw": 0.05,
+  "pitch": 0.0
+ },
+ {
+  "name": "a03-right-sidewalk-north",
+  "x": 12.5,
+  "z": 12,
+  "yaw": -0.05,
+  "pitch": 0
+ },
+ {
+  "name": "a04-right-sidewalk-south",
+  "x": 12.5,
+  "z": -18,
+  "yaw": 3.141592653589793,
+  "pitch": 0
+ },
+ {
+  "name": "a05-left-sidewalk-south",
+  "x": -1,
+  "z": -18,
+  "yaw": 3.141592653589793,
+  "pitch": 0
+ },
+ {
+  "name": "a06-road-north",
+  "x": 5.6,
+  "z": 14,
+  "yaw": 0,
+  "pitch": 0.02
+ },
+ {
+  "name": "a07-road-south",
+  "x": 5.6,
+  "z": -20,
+  "yaw": 3.141592653589793,
+  "pitch": 0.02
+ },
+ {
+  "name": "a08-north-closure",
+  "x": 5.6,
+  "z": -19.5,
+  "yaw": 0,
+  "pitch": -0.05
+ },
+ {
+  "name": "a09-south-closure",
+  "x": 5.6,
+  "z": 13.0,
+  "yaw": 3.141592653589793,
+  "pitch": -0.05
+ },
+ {
+  "name": "a10-west-facades-up",
+  "x": 8.5,
+  "z": -3,
+  "yaw": 1.5707963267948966,
+  "pitch": 0.42
+ },
+ {
+  "name": "a11-east-facades-up",
+  "x": 3.0,
+  "z": -3,
+  "yaw": -1.5707963267948966,
+  "pitch": 0.42
+ },
+ {
+  "name": "a20-sky-canopy",
+  "x": 0.6,
+  "z": -4,
+  "yaw": 0.3,
+  "pitch": 0.95
+ },
+ {
+  "name": "a21-pavement-down",
+  "x": -0.5,
+  "z": 5,
+  "yaw": 0.2,
+  "pitch": -0.95
+ },
+ {
+  "name": "a3-front-sideb",
+  "x": 0.9,
+  "z": 12,
+  "yaw": 1.5707963267948966,
+  "pitch": 0.06
+ },
+ {
+  "name": "a3-front-market",
+  "x": 0.9,
+  "z": 2,
+  "yaw": 1.5707963267948966,
+  "pitch": 0.06
+ },
+ {
+  "name": "a3-front-coffee",
+  "x": 0.9,
+  "z": -8,
+  "yaw": 1.5707963267948966,
+  "pitch": 0.06
+ },
+ {
+  "name": "a3-front-books",
+  "x": 0.9,
+  "z": -18,
+  "yaw": 1.5707963267948966,
+  "pitch": 0.06
+ },
+ {
+  "name": "a3-front-tinytown",
+  "x": 10.4,
+  "z": 12,
+  "yaw": -1.5707963267948966,
+  "pitch": 0.06
+ },
+ {
+  "name": "a3-front-lucas",
+  "x": 10.4,
+  "z": 2,
+  "yaw": -1.5707963267948966,
+  "pitch": 0.06
+ },
+ {
+  "name": "a3-front-nightowl",
+  "x": 10.4,
+  "z": -8,
+  "yaw": -1.5707963267948966,
+  "pitch": 0.06
+ },
+ {
+  "name": "a3-front-brassbell",
+  "x": 10.4,
+  "z": -18,
+  "yaw": -1.5707963267948966,
+  "pitch": 0.06
+ }
+]

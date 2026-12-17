@@ -31,12 +31,29 @@ for (const name of readdirSync('art').filter(
 )) {
   images[name.split('.')[0]] = 'data:image/webp;base64,' + read('art/' + name).toString('base64');
 }
+const sounds = {};
+for (const file of readdirSync('art/sound').filter((name) => name.endsWith('.mp3'))) {
+  sounds[file.split('.')[0]] = read('art/sound/' + file).toString('base64');
+}
+// Bounded lines keep the portable build usable in code editors.
+const chunks = (s) =>
+  s
+    .match(/.{1,3072}/g)
+    .map((x) => JSON.stringify(x))
+    .join('+\n');
+const data = (o) =>
+  '{\n' +
+  Object.entries(o)
+    .map(([k, v]) => JSON.stringify(k) + ':' + chunks(v))
+    .join(',\n') +
+  '\n}';
 const meter = test ? `if(location.search==='?budget'){\n${read('tests/budget.js', 'utf8')}\n}` : '';
 const js = `${meter}
 window.addEventListener('error',e=>{const el=document.querySelector('#loading');if(el)el.textContent='Could not start the game. '+e.message;});
-window.art=${JSON.stringify(images)};
+window.art=${data(images)};
+window.field=${data(sounds)};
 (async()=>{try{
-const bytes = Uint8Array.from(atob('${code}'), c=>c.charCodeAt(0));
+const bytes = Uint8Array.from(atob(${chunks(code)}), c=>c.charCodeAt(0));
 const source=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 const script=document.createElement('script');script.textContent=source;document.body.append(script)
 }catch(err){document.querySelector('#loading').textContent=err.message;console.error(err)}})()`;
@@ -50,6 +67,8 @@ console.log(
   code.length,
   'images (base64)',
   JSON.stringify(images).length,
+  'audio (base64)',
+  JSON.stringify(sounds).length,
   'HTML bytes',
   Buffer.byteLength(html),
 );

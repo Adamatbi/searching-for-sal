@@ -1,6 +1,6 @@
 // Cotton bindings, inset page blocks and foil type. The same dimensions drive
 // the spine, the boards, the type and the space reserved on the shelf.
-import { box, plane, canvas, textures, pi } from './render.js';
+import { box, plane, lettering, textures, pi } from './render.js';
 export const library = [
   ['The Power Broker', 'Robert Caro', 0x434438],
   ['Just Kids', 'Patti Smith', 0x81332b],
@@ -160,10 +160,10 @@ export function volume(index, x, base, z, w, h, d) {
   const [title, author, cloth = cloths[(index * 7) % cloths.length]] = library[index];
   const id = 'binding' + index;
   if (!textures[id])
-    canvas(id, 128, 640, (c, W, H) => {
+    lettering(id, 128, 640, index >= 14 && index % 3 === 1 ? '#271a16' : null, '#ffe4a5', (c, W, H) => {
       c.translate(W, 0);
       c.rotate(pi / 2);
-      c.fillStyle = '#ffe4a5';
+      c.fillStyle = '#fff';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.font =
@@ -171,9 +171,9 @@ export function volume(index, x, base, z, w, h, d) {
         (title.length > 19 ? '40' : '45') +
         (index >= 14 && index % 4 < 2 ? 'px Arial' : 'px Georgia');
       if (index >= 14 && index % 3 === 1) {
-        c.fillStyle = '#f7e5ba';
+        c.fillStyle = '#fff';
         c.fillRect(68, 8, H - 136, W - 16);
-        c.fillStyle = '#271a16';
+        c.fillStyle = '#000';
       }
       if (index === 12) {
         c.font = 'bold 30px Georgia';

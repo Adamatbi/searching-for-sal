@@ -1,5 +1,11 @@
-import { building, plans, frontPost } from './geography.js';
-import { lobby } from './landings.js';
+import { bluestone } from './sweepings.js';
+import { vaultLights, baseCourse } from './bakeshop.js';
+import { curbFlag } from './street-furniture.js';
+import { shopfront } from './shopfronts.js';
+import { facade } from './facades.js';
+import { masonry } from './masonry.js';
+import { building, plans } from './geography.js';
+import { lobby, callPanel } from './landings.js';
 import { ends } from './ends.js';
 import { trim } from './trim.js';
 import { apartmentArt, apartment } from './upstairs.js';
@@ -21,6 +27,7 @@ import {
   pick,
   rand,
   canvas,
+  lettering,
   image,
   textures,
   point,
@@ -32,19 +39,14 @@ export const iron = 0x302e2a,
   red = 0xb92f22;
 export const lights = [],
   steam = [];
-export function glow(x, y, z, w, h = w) {
-  lights.push([point(x, y, z), w, h]);
+export function glow(x, y, z, w, h = w, streetLamp = false) {
+  lights.push([point(x, y, z), w, h, streetLamp]);
 }
 export function label(id, text, bg, fg = cream, font = 'Georgia', ratio = 5) {
   if (textures[id]) return id;
   const pixels = ratio >= 10 ? 2048 : 512;
-  canvas(id, pixels, Math.round(pixels / ratio), (c, w, h) => {
-    if (bg) {
-      c.fillStyle = bg;
-      c.fillRect(0, 0, w, h);
-    }
+  lettering(id, pixels, Math.round(pixels / ratio), bg, fg === cream ? '#fff1c9' : fg, (c, w, h) => {
     const lines = text.split('|');
-    c.fillStyle = fg === cream ? '#fff1c9' : fg;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.font = 'bold ' + (h * 0.72) / lines.length + 'px ' + font;
@@ -111,67 +113,6 @@ export function prepare() {
     c.fillText('HAVE YOU SEEN SAL?', 19, 316);
   });
 }
-function windowBay(x, y, i) {
-  const w = 1.29,
-    h = 2.08;
-
-  for (const dx of [-0.66, 0, 0.66]) box(x + dx, y, 0.15, dx === 0 ? 0.048 : 0.095, h + 0.13, 0.095, iron);
-  for (const dy of [-1.04, 0, 1.04]) box(x, y + dy, 0.153, w + 0.12, 0.079, 0.103, iron);
-  box(x, y - 1.136, 0.162, 1.73, 0.16, 0.33, 0xb2987a);
-  box(x, y + 1.16, 0.136, 1.8, 0.22, 0.27, 0xad8971);
-  if (rand() < 0.19) {
-    box(x, y - 0.83, 0.32, 0.83, 0.44, 0.52, 0x969284);
-    for (let k = 0; k < 9; k++) box(x, y - 0.99 + k * 0.04, 0.589, 0.72, 0.018, 0.01, 0x2b2825);
-  }
-}
-function escape(y, side) {
-  const m = side * 1.76;
-  box(0, y, 0.8, 5.2, 0.09, 1.4, iron);
-  for (let i = -16; i <= 16; i++) box(i * 0.16, y + 0.48, 1.46, 0.027, 0.98, 0.027, iron);
-  for (const h of [0.19, 0.95]) box(0, y + h, 1.46, 5.29, 0.05, 0.056, iron);
-  for (const x of [-2.55, 2.55]) {
-    box(x, y + 0.96, 0.76, 0.05, 0.05, 1.46, iron);
-    line(x, y - 1, 0.12, x, y, 1.44, 0.055, iron);
-    for (let i = 0; i < 8; i++) box(x, y + 0.48, 0.22 + i * 0.16, 0.03, 0.96, 0.03, iron);
-  }
-  for (let j = 0; j < 15; j++) {
-    const t = j / 15;
-    box(m * (1 - 2 * t), y + 0.1 + t * 3.15, 0.84, 0.26, 0.05, 0.84, iron);
-  }
-  for (const z of [0.42, 1.22]) {
-    line(m, y, z, -m, y + 3.15, z, 0.06, iron);
-    line(m, y + 0.91, z, -m, y + 4.06, z, 0.03, iron);
-  }
-}
-function facade(i, tint, n, close) {
-  let h = 4.1 + 3.15 * n;
-  box(0, h - 0.033, -5.48, 9.994, 0.18, 10.98, tint, 'brick');
-  for (let f = 0; f < n; f++) {
-    let y = 5.58 + f * 3.15;
-    for (const x of [-3.72, -1.25, 1.25, 3.72]) windowBay(x, y, Math.floor(rand(0, 8)));
-    if (close && i % 2 === 0 && f < n - 1) escape(y - 1.25, f % 2 ? 1 : -1);
-  }
-  for (const [dy, d, col] of [
-    [-0.36, 0.29, iron],
-    [-0.25, 0.34, 0x846450],
-    [0, 0.54, iron],
-    [0.22, 0.77, 0x524234],
-  ])
-    box(0, h + dy, 0.035, 10, 0.2, d, col);
-  for (let j = 0; j < 22; j++) box(-4.7 + j * 0.45, h - 0.55, 0.14, 0.22, 0.48, 0.36, 0x504034);
-  if (i % 3 === 1 || i === -2) {
-    for (const dx of [-1, 1]) for (const dz of [-1, 1]) box(dx, h + 1, dz - 2.6, 0.15, 2, 0.15, iron);
-    pole(0, h + 3.45, -2.6, 1.83, 3.45, 0x916c51, 'wood');
-    for (let k = 0; k < 5; k++) pole(0, h + 1.94 + k * 0.72, -2.6, 1.86, 0.08, iron);
-    add('twig', 0, h + 5.7, -2.6, 4.1, 1.15, 4.1, iron);
-  }
-  if (close) {
-    for (const x of [-4.88, 4.88]) {
-      pole(x, h / 2, 0.15, 0.076, h, 0x402e25);
-      for (let j = 1; j < h; j += 2.5) pole(x, j, 0.15, 0.093, 0.09, iron);
-    }
-  }
-}
 function awning(sign, color, striped) {
   const segments = 22;
   for (let j = 0; j < segments; j++) {
@@ -233,11 +174,128 @@ export function pendant(x, y, z) {
   ball(x, y, z, 0.27, 0.19, 0.27, 0xffe689, 'white', 'glow');
   glow(x, y - 0.04, z, 1.18);
 }
+function fitLights(id) {
+  // Hand blown opals, an enamel counter run, a spun brass chandelier
+  // and matte black gallery spots have different mounting points.
+  const layout = [
+    [
+      [-0.65, -1.48],
+      [2.63, -2.93],
+      [-1.58, -5.98],
+      [1.74, -5.98],
+    ],
+    [
+      [-0.221, -3.796],
+      [1.964, -1.206],
+      [-1.814, -1.216],
+    ],
+    [],
+    [
+      [-2.98, -2.136],
+      [-2.96, -5.34],
+      [1.48, -2.22],
+      [1.48, -4.074],
+      [1.48, -6.185],
+    ],
+    [
+      [-2.72, -2.664],
+      [-2.72, -5.81],
+      [1.365, -2.15],
+      [2.951, -3.76],
+      [2.057, -6.117],
+    ],
+    [
+      [-2.683, -2.406],
+      [-1.424, -5.456],
+      [1.37, -2.346],
+      [1.198, -5.296],
+    ],
+    [
+      [-1.681, -1.96],
+      [-1.701, -5.113],
+      [1.799, -1.94],
+      [1.79, -5.147],
+    ],
+    [
+      [-2.96, -1.581],
+      [-2.91, -4.194],
+      [2.814, -2.682],
+      [2.71, -6.048],
+      [0.43, -4.17],
+    ],
+  ][id];
+  if (id === 0 || id === 7) {
+    const light = id === 7 ? brass : iron;
+    for (const x of id === 7 ? [-2.96, 2.8, 0.43] : [-0.65, 2.63, -1.58, 1.74]) {
+      box(x, 3.611, -3.89, 0.037, 0.064, 6.88, light);
+      for (const z of [-0.62, -3.746, -7.22]) pole(x, 3.715, z, 0.017, 0.217, light);
+    }
+    for (const [x, z] of layout) {
+      line(x, 3.601, z, x, 3.35, z, 0.019, iron);
+      pole(x, 3.285, z, 0.096, 0.251, light);
+      pole(x, 3.154, z, 0.082, 0.012, 0xffefcb, 'white', 'glow');
+      glow(x, 3.14, z, 0.51);
+    }
+    return;
+  }
+  for (const [i, [x, z]] of layout.entries()) {
+    const y =
+      id === 1
+        ? 3.03
+        : id === 5
+          ? 2.427
+          : id === 6
+            ? 2.745
+            : id === 4 && i === 2
+              ? 2.801
+              : 2.606 + Math.sin(i * 12.139) * 0.111;
+    pole(x, 3.788, z, 0.1, 0.065, iron);
+    line(x, 3.78, z, x, y, z, 0.014, iron);
+    if (id === 1 && i === 0) {
+      ring(x, y, z, 0.8, 0.019, brass, pi / 2);
+      pole(x, y - 0.026, z, 0.125, 0.137, brass);
+      for (let j = 0; j < 6; j++) {
+        const a = (j * pi) / 3,
+          u = x + 0.805 * Math.cos(a),
+          v = z + 0.805 * Math.sin(a);
+        line(x, y, z, u, y, v, 0.019, brass);
+        if (j % 2) line(x, y + 0.607, z, u, y, v, 0.009, brass);
+        pole(u, y - 0.061, v, 0.052, 0.134, j % 2 ? green : red);
+        ball(u, y - 0.201, v, 0.164, 0.172, 0.164, 0xffebaf, 'white', 'glow');
+        glow(u, y - 0.225, v, 0.527);
+      }
+    } else if (id === 1 || id === 4 || id === 6) {
+      const tint = id === 4 ? 0xffc88c : 0xffebc1;
+      pole(x, y + 0.181, z, 0.087, 0.107, brass);
+      ball(
+        x,
+        y,
+        z,
+        id === 1 ? 0.22 : 0.357,
+        id === 6 ? 0.414 : 0.297,
+        id === 1 ? 0.22 : 0.357,
+        tint,
+        'white',
+        'glow',
+      );
+      if (id === 6) ring(x, y + 0.041, z, 0.177, 0.008, brass, pi / 2);
+      glow(x, y, z, 0.841);
+    } else {
+      const color = id === 3 ? 0xbc4533 : 0x353024;
+      add('cap', x, y + 0.149, z, id === 5 ? 0.292 : 0.441, 0.253, id === 3 ? 0.441 : 0.32, color);
+      pole(x, y + 0.271, z, 0.072, 0.141, brass);
+      pole(x, y + 0.012, z, id === 3 ? 0.225 : 0.139, 0.026, brass);
+      ball(x, y - 0.007, z, 0.211, 0.123, 0.208, id === 5 ? 0xffab5b : 0xffdc94, 'white', 'glow');
+      glow(x, y - 0.04, z, 0.729);
+    }
+  }
+}
 function retail(i, left) {
-  const main = left && i === 0,
-    cafe = left && i === 1;
-  const { name, color: c, door } = storeInfo(i, left);
-  box(0, 3.68, -0.09, 10, 0.85, 0.64, c);
+  callPanel(building(i, left));
+  const main = left && i === 0;
+
+  const { color: c, door } = storeInfo(i, left);
+  box(0, 3.647, -0.09, 10, 0.783, 0.64, c);
   for (const x of [-4.72, 4.72]) {
     wall(x, 1.94, 0.035, 0.5, 3.9, 0.49, c);
     for (const y of [0.22, 0.58, 3.41, 3.62]) box(x, y, 0.05, 0.62, 0.105, 0.65, c);
@@ -252,7 +310,7 @@ function retail(i, left) {
       wall(x, 0.39, 0, w, 0.78, 0.22, c);
       solid(x, 1.67, 0, w, 1.8, 0.08);
       box(x, 0.788, 0.01, w, 0.09, 0.38, brass);
-      plane(x, 1.967, 0, w, 2.35, 0xffffff, 'white', 0, 0, 0, 'vitrine');
+      plane(x, 1.967, 0, w, 2.35, 0xffffff, 'white', 0, 0, 0, 'frontage');
       box(x, 2.47, 0.014, w, 0.046, 0.125, c);
     }
     box(-0.845, 1.72, 0.068, 1.08, 0.752, 0.049, brass);
@@ -291,9 +349,9 @@ function retail(i, left) {
     );
     for (const x of [-3.61, -1.54, -0.15, 1.41, 2.96]) wall(x, 1.68, 0, 0.14, 3.36, 0.23, c);
     for (const x of [-3.36, -1.12, 1.12, 3.36]) pendant(x, 2.51, -0.48);
-    plane(-4.735, 1.52, 0.303, 0.325, 0.43, 0xfffaff, 'flyer', 0, 0, -0.086);
+    plane(-4.614, 1.52, 0.303, 0.325, 0.43, 0xfffaff, 'flyer', 0, 0, -0.086);
     plane(
-      -4.735,
+      -4.614,
       2.09,
       0.303,
       0.385,
@@ -305,43 +363,14 @@ function retail(i, left) {
     const id = building(i, left);
     const { street } = plans[id];
     if (street) section(i, left, 'shop', () => lobby(id));
-    for (const [a, b] of [
-      [street < 0 ? -frontPost : -4.5, door - 0.875],
-      [door + 0.875, street > 0 ? frontPost : 4.5],
-    ]) {
-      const x = (a + b) * 0.5,
-        w = b - a;
-      wall(x, 0.23, 0, w, 0.46, 0.21, c);
-      solid(x, 1.87, 0, w, 2.9, 0.08);
-      box(x, 0.45, 0.016, w, 0.068, 0.34, brass);
-      plane(x, 1.89, 0, w, 2.84, 0xffffff, 'white', 0, 0, 0, 'vitrine');
-      for (const j of [a, x, b]) box(j, 1.87, 0, 0.095, 2.9, 0.187, c);
-      for (const y of [0.11, 2.51, 2.625]) box(x, y, 0.021, w, 0.055, 0.186, c);
-      for (let j = 0; j < 3; j++)
-        box(a + (w * (j + 0.5)) / 3, 0.235, 0.113, w / 3 - 0.08, 0.321, 0.031, iron);
-    }
-    for (let k of [-1, 1]) wall(door + k * 0.875, 1.66, 0, 0.142, 3.32, 0.28, c);
-    box(door, 2.72, 0, 1.76, 1.06, 0.24, c);
-    plane(
-      door,
-      2.398,
-      0.138,
-      1.07,
-      0.232,
-      cream,
-      label('no' + i + left, '' + (46 + 2 * i + (left ? 0 : 1)), null, cream, 'Georgia', 4),
-      0,
-      0,
-      0,
-      'sign',
-    );
     box(0, 3.941, -4, 10, 0.228, 8, 0xe3cfa8);
     section(i, left, 'shop', () => {
-      for (let x of [-2.4, 2.4]) for (let z of [-2, -5.7]) pendant(x, 2.66, z);
+      fitLights(id);
       interior(i, left);
     });
   }
-  awning(main ? 'H U D S O N   M A R K E T' : name, c, main || (!left && (i === 0 || i === 2)));
+  if (main) awning('H U D S O N   M A R K E T', c, true);
+  shopfront(building(i, left), door);
 }
 function paving() {
   for (const [lo, hi] of [
@@ -352,38 +381,35 @@ function paving() {
     const z = (hi + lo) / 2,
       d = hi - lo;
     box(5.65, -0.25, z, 8.06, 0.26, d, 0xc0c1c3, 'road', 0, 0, 0, 'ground');
-    for (const x of [5.53, 5.77]) box(x, -0.118, z, 0.096, 0.004, d, 0xd0a250);
   }
-  for (let k = -4; k < 4; k++)
-    for (const x of [2.1, 9.2]) box(x, -0.118, k * 5, 0.105, 0.004, 2.65, 0xdbd6b8);
-  for (let j = 0; j < 7; j++) box(2.4 + j * 1.1, -0.115, -16, 0.56, 0.007, 2.55, 0xe7dbc7);
+  // Crosswalks belong to the two intersections in skyline(). The
+  // lane paint is part of the asphalt. The gutter has a shallow joint.
+  for (const x of [1.78, 9.52]) {
+    box(x, -0.119, -2.92, 0.23, 0.003, 41.73, 0x8c8780, 'stone');
+    box(x + Math.sign(5.6 - x) * 0.118, -0.118, -2.92, 0.017, 0.003, 41.73, 0x383431);
+  }
   for (const side of [0, 1]) {
     const base = side ? 9.65 : -4.06;
-    box(base + 2.86, -0.111, -2.865, 5.71, 0.19, 42.02, 0x736d68, 'stone');
+    if (side) baseCourse();
+    else box(base + 2.86, -0.173, -2.865, 5.71, 0.092, 42.02, 0x736d68, 'stone');
     for (const end of [-1, 1])
       box(base + 2.86, -0.082, (end < 0 ? -31.2 : 25.3) + end * 27, 5.71, 0.166, 54, 0xb3a698, 'stone');
     for (let k = -12; k <= 9; k++) {
-      for (let j = 0; j < 3; j++)
-        box(
-          base + 0.95 + 1.91 * j,
-          -0.053,
-          k * 1.91,
-          1.9,
-          0.106,
-          1.9,
-          pick([0xd9d6d1, 0xe3ded5, 0xd9d8d2]),
-          'stone',
-          0,
-          0,
-          0,
-          'ground',
-        );
-      box(side ? 9.72 : 1.58, -0.055, k * 1.91, 0.16, 0.114, 1.9, 0xdad2c1, 'stone');
+      const end = k === -12 || k === 9;
+      for (let j = 0; j < 3; j++) {
+        const hue = pick([0xd9d6d1, 0xe3ded5, 0xd9d8d2]);
+        if (!side && j === 1 && k === -3) bluestone();
+        else if (side && k === 5 && j === 1) vaultLights(hue);
+        else if (end && j === (side ? 0 : 2)) curbFlag(side, k, hue);
+        else box(base + 0.95 + 1.91 * j, -0.053, k * 1.91, 1.9, 0.106, 1.9, hue, 'stone', 0, 0, 0, 'ground');
+      }
+      if (!end) box(side ? 9.72 : 1.58, -0.055, k * 1.91, 0.16, 0.114, 1.9, 0xdad2c1, 'stone');
     }
   }
 }
 export function block() {
   prepare();
+  masonry();
   apartmentArt();
   paving();
   skyline();
@@ -391,7 +417,7 @@ export function block() {
   for (let i = -1; i <= 2; i++)
     for (const left of [true, false]) {
       group(left ? -4 : 15.35, 0, 2 - i * 10, left ? pi / 2 : -pi / 2, () => {
-        facade(i, pick([0xfff3df, 0xe2d4cb, 0xa9a0a1, 0xd0a58d]), 3, true);
+        facade(building(i, left));
         retail(i, left);
         section(i, left, 'home', () => apartment(i, left));
       });

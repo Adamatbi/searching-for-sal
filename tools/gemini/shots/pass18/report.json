@@ -1,0 +1,344 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T10:35:36.720Z",
+  "sourceBytes": 2064824,
+  "capturedAt": "2026-12-17T10:37:18.949Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 18078608,
+    "geometries": 773,
+    "textures": 1308,
+    "clock": 0.1416999999999989
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 21.67,
+    "maxFrameMs": 33.4,
+    "approxFps": 46.1
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-fps-check",
+      "file": "tools/gemini/shots/pass18/01-street-spawn-fps-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-ruth-bijou-living-44-2f-175m",
+      "file": "tools/gemini/shots/pass18/02-ruth-bijou-living-44-2f-175m.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -5.2,
+          5.715249999999999,
+          11.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.35,
+        "pitch": -0.1,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-ruth-projector-cart-175m",
+      "file": "tools/gemini/shots/pass18/03-ruth-projector-cart-175m.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -6.2,
+          5.715249999999999,
+          13.6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.75,
+        "pitch": -0.25,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-ruth-film-cans-7cm",
+      "file": "tools/gemini/shots/pass18/04-ruth-film-cans-7cm.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -5.34,
+          4.16461,
+          14.85
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 3.14,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-ken-flat-44-4f-175m",
+      "file": "tools/gemini/shots/pass18/05-ken-flat-44-4f-175m.png",
+      "locationLabel": "Ken’s studio",
+      "state": {
+        "xyz": [
+          -5.5,
+          12.01525,
+          11.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.65,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-ken-mystery-desk-44-4f-175m",
+      "file": "tools/gemini/shots/pass18/06-ken-mystery-desk-44-4f-175m.png",
+      "locationLabel": "Ken’s studio",
+      "state": {
+        "xyz": [
+          -6.8,
+          12.01525,
+          9.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.35,
+        "pitch": -0.35,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-lou-schooner-45-2f-175m",
+      "file": "tools/gemini/shots/pass18/07-lou-schooner-45-2f-175m.png",
+      "locationLabel": "The Navigator",
+      "state": {
+        "xyz": [
+          18.38,
+          5.715249999999999,
+          9
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0,
+        "pitch": -0.35,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-lou-schooner-34cm",
+      "file": "tools/gemini/shots/pass18/08-lou-schooner-34cm.png",
+      "locationLabel": "The Navigator",
+      "state": {
+        "xyz": [
+          17.3,
+          4.413819999999999,
+          8.2
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -1.25,
+        "pitch": 0.25,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-twins-room-45-3f-7cm",
+      "file": "tools/gemini/shots/pass18/09-twins-room-45-3f-7cm.png",
+      "locationLabel": "Little Lou & Robin’s room",
+      "state": {
+        "xyz": [
+          18.14,
+          7.31461,
+          15.8
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 3.14,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-vera-chest-keyhole-47-4f-7cm",
+      "file": "tools/gemini/shots/pass18/10-vera-chest-keyhole-47-4f-7cm.png",
+      "locationLabel": "The Chart Room",
+      "state": {
+        "xyz": [
+          16.95,
+          10.46461,
+          1.98
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": 0.02,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-vera-chest-interior-8mm",
+      "file": "tools/gemini/shots/pass18/11-vera-chest-interior-8mm.png",
+      "locationLabel": "The Chart Room",
+      "state": {
+        "xyz": [
+          16.3,
+          10.407384,
+          1.98
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-sol-clock-weights-47-2f-175m",
+      "file": "tools/gemini/shots/pass18/12-sol-clock-weights-47-2f-175m.png",
+      "locationLabel": "The Watchmaker",
+      "state": {
+        "xyz": [
+          16.8,
+          5.715249999999999,
+          1.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.35,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-june-piano-pedals-49-2f-7cm",
+      "file": "tools/gemini/shots/pass18/13-june-piano-pedals-49-2f-7cm.png",
+      "locationLabel": "The Pianist",
+      "state": {
+        "xyz": [
+          18.34,
+          4.16461,
+          -11.35
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-dee-darkroom-50-4f-175m",
+      "file": "tools/gemini/shots/pass18/14-dee-darkroom-50-4f-175m.png",
+      "locationLabel": "Gallery West",
+      "state": {
+        "xyz": [
+          -6.2,
+          12.01525,
+          -20.5
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.95,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-dancers-mirror-51-3f-175m",
+      "file": "tools/gemini/shots/pass18/15-dancers-mirror-51-3f-175m.png",
+      "locationLabel": "Dario’s room",
+      "state": {
+        "xyz": [
+          16.6,
+          8.86525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-chess-flat-50-3f-175m",
+      "file": "tools/gemini/shots/pass18/16-chess-flat-50-3f-175m.png",
+      "locationLabel": "The Gambit",
+      "state": {
+        "xyz": [
+          -5.2,
+          8.86525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 4319,
+    "frames": 39
+  }
+}

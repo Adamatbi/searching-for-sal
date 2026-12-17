@@ -1,0 +1,200 @@
+[
+ {
+  "name": "iw1-7cm-sofa?",
+  "file": "tools/claude/shots/r0515-invisible/iw1-7cm-sofa?.jpg",
+  "ms": 793,
+  "xyz": [
+   16.2,
+   4.165,
+   14.6
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.5999999999999996,
+   "depth": 0.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 731,
+   "textures": 1280,
+   "programs": 76,
+   "children": 4096,
+   "pixelRatio": 1,
+   "heapMB": 131.7
+  },
+  "errors": []
+ },
+ {
+  "name": "iw1b-175-context",
+  "file": "tools/claude/shots/r0515-invisible/iw1b-175-context.jpg",
+  "ms": 797,
+  "xyz": [
+   16,
+   5.715,
+   13.2
+  ],
+  "yaw": -2.056,
+  "pitch": -0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.1999999999999993,
+   "depth": 0.6500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 731,
+   "textures": 1280,
+   "programs": 76,
+   "children": 4096,
+   "pixelRatio": 1,
+   "heapMB": 141.1
+  },
+  "errors": []
+ },
+ {
+  "name": "iw2-7cm",
+  "file": "tools/claude/shots/r0515-invisible/iw2-7cm.jpg",
+  "ms": 778,
+  "xyz": [
+   21,
+   4.165,
+   7.36
+  ],
+  "yaw": -0.785,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4.64,
+   "depth": 5.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 731,
+   "textures": 1280,
+   "programs": 76,
+   "children": 4096,
+   "pixelRatio": 1,
+   "heapMB": 150.8
+  },
+  "errors": []
+ },
+ {
+  "name": "iw2b-175-context",
+  "file": "tools/claude/shots/r0515-invisible/iw2b-175-context.jpg",
+  "ms": 796,
+  "xyz": [
+   21.9,
+   5.715,
+   9.6
+  ],
+  "yaw": 0,
+  "pitch": -0.6,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.4000000000000004,
+   "depth": 6.549999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 758,
+   "textures": 1280,
+   "programs": 78,
+   "children": 4096,
+   "pixelRatio": 1,
+   "heapMB": 141.8
+  },
+  "errors": []
+ },
+ {
+  "name": "iw3-8mm",
+  "file": "tools/claude/shots/r0515-invisible/iw3-8mm.jpg",
+  "ms": 789,
+  "xyz": [
+   22.55,
+   4.107,
+   9.15
+  ],
+  "yaw": -2.356,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.8499999999999996,
+   "depth": 7.200000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 758,
+   "textures": 1280,
+   "programs": 78,
+   "children": 4096,
+   "pixelRatio": 1,
+   "heapMB": 147.1
+  },
+  "errors": []
+ },
+ {
+  "name": "iw4-7cm",
+  "file": "tools/claude/shots/r0515-invisible/iw4-7cm.jpg",
+  "ms": 776,
+  "xyz": [
+   15.8,
+   4.165,
+   12.15
+  ],
+  "yaw": -2.356,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.15000000000000036,
+   "depth": 0.45000000000000107
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 759,
+   "textures": 1280,
+   "programs": 78,
+   "children": 4096,
+   "pixelRatio": 1,
+   "heapMB": 154.7
+  },
+  "errors": []
+ }
+]

@@ -40,7 +40,7 @@ It took three trips over the bridge to settle on an orange. There was a good dea
 
 “Everybody saw you in those shorts.”
 
-By the following Saturday seven columns of flying geese had gone up on the dining room wall. At the little table by the window Mrs Park was showing Robin how to get a nice sharp point on a goose. Lou was down among the spools and trial pieces under the table with a ruler, measuring the legs.
+By the following Saturday seven columns of flying geese had gone up on the dining room wall. At the little table by the window Mrs Park was showing Robin how to get a nice sharp point on a goose. Lou was down with a ruler, measuring the space between the table legs.
 
 He wanted to know if she’d mind moving it over about a foot.
 

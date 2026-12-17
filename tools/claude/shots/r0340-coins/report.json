@@ -1,0 +1,101 @@
+[
+ {
+  "name": "f01-coins-top",
+  "file": "tools/claude/shots/r0340-coins/f01-coins-top.jpg",
+  "ms": 968,
+  "xyz": [
+   10.566,
+   1.004,
+   -9.172
+  ],
+  "yaw": 1.571,
+  "pitch": -1.5,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.997,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.1720000000000006,
+   "depth": -4.783999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 125.5
+  },
+  "errors": []
+ },
+ {
+  "name": "f02-coins-top-b",
+  "file": "tools/claude/shots/r0340-coins/f02-coins-top-b.jpg",
+  "ms": 968,
+  "xyz": [
+   10.548,
+   1,
+   -9.16
+  ],
+  "yaw": 1.571,
+  "pitch": -1.5,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.993,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.1600000000000001,
+   "depth": -4.802
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.1
+  },
+  "errors": []
+ },
+ {
+  "name": "f03-coins-oblique",
+  "file": "tools/claude/shots/r0340-coins/f03-coins-oblique.jpg",
+  "ms": 980,
+  "xyz": [
+   10.6,
+   0.99,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": -0.6,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.983,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 125.7
+  },
+  "errors": []
+ }
+]

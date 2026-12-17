@@ -1,4 +1,5 @@
-import { add, ball, box, canvas, group, line, pi, plane, pole } from '../render.js';
+import { hands } from '../time.js';
+import { animateParts, add, ball, box, canvas, group, line, pi, plane, pole } from '../render.js';
 
 const cream = 0xffedcb,
   blue = 0x206089,
@@ -145,9 +146,19 @@ function alarm() {
       const a = (k * pi) / 6;
       box(Math.sin(a) * 0.059, y + Math.cos(a) * 0.059, 0.037, 0.003, 0.01, 0.002, dark, 'white', 0, 0, -a);
     }
-    line(0, y, 0.039, -0.028, y + 0.048, 0.039, 0.002, 0x94332c);
-    line(0, y, 0.042, -0.019, y - 0.032, 0.042, 0.003, dark);
-    line(0, y, 0.042, 0.014, y + 0.049, 0.042, 0.002, dark);
+    for (const [period, z, len, width, color] of [
+      [60, 0.044, 0.054, 0.0012, 0x94332c],
+      [3600, 0.041, 0.052, 0.002, dark],
+      [43200, 0.039, 0.037, 0.0028, dark],
+    ]) {
+      animateParts(
+        0,
+        y,
+        z,
+        (m, t) => hands(m, t, period),
+        () => line(0, y - 0.006, z, 0, y + len, z, width, color),
+      );
+    }
     ball(0, y, 0.045, 0.012, 0.012, 0.009, blue);
   });
 }
@@ -157,25 +168,4 @@ export function ruth() {
   laundry();
   lunch();
   alarm();
-  // A pair of paper reservations folded over the backs of the aisle seats.
-  group(3.91, 0, -2.01, 1.5 * pi - 0.117, () => {
-    for (const [x, name] of [
-      [-0.174, 'DOT'],
-      [-0.088, 'SAL'],
-    ]) {
-      const key = 'ruthGuest' + name;
-      canvas(key, 96, 32, (c) => {
-        c.fillStyle = paper;
-        c.fillRect(0, 0, 96, 32);
-        c.fillStyle = ink;
-        c.font = 'bold 27px Georgia';
-        c.textAlign = 'center';
-        c.fillText(name, 48, 26);
-        c.fillRect(1, 1, 5, 30);
-        c.fillRect(90, 1, 5, 30);
-      });
-      box(x, 0.073, 0.198, 0.042, 0.015, 0.014, cream);
-      plane(x, 0.073, 0.2055, 0.041, 0.014, 0xffffff, key);
-    }
-  });
 }

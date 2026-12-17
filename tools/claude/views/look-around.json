@@ -1,0 +1,14 @@
+[
+ {"name":"h11-a","mode":"visit","d":2,"i":11,"scale":1.7,"n":2,"turn":3.14159},
+ {"name":"h11-b","mode":"visit","d":2,"i":11,"scale":4,"n":2,"turn":1.5708},
+ {"name":"h27-a","mode":"visit","d":2,"i":27,"scale":1.7,"n":2,"turn":3.14159},
+ {"name":"h27-b","mode":"visit","d":2,"i":27,"scale":5,"n":1},
+ {"name":"h33-a","mode":"visit","d":2,"i":33,"scale":1.7,"n":2,"turn":3.14159},
+ {"name":"h33-b","mode":"visit","d":2,"i":33,"scale":5,"n":1},
+ {"name":"h39-b","mode":"visit","d":2,"i":39,"scale":5,"n":1},
+ {"name":"h46-b","mode":"visit","d":2,"i":46,"scale":5,"n":1},
+ {"name":"h28-b","mode":"visit","d":2,"i":28,"scale":5,"n":1},
+ {"name":"h34-b","mode":"visit","d":2,"i":34,"scale":5,"n":1},
+ {"name":"h00-b","mode":"visit","d":2,"i":0,"scale":3,"n":2,"turn":3.14159},
+ {"name":"h18-b","mode":"visit","d":2,"i":18,"scale":3,"n":2,"tilt":-0.25}
+]

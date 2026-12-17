@@ -8,6 +8,7 @@
     group = {};
   const size = new Map([
     [gl.R8, 1],
+    [gl.DEPTH_COMPONENT16, 2],
     [gl.RG8, 2],
     [gl.R16F, 2],
     [gl.RGBA16F, 8],

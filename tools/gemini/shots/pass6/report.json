@@ -1,0 +1,344 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T05:31:04.729Z",
+  "sourceBytes": 1484511,
+  "capturedAt": "2026-12-17T05:31:58.018Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 9138556,
+    "geometries": 305,
+    "textures": 877,
+    "clock": 0.09169999999999981
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.66,
+    "maxFrameMs": 16.8,
+    "approxFps": 60
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-fps-ao",
+      "file": "tools/gemini/shots/pass6/01-street-spawn-fps-ao.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-roof-44-worldseries-antenna",
+      "file": "tools/gemini/shots/pass6/02-roof-44-worldseries-antenna.png",
+      "locationLabel": "44 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -6.5,
+          15.16525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-roof-46-pigeon-loft-garden",
+      "file": "tools/gemini/shots/pass6/03-roof-46-pigeon-loft-garden.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -6,
+          15.16525,
+          5.4
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.55,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-roof-48-slates-walkway",
+      "file": "tools/gemini/shots/pass6/04-roof-48-slates-walkway.png",
+      "locationLabel": "48 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -8.6,
+          15.16525,
+          -4.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -2.4,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-roof-48-birdie-7cm",
+      "file": "tools/gemini/shots/pass6/05-roof-48-birdie-7cm.png",
+      "locationLabel": "48 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -5.45,
+          12.572492736701006,
+          -9.65
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -2.4,
+        "pitch": -0.25,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-roof-50-sunset-chairs-sketch",
+      "file": "tools/gemini/shots/pass6/06-roof-50-sunset-chairs-sketch.png",
+      "locationLabel": "50 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -5.8,
+          15.16525,
+          -15.4
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.35,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-roof-45-quilt-laundry",
+      "file": "tools/gemini/shots/pass6/07-roof-45-quilt-laundry.png",
+      "locationLabel": "45 Hudson · Roof",
+      "state": {
+        "xyz": [
+          17.5,
+          15.16525,
+          8.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -0.45,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-roof-47-laundry-chair",
+      "file": "tools/gemini/shots/pass6/08-roof-47-laundry-chair.png",
+      "locationLabel": "47 Hudson · Roof",
+      "state": {
+        "xyz": [
+          19.8,
+          15.16525,
+          5.4
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -2.7,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-roof-49-receiver-south",
+      "file": "tools/gemini/shots/pass6/09-roof-49-receiver-south.png",
+      "locationLabel": "49 Hudson · Roof",
+      "state": {
+        "xyz": [
+          19.5,
+          15.16525,
+          -5.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 3.1,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-roof-51-skylight-glass-turret",
+      "file": "tools/gemini/shots/pass6/10-roof-51-skylight-glass-turret.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          18.2,
+          15.16525,
+          -14.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -2.7,
+        "pitch": -0.14,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-roof-51-sparrow-nest-7cm",
+      "file": "tools/gemini/shots/pass6/11-roof-51-sparrow-nest-7cm.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          18.25,
+          13.61461,
+          -13.78
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -2.95,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-roof-51-sparrow-nest-8mm",
+      "file": "tools/gemini/shots/pass6/12-roof-51-sparrow-nest-8mm.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          18.12,
+          13.557384,
+          -13.98
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -2.75,
+        "pitch": -0.1,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-roof-46-rear-coping-yards",
+      "file": "tools/gemini/shots/pass6/13-roof-46-rear-coping-yards.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -11.9,
+          15.16525,
+          4.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.7,
+        "pitch": -0.45,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-yard-47-airshaft-7cm-up",
+      "file": "tools/gemini/shots/pass6/14-yard-47-airshaft-7cm-up.png",
+      "locationLabel": "47 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28.84,
+          0.06461000000000001,
+          5.65
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": 0.72,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-mouse-hole-7cm-macro-dof",
+      "file": "tools/gemini/shots/pass6/15-mouse-hole-7cm-macro-dof.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -11.08,
+          0.06461000000000001,
+          4.46
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.55,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-film-strip-8mm-macro-dof",
+      "file": "tools/gemini/shots/pass6/16-film-strip-8mm-macro-dof.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          3.05,
+          -0.112616,
+          12.8
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.12,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "By the newsstand",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 2407,
+    "frames": 33
+  }
+}

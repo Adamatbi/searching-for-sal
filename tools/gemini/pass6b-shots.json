@@ -1,0 +1,74 @@
+[
+  {
+    "name": "01-roof-46-pigeon-loft-garden",
+    "x": -5.8,
+    "z": 1.6,
+    "yaw": 2.95,
+    "pitch": 0.02,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "02-roof-50-sunset-chairs-thermos",
+    "x": -4.8,
+    "z": -17.0,
+    "yaw": 1.57,
+    "pitch": -0.12,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "03-roof-49-worldseries-34cm",
+    "x": 18.2,
+    "z": -6.3,
+    "yaw": -2.35,
+    "pitch": -0.35,
+    "size": 1,
+    "floor": 13.55
+  },
+  {
+    "name": "04-roof-51-skylight-glass-turret",
+    "x": 19.2,
+    "z": -14.2,
+    "yaw": 0.35,
+    "pitch": -0.18,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "05-roof-51-sparrow-nest-7cm",
+    "x": 17.55,
+    "z": -14.18,
+    "yaw": -1.57,
+    "pitch": -0.12,
+    "size": 2,
+    "floor": 13.55
+  },
+  {
+    "name": "06-roof-51-sparrow-nest-8mm",
+    "x": 17.92,
+    "z": -14.18,
+    "yaw": -1.57,
+    "pitch": -0.05,
+    "size": 3,
+    "floor": 13.55
+  },
+  {
+    "name": "07-roof-44-ball-cap-7cm",
+    "x": -6.15,
+    "z": 8.45,
+    "yaw": -0.6,
+    "pitch": -0.18,
+    "size": 2,
+    "floor": 13.55
+  },
+  {
+    "name": "08-roof-46-rear-coping-yards",
+    "x": -11.7,
+    "z": 5.8,
+    "yaw": 1.57,
+    "pitch": -0.35,
+    "size": 0,
+    "floor": 13.55
+  }
+]

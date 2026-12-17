@@ -1,0 +1,266 @@
+[
+ {
+  "name": "u46-seam-level",
+  "file": "tools/claude/shots/r2328-arch-001b/u46-seam-level.jpg",
+  "ms": 984,
+  "xyz": [
+   8,
+   10.5,
+   4.5
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 8.885,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.5,
+   "depth": -7.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.4
+  },
+  "errors": []
+ },
+ {
+  "name": "u46-seam-high",
+  "file": "tools/claude/shots/r2328-arch-001b/u46-seam-high.jpg",
+  "ms": 982,
+  "xyz": [
+   8.5,
+   12.5,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": -0.18,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.885,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": -6.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.9
+  },
+  "errors": []
+ },
+ {
+  "name": "u48-pitched-roof",
+  "file": "tools/claude/shots/r2328-arch-001b/u48-pitched-roof.jpg",
+  "ms": 981,
+  "xyz": [
+   6,
+   14,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 12.385,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -9.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.7
+  },
+  "errors": []
+ },
+ {
+  "name": "u49-mansard",
+  "file": "tools/claude/shots/r2328-arch-001b/u49-mansard.jpg",
+  "ms": 983,
+  "xyz": [
+   4.5,
+   13,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 11.385,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -8.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.9
+  },
+  "errors": []
+ },
+ {
+  "name": "u51-turret",
+  "file": "tools/claude/shots/r2328-arch-001b/u51-turret.jpg",
+  "ms": 967,
+  "xyz": [
+   3,
+   12,
+   -12
+  ],
+  "yaw": -0.95,
+  "pitch": 0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.385,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 4,
+   "depth": -7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.1
+  },
+  "errors": []
+ },
+ {
+  "name": "u50-parapet",
+  "file": "tools/claude/shots/r2328-arch-001b/u50-parapet.jpg",
+  "ms": 973,
+  "xyz": [
+   6,
+   12,
+   -12
+  ],
+  "yaw": 0.94,
+  "pitch": 0.12,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.385,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -4,
+   "depth": -9.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.2
+  },
+  "errors": []
+ },
+ {
+  "name": "u44-roof-7cm",
+  "file": "tools/claude/shots/r2328-arch-001b/u44-roof-7cm.jpg",
+  "ms": 977,
+  "xyz": [
+   -8,
+   13.615,
+   12
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.7
+  },
+  "errors": []
+ },
+ {
+  "name": "u47-roof-34cm",
+  "file": "tools/claude/shots/r2328-arch-001b/u47-roof-34cm.jpg",
+  "ms": 970,
+  "xyz": [
+   19.5,
+   13.864,
+   2
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": 4.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 321,
+   "textures": 826,
+   "programs": 36,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.7
+  },
+  "errors": []
+ }
+]

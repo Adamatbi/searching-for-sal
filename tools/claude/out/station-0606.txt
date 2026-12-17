@@ -1,0 +1,44 @@
+[claude] world built in 4.6 s
+{"gpu":"ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Max, Unspecified Version)","info":{"calls":1,"triangles":2,"geometries":772,"textures":1401,"programs":85,"children":4625,"pixelRatio":1,"heapMB":250},"errors":[]}
+== walk-through
+1568 (1567 of them instances) meshes reach the area
+h=0.07: visitor stands at 7628 grid points, 2326 see a walk-through surface; 67 objects
+  5740  4564:229 BoxGeometry #e6cd87 LIT,INK,TRAIN  e.g. [9.05,-13.6,[9.48,-5.495,-13.485]]
+  3097  4564:4 BoxGeometry #c2b6a8 LIT,INK,TRAIN  e.g. [2.6,-13.6,[2.516,-5.534,-13.623]]
+  3092  4564:9 BoxGeometry #c2b6a8 LIT,INK,TRAIN  e.g. [2.75,-13.6,[3.146,-5.534,-13.371]]
+   768  4572:6 BoxGeometry #f5f0e4 TILE,INK,TRAIN  e.g. [5,-13.6,[5.146,-5.495,-13.639]]
+   715  4572:7 BoxGeometry #f5f0e4 TILE,INK,TRAIN  e.g. [5,8.15,[5,-5.495,8.512]]
+   381  4572:2 BoxGeometry #f3ede2 TILE,INK,TRAIN  e.g. [5,-4.75,[4.927,-5.495,-4.477]]
+   318  4559:150 BoxGeometry #737d7a LIT,INK,TRAIN  e.g. [5.75,4.25,[5.949,-5.495,4.051]]
+   312  4559:169 BoxGeometry #737d7a LIT,INK,TRAIN  e.g. [7.55,2.75,[7.935,-5.496,2.973]]
+   271  4559:163 BoxGeometry #737d7a LIT,INK,TRAIN  e.g. [7.55,-2.35,[7.935,-5.496,-2.127]]
+   270  4559:151 BoxGeometry #737d7a LIT,INK,TRAIN  e.g. [7.55,-12.55,[7.935,-5.496,-12.327]]
+h=0.008: visitor stands at 7647 grid points, 565 see a walk-through surface; 77 objects
+  1331  4564:229 BoxGeometry #e6cd87 LIT,INK,TRAIN  e.g. [9.5,-13.6,[9.474,-5.517,-13.626]]
+  1230  4564:4 BoxGeometry #c2b6a8 LIT,INK,TRAIN  e.g. [2.6,-13.6,[2.581,-5.555,-13.619]]
+   956  4564:9 BoxGeometry #c2b6a8 LIT,INK,TRAIN  e.g. [3.05,-13.6,[3.081,-5.555,-13.569]]
+   160  4572:6 BoxGeometry #f5f0e4 TILE,INK,TRAIN  e.g. [5,-13.6,[5.024,-5.517,-13.641]]
+    77  4557:44 CylinderGeometry #565f60 LIT,INK,TRAIN  e.g. [2.15,-13.6,[2.198,-5.517,-13.628]]
+    60  4559:175 BoxGeometry #737d7a LIT,INK,TRAIN  e.g. [8,8,[8.021,-5.517,7.994]]
+    42  4559:169 BoxGeometry #737d7a LIT,INK,TRAIN  e.g. [8,2.9,[8.029,-5.517,2.871]]
+    31  4568:1 TorusGeometry #ac988f LIT,INK,TRAIN  e.g. [1.85,8.45,[1.85,-5.517,8.482]]
+    29  4564:133 BoxGeometry #bcb2a5 LIT,INK,TRAIN  e.g. [4.25,7.55,[4.277,-5.517,7.597]]
+    28  4568:0 TorusGeometry #ac988f LIT,INK,TRAIN  e.g. [1.85,-13.6,[1.862,-5.517,-13.593]]
+== invisible walls
+1568 meshes reach the area; whatBlocks function
+h=0.07: 17204 stands, 1606 blocked steps, 11 with nothing visible in front; 8 colliders
+     2  solid [4.3095,-5.516,2.7465,4.4365,-2.406,2.9515]  e.g. [x, z, heading°, feet] [4.3,2.7,0,-5.52]
+     2  solid [5.234,-5.52,-12.856,7.666,-5.353,-12.568]  e.g. [x, z, heading°, feet] [5.3,-12.5,225,-5.52]
+     2  solid [9.0973,-5.52,-9.4207,9.1087,-0.118,-9.4093]  e.g. [x, z, heading°, feet] [9,-9.4,90,-5.52]
+     1  solid [2.2173,-5.52,-6.8407,2.2287,-0.118,-6.8293]  e.g. [x, z, heading°, feet] [2.3,-6.9,315,-5.52]
+     1  solid [4.3095,-5.516,-12.8725,4.4365,-2.406,-12.6675]  e.g. [x, z, heading°, feet] [4.3,-12.9,0,-5.52]
+     1  solid [4.3095,-5.516,-5.9685,4.4365,-2.406,-5.7635]  e.g. [x, z, heading°, feet] [4.3,-6,0,-5.52]
+     1  solid [4.3095,-5.516,7.6365,4.4365,-2.406,7.8415]  e.g. [x, z, heading°, feet] [4.3,7.6,0,-5.52]
+     1  solid [9.2513,-5.52,-9.4207,9.2627,-0.118,-9.4093]  e.g. [x, z, heading°, feet] [9.2,-9.5,45,-5.52]
+h=0.008: 17264 stands, 1377 blocked steps, 31 with nothing visible in front; 6 colliders
+     7  solid [7.9985,-5.52,2.925,8.2955,-2.9,3.263]  e.g. [x, z, heading°, feet] [8.3,3,270,-5.52]
+     7  solid [7.9985,-5.52,8.047,8.2955,-2.9,8.385]  e.g. [x, z, heading°, feet] [8.3,8.1,270,-5.52]
+     6  solid [7.9985,-5.52,-12.441,8.2955,-2.9,-12.103]  e.g. [x, z, heading°, feet] [8.3,-12.4,315,-5.52]
+     6  solid [7.9985,-5.52,-2.197,8.2955,-2.9,-1.859]  e.g. [x, z, heading°, feet] [8.3,-2.1,270,-5.52]
+     4  solid [7.9985,-5.52,-7.319,8.2955,-2.9,-6.981]  e.g. [x, z, heading°, feet] [8.3,-7.2,270,-5.52]
+     1  solid [2.2173,-5.52,-6.8407,2.2287,-0.118,-6.8293]  e.g. [x, z, heading°, feet] [2.3,-6.9,315,-5.52]

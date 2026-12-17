@@ -1,0 +1,200 @@
+[
+ {
+  "name": "w01-7cm-in-north-face-look-north",
+  "file": "tools/claude/shots/r0410-dig-walls/w01-7cm-in-north-face-look-north.jpg",
+  "ms": 983,
+  "xyz": [
+   -18.94,
+   -0.184,
+   15.302
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.249,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.3019999999999996,
+   "depth": 14.940000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 118
+  },
+  "errors": []
+ },
+ {
+  "name": "w02-7cm-in-north-face-look-south",
+  "file": "tools/claude/shots/r0410-dig-walls/w02-7cm-in-north-face-look-south.jpg",
+  "ms": 987,
+  "xyz": [
+   -18.94,
+   -0.184,
+   15.302
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.249,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.3019999999999996,
+   "depth": 14.940000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 118.3
+  },
+  "errors": []
+ },
+ {
+  "name": "w03-8mm-in-north-face-look-north",
+  "file": "tools/claude/shots/r0410-dig-walls/w03-8mm-in-north-face-look-north.jpg",
+  "ms": 973,
+  "xyz": [
+   -18.94,
+   -0.242,
+   15.302
+  ],
+  "yaw": 0,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.249,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.3019999999999996,
+   "depth": 14.940000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 118.2
+  },
+  "errors": []
+ },
+ {
+  "name": "w04-8mm-in-north-face-look-south",
+  "file": "tools/claude/shots/r0410-dig-walls/w04-8mm-in-north-face-look-south.jpg",
+  "ms": 975,
+  "xyz": [
+   -18.94,
+   -0.242,
+   15.302
+  ],
+  "yaw": 3.142,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.249,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.3019999999999996,
+   "depth": 14.940000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 117.8
+  },
+  "errors": []
+ },
+ {
+  "name": "w05-8mm-brick-joint",
+  "file": "tools/claude/shots/r0410-dig-walls/w05-8mm-brick-joint.jpg",
+  "ms": 986,
+  "xyz": [
+   -19.2,
+   -0.291,
+   15.404
+  ],
+  "yaw": 1.571,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.404,
+   "depth": 15.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 118.3
+  },
+  "errors": []
+ },
+ {
+  "name": "w06-7cm-normal-north-face",
+  "file": "tools/claude/shots/r0410-dig-walls/w06-7cm-normal-north-face.jpg",
+  "ms": 978,
+  "xyz": [
+   -18.94,
+   -0.184,
+   15.42
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.249,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.42,
+   "depth": 14.940000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 117.7
+  },
+  "errors": []
+ }
+]

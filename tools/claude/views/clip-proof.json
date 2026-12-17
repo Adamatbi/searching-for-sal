@@ -1,0 +1,7 @@
+[
+ {"name":"c1-cafe-pedestal-outside","x":-1.75,"z":-11.48,"yaw":3.14159,"pitch":0.05,"n":2,"level":0},
+ {"name":"c2-cafe-pedestal-inside","x":-1.75,"z":-11.255,"yaw":3.14159,"pitch":0.05,"n":2,"level":0},
+ {"name":"c3-pianist-spool-outside","x":16.585,"z":-9.96,"yaw":3.93,"pitch":0.0,"n":2,"level":4.1},
+ {"name":"c4-pianist-spool-inside","x":16.702,"z":-10.074,"yaw":3.93,"pitch":0.0,"n":2,"level":4.1},
+ {"name":"c5-conductor-train-inside","x":16.662,"z":-19.378,"yaw":0.526,"pitch":0.0,"n":2,"level":4.1}
+]

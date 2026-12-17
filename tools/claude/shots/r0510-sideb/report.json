@@ -1,0 +1,299 @@
+[
+ {
+  "name": "a0-175-amp",
+  "file": "tools/claude/shots/r0510-sideb/a0-175-amp.jpg",
+  "ms": 786,
+  "xyz": [
+   -9.25,
+   1.615,
+   10.98
+  ],
+  "yaw": 1.571,
+  "pitch": -0.55,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.0199999999999996,
+   "depth": 5.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.6
+  },
+  "errors": []
+ },
+ {
+  "name": "a1-7cm-chassis-tubes",
+  "file": "tools/claude/shots/r0510-sideb/a1-7cm-chassis-tubes.jpg",
+  "ms": 786,
+  "xyz": [
+   -10.1,
+   0.433,
+   10.98
+  ],
+  "yaw": 1.571,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.368,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.0199999999999996,
+   "depth": 6.1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.9
+  },
+  "errors": []
+ },
+ {
+  "name": "a2-7cm-chassis-transformer",
+  "file": "tools/claude/shots/r0510-sideb/a2-7cm-chassis-transformer.jpg",
+  "ms": 781,
+  "xyz": [
+   -10.1,
+   0.433,
+   10.85
+  ],
+  "yaw": 0.971,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.368,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.1500000000000004,
+   "depth": 6.1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.9
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-8mm-resistor",
+  "file": "tools/claude/shots/r0510-sideb/a3-8mm-resistor.jpg",
+  "ms": 829,
+  "xyz": [
+   -10.06,
+   0.375,
+   11.25
+  ],
+  "yaw": -1.571,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.368,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0.75,
+   "depth": 6.0600000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.4
+  },
+  "errors": []
+ },
+ {
+  "name": "a4-8mm-tube-base",
+  "file": "tools/claude/shots/r0510-sideb/a4-8mm-tube-base.jpg",
+  "ms": 773,
+  "xyz": [
+   -10.205,
+   0.375,
+   11.143
+  ],
+  "yaw": 1.571,
+  "pitch": 0.55,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.368,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0.8569999999999993,
+   "depth": 6.205
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129.7
+  },
+  "errors": []
+ },
+ {
+  "name": "a5-8mm-pick",
+  "file": "tools/claude/shots/r0510-sideb/a5-8mm-pick.jpg",
+  "ms": 784,
+  "xyz": [
+   -10.02,
+   0.375,
+   10.957
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.368,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.0429999999999993,
+   "depth": 6.02
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129
+  },
+  "errors": []
+ },
+ {
+  "name": "c1-7cm-crate",
+  "file": "tools/claude/shots/r0510-sideb/c1-7cm-crate.jpg",
+  "ms": 779,
+  "xyz": [
+   -7.991,
+   0.065,
+   10.682
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.3179999999999996,
+   "depth": 3.9909999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.9
+  },
+  "errors": []
+ },
+ {
+  "name": "c2-7cm-crate-in",
+  "file": "tools/claude/shots/r0510-sideb/c2-7cm-crate-in.jpg",
+  "ms": 784,
+  "xyz": [
+   -8.171,
+   0.065,
+   10.682
+  ],
+  "yaw": 1.571,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.3179999999999996,
+   "depth": 4.170999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 128.6
+  },
+  "errors": []
+ },
+ {
+  "name": "c3-8mm-crate",
+  "file": "tools/claude/shots/r0510-sideb/c3-8mm-crate.jpg",
+  "ms": 779,
+  "xyz": [
+   -8.171,
+   0.007,
+   10.682
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.3179999999999996,
+   "depth": 4.170999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 874,
+   "textures": 1266,
+   "programs": 78,
+   "children": 4058,
+   "pixelRatio": 1,
+   "heapMB": 129.1
+  },
+  "errors": []
+ }
+]

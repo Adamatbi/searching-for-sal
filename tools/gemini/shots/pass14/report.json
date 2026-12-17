@@ -1,0 +1,306 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T08:50:31.370Z",
+  "sourceBytes": 1801076,
+  "capturedAt": "2026-12-17T08:53:46.332Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 16856592,
+    "geometries": 618,
+    "textures": 1109,
+    "clock": 0.14170000000000027
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 18.33,
+    "maxFrameMs": 33.3,
+    "approxFps": 54.5
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-fps-check",
+      "file": "tools/gemini/shots/pass14/01-street-spawn-fps-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-sideb-overview-175m",
+      "file": "tools/gemini/shots/pass14/02-sideb-overview-175m.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -4.9,
+          1.61525,
+          12.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-sideb-racks-turntable-175m",
+      "file": "tools/gemini/shots/pass14/03-sideb-racks-turntable-175m.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -6.8,
+          1.61525,
+          13.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.45,
+        "pitch": -0.14,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-sideb-counter-amp-175m",
+      "file": "tools/gemini/shots/pass14/04-sideb-counter-amp-175m.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -7.8,
+          1.61525,
+          12.6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.55,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-sideb-turntable-desk-7cm",
+      "file": "tools/gemini/shots/pass14/05-sideb-turntable-desk-7cm.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -5.9,
+          1.05461,
+          9.34
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-sideb-dollar-crate-7cm",
+      "file": "tools/gemini/shots/pass14/06-sideb-dollar-crate-7cm.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -7.72,
+          0.06461000000000001,
+          10.683
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-sideb-tube-amp-7cm",
+      "file": "tools/gemini/shots/pass14/07-sideb-tube-amp-7cm.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -9.95,
+          0.42661000000000004,
+          10.97
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-sideb-tube-amp-cathedral-8mm",
+      "file": "tools/gemini/shots/pass14/08-sideb-tube-amp-cathedral-8mm.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -10.05,
+          0.375384,
+          10.97
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.57,
+        "pitch": 0.14,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-verify-privy-dig-7cm",
+      "file": "tools/gemini/shots/pass14/09-verify-privy-dig-7cm.png",
+      "locationLabel": "44 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -18.8,
+          -0.0870817249417254,
+          15.64
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-verify-51-tabby-cat-7cm",
+      "file": "tools/gemini/shots/pass14/10-verify-51-tabby-cat-7cm.png",
+      "locationLabel": "51 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          29.8,
+          0.06461000000000001,
+          -18.5
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -2.3,
+        "pitch": -0.02,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-verify-51-roof-gossamer-8mm",
+      "file": "tools/gemini/shots/pass14/11-verify-51-roof-gossamer-8mm.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          18.078,
+          13.557384,
+          -15.103
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.57,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-verify-roof-46-moss-8mm",
+      "file": "tools/gemini/shots/pass14/12-verify-roof-46-moss-8mm.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -7.8,
+          13.557384,
+          2
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.4,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-sideb-sleeves-closeup-34cm",
+      "file": "tools/gemini/shots/pass14/13-sideb-sleeves-closeup-34cm.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -6.3,
+          0.31382000000000004,
+          12.3
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-verify-47-fig-bark-7cm",
+      "file": "tools/gemini/shots/pass14/14-verify-47-fig-bark-7cm.png",
+      "locationLabel": "47 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28,
+          0.06461000000000001,
+          2
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": 0.1,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 3254,
+    "frames": 39
+  }
+}

@@ -42,7 +42,7 @@ Last week a letter arrived from his daughter with a timetable folded into it. Sh
 
 At the bottom she’d written *Dad, roll up the rug. I told him about Soup.*
 
-Hal spent Thursday evening down on the floor examining the course. Under the worktable he found the little stack of toy newspapers Ellie used to sell for a penny apiece. On the front of each she’d drawn the same scene in considerable detail. Two people on their bellies with their chins on a wet towel.
+Hal spent Thursday evening down on the floor examining the course. Behind a stack of back issues he found the little stack of toy newspapers Ellie used to sell for a penny apiece. On the front of each she’d drawn the same scene in considerable detail. Two people on their bellies with their chins on a wet towel.
 
 He got Mel over to help him move the bed back six inches.
 

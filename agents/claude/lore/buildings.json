@@ -1,0 +1,275 @@
+{
+  "_readme": "One record per address. Units are metres in game axes unless noted. Colours are hex. 'built' drives the style. Interior floor heights stay as they are (0, 4.1, 7.25, 10.4, roof 13.55). Only the street wall, roofline, windows, ornament and ground-floor front change. People and companies marked (fictional) are invented. Everything else is real NYC building practice of the stated era.",
+  "44": {
+    "shop": "Side B Records",
+    "side": "west", "i": -1, "corner": "Charles St (south end)",
+    "name": "The Carmody",
+    "built": 1888,
+    "style": "neo-Grec Old Law tenement",
+    "builder": "Patrick Carmody, Irish mason-builder from Kerry (fictional)",
+    "street_wall_top": 14.35,
+    "facade": {
+      "brick": "#9a4a32", "brick_note": "hard red pressed brick, tight joints, darker headers every sixth course",
+      "trim": "#6f5242", "trim_note": "brownstone lintels and sills with incised parallel grooves and tiny angular brackets (neo-Grec)",
+      "bays": 4, "window": "2-over-2 wood double-hung, sash painted black, slightly uneven sash heights from century of repainting"
+    },
+    "roof": {
+      "type": "flat behind a pressed galvanized-iron cornice",
+      "cornice": "#2f3f36 painted iron; 8 scroll brackets; rectangular centre panel with raised letters 'THE CARMODY' and '1888'; rust streaks below each bracket",
+      "extras": ["one cedar water tank on steel legs", "stair bulkhead with a tin door", "TV aerial from 1971 still bolted to the chimney"]
+    },
+    "fire_escape": "front, cast iron, drop ladder at floor 2; tenants' tomato pots (October, blackened), a folded beach chair, a bike wheel",
+    "storefront": {
+      "era": 1888,
+      "type": "cast-iron piers with rosettes, wood bulkhead, recessed centre door",
+      "foundry_plate": "small iron plate at the foot of each pier, raised letters 'J.B. & W.W. CORNELL / IRON WORKS / N.Y.' (real NYC foundry; such plates survive on SoHo and Village fronts)",
+      "threshold_mosaic": "white hexagon tile with black border spelling 'O'SHEA DRY GOODS' (a previous tenant, 1903 to 1950; fictional)"
+    },
+    "corner_wrap": "Charles St side has 6 window bays per floor, a second fire escape and a faded painted ghost sign high on the brick: 'HUDSON ICE & COAL · TEL. CHELSEA 2-1888' (fictional firm, real exchange-name style)",
+    "stair_hall": "narrow, steep; hexagonal white floor tile with a worn grey path; pressed-tin ceiling (#d6d0c2 painted many times); a dumbwaiter door on each landing painted shut; a single window to the air shaft",
+    "timeline": [
+      "1888: built by Carmody for longshore families working the North River piers two blocks west",
+      "1903: O'Shea Dry Goods opens at street level",
+      "1934: a back room becomes a numbers parlour; the slot cut in the cellar door is still there",
+      "1962: the folk singer in 3R plays the White Horse on Thursdays and leaves a capo on the window ledge (the capo is still in the sash pocket at 8 mm scale)",
+      "1994: Side B Records opens, first stock bought from a single estate in Westbeth",
+      "2026: Mina and Theo on 3, Ken and Zoe on 4, Ruth Ellison on 2"
+    ]
+  },
+  "45": {
+    "shop": "Tiny Town Toys",
+    "side": "east", "i": -1, "corner": "Charles St (south end)",
+    "name": "no name; known on the block as 'the brownstone'",
+    "built": 1852,
+    "style": "Italianate rowhouse, brownstone front, converted to apartments 1901",
+    "builder": "built for Elias Varick Thorne, ship chandler (fictional)",
+    "street_wall_top": 13.9,
+    "facade": {
+      "stone": "#6e4f3f", "stone_note": "chocolate brownstone, soft, flaking in sheets ('spalling') at the sills, patched with tinted mortar in 1987 in a slightly wrong colour",
+      "bays": 3, "window": "tall 2-over-2; round-arched upper sash on floor 4; heavy projecting hood moulds over every window"
+    },
+    "roof": {
+      "type": "flat, low parapet",
+      "cornice": "#3d2b22 painted wood, deep overhang, paired acanthus scroll brackets, one bracket missing (fell 2009, never replaced, leaving a paler ghost on the stone)",
+      "extras": ["skylight over the stair", "a pigeon coop of the 1950s, now a tomato shed"]
+    },
+    "fire_escape": "none on the street; rear only",
+    "storefront": {
+      "era": 1921,
+      "type": "wood storefront, copper-clad bulkhead gone green, transom of Luxfer prism glass tiles (real 1890s-1920s product that bent daylight deep into shops); several tiles have turned lavender",
+      "threshold_mosaic": "'RUGGIERO · PANE · 1921' in white and green tile (the bakery that was here until 1979; fictional)"
+    },
+    "corner_wrap": "Charles St side is plain common brick (the house was built as a party-wall rowhouse; the neighbour was demolished in 1931) with painted-out window outlines and the shadow line of the vanished neighbour's roof",
+    "stair_hall": "original curved mahogany handrail with a carved newel post shaped like a pineapple (hospitality), marbleized slate floor, a niche in the wall for a statue that now holds the residents' mail",
+    "timeline": [
+      "1852: Thorne builds the house; ships' stores are sold from the basement to captains at the Christopher St piers",
+      "1901: split into flats after the New Law; the stoop is removed and the parlour floor becomes a shop",
+      "1921: Ruggiero bakery; the oven flue is still in the cellar wall",
+      "1979: Ruggiero closes; a typewriter repair shop for nine years",
+      "1990: Tiny Town Toys",
+      "2026: the Parks across floors 3 and 4, Lou Byrne on 2"
+    ]
+  },
+  "46": {
+    "shop": "Hudson Market",
+    "side": "west", "i": 0,
+    "name": "no name",
+    "built": 1836,
+    "style": "Greek Revival rowhouse, raised from 3 to 4 storeys in 1871",
+    "builder": "speculative row of five by the carpenter-builder Amos Tibbets (fictional); this is the only one left of the five",
+    "street_wall_top": 13.75,
+    "facade": {
+      "brick": "#8c3b2b", "brick_note": "Flemish bond (alternating long and short bricks every course) with darker glazed headers on floors 2 and 3",
+      "brick_added_floor": "#9b5038", "added_floor_note": "floor 4 is the 1871 addition: running bond, a slightly pinker brick, and a visible seam line where the bond changes. This seam is the single best 'causal history' cue on the street.",
+      "trim": "#a99272", "trim_note": "plain flat brownstone lintels, painted cream in 1950",
+      "bays": 3,
+      "window": "floors 2 and 3 keep original 6-over-6 sashes with wavy cylinder glass; floor 4 has 2-over-2 sashes (the style of 1871). The window style changes with the age of the floor."
+    },
+    "roof": {
+      "type": "flat",
+      "cornice": "#4a3a30 wood bracketed cornice of 1871, simpler than its neighbours",
+      "extras": ["two chimneys with clay pots", "a satellite dish aimed at the wrong satellite since 2011"]
+    },
+    "fire_escape": "none on the street (added at the rear in 1938)",
+    "storefront": {
+      "era": 1958,
+      "type": "aluminium-framed plate glass, cream enamel panels below, terrazzo step, a vertical porcelain-enamel blade sign 'MARKET' with neon outline tubes that just came on, one letter flickering",
+      "threshold_mosaic": "terrazzo with brass divider strips forming a sunburst and 'H M 1958'"
+    },
+    "stair_hall": "steep straight Greek Revival stair with a slim round mahogany rail and square balusters; wide pine floorboards; a cast-iron coal-grate fireplace on the landing, painted over",
+    "timeline": [
+      "1836: Tibbets builds five houses for clerks and pilots",
+      "1871: a German grocer, Heinrich Lutz (fictional), buys it, adds floor 4 and opens a grocery",
+      "1958: the Di Salvo family modernises the front; the market's name dates from this",
+      "2009: current owners keep the 1958 sign, rewire the neon",
+      "2026: Iris Mora on 2, Imani and Jules on 3, Fern Dalton on 4"
+    ]
+  },
+  "47": {
+    "shop": "Luca's Pizza",
+    "side": "east", "i": 0,
+    "name": "The Ferrara",
+    "built": 1899,
+    "style": "Renaissance Revival Old Law 'dumbbell' tenement",
+    "builder": "Luigi Ferrara, builder from Avellino (fictional)",
+    "street_wall_top": 14.6,
+    "facade": {
+      "brick": "#c9b28c", "brick_note": "buff/cream brick with red brick quoins at both edges",
+      "trim": "#d8c7a6", "trim_note": "terra-cotta window surrounds with garlands and a small lion head keystone over each floor-2 window",
+      "bays": 4, "window": "1-over-1 replacement aluminium windows (1987) except two original wood 2-over-2 sashes on floor 3 that a tenant refused to give up"
+    },
+    "roof": {
+      "type": "flat behind a tall galvanized-iron cornice",
+      "cornice": "#e2d6bf painted iron, egg-and-dart band, modillions, centre cartouche with '1899' and 'FERRARA'",
+      "extras": ["the tallest water tank on the block", "a clothesline pulley post"]
+    },
+    "fire_escape": "front, wrought iron, balconettes at every floor; the classic tenement look",
+    "air_shafts": "the dumbbell plan has a narrow air shaft on each side, open to the sky; see ticket 010",
+    "storefront": {
+      "era": 1967,
+      "type": "red and white glazed tile pilasters, a pizza-oven glow, gold-leaf lettering 'LUCA'S · EST. 1967' on the window, neon 'PIZZA' in the window, a slice-window counter",
+      "threshold_mosaic": "black and white tile 'F. FERRARA BARBER 1899' (the barbershop the builder's son ran; fictional)"
+    },
+    "stair_hall": "dog-leg stair with marble treads worn into dips, cast-iron balusters, a toilet closet on every half landing (Old Law tenements shared toilets in the hall; these are now broom closets), a window onto the air shaft",
+    "timeline": [
+      "1899: built two years before the New Law outlawed the dumbbell plan",
+      "1899-1958: Ferrara barbershop at street level",
+      "1967: Luca Benedetto (fictional) opens the pizzeria with an oven built by his brother-in-law",
+      "2026: Sol Bell on 2, Bea and Otis on 3, Vera on 4"
+    ]
+  },
+  "48": {
+    "shop": "Village Coffee Co.",
+    "side": "west", "i": 1,
+    "name": "no name",
+    "built": 1829,
+    "style": "Federal rowhouse with a dormered attic; storefront inserted 1897",
+    "builder": "built for a family fleeing the 1822 yellow fever epidemic downtown (real history: the epidemic sent New Yorkers north to Greenwich Village and the building boom followed)",
+    "street_wall_top": 11.3,
+    "facade": {
+      "brick": "#ece4d3", "brick_note": "painted brick (cream over red; the red shows where paint has flaked at the corners)",
+      "trim": "#1f2a26", "trim_note": "black-green shutters on floor 2 with S-shaped iron shutter dogs",
+      "bays": 3,
+      "window": "6-over-6. Floor 2 (the old parlour) windows are taller than floor 3. Floor 4 is the attic: two pedimented dormers in the roof slope."
+    },
+    "roof": {
+      "type": "pitched, about 40 degrees, slate, ridge parallel to the street at about 14.1 m; the street wall ends at a modest wooden cornice at 11.3 m",
+      "cornice": "#f3efe6 simple wood cornice with a dentil row",
+      "extras": ["two brick chimneys at the party walls", "a copper roof gutter gone green", "a cat on the left dormer sill"]
+    },
+    "fire_escape": "none on the street",
+    "light": "Because its street wall is about 2.5 m lower than both neighbours, low western sun spills over it into Hudson Street (see ticket 002). The lower roof is the reason a wedge of gold lands on the café tables and on The Night Owl across the street.",
+    "storefront": {
+      "era": 1897,
+      "type": "wood storefront with a cornice, slender cast-iron colonnettes, a recessed door with a brass kick plate polished by a century of shoes",
+      "threshold_mosaic": "'A. SCHULTE TOBACCO' (fictional)"
+    },
+    "stair_hall": "narrow winding Federal stair, steep, with a wall-mounted rope handrail on the upper flight and a sloped ceiling at the top under the roof",
+    "timeline": [
+      "1829: built as a single-family house",
+      "1897: the stoop is removed and a tobacconist opens at street level",
+      "1957: a jazz-poetry cellar for one winter (see ticket 010)",
+      "1982: Village Coffee Co. starts roasting in the cellar",
+      "2026: Mina Adler on 2, Ari and Luis on 3, Celeste in the attic on 4"
+    ]
+  },
+  "49": {
+    "shop": "The Night Owl",
+    "side": "east", "i": 1,
+    "name": "no name; the mansard is known as 'the purple hat'",
+    "built": 1873,
+    "style": "Second Empire 'French flat' with a slate mansard over floor 4",
+    "builder": "a French-born builder, Achille Mercier (fictional)",
+    "street_wall_top": 10.9,
+    "mansard": "floor 4 sits inside a steep mansard roof rising from 10.9 m to 13.9 m: purple-grey slate in bands of fish-scale and square shingles, three copper-hooded dormers, decorative iron cresting along the top edge",
+    "facade": {
+      "brick": "#7b3a2c", "trim": "#cfc3ad", "trim_note": "cast-stone segmental hood moulds with keystones",
+      "bays": 4, "window": "2-over-2 with segmental tops"
+    },
+    "roof": {
+      "type": "mansard (see above), flat deck on top",
+      "extras": ["roof deck the tenants built illegally in 1999 with a string of bulbs"]
+    },
+    "fire_escape": "front, with a drop ladder at floor 2",
+    "storefront": {
+      "era": 1933,
+      "type": "Art Deco: black Vitrolite structural glass panels, chrome edge strips, a neon owl sign whose eyes blink (two-frame animation), opened the week Prohibition ended (real: repeal took effect 5 December 1933)",
+      "threshold_mosaic": "'THE NIGHT OWL · 1933' in black and gold tile with a stylised owl"
+    },
+    "stair_hall": "a curving stair with a walnut rail; the walls are painted oxblood; a framed liquor licence from 1934 hangs at the first landing",
+    "timeline": [
+      "1873: built as 'French flats', fashionable for middle-class families",
+      "1924-1933: a speakeasy in the cellar (see ticket 010)",
+      "1933: The Night Owl opens legally upstairs",
+      "1961: the jazz room starts, Wednesday and Friday sets ever since",
+      "2026: June Lee on 2, Kay and Rosie on 3, Hal and Mel on 4"
+    ]
+  },
+  "50": {
+    "shop": "Lenox Books",
+    "side": "west", "i": 2, "corner": "Perry St (north end)",
+    "name": "The Perry",
+    "built": 1926,
+    "style": "Colonial Revival apartment house",
+    "builder": "a development company, Oriel Holding Corp. (fictional)",
+    "street_wall_top": 14.0,
+    "facade": {
+      "brick": "#b8977a", "brick_note": "tan tapestry brick, rough-textured, laid with deep raked joints",
+      "trim": "#e7dfcf", "trim_note": "limestone sills, keystones and a limestone band course above floor 2",
+      "bays": 5, "window": "6-over-1 double-hung (very 1920s)"
+    },
+    "roof": {
+      "type": "flat behind a brick parapet with limestone coping; no projecting cornice; two limestone urns at the corners",
+      "extras": ["elevator penthouse? no, there is no elevator; it is a stair bulkhead with a copper weathervane shaped like a quill pen (added by the bookshop owner in 1998)"]
+    },
+    "fire_escape": "none on the street (fireproof stairs)",
+    "storefront": {
+      "era": 1926,
+      "type": "a chamfered corner entrance with a single round column, bronze-framed windows, a carved limestone panel 'THE PERRY' over the residential door",
+      "threshold_mosaic": "'DRUGS · SODA' (the corner pharmacy that was here until 1971; fictional)"
+    },
+    "corner_wrap": "full Perry St facade: 6 bays, the residential entrance with a limestone surround, a bronze plaque listing the 1926 architect, and a basement areaway with an iron railing",
+    "stair_hall": "terrazzo floors with brass divider strips, steel stair with a wood cap rail, a framed directory board with white push-in letters (resident names; see ticket 009)",
+    "timeline": [
+      "1926: built on the site of two 1830s houses that burned in 1924",
+      "1926-1971: corner pharmacy with a soda fountain; the marble counter was reused as the bookshop's cash wrap",
+      "1972: Lenox Books opens",
+      "2026: Artie North on 2, Gia and Gita on 3, Dee Ruiz on 4"
+    ]
+  },
+  "51": {
+    "shop": "Brass & Bell",
+    "side": "east", "i": 2, "corner": "Perry St (north end)",
+    "name": "The Auerbach",
+    "built": 1906,
+    "style": "Beaux-Arts New Law corner tenement with a corner turret",
+    "builder": "Jacob Auerbach, jeweller turned developer (fictional)",
+    "street_wall_top": 14.2,
+    "turret": "a round copper-roofed oriel turret at the Perry St corner on floors 3 and 4, its copper gone blue-green, a finial on top; the room inside is Asha's curved window",
+    "facade": {
+      "brick": "#e6e0d2", "brick_note": "cream glazed brick that still shines slightly in raking light",
+      "trim": "#d1c3a5", "trim_note": "limestone base, swags over floor-4 windows, a carved clock face in the frieze (because Auerbach sold clocks)",
+      "bays": 4, "window": "1-over-1 wood double-hung"
+    },
+    "roof": {
+      "type": "flat behind a sheet-copper cornice",
+      "cornice": "copper, green with dark streaks",
+      "extras": ["water tank", "a weather station a tenant built from a kit"]
+    },
+    "fire_escape": "front, but only on the Hudson St bays",
+    "storefront": {
+      "era": 1906,
+      "type": "bronze-framed jeweller's front with curved glass at the corners of the display windows; a cast-iron two-faced sidewalk clock on a fluted post at the curb (New York has a real tradition of landmarked sidewalk clocks), stopped? no: it is the only clock on the block that is exactly right",
+      "threshold_mosaic": "'J. AUERBACH · WATCHES · DIAMONDS' in gold and black tile",
+      "window_sign": "hand-lettered card: 'CLOCKS GO BACK SUNDAY 2 AM · WE WILL SET YOURS FREE' (ticket 008)"
+    },
+    "corner_wrap": "Perry St side: 5 bays, the turret, a service door with a brass mail slot labelled 'REPAIRS'",
+    "stair_hall": "white marble wainscot, mosaic floor with a Greek key border, a cast-iron stair with a brass newel lamp that no longer works",
+    "timeline": [
+      "1906: Auerbach builds the corner block and keeps the shop",
+      "1944: Auerbach's grandson takes over; watch repair for servicemen",
+      "1979: renamed Brass & Bell by a former apprentice",
+      "2026: Ed Vega on 2, Nina and Dario on 3 (the dancers; Dario also studies lighting design), Asha in the turret flat on 4"
+    ]
+  }
+}

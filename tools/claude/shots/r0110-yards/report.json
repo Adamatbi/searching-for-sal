@@ -1,0 +1,332 @@
+[
+ {
+  "name": "y01-44-privy-7cm",
+  "file": "tools/claude/shots/r0110-yards/y01-44-privy-7cm.jpg",
+  "ms": 1002,
+  "xyz": [
+   -19.72,
+   0.065,
+   15.224
+  ],
+  "yaw": 0.988,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.2241,
+   "depth": 15.7196
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.3
+  },
+  "errors": []
+ },
+ {
+  "name": "y02-44-bottle-8mm",
+  "file": "tools/claude/shots/r0110-yards/y02-44-bottle-8mm.jpg",
+  "ms": 984,
+  "xyz": [
+   -19.928,
+   0.007,
+   15.086
+  ],
+  "yaw": 0.988,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.086499999999999,
+   "depth": 15.9283
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.5
+  },
+  "errors": []
+ },
+ {
+  "name": "y03-44-pipe-doll-8mm",
+  "file": "tools/claude/shots/r0110-yards/y03-44-pipe-doll-8mm.jpg",
+  "ms": 971,
+  "xyz": [
+   -19.53,
+   0.007,
+   14.846
+  ],
+  "yaw": 0.988,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -2.846,
+   "depth": 15.530100000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.6
+  },
+  "errors": []
+ },
+ {
+  "name": "y04-47-fig-7cm",
+  "file": "tools/claude/shots/r0110-yards/y04-47-fig-7cm.jpg",
+  "ms": 978,
+  "xyz": [
+   30.629,
+   0.065,
+   4.063
+  ],
+  "yaw": -1.484,
+  "pitch": 0.38,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.0629999999999997,
+   "depth": 15.279000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.7
+  },
+  "errors": []
+ },
+ {
+  "name": "y05-45-chalk-7cm",
+  "file": "tools/claude/shots/r0110-yards/y05-45-chalk-7cm.jpg",
+  "ms": 987,
+  "xyz": [
+   31.6,
+   0.065,
+   10.858
+  ],
+  "yaw": -1.123,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.1415000000000006,
+   "depth": 16.250100000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.3
+  },
+  "errors": []
+ },
+ {
+  "name": "y06-51-tabby-7cm",
+  "file": "tools/claude/shots/r0110-yards/y06-51-tabby-7cm.jpg",
+  "ms": 978,
+  "xyz": [
+   31.344,
+   0.065,
+   -16.541
+  ],
+  "yaw": -0.974,
+  "pitch": 0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.4586000000000006,
+   "depth": 15.994200000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.6
+  },
+  "errors": []
+ },
+ {
+  "name": "y07-51-shelter-7cm",
+  "file": "tools/claude/shots/r0110-yards/y07-51-shelter-7cm.jpg",
+  "ms": 981,
+  "xyz": [
+   32.267,
+   0.065,
+   -16.128
+  ],
+  "yaw": -1.683,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.8719000000000001,
+   "depth": 16.917099999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.7
+  },
+  "errors": []
+ },
+ {
+  "name": "y08-48-ailanthus-7cm",
+  "file": "tools/claude/shots/r0110-yards/y08-48-ailanthus-7cm.jpg",
+  "ms": 989,
+  "xyz": [
+   -20.612,
+   0.065,
+   -5.665
+  ],
+  "yaw": 2.083,
+  "pitch": 0.55,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -2.335,
+   "depth": 16.612
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.5
+  },
+  "errors": []
+ },
+ {
+  "name": "y09-49-cookout-7cm",
+  "file": "tools/claude/shots/r0110-yards/y09-49-cookout-7cm.jpg",
+  "ms": 980,
+  "xyz": [
+   30.576,
+   0.065,
+   -10.096
+  ],
+  "yaw": -1.652,
+  "pitch": 0.2,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -2.096399999999999,
+   "depth": 15.225900000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.6
+  },
+  "errors": []
+ },
+ {
+  "name": "y10-46-beds-7cm",
+  "file": "tools/claude/shots/r0110-yards/y10-46-beds-7cm.jpg",
+  "ms": 980,
+  "xyz": [
+   -19.902,
+   0.065,
+   1.569
+  ],
+  "yaw": 1.666,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.43100000000000005,
+   "depth": 15.902000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.2
+  },
+  "errors": []
+ }
+]

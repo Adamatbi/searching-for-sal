@@ -1,0 +1,266 @@
+[
+ {
+  "name": "n-8mm-from-east",
+  "file": "tools/claude/shots/r0024-nest/n-8mm-from-east.jpg",
+  "ms": 970,
+  "xyz": [
+   18.052,
+   13.557,
+   -13.959
+  ],
+  "yaw": 1.571,
+  "pitch": -0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.041,
+   "depth": 2.702
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.9
+  },
+  "errors": []
+ },
+ {
+  "name": "n-8mm-from-west",
+  "file": "tools/claude/shots/r0024-nest/n-8mm-from-west.jpg",
+  "ms": 976,
+  "xyz": [
+   17.932,
+   13.557,
+   -13.959
+  ],
+  "yaw": -1.571,
+  "pitch": -0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.041,
+   "depth": 2.5820000000000025
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.7
+  },
+  "errors": []
+ },
+ {
+  "name": "n-8mm-from-south",
+  "file": "tools/claude/shots/r0024-nest/n-8mm-from-south.jpg",
+  "ms": 979,
+  "xyz": [
+   17.992,
+   13.557,
+   -13.899
+  ],
+  "yaw": 0,
+  "pitch": -0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.101000000000001,
+   "depth": 2.6420000000000012
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.7
+  },
+  "errors": []
+ },
+ {
+  "name": "n-8mm-from-north",
+  "file": "tools/claude/shots/r0024-nest/n-8mm-from-north.jpg",
+  "ms": 980,
+  "xyz": [
+   17.992,
+   13.557,
+   -14.019
+  ],
+  "yaw": 3.142,
+  "pitch": -0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.9810000000000016,
+   "depth": 2.6420000000000012
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 348,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 71.7
+  },
+  "errors": []
+ },
+ {
+  "name": "n-7cm-from-east",
+  "file": "tools/claude/shots/r0024-nest/n-7cm-from-east.jpg",
+  "ms": 981,
+  "xyz": [
+   18.292,
+   13.615,
+   -13.959
+  ],
+  "yaw": 1.571,
+  "pitch": -0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.041,
+   "depth": 2.942000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 348,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.8
+  },
+  "errors": []
+ },
+ {
+  "name": "n-7cm-from-west",
+  "file": "tools/claude/shots/r0024-nest/n-7cm-from-west.jpg",
+  "ms": 971,
+  "xyz": [
+   17.692,
+   13.615,
+   -13.959
+  ],
+  "yaw": -1.571,
+  "pitch": -0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.041,
+   "depth": 2.3420000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 348,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 71.8
+  },
+  "errors": []
+ },
+ {
+  "name": "n-7cm-from-south",
+  "file": "tools/claude/shots/r0024-nest/n-7cm-from-south.jpg",
+  "ms": 985,
+  "xyz": [
+   17.992,
+   13.615,
+   -13.659
+  ],
+  "yaw": 0,
+  "pitch": -0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.341000000000001,
+   "depth": 2.6420000000000012
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 348,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 72.4
+  },
+  "errors": []
+ },
+ {
+  "name": "n-7cm-from-north",
+  "file": "tools/claude/shots/r0024-nest/n-7cm-from-north.jpg",
+  "ms": 980,
+  "xyz": [
+   17.992,
+   13.615,
+   -14.259
+  ],
+  "yaw": 3.142,
+  "pitch": -0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.7409999999999997,
+   "depth": 2.6420000000000012
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 71.6
+  },
+  "errors": []
+ }
+]

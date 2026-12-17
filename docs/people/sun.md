@@ -18,7 +18,7 @@ Joe got up for a glass of water and found her on the bed up to her knees in firs
 
 In the end they had to build five houses to get everybody in. Each time Sun turned up a good picture of a neighbor she wanted to give the kid a window in the right house.
 
-The little row fit nicely under the table. The twins came in on their stomachs to inspect it.
+The little row fit nicely along the skirting board. The twins came in on their stomachs to inspect it.
 
 “Where do you go?” Robin asked.
 

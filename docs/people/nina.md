@@ -32,9 +32,9 @@ Her mother asked what time on Sunday would be good.
 
 ## II. Service entrance
 
-By Sunday there was a ballroom under each bedroom desk on Hudson Street. Sol had a student show coming up and the two of them had spent the better part of spring break making a pair of little theaters to try out the lights. Each had red curtains, five bulbs across the top and a cast of two, one in pink and one in white.
+By Sunday you could carry a ballroom from one bedroom to the other without spilling a dancer. Dario had a student show coming up and the two of them had spent the better part of spring break making a pair of little theaters to try out the lights. Each had red curtains, five bulbs across the top and a cast of two, one in pink and one in white.
 
-In Nina’s room the light fell straight down. You could see exactly how close the dancers came to stepping on each other. Across the hall Sol had coaxed a little light in from the side. The white skirt threw a long blue shadow clear across the pink one.
+In Nina’s room the light fell straight down. You could see exactly how close the dancers came to stepping on each other. Across the hall Dario had coaxed a little light in from the side. The white skirt threw a long blue shadow clear across the pink one.
 
 Vi liked that one best.
 

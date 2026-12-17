@@ -1,0 +1,128 @@
+[
+  {
+    "name": "01-street-spawn-oneway-bikelane",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-street-mid-bikelane-north",
+    "x": 2.25,
+    "z": 9.0,
+    "yaw": 0.0,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "03-bikelane-stencil-34cm",
+    "x": 2.35,
+    "z": 3.2,
+    "yaw": 0.05,
+    "pitch": -0.25,
+    "size": 1,
+    "floor": 0
+  },
+  {
+    "name": "04-sal-cab-exterior-3q",
+    "x": 6.45,
+    "z": -7.2,
+    "yaw": 2.55,
+    "pitch": -0.14,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "05-sal-cab-driver-meter",
+    "x": 2.735,
+    "z": -4.364,
+    "yaw": -1.64,
+    "pitch": -0.618,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "06-sal-cab-rear-livery",
+    "x": 6.2,
+    "z": -1.2,
+    "yaw": 0.62,
+    "pitch": -0.16,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "07-sal-cab-underbody-7cm",
+    "x": 4.32,
+    "z": -1.55,
+    "yaw": 0.0,
+    "pitch": 0.08,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "08-cherry-coupe-3q",
+    "x": 6.3,
+    "z": 4.4,
+    "yaw": -2.5,
+    "pitch": -0.14,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "09-estate-wagon-3q",
+    "x": 6.5,
+    "z": -12.8,
+    "yaw": 2.55,
+    "pitch": -0.14,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "10-unit-wagon-drivetrain-8mm",
+    "x": 4.36,
+    "z": 15.65,
+    "yaw": 0.0,
+    "pitch": 0.08,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "11-sal-cab-wheel-brake-7cm",
+    "x": 3.1,
+    "z": -5.45,
+    "yaw": -1.57,
+    "pitch": 0.06,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "12-cherry-dry-patch-7cm",
+    "x": 7.1,
+    "z": 7.41,
+    "yaw": -1.57,
+    "pitch": -0.12,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "13-manhole-steam-7cm",
+    "x": 3.91,
+    "z": 4.35,
+    "yaw": 0.0,
+    "pitch": -0.15,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "14-bikelane-posts-8mm",
+    "x": 3.15,
+    "z": 1.5,
+    "yaw": 0.35,
+    "pitch": -0.05,
+    "size": 3,
+    "floor": 0
+  }
+]

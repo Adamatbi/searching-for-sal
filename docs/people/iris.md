@@ -26,7 +26,7 @@ By Labor Day Iris had a pretty good picture of the cab.
 
 She put Sal’s postcard up against the sugar bowl. Fair enough. She’d promised him a likeness and he’d gone to the trouble of getting his ears trimmed.
 
-There were five little easels under her worktable. She’d made them out of the sticks that came with the paint and put a small print on each to see how they’d look hung together at the winter salon. On Thursday night, with the pictures due Friday, she lay on the floor looking at them until she heard the familiar complaint of brakes below.
+There were five little easels on the lip of the radiator. She’d made them out of the sticks that came with the paint and put a small print on each to see how they’d look hung together at the winter salon. On Thursday night, with the pictures due Friday, she sat on the sill looking at them until she heard the familiar complaint of brakes below.
 
 Eva got out. Sal waited.
 

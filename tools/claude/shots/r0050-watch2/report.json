@@ -1,0 +1,101 @@
+[
+ {
+  "name": "w5-movement-8mm-above",
+  "file": "tools/claude/shots/r0050-watch2/w5-movement-8mm-above.jpg",
+  "ms": 986,
+  "xyz": [
+   17.099,
+   0.962,
+   -20.42
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.955,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4200000000000017,
+   "depth": 1.7490000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 399,
+   "textures": 896,
+   "programs": 49,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 75
+  },
+  "errors": []
+ },
+ {
+  "name": "w6-movement-8mm-side",
+  "file": "tools/claude/shots/r0050-watch2/w6-movement-8mm-side.jpg",
+  "ms": 991,
+  "xyz": [
+   17.134,
+   0.955,
+   -20.375
+  ],
+  "yaw": 0,
+  "pitch": -0.45,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.948,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.375,
+   "depth": 1.7840000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 399,
+   "textures": 896,
+   "programs": 49,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 75
+  },
+  "errors": []
+ },
+ {
+  "name": "w7-movement-7cm-above",
+  "file": "tools/claude/shots/r0050-watch2/w7-movement-7cm-above.jpg",
+  "ms": 985,
+  "xyz": [
+   17.044,
+   1.007,
+   -20.4
+  ],
+  "yaw": -1.571,
+  "pitch": -0.7,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.942,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.400000000000002,
+   "depth": 1.6940000000000008
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 399,
+   "textures": 896,
+   "programs": 49,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 75.7
+  },
+  "errors": []
+ }
+]

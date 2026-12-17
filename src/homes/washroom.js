@@ -91,10 +91,6 @@ export function flatWashroom(sink, tub, s, c, key) {
   tumbler(sink - s * 0.312, 1.175, -7.713, key === 'lou' ? 0x285398 : c, [key]);
   kit(sink + s * 0.215, 1.175, -7.731, key, c);
   pump(tub + s * 0.415, 0.4235, -7.232, amber, s);
-  // Close the gap below the folded towels with a ceramic cistern lid.
-  const seat = sink + s * 0.764;
-  box(seat, 0.94, -7.616, 0.461, 0.056, 0.265, ivory);
-  box(seat - s * 0.159, 0.841, -7.482, 0.085, 0.022, 0.025, nickel);
 }
 
 export function suiteWashroom(sink, tub, seat, s, c, people) {
@@ -113,10 +109,5 @@ export function suiteWashroom(sink, tub, seat, s, c, people) {
     for (const t of [-1, 1]) ball(x + t * 0.021, 0.6, -6.563, 0.012, 0.012, 0.012, dark);
   } else {
     kit(tub - s * 0.229, 0.495, -6.621, key, c);
-  }
-  if (people.length > 1) {
-    for (const t of [-1, 1]) pole(seat + t * 0.021, 0.79, -7.6, 0.019, 0.011, nickel);
-  } else {
-    box(seat + s * 0.139, 0.711, -7.486, 0.082, 0.024, 0.019, nickel);
   }
 }

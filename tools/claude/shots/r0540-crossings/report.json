@@ -1,0 +1,332 @@
+[
+ {
+  "name": "phone-8-in",
+  "file": "tools/claude/shots/r0540-crossings/phone-8-in.jpg",
+  "ms": 768,
+  "xyz": [
+   10.53,
+   0.979,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.82
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186
+  },
+  "errors": []
+ },
+ {
+  "name": "phone-8-out",
+  "file": "tools/claude/shots/r0540-crossings/phone-8-out.jpg",
+  "ms": 732,
+  "xyz": [
+   10.52,
+   0.979,
+   -9.17
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.83
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.3
+  },
+  "errors": []
+ },
+ {
+  "name": "phone-8-approach",
+  "file": "tools/claude/shots/r0540-crossings/phone-8-approach.jpg",
+  "ms": 766,
+  "xyz": [
+   10.66,
+   0.979,
+   -9.17
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.972,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.17,
+   "depth": -4.6899999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.1
+  },
+  "errors": []
+ },
+ {
+  "name": "page-8-under",
+  "file": "tools/claude/shots/r0540-crossings/page-8-under.jpg",
+  "ms": 720,
+  "xyz": [
+   28.62,
+   0.007,
+   6.5
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4.5,
+   "depth": 13.270000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.4
+  },
+  "errors": []
+ },
+ {
+  "name": "page-8-inside",
+  "file": "tools/claude/shots/r0540-crossings/page-8-inside.jpg",
+  "ms": 716,
+  "xyz": [
+   28.621,
+   0.007,
+   6.46
+  ],
+  "yaw": 0,
+  "pitch": 0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4.46,
+   "depth": 13.270999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.1
+  },
+  "errors": []
+ },
+ {
+  "name": "page-8-top",
+  "file": "tools/claude/shots/r0540-crossings/page-8-top.jpg",
+  "ms": 721,
+  "xyz": [
+   28.637,
+   0.02,
+   6.436
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.012,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4.436,
+   "depth": 13.287
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186
+  },
+  "errors": []
+ },
+ {
+  "name": "page-7-ctx",
+  "file": "tools/claude/shots/r0540-crossings/page-7-ctx.jpg",
+  "ms": 726,
+  "xyz": [
+   28.62,
+   0.065,
+   6.75
+  ],
+  "yaw": 0,
+  "pitch": -0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4.75,
+   "depth": 13.270000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.8
+  },
+  "errors": []
+ },
+ {
+  "name": "lousofa-8-in",
+  "file": "tools/claude/shots/r0540-crossings/lousofa-8-in.jpg",
+  "ms": 724,
+  "xyz": [
+   17.56,
+   4.107,
+   14.6
+  ],
+  "yaw": 3.142,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.5999999999999996,
+   "depth": 2.209999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186
+  },
+  "errors": []
+ },
+ {
+  "name": "lousofa-8-back",
+  "file": "tools/claude/shots/r0540-crossings/lousofa-8-back.jpg",
+  "ms": 744,
+  "xyz": [
+   17.56,
+   4.107,
+   14.6
+  ],
+  "yaw": 0,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.5999999999999996,
+   "depth": 2.209999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 929,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.5
+  },
+  "errors": []
+ },
+ {
+  "name": "lousofa-7-in",
+  "file": "tools/claude/shots/r0540-crossings/lousofa-7-in.jpg",
+  "ms": 721,
+  "xyz": [
+   17.56,
+   4.165,
+   14.4
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.4000000000000004,
+   "depth": 2.209999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 929,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.2
+  },
+  "errors": []
+ }
+]

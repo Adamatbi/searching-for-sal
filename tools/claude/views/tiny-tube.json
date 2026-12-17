@@ -1,0 +1,92 @@
+[
+ {
+  "name": "t01-slot-west-sideb",
+  "x": -11.18,
+  "z": 8.16,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.25,
+  "n": 3,
+  "level": 0
+ },
+ {
+  "name": "t02-chute-west-sideb",
+  "x": -11.33,
+  "z": 8.16,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.35,
+  "n": 3,
+  "level": -0.06
+ },
+ {
+  "name": "t03-chamber-west-sideb",
+  "x": -11.5,
+  "z": 8.12,
+  "yaw": 1.5707963267948966,
+  "pitch": 0,
+  "n": 3,
+  "level": -0.155
+ },
+ {
+  "name": "t04-tube-north-from-sideb",
+  "x": -11.547,
+  "z": 7.6,
+  "yaw": 0,
+  "pitch": 0,
+  "n": 3,
+  "level": -0.155
+ },
+ {
+  "name": "t05-tube-south-to-sideb",
+  "x": -11.547,
+  "z": 5,
+  "yaw": 3.141592653589793,
+  "pitch": 0,
+  "n": 3,
+  "level": -0.155
+ },
+ {
+  "name": "t06-tube-mid-market",
+  "x": -11.547,
+  "z": 0.9,
+  "yaw": 0,
+  "pitch": 0,
+  "n": 3,
+  "level": -0.155
+ },
+ {
+  "name": "t07-chamber-coffee",
+  "x": -11.5,
+  "z": -10.05,
+  "yaw": -1.5707963267948966,
+  "pitch": 0,
+  "n": 3,
+  "level": -0.155
+ },
+ {
+  "name": "t08-slot-east-toys",
+  "x": 22.53,
+  "z": 14.66,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.25,
+  "n": 3,
+  "level": 0
+ },
+ {
+  "name": "t09-chamber-east-lucas",
+  "x": 22.85,
+  "z": -1.6,
+  "yaw": -1.5707963267948966,
+  "pitch": 0,
+  "n": 3,
+  "level": -0.155
+ },
+ {
+  "name": "t10-tube-east-bell",
+  "x": 22.897,
+  "z": -14.5,
+  "yaw": 0,
+  "pitch": 0,
+  "n": 3,
+  "level": -0.155
+ }
+]

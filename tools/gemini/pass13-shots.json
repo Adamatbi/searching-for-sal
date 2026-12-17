@@ -1,0 +1,146 @@
+[
+  {
+    "name": "01-street-spawn-fps-opt",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-bakery-vault-lights-surface-7cm",
+    "x": 12.83,
+    "z": 9.25,
+    "yaw": 3.14,
+    "pitch": -0.25,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "03-bakery-cellar-1921-oven-175m",
+    "x": 14.2,
+    "z": 11.5,
+    "yaw": 1.57,
+    "pitch": -0.05,
+    "size": 0,
+    "floor": -2.68
+  },
+  {
+    "name": "04-bakery-cellar-looking-up-7cm",
+    "x": 13.6,
+    "z": 10.6,
+    "yaw": 0.7,
+    "pitch": 0.55,
+    "size": 2,
+    "floor": -2.68
+  },
+  {
+    "name": "05-bakery-cellar-micro-8mm",
+    "x": 12.9,
+    "z": 10.1,
+    "yaw": 1.4,
+    "pitch": 0.05,
+    "size": 3,
+    "floor": -2.68
+  },
+  {
+    "name": "06-yard-44-privy-dig-175m",
+    "x": -17.9,
+    "z": 15.64,
+    "yaw": 1.57,
+    "pitch": -0.45,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "07-yard-44-privy-dig-7cm",
+    "x": -18.8,
+    "z": 15.64,
+    "yaw": 1.57,
+    "pitch": -0.12,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "08-yard-44-privy-dig-8mm",
+    "x": -19.05,
+    "z": 15.64,
+    "yaw": 1.57,
+    "pitch": -0.05,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "09-yard-51-cat-eyes-7cm",
+    "x": 29.2,
+    "z": -17.5,
+    "yaw": -2.4,
+    "pitch": -0.05,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "10-yard-47-fig-bark-7cm",
+    "x": 28.0,
+    "z": 2.0,
+    "yaw": -1.57,
+    "pitch": 0.1,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "11-yard-45-chalk-7cm",
+    "x": 30.8,
+    "z": 10.6,
+    "yaw": -1.2,
+    "pitch": -0.18,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "12-payphone-embossed-coins-8mm",
+    "x": 10.64,
+    "z": -9.17,
+    "yaw": 1.57,
+    "pitch": -0.08,
+    "size": 3,
+    "floor": 0.972
+  },
+  {
+    "name": "13-smoker-butts-gum-8mm",
+    "x": -3.1,
+    "z": -2.95,
+    "yaw": 1.2,
+    "pitch": -0.18,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "14-verify-spilled-mail-7cm",
+    "x": 1.45,
+    "z": 6.45,
+    "yaw": 1.8,
+    "pitch": -0.22,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "15-verify-mini-subway-retired-7cm",
+    "x": 9.85,
+    "z": 6.45,
+    "yaw": -1.57,
+    "pitch": -0.15,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "16-verify-mouse-hole-status-7cm",
+    "x": -11.08,
+    "z": 4.46,
+    "yaw": -1.55,
+    "pitch": -0.08,
+    "size": 2,
+    "floor": 0
+  }
+]

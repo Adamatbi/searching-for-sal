@@ -1,0 +1,1752 @@
+[
+ {
+  "name": "In the skirting behind the market’s deli case",
+  "file": "tools/claude/shots/tiny-hard/h00.jpg",
+  "ms": 1058,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -11.421,
+   0.065,
+   4.43
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.4299999999999997,
+   "depth": 7.4215
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 249,
+   "textures": 755,
+   "programs": 32,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 132.7
+  },
+  "errors": []
+ },
+ {
+  "name": "In the café planter, among mushrooms",
+  "file": "tools/claude/shots/tiny-hard/h01.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -2.866,
+   0.065,
+   -6.57
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -1.4299999999999997,
+   "depth": -1.1335000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 263,
+   "textures": 755,
+   "programs": 32,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 116.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Under the newspaper rack across the street",
+  "file": "tools/claude/shots/tiny-hard/h02.jpg",
+  "ms": 1015,
+  "ok": true,
+  "k": 2,
+  "xyz": [
+   13.277,
+   0.065,
+   -1.098
+  ],
+  "yaw": 3.054,
+  "pitch": 0.014,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.098485629489291,
+   "depth": -2.0734593961408354
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 128.6
+  },
+  "errors": []
+ },
+ {
+  "name": "Under the first taxi, near the engine",
+  "file": "tools/claude/shots/tiny-hard/h03.jpg",
+  "ms": 981,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   2.929,
+   -0.055,
+   -3.58
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.42,
+   "depth": -6.9285
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 109.4
+  },
+  "errors": []
+ },
+ {
+  "name": "Under the coffee table by the corner",
+  "file": "tools/claude/shots/tiny-hard/h04.jpg",
+  "ms": 982,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -1.571,
+   0.065,
+   -11.58
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.58,
+   "depth": -2.4285
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 115.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Under the taxi across the street",
+  "file": "tools/claude/shots/tiny-hard/h05.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   8.772,
+   -0.055,
+   -13.24
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.76,
+   "depth": -6.577500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 122
+  },
+  "errors": []
+ },
+ {
+  "name": "In the model subway under the turntable",
+  "file": "tools/claude/shots/tiny-hard/h06.jpg",
+  "ms": 988,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.921,
+   0.065,
+   9.59
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.41,
+   "depth": 1.9215
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 124.6
+  },
+  "errors": []
+ },
+ {
+  "name": "At the chess tournament beside the rear banquette",
+  "file": "tools/claude/shots/tiny-hard/h07.jpg",
+  "ms": 989,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -9.848,
+   0.065,
+   -10.695
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.6950000000000003,
+   "depth": 5.8475
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 126.9
+  },
+  "errors": []
+ },
+ {
+  "name": "In the paper village beneath the book table",
+  "file": "tools/claude/shots/tiny-hard/h08.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.649,
+   0.065,
+   -20.24
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.240000000000002,
+   "depth": 1.6485000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 129.4
+  },
+  "errors": []
+ },
+ {
+  "name": "In the castle beneath the train set",
+  "file": "tools/claude/shots/tiny-hard/h09.jpg",
+  "ms": 989,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   17.454,
+   0.065,
+   9.779
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.221,
+   "depth": 2.1045
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 287,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 58.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Beside the back table at Luca’s Pizza",
+  "file": "tools/claude/shots/tiny-hard/h10.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   20.878,
+   0.065,
+   4.406
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.4060000000000006,
+   "depth": 5.528499999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 74.4
+  },
+  "errors": []
+ },
+ {
+  "name": "At the tiny concert inside the speaker cabinet",
+  "file": "tools/claude/shots/tiny-hard/h11.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   17.804,
+   0.065,
+   -9.975
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.9749999999999996,
+   "depth": 2.4544999999999977
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 61.4
+  },
+  "errors": []
+ },
+ {
+  "name": "Among the gears under the clockmaker’s bench",
+  "file": "tools/claude/shots/tiny-hard/h12.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   17.688,
+   0.065,
+   -20.01
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.009999999999998,
+   "depth": 2.338499999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 73.2
+  },
+  "errors": []
+ },
+ {
+  "name": "With the little basil pot in the tree bed near the café",
+  "file": "tools/claude/shots/tiny-hard/h13.jpg",
+  "ms": 987,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   1.347,
+   0.083,
+   -10.518
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.018,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.5180000000000007,
+   "depth": -5.3465
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 53.5
+  },
+  "errors": []
+ },
+ {
+  "name": "At tea with two acorn stools by the record shop",
+  "file": "tools/claude/shots/tiny-hard/h14.jpg",
+  "ms": 984,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   1.26,
+   0.083,
+   13.122
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.018,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -1.1219999999999999,
+   "depth": -5.2595
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 59.8
+  },
+  "errors": []
+ },
+ {
+  "name": "In the sewing supplies under the tree by the newsstand",
+  "file": "tools/claude/shots/tiny-hard/h15.jpg",
+  "ms": 978,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   10.668,
+   0.081,
+   2.581
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.581,
+   "depth": -4.6815
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 71.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Beside a nest of speckled eggs on the clock shop side",
+  "file": "tools/claude/shots/tiny-hard/h16.jpg",
+  "ms": 986,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   10.889,
+   0.081,
+   -16.477
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.5229999999999997,
+   "depth": -4.4605
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 54.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Beside the tiny pumpkins across from the coffee shop",
+  "file": "tools/claude/shots/tiny-hard/h17.jpg",
+  "ms": 982,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   10.662,
+   0.081,
+   -6.765
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 1.2349999999999994,
+   "depth": -4.6875
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 65.5
+  },
+  "errors": []
+ },
+ {
+  "name": "Near the miniature skiff across from the record shop",
+  "file": "tools/claude/shots/tiny-hard/h18.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   10.945,
+   0.081,
+   9.547
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.4529999999999994,
+   "depth": -4.4045000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 75.3
+  },
+  "errors": []
+ },
+ {
+  "name": "By the snail garden at the tree past the bicycle",
+  "file": "tools/claude/shots/tiny-hard/h19.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   0.669,
+   0.134,
+   -0.46
+  ],
+  "yaw": 1.571,
+  "pitch": -0.359,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.07,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2.46,
+   "depth": -4.6695
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 54.9
+  },
+  "errors": []
+ },
+ {
+  "name": "At the chessboard past the pumpkin crates",
+  "file": "tools/claude/shots/tiny-hard/h20.jpg",
+  "ms": 986,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   0.668,
+   0.065,
+   11.46
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0.5399999999999991,
+   "depth": -4.6685
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 60.9
+  },
+  "errors": []
+ },
+ {
+  "name": "By the tiny subway entrance across the street from the hydrant",
+  "file": "tools/claude/shots/tiny-hard/h21.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   10.202,
+   0.065,
+   6.453
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4.453,
+   "depth": -5.147500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 70.7
+  },
+  "errors": []
+ },
+ {
+  "name": "By the broken string of pearls below the red coupe",
+  "file": "tools/claude/shots/tiny-hard/h22.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   8.243,
+   -0.055,
+   8.065
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.9350000000000005,
+   "depth": -7.1065000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 76.3
+  },
+  "errors": []
+ },
+ {
+  "name": "By the loose film under the wagon with luggage on top",
+  "file": "tools/claude/shots/tiny-hard/h23.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   3.232,
+   -0.055,
+   12.767
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.7669999999999995,
+   "depth": -7.2315000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 53.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Beside the oil pan on the dark car behind the cab",
+  "file": "tools/claude/shots/tiny-hard/h24.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   2.698,
+   -0.055,
+   -8.75
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.75,
+   "depth": -6.6975
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 58.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Next to the spilled letters by the southern hydrant",
+  "file": "tools/claude/shots/tiny-hard/h25.jpg",
+  "ms": 988,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   1.359,
+   0.065,
+   6.299
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.299,
+   "depth": -5.3585
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 64.7
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Projectionist’s workbench above Side B Records",
+  "file": "tools/claude/shots/tiny-hard/h26.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.492,
+   4.165,
+   8.04
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.960000000000001,
+   "depth": 1.4915000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 67.1
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • among Mina’s tiny buildings above Side B Records",
+  "file": "tools/claude/shots/tiny-hard/h27.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.096,
+   7.315,
+   13.47
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -1.4700000000000006,
+   "depth": 1.0955000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 69.6
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • beneath Ken’s type case above Side B Records",
+  "file": "tools/claude/shots/tiny-hard/h28.jpg",
+  "ms": 982,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.096,
+   10.465,
+   10.75
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.25,
+   "depth": 1.0955000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 71.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Navigator’s workbench above Tiny Town Toys",
+  "file": "tools/claude/shots/tiny-hard/h29.jpg",
+  "ms": 974,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.793,
+   4.165,
+   9.912
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.088000000000001,
+   "depth": 1.4434999999999985
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.6
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • at the twins’ wooden fort above Tiny Town Toys",
+  "file": "tools/claude/shots/tiny-hard/h30.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.802,
+   7.315,
+   13.375
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.375,
+   "depth": 1.4524999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • by Mrs Park’s patchwork samples above Tiny Town Toys",
+  "file": "tools/claude/shots/tiny-hard/h31.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.802,
+   10.465,
+   14.284
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.283999999999999,
+   "depth": 1.4524999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.7
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Painter’s workbench above Hudson Market",
+  "file": "tools/claude/shots/tiny-hard/h32.jpg",
+  "ms": 976,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.645,
+   4.165,
+   4.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.6400000000000006,
+   "depth": 1.6445000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.5
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • beside Imani’s birthday candles above Hudson Market",
+  "file": "tools/claude/shots/tiny-hard/h33.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.096,
+   7.315,
+   0.75
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.25,
+   "depth": 1.0955000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • under Fern’s seed table above Hudson Market",
+  "file": "tools/claude/shots/tiny-hard/h34.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.322,
+   10.465,
+   2.357
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -0.3570000000000002,
+   "depth": 1.3215000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.9
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Watchmaker’s workbench above Luca’s Pizza",
+  "file": "tools/claude/shots/tiny-hard/h35.jpg",
+  "ms": 978,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   17.709,
+   4.165,
+   -2.06
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.0600000000000005,
+   "depth": 2.358500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • by Otis’s model schooner above Luca’s Pizza",
+  "file": "tools/claude/shots/tiny-hard/h36.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.802,
+   7.315,
+   0.53
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -1.47,
+   "depth": 1.4524999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.4
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • under Vera’s chart table above Luca’s Pizza",
+  "file": "tools/claude/shots/tiny-hard/h37.jpg",
+  "ms": 982,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.898,
+   10.465,
+   -1.17
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.17,
+   "depth": 1.5484999999999989
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.5
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Tailor’s workbench above Village Coffee Co.",
+  "file": "tools/claude/shots/tiny-hard/h38.jpg",
+  "ms": 980,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.206,
+   4.165,
+   -10.62
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.620000000000001,
+   "depth": 1.2055000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • by the sheet music at The Duet above Village Coffee Co.",
+  "file": "tools/claude/shots/tiny-hard/h39.jpg",
+  "ms": 981,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.096,
+   7.315,
+   -10.284
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.283999999999999,
+   "depth": 1.0955000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • by the little dress form above Village Coffee Co.",
+  "file": "tools/claude/shots/tiny-hard/h40.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.209,
+   10.465,
+   -11.602
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.6020000000000003,
+   "depth": 1.2085000000000008
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Pianist’s workbench above The Night Owl",
+  "file": "tools/claude/shots/tiny-hard/h41.jpg",
+  "ms": 977,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.764,
+   4.165,
+   -10.185
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -2.1850000000000005,
+   "depth": 1.4144999999999985
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.4
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • between Kay’s printing blocks above The Night Owl",
+  "file": "tools/claude/shots/tiny-hard/h42.jpg",
+  "ms": 984,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.802,
+   7.315,
+   -9.47
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.4700000000000006,
+   "depth": 1.4524999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.1
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • under Mel’s newspaper desk above The Night Owl",
+  "file": "tools/claude/shots/tiny-hard/h43.jpg",
+  "ms": 981,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.802,
+   10.465,
+   -6.75
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 1.25,
+   "depth": 1.4524999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.7
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Writer’s workbench above Lenox Books",
+  "file": "tools/claude/shots/tiny-hard/h44.jpg",
+  "ms": 978,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.712,
+   4.165,
+   -21.834
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 3.8339999999999996,
+   "depth": 1.711500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • at the pocket chessboard above Lenox Books",
+  "file": "tools/claude/shots/tiny-hard/h45.jpg",
+  "ms": 984,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.096,
+   7.315,
+   -20.284
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.283999999999999,
+   "depth": 1.0955000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • beside Dee’s camera above Lenox Books",
+  "file": "tools/claude/shots/tiny-hard/h46.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.847,
+   10.465,
+   -18.305
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0.3049999999999997,
+   "depth": 1.8465000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Conductor’s workbench above Brass & Bell",
+  "file": "tools/claude/shots/tiny-hard/h47.jpg",
+  "ms": 977,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.944,
+   4.165,
+   -19.2
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.1999999999999993,
+   "depth": 1.5935000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.7
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • behind Nina’s miniature proscenium above Brass & Bell",
+  "file": "tools/claude/shots/tiny-hard/h48.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.802,
+   7.315,
+   -19.47
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.4699999999999989,
+   "depth": 1.4524999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 50.7
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • among Asha’s planets above Brass & Bell",
+  "file": "tools/claude/shots/tiny-hard/h49.jpg",
+  "ms": 984,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   16.933,
+   10.465,
+   -21.309
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.309000000000001,
+   "depth": 1.583499999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1966,
+   "pixelRatio": 1,
+   "heapMB": 51.6
+  },
+  "errors": []
+ }
+]

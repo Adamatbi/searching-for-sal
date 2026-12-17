@@ -1,0 +1,8 @@
+[
+ {"name":"s01-road-north-centre","x":5.6,"z":15,"yaw":0,"pitch":-0.08,"n":0,"level":-0.12},
+ {"name":"s02-overhead-road","mode":"fly","x":5.6,"y":24,"z":-3,"yaw":0,"pitch":-1.45,"n":0},
+ {"name":"s03-east-sidewalk-south","x":12.5,"z":-14,"yaw":3.14159,"pitch":-0.05,"n":0,"level":0},
+ {"name":"s04-west-sidewalk-north","x":-1.5,"z":12,"yaw":0,"pitch":-0.05,"n":0,"level":0},
+ {"name":"s05-residential-door-46","x":-2.2,"z":2,"yaw":1.5708,"pitch":0,"n":0,"level":0},
+ {"name":"s06-corner-perry-curb","x":1.2,"z":-21.5,"yaw":-0.8,"pitch":-0.25,"n":0,"level":0}
+]

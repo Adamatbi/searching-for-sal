@@ -1,0 +1,233 @@
+[
+ {
+  "name": "s01-desk-full",
+  "file": "tools/claude/shots/r0350-modelsubway/s01-desk-full.jpg",
+  "ms": 985,
+  "xyz": [
+   -4.6,
+   1.615,
+   9.4
+  ],
+  "yaw": 1.571,
+  "pitch": -0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5999999999999996,
+   "depth": 0.5999999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 672,
+   "textures": 1063,
+   "programs": 72,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.3
+  },
+  "errors": []
+ },
+ {
+  "name": "s02-7cm-w",
+  "file": "tools/claude/shots/r0350-modelsubway/s02-7cm-w.jpg",
+  "ms": 981,
+  "xyz": [
+   -5.98,
+   0.065,
+   9.59
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.41,
+   "depth": 1.9799999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 672,
+   "textures": 1063,
+   "programs": 72,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 117.9
+  },
+  "errors": []
+ },
+ {
+  "name": "s03-7cm-n",
+  "file": "tools/claude/shots/r0350-modelsubway/s03-7cm-n.jpg",
+  "ms": 976,
+  "xyz": [
+   -5.98,
+   0.065,
+   9.59
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.41,
+   "depth": 1.9799999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 676,
+   "textures": 1063,
+   "programs": 72,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 118.4
+  },
+  "errors": []
+ },
+ {
+  "name": "s04-7cm-s",
+  "file": "tools/claude/shots/r0350-modelsubway/s04-7cm-s.jpg",
+  "ms": 986,
+  "xyz": [
+   -5.98,
+   0.065,
+   9.59
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.41,
+   "depth": 1.9799999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 698,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119.2
+  },
+  "errors": []
+ },
+ {
+  "name": "s05-7cm-e",
+  "file": "tools/claude/shots/r0350-modelsubway/s05-7cm-e.jpg",
+  "ms": 998,
+  "xyz": [
+   -5.98,
+   0.065,
+   9.59
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.41,
+   "depth": 1.9799999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 714,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s06-8mm-at-hide",
+  "file": "tools/claude/shots/r0350-modelsubway/s06-8mm-at-hide.jpg",
+  "ms": 973,
+  "xyz": [
+   -6.07,
+   0.007,
+   9.59
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.41,
+   "depth": 2.0699999999999994
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 714,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119
+  },
+  "errors": []
+ },
+ {
+  "name": "s07-34cm",
+  "file": "tools/claude/shots/r0350-modelsubway/s07-34cm.jpg",
+  "ms": 981,
+  "xyz": [
+   -5.5,
+   0.314,
+   9.89
+  ],
+  "yaw": 1.107,
+  "pitch": -0.2,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.1099999999999994,
+   "depth": 1.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 714,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 119
+  },
+  "errors": []
+ }
+]

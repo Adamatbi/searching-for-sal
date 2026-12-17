@@ -1,0 +1,167 @@
+[
+ {
+  "name": "s02-stencil-7cm",
+  "file": "tools/claude/shots/r0215-street2/s02-stencil-7cm.jpg",
+  "ms": 981,
+  "xyz": [
+   2.335,
+   -0.055,
+   -1.9
+  ],
+  "yaw": 0,
+  "pitch": -0.03,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 3.9,
+   "depth": -6.335
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 457,
+   "textures": 931,
+   "programs": 57,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 328.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s03-stencil-8mm",
+  "file": "tools/claude/shots/r0215-street2/s03-stencil-8mm.jpg",
+  "ms": 982,
+  "xyz": [
+   2.335,
+   -0.113,
+   -3.05
+  ],
+  "yaw": 0,
+  "pitch": -0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.95,
+   "depth": -6.335
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 457,
+   "textures": 931,
+   "programs": 57,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 317
+  },
+  "errors": []
+ },
+ {
+  "name": "s04-cab-window",
+  "file": "tools/claude/shots/r0215-street2/s04-cab-window.jpg",
+  "ms": 982,
+  "xyz": [
+   2.735,
+   1.495,
+   -4.364
+  ],
+  "yaw": -1.64,
+  "pitch": -0.618,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -3.636,
+   "depth": -6.734999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 481,
+   "textures": 931,
+   "programs": 57,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 308.2
+  },
+  "errors": []
+ },
+ {
+  "name": "s05-dry-patch-7cm",
+  "file": "tools/claude/shots/r0215-street2/s05-dry-patch-7cm.jpg",
+  "ms": 984,
+  "xyz": [
+   7.75,
+   -0.055,
+   -2.4
+  ],
+  "yaw": -0.2,
+  "pitch": -0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.4,
+   "depth": -7.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 481,
+   "textures": 931,
+   "programs": 57,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 319.3
+  },
+  "errors": []
+ },
+ {
+  "name": "s06-buffer-34cm",
+  "file": "tools/claude/shots/r0215-street2/s06-buffer-34cm.jpg",
+  "ms": 980,
+  "xyz": [
+   3.084,
+   0.194,
+   -1
+  ],
+  "yaw": 0,
+  "pitch": -0.25,
+  "size": 1,
+  "stature": 0.34,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 3,
+   "depth": -7.084
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 481,
+   "textures": 931,
+   "programs": 57,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 309.6
+  },
+  "errors": []
+ }
+]

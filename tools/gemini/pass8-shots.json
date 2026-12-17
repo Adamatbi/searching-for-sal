@@ -1,0 +1,128 @@
+[
+  {
+    "name": "01-street-spawn-walker-new-cast",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-portrait-writer-front",
+    "x": -1.94,
+    "z": -8.85,
+    "yaw": 0.0,
+    "pitch": -0.26,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "03-portrait-writer-3q",
+    "x": -1.2,
+    "z": -9.05,
+    "yaw": 0.85,
+    "pitch": -0.24,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "04-portrait-smoker-front",
+    "x": -2.55,
+    "z": -2.68,
+    "yaw": 1.57,
+    "pitch": 0.02,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "05-portrait-smoker-3q",
+    "x": -2.75,
+    "z": -1.95,
+    "yaw": 0.78,
+    "pitch": 0.02,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "06-micro-smoker-shoes-8mm",
+    "x": -3.05,
+    "z": -2.55,
+    "yaw": 1.35,
+    "pitch": 0.06,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "07-portrait-reader-front",
+    "x": 11.9,
+    "z": 0.22,
+    "yaw": -1.32,
+    "pitch": 0.0,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "08-micro-reader-shoes-7cm",
+    "x": 12.15,
+    "z": 0.15,
+    "yaw": -1.35,
+    "pitch": -0.05,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "09-portrait-manny-front",
+    "x": -1.21,
+    "z": 15.5,
+    "yaw": 3.14,
+    "pitch": -0.25,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "10-portrait-manny-3q",
+    "x": -0.5,
+    "z": 15.72,
+    "yaw": 2.4,
+    "pitch": -0.22,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "11-street-east-walkers",
+    "x": 11.8,
+    "z": 7.5,
+    "yaw": 0.08,
+    "pitch": 0.0,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "12-verify-clock-hide12-7cm",
+    "x": 19.25,
+    "z": -14.27,
+    "yaw": 1.57,
+    "pitch": 0.15,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "13-verify-shaft-no-triplets-7cm",
+    "x": 27.78,
+    "z": 5.64,
+    "yaw": -1.57,
+    "pitch": -0.05,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "14-verify-992b-metal-8mm",
+    "x": 17.05,
+    "z": -20.42,
+    "yaw": -1.57,
+    "pitch": -0.18,
+    "size": 3,
+    "floor": 0.937
+  }
+]

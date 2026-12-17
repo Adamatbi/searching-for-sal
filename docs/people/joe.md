@@ -28,7 +28,7 @@ The lady from the laundromat leads off.
 
 Her name is Evelyn Soto. She comes in on the R some Sundays to hear her nephew sing at a church on Canal. One wet Sunday Joe brought the kids down to meet her after the service and they all came back for eggs.
 
-Halfway through a tour of the five little houses under the bedroom worktable, Evelyn spotted herself on the wall.
+Halfway through a tour of the five little houses lined up along the bunks, Evelyn spotted herself on the wall.
 
 “I had that coat in green too,” she said.
 

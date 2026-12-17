@@ -52,7 +52,7 @@ We sat on the sofa looking at the little sailboat Otis and Bea had made me for m
 
 So that’s how Dolly happened to find a business card behind the medicine chest on a boat the family sold when Otis was twelve.
 
-I’ve been expecting a visit from Bea ever since. She came up this afternoon with an invitation to supper for four. We got out the good teapot. She spent a long time on the floor turning the red needle on the little brass compass under my chart table.
+I’ve been expecting a visit from Bea ever since. She came up this afternoon with an invitation to supper for four. We got out the good teapot. She spent a long time on the floor turning the red needle on the little brass compass in the sea chest.
 
 “Vera,” she said at last, “I was eight when I took that picture.”
 

@@ -1,6 +1,8 @@
 'use strict';
 const $ = (selector) => document.querySelector(selector);
 const icons = {
+  focus:
+    '<circle cx="12" cy="12" r="5"/><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',

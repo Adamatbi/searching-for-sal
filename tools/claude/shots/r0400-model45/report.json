@@ -1,0 +1,299 @@
+[
+ {
+  "name": "m01-34cm-front",
+  "file": "tools/claude/shots/r0400-model45/m01-34cm-front.jpg",
+  "ms": 996,
+  "xyz": [
+   20.25,
+   0.314,
+   10.55
+  ],
+  "yaw": -1.571,
+  "pitch": -0.3,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.4499999999999993,
+   "depth": 4.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 641,
+   "textures": 1126,
+   "programs": 72,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 119.7
+  },
+  "errors": []
+ },
+ {
+  "name": "m02-7cm-door",
+  "file": "tools/claude/shots/r0400-model45/m02-7cm-door.jpg",
+  "ms": 985,
+  "xyz": [
+   20.7,
+   0.065,
+   10.45
+  ],
+  "yaw": -1.571,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.5500000000000007,
+   "depth": 5.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 642,
+   "textures": 1126,
+   "programs": 73,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 119.9
+  },
+  "errors": []
+ },
+ {
+  "name": "m03-7cm-store",
+  "file": "tools/claude/shots/r0400-model45/m03-7cm-store.jpg",
+  "ms": 1003,
+  "xyz": [
+   21.2,
+   0.068,
+   10.8
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.004,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.1999999999999993,
+   "depth": 5.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 119.6
+  },
+  "errors": []
+ },
+ {
+  "name": "m04-7cm-floor2",
+  "file": "tools/claude/shots/r0400-model45/m04-7cm-floor2.jpg",
+  "ms": 985,
+  "xyz": [
+   21.2,
+   0.276,
+   10.8
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.211,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.1999999999999993,
+   "depth": 5.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 119.5
+  },
+  "errors": []
+ },
+ {
+  "name": "m05-7cm-floor3",
+  "file": "tools/claude/shots/r0400-model45/m05-7cm-floor3.jpg",
+  "ms": 982,
+  "xyz": [
+   21.2,
+   0.484,
+   10.8
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.419,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.1999999999999993,
+   "depth": 5.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 121
+  },
+  "errors": []
+ },
+ {
+  "name": "m06-7cm-floor4",
+  "file": "tools/claude/shots/r0400-model45/m06-7cm-floor4.jpg",
+  "ms": 984,
+  "xyz": [
+   21.2,
+   0.692,
+   10.8
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.627,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.1999999999999993,
+   "depth": 5.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120.1
+  },
+  "errors": []
+ },
+ {
+  "name": "m07-8mm-stairs",
+  "file": "tools/claude/shots/r0400-model45/m07-8mm-stairs.jpg",
+  "ms": 993,
+  "xyz": [
+   21.013,
+   0.011,
+   11.002
+  ],
+  "yaw": -1.571,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.004,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -0.9979999999999993,
+   "depth": 5.663000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120
+  },
+  "errors": []
+ },
+ {
+  "name": "m08-8mm-recursion",
+  "file": "tools/claude/shots/r0400-model45/m08-8mm-recursion.jpg",
+  "ms": 982,
+  "xyz": [
+   21.33,
+   0.635,
+   10.626
+  ],
+  "yaw": -1.571,
+  "pitch": 0.35,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.627,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.3740000000000006,
+   "depth": 5.979999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120
+  },
+  "errors": []
+ },
+ {
+  "name": "m09-8mm-recursion-close",
+  "file": "tools/claude/shots/r0400-model45/m09-8mm-recursion-close.jpg",
+  "ms": 984,
+  "xyz": [
+   21.385,
+   0.635,
+   10.626
+  ],
+  "yaw": -1.571,
+  "pitch": 0.55,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.627,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.3740000000000006,
+   "depth": 6.035000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120.8
+  },
+  "errors": []
+ }
+]

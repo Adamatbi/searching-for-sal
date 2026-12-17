@@ -1,0 +1,200 @@
+[
+ {
+  "name": "e01-bottles-34cm",
+  "file": "tools/claude/shots/r0345-bottles/e01-bottles-34cm.jpg",
+  "ms": 990,
+  "xyz": [
+   -19.55,
+   0.314,
+   15.05
+  ],
+  "yaw": 1.21,
+  "pitch": -0.25,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.0500000000000007,
+   "depth": 15.55
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.3
+  },
+  "errors": []
+ },
+ {
+  "name": "e02-bottles-7cm",
+  "file": "tools/claude/shots/r0345-bottles/e02-bottles-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   -19.8,
+   0.065,
+   14.98
+  ],
+  "yaw": 1.19,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -2.9800000000000004,
+   "depth": 15.8
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.4
+  },
+  "errors": []
+ },
+ {
+  "name": "e03-chemist-8mm",
+  "file": "tools/claude/shots/r0345-bottles/e03-chemist-8mm.jpg",
+  "ms": 978,
+  "xyz": [
+   -20.01,
+   0.007,
+   15.07
+  ],
+  "yaw": 0.66,
+  "pitch": 0.35,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.0700000000000003,
+   "depth": 16.01
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 125.9
+  },
+  "errors": []
+ },
+ {
+  "name": "e04-ink-8mm",
+  "file": "tools/claude/shots/r0345-bottles/e04-ink-8mm.jpg",
+  "ms": 982,
+  "xyz": [
+   -19.89,
+   0.007,
+   14.95
+  ],
+  "yaw": 0.879,
+  "pitch": 0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -2.9499999999999993,
+   "depth": 15.89
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.2
+  },
+  "errors": []
+ },
+ {
+  "name": "e05-sieve-7cm",
+  "file": "tools/claude/shots/r0345-bottles/e05-sieve-7cm.jpg",
+  "ms": 978,
+  "xyz": [
+   -19.25,
+   0.067,
+   14.55
+  ],
+  "yaw": 0.95,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.002,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -2.5500000000000007,
+   "depth": 15.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.2
+  },
+  "errors": []
+ },
+ {
+  "name": "e06-yard-paving-8mm",
+  "file": "tools/claude/shots/r0345-bottles/e06-yard-paving-8mm.jpg",
+  "ms": 976,
+  "xyz": [
+   -18.4,
+   0.007,
+   15.3
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.3000000000000007,
+   "depth": 14.399999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 685,
+   "textures": 1054,
+   "programs": 71,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 126.5
+  },
+  "errors": []
+ }
+]

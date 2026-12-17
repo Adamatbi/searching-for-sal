@@ -1,34 +1,30 @@
+import { homeDesk, evenings } from './homes/afterwork.js';
+import { iris, fern, darkroom } from './homes/prints.js';
+import { twins, sewing, pedalThread } from './homes/family.js';
+import { lou, waterfront } from './homes/river.js';
+import { bijou } from './homes/bijou.js';
+import { mina } from './homes/fortyeight.js';
+import { rooms, interior } from './homes/interiors.js';
+import { places } from './homes/places.js';
+import { insideReturn } from './returns.js';
+import { skylightCut } from './towers.js';
+import { baysFor, gaps, roofRun, rake } from './addresses.js';
+import { apartmentWindows } from './sashes.js';
 import { second, artFor } from './homes/editions.js';
 import { ruth } from './homes/ruth.js';
 import { printArt, keepsakes } from './keepsakes.js';
-import { workroom, underDesk, studios, flat } from './flats.js';
-import { volume } from './reading.js';
+import { workroom, studios, flat } from './flats.js';
+
 import * as T from 'three';
 import { dress } from './dwelling.js';
-import { shapes, animateParts } from './render.js';
-import {
-  box,
-  wall,
-  pole,
-  plane,
-  ball,
-  group,
-  rand,
-  pick,
-  add,
-  line,
-  ring,
-  canvas,
-  solid,
-  pi,
-  point,
-} from './render.js';
+import { shapes } from './render.js';
+import { box, wall, pole, plane, ball, group, add, line, canvas, solid, pi } from './render.js';
 import { glow, label, cream, brass, iron, green, red } from './block.js';
 import { world, top, floors, building as index, floorIndex } from './geography.js';
 import { stairsPath, entryPaths } from './route.js';
 import { stairs } from './landings.js';
 import { section } from './render.js';
-import { suites, suiteName, suiteHide } from './suites.js';
+import { suites, suiteName } from './suites.js';
 const oak = 0xe2af79,
   dark = 0x372c27;
 const homes = [
@@ -172,7 +168,7 @@ export function apartmentArt() {
 }
 function desk(x, z, w, d, h) {
   box(x, h, z, w, 0.083, d, oak, 'wood');
-  solid(x, h, z, w, 0.09, d);
+  solid(x, h, z, w, 0.083, d);
   for (let a of [-1, 1])
     for (let b of [-1, 1]) {
       const px = x + a * (w / 2 - 0.104),
@@ -182,196 +178,62 @@ function desk(x, z, w, d, h) {
       pole(px, 0.06, pz, 0.048, 0.115, brass);
     }
 }
-function miniature(id) {
-  // Each desk hides its owner's private project down among the feet.
-  group(-2.71, 0, -1.64, pi + (id - 3) * 0.039, () => {
-    box(0, 0.0005, 0, 0.926, 0.001, 0.574, 0x8a7256, 'wood');
-    switch (id) {
-      case 0: // neighbourhood cinema
-        box(0, 0.126, -0.223, 0.524, 0.243, 0.029, red);
-        plane(0, 0.132, -0.206, 0.41, 0.18, 0xffedd1, 'white', 0, 0, 0, 'cinema');
-        for (let a = 0; a < 5; a++)
-          for (let b = 0; b < 3; b++) {
-            let x = -0.174 + 0.086 * a,
-              z = 0.022 + 0.076 * b;
-            box(x, 0.026, z, 0.056, 0.041, 0.048, red);
-            box(x, 0.052, z + 0.024, 0.056, 0.055, 0.01, red);
-          }
-        for (let k = 0; k < 15; k++)
-          ball(-0.21 + k * 0.03, 0.237, -0.205, 0.011, 0.011, 0.008, brass, 'white', 'glow');
-        break;
-      case 1: // sailing regatta
-        box(0, 0.009, 0, 0.872, 0.009, 0.468, 0x356877);
-        for (let j = 0; j < 5; j++) {
-          const x = -0.32 + j * 0.153,
-            z = 0.092 * Math.cos(j * 3);
-          ball(x, 0.024, z, 0.128, 0.043, 0.058, j % 2 ? red : cream);
-          pole(x, 0.113, z, 0.003, 0.195, dark);
-          for (let k = 0; k < 11; k++)
-            box(x + 0.003 * k, 0.187 - k * 0.012, z, 0.007 * k + 0.008, 0.012, 0.003, k % 4 ? cream : red);
-        }
-        break;
-      case 2: // miniature gallery
-        for (let j = 0; j < 5; j++) {
-          let x = -0.361 + j * 0.18;
-          for (let s of [-1, 1]) line(x + 0.067 * s, 0, -0.08, x, 0.264, -0.08, 0.005, oak);
-          box(x, 0.133, -0.07, 0.134, 0.164, 0.007, oak, 'wood');
-          plane(x, 0.133, -0.065, 0.127, 0.154, cream, 'print' + j, 0, 0, 0, 'sign');
-          box(x, 0.133, -0.08, 0.081, 0.035, 0.012, cream);
-          plane(
-            x,
-            0.133,
-            -0.0865,
-            0.079,
-            0.033,
-            cream,
-            label('irisNo' + j, 'I. MORA|Ed. ' + (j + 1) + ' / 5', '#f2e2c4', '#43251a', 'Georgia', 2.3),
-            pi,
-            0,
-            0,
-            'sign',
-          );
-        }
-        break;
-      case 3: // orrery
-        ball(0, 0.145, 0, 0.087, 0.087, 0.087, 0xffc04c, 'white', 'glow');
-        for (let j = 0; j < 7; j++) {
-          let r = 0.061 + j * 0.029,
-            a = j * 2.38;
-          ring(0, 0.145, 0, r, 0.0016, brass, pi / 2);
-          animateParts(
-            0,
-            0.145,
-            0,
-            (m, t) => m.makeRotationY((t * 1.5) / (1 + j)),
-            () => {
-              ball(
-                r * Math.cos(a),
-                0.145,
-                r * Math.sin(a),
-                0.026,
-                0.026,
-                0.026,
-                pick([green, red, cream, brass]),
-              );
-            },
-          );
-        }
-        pole(0, 0.067, 0, 0.009, 0.14, iron);
-        pole(0, 0.018, 0, 0.077, 0.027, brass);
-        break;
-      case 4: // spools, pins, thread
-        for (let j = 0; j < 10; j++) {
-          const x = -0.318 + j * 0.071,
-            z = 0.113 * Math.sin(j * 2);
-          pole(x, 0.046, z, 0.029, 0.078, pick([brass, red, green, cream]));
-          for (let y of [0.008, 0.086]) pole(x, y, z, 0.034, 0.008, oak);
-          line(x, 0.079, z, x + 0.032, 0.196, z, 0.001, iron);
-          ball(x + 0.032, 0.196, z, 0.012, 0.012, 0.012, red);
-        }
-        break;
-      case 5: // tiny drum kit
-        for (let j = 0; j < 4; j++) {
-          let x = -0.151 + j * 0.1;
-          pole(x, 0.054, 0, 0.046, 0.086, red);
-          pole(x, 0.101, 0, 0.048, 0.006, cream);
-          for (let i = 0; i < 8; i++)
-            pole(
-              x + 0.046 * Math.cos((i * pi) / 4),
-              0.054,
-              0.046 * Math.sin((i * pi) / 4),
-              0.002,
-              0.086,
-              brass,
-            );
-        }
-        for (let s of [-1, 1]) {
-          pole(0.22 * s, 0.123, -0.1, 0.003, 0.22, iron);
-          pole(0.22 * s, 0.211, -0.1, 0.069, 0.005, brass);
-        }
-        break;
-      case 6: // pocket printing press
-        for (let j = 0; j < 20; j++) {
-          const x = -0.355 + 0.128 * (j % 6),
-            z = -0.192 + 0.119 * Math.floor(j / 6);
-          box(x, 0.018, z, 0.09, 0.02, 0.089, oak, 'wood');
-          plane(
-            x,
-            0.03,
-            z,
-            0.088,
-            0.087,
-            cream,
-            label('letterpress' + j, 'THEVILLAGECHRONICLES'[j], '#30231d', cream, 'Georgia', 1),
-            0,
-            -pi / 2,
-          );
-        }
-        break;
-      case 7: // toy train on trestles
-        for (let s of [-1, 1]) box(0, 0.022, s * 0.022, 0.846, 0.006, 0.005, iron);
-        for (let j = 0; j < 24; j++) box(j * 0.036 - 0.419, 0.013, 0, 0.017, 0.014, 0.08, oak);
-        animateParts(
-          0,
-          0,
-          0,
-          (m, t) => m.makeTranslation(0.051 * Math.sin(t * 1.37), 0, 0),
-          () => {
-            for (let j = 0; j < 5; j++) {
-              let x = -0.303 + j * 0.15;
-              box(x, 0.069, 0, 0.133, 0.079, 0.063, j ? green : red);
-              box(x, 0.113, 0, 0.139, 0.013, 0.066, black);
-              for (let k = 0; k < 3; k++)
-                box(x - 0.037 + k * 0.037, 0.075, 0.034, 0.026, 0.032, 0.004, cream);
-              for (let s of [-1, 1])
-                add('pole', x + 0.041 * s, 0.044, 0.035, 0.032, 0.009, 0.032, black, 'white', pi / 2);
-            }
-            pole(-0.332, 0.136, 0, 0.015, 0.076, iron);
-          },
-        );
-    }
-    line(-0.39, 0.007, -0.219, -0.39, 0.298, -0.219, 0.006, brass);
-    line(-0.39, 0.298, -0.219, -0.32, 0.298, -0.219, 0.007, brass);
-    ball(-0.32, 0.287, -0.219, 0.041, 0.034, 0.041, cream, 'white', 'glow');
-    glow(-0.32, 0.272, -0.219, 0.214);
-  });
-}
-const black = 0x201f1c;
-function shell(plaster, accent) {
+function shell(id, level, plaster, accent) {
   box(0, -0.06, -4, 10, 0.12, 8, 0xe6c294, 'wood');
-  box(0, 3.006, -4, 10, 0.046, 8, 0xfbe9c9);
-  solid(0, 1.51, -0.065, 9.91, 3.05, 0.132);
-  box(0, 0.219, -0.065, 10, 0.438, 0.132, plaster, 'brick');
-  box(0, 2.81, -0.065, 10, 0.58, 0.132, plaster, 'brick');
-  for (let x of [-4.69, -2.485, 0, 2.485, 4.69])
-    box(x, 1.48, -0.065, Math.abs(x) > 4 ? 0.64 : 1.19, 2.1, 0.132, plaster, 'brick');
+  const attic = level === 3 && roofRun(id);
+  const wallKinds = [
+    ['brick', 'white', 'white'],
+    ['white', 'white', 'white'],
+    ['lime', 'white', 'lime'],
+    ['white', 'lime', 'brick'],
+    ['brick', 'white', 'white'],
+    ['white', 'brick', 'white'],
+    ['white', 'white', 'brick'],
+    ['lime', 'white', 'white'],
+  ];
+  const surface = wallKinds[id][level - 1];
+  plaster = rooms[id][level - 1];
+  const paint = surface === 'lime' ? 0xfff3e0 : surface === 'brick' ? 0xf8c89d : plaster;
+  const { height, run, peak } = rake(id);
+  const ceilingStart = attic ? ((3.066 - height) * run) / (peak - height) : 0;
+  if (id === 7 && level === 3) skylightCut(3.006, 0.046, 0xfbe9c9, 'white');
+  else box(0, 3.006, -4 - ceilingStart / 2, 10, 0.046, 8 - ceilingStart, 0xfbe9c9);
+  if (attic) {
+    solid(0, height / 2, -0.065, 9.91, height, 0.132);
+    for (const x of baysFor(id, level)) solid(x, 1.51, -0.065, 1.82, 3.05, 0.132);
+  } else solid(0, 1.51, -0.065, 9.91, 3.05, 0.132);
+  box(0, 0.218, -0.065, 10, 0.436, 0.132, paint, surface);
+  if (!attic) box(0, 2.813, -0.065, 10, 0.58, 0.132, paint, surface);
+  else
+    for (const x of baysFor(id, level)) {
+      box(x, 2.728, -0.066, 1.68, 0.439, 0.132, paint, surface);
+    }
+  for (const [a, b] of gaps(id, level)) {
+    const top = attic ? rake(id).height : 2.523;
+    box((a + b) * 0.5, 0.218 + top * 0.5, -0.065, b - a, top - 0.436, 0.132, paint, surface);
+  }
   for (const s of [-1, 1]) {
-    wall(4.933 * s, 1.5, -4, 0.135, 3, 8, plaster);
-    for (let y of [0.125, 2.85]) box(4.833 * s, y, -4, 0.092, 0.17, 8, cream);
-    for (let j = 0; j < 2; j++) {
-      const x = (1.25 + j * 2.47) * s;
-      plane(x, 1.48, -0.146, 1.32, 2.11, 0xffffff, 'white', pi, 0, 0, 'vitrine');
-      for (let a of [-1, 1]) {
-        box(x + a * 0.691, 1.48, -0.186, 0.083, 2.23, 0.131, cream);
-        box(x, 1.48 + a * 1.072, -0.19, 1.51, 0.114, 0.157, cream);
-        add('drape', x + a * 0.698, 1.433, -0.327, 0.363, 2.58, 0.471, accent, 'velvet');
-        for (let n = -2; n <= 2; n++)
-          ring(x + a * 0.705 + n * 0.063, 2.737, -0.324, 0.043, 0.006, brass, 0, pi / 2);
-      }
-      box(x, 1.42, -0.19, 1.36, 0.064, 0.088, cream);
-      box(x, 1.46, -0.183, 0.044, 2.08, 0.095, cream);
-      line(x - 0.861, 2.741, -0.331, x + 0.861, 2.741, -0.331, 0.022, brass);
+    insideReturn(id, level, s, plaster);
+    interior(id, level, s, ceilingStart);
+    for (let y of [0.125, 2.85]) {
+      const a = y > 2 ? ceilingStart : 0;
+      wall(4.833 * s, y > 2 ? y : 0.105, -4 - a * 0.5, 0.092, y > 2 ? 0.17 : 0.21, 8 - a, cream);
     }
   }
+  apartmentWindows(id, level, accent);
 }
 export function apartment(i, left) {
   const id = index(i, left),
     [name, accent, plaster] = homes[id];
   section(i, left, 'stairs', () => stairs(i, left, id));
-  for (let j = 1; j < floors.length; j++) {
-    let [description, u, d] = j === 1 ? [name + '’s workbench', ...underDesk(id)] : suiteHide(id, j - 1);
+  for (let j = 1; j < 4; j++) {
+    const [description, u, d] = places[id * 3 + j - 1];
     const doorways = entryPaths({ i, left }, j);
-    const door = doorways.find((e) => !e.closed) ?? doorways[0];
+    const door =
+      doorways.length === 2
+        ? (doorways.find((e) => Math.sign((e.inside[1] - (2 - 10 * i)) * (left ? -1 : 1)) === Math.sign(u)) ??
+          doorways[0])
+        : doorways[0];
     const ground = entryPaths({ i, left }, 0)[0];
     const way = [ground.outside, ground.inside];
     for (let l = 0; l < j; l++) way.push(...stairsPath({ i, left }, l));
@@ -397,30 +259,43 @@ export function apartment(i, left) {
       ];
       section(i, left, j, () =>
         group(0, floors[j], 0, 0, () => {
-          shell(j === 2 ? 0xe0ceb3 : 0xe6d6be, fabric);
+          shell(id, j, j === 2 ? 0xe0ceb3 : 0xe6d6be, fabric);
           suites(id, j - 1);
+          waterfront(id, j);
+          evenings(id, j);
+          if (j === 3 && id === 2) fern();
+          if (j === 3 && id === 6) darkroom();
+          if (id === 1) (j === 2 ? twins : sewing)();
         }),
       );
     }
   }
   group(0, top, 0, 0, () => {
-    shell(plaster, accent);
+    shell(id, 1, plaster, accent);
     const [, , , , , , sx, sz, sy, scale] = studios[id];
     flat(id, accent, plaster);
     keepsakes(id, accent);
-    if (id === 0) ruth();
+    if (id === 4) {
+      mina();
+      pedalThread();
+    }
+    if (id === 0) {
+      ruth();
+      bijou();
+    }
     const offset = id === 4 || id === 5 ? 0.62 : 0.54;
-    plane(
-      sx + Math.sin(sy) * offset,
-      0.004,
-      sz + Math.cos(sy) * offset,
-      3.51 * scale,
-      2.41,
-      0xfce4c4,
-      'woven' + id,
-      sy,
-      -pi / 2,
-    );
+    if (id && id !== 6)
+      plane(
+        sx + Math.sin(sy) * offset,
+        0.004,
+        sz + Math.cos(sy) * offset,
+        3.51 * scale,
+        2.41,
+        0xfce4c4,
+        'woven' + id,
+        sy,
+        -pi / 2,
+      );
     group(
       id % 2 ? 2.978 : -2.978,
       0,
@@ -439,23 +314,7 @@ export function apartment(i, left) {
     );
     workroom(id, () => {
       desk(-2.71, -1.64, 2.36, 1.19, 0.832);
-      miniature(id);
-      group(-3.21, 0.875, -1.277, pi, () => {
-        for (let k = 0; k < 9; k++)
-          volume(36 + id * 9 + k, (k - 4) * 0.076, 0, 0.126, 0.074, 0.265 + 0.034 * Math.sin(2 * k), 0.213);
-      });
-      for (let j = 0; j < 6; j++)
-        plane(
-          -2.932 + j * 0.1,
-          0.882 + j * 0.002,
-          -1.682,
-          0.33,
-          0.423,
-          cream,
-          id && j === 5 ? artFor(second[id], 1) : 'print' + ((id + j) % 8),
-          j * 0.21,
-          -pi / 2,
-        );
+      group(-2.71, 0, -1.64, pi, () => homeDesk(id));
     });
     if ([1, 4, 5].includes(id))
       for (let j = 0; j < 2; j++) {
@@ -469,15 +328,16 @@ export function apartment(i, left) {
       sz,
       sy,
       () => {
+        const sofa = id ? accent : 0x3a5741;
         wall(0, 0.214, 0, 2.57, 0.096, 0.703, dark, 'wood');
-        solid(0, 0.32, 0, 2.825, 0.578, 0.966);
-        add('cushion', 0, 0.32, 0, 2.87, 0.448, 0.962, accent, 'velvet');
+        solid(0, 0.342, 0, 2.825, 0.447, 0.966);
+        add('cushion', 0, 0.32, 0, 2.87, 0.448, 0.962, sofa, 'velvet');
         for (let s of [-1, 1]) for (let j of [-1, 1]) pole(1.208 * s, 0.119, 0.316 * j, 0.055, 0.238, dark);
         solid(0, 0.713, -0.398, 2.82, 0.706, 0.193);
-        add('cushion', 0, 0.743, -0.398, 2.92, 0.775, 0.274, accent, 'velvet', -0.062);
+        add('cushion', 0, 0.743, -0.398, 2.92, 0.775, 0.274, sofa, 'velvet', -0.062);
         for (let j = -1; j <= 1; j++) {
-          add('cushion', j * 0.85, 0.536, 0.05, 0.866, 0.238, 0.925, accent, 'velvet');
-          add('cushion', j * 0.91, 0.858, -0.212, 0.962, 0.584, 0.369, accent, 'velvet', -0.137);
+          add('cushion', j * 0.85, 0.536, 0.05, 0.866, 0.238, 0.925, sofa, 'velvet');
+          add('cushion', j * 0.91, 0.858, -0.212, 0.962, 0.584, 0.369, sofa, 'velvet', -0.137);
           if (j)
             add(
               'cushion',
@@ -494,7 +354,7 @@ export function apartment(i, left) {
               0.227 * j,
             );
         }
-        for (let s of [-1, 1]) add('cushion', s * 1.406, 0.559, 0, 0.256, 0.664, 1.018, accent, 'velvet');
+        for (let s of [-1, 1]) add('cushion', s * 1.406, 0.559, 0, 0.256, 0.664, 1.018, sofa, 'velvet');
         // A throw left across one arm.
         const arm = id % 2 ? -1 : 1;
         add('cushion', arm * 1.362, 0.954, 0.14, 0.311, 0.046, 0.656, plaster, 'velvet');
@@ -509,10 +369,22 @@ export function apartment(i, left) {
       glow(x, 2.02, -3, 1.135);
     }
     dress(id, accent, plaster);
+    evenings(id, 1);
+    if (id === 1) lou();
+    if (id === 2) iris();
     workroom(id, () => {
       pole(-1.91, 0.902, -1.535, 0.094, 0.054, iron);
       pole(-1.91, 1.158, -1.535, 0.024, 0.51, brass);
-      add('cap', -1.91, 1.457, -1.535, 0.391, 0.26, 0.391, green);
+      add(
+        'cap',
+        -1.91,
+        1.457,
+        -1.535,
+        0.391,
+        0.26,
+        0.391,
+        id % 3 === 0 ? green : id === 1 ? 0xedd299 : accent,
+      );
       ball(-1.91, 1.31, -1.535, 0.128, 0.109, 0.128, cream, 'white', 'glow');
       glow(-1.91, 1.297, -1.535, 0.55);
     });

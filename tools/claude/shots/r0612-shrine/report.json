@@ -1,0 +1,398 @@
+[
+ {
+  "name": "sh-175-overview",
+  "file": "tools/claude/shots/r0612-shrine/sh-175-overview.jpg",
+  "ms": 983,
+  "xyz": [
+   3,
+   -3.943,
+   -3.46
+  ],
+  "yaw": -1.571,
+  "pitch": -0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -5.558,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.54,
+   "depth": -7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 791,
+   "textures": 1414,
+   "programs": 93,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 162.1
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-7-approach",
+  "file": "tools/claude/shots/r0612-shrine/sh-7-approach.jpg",
+  "ms": 1011,
+  "xyz": [
+   3.45,
+   -5.455,
+   -3.46
+  ],
+  "yaw": -1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.54,
+   "depth": -7.45
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 160.9
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-7-ledge",
+  "file": "tools/claude/shots/r0612-shrine/sh-7-ledge.jpg",
+  "ms": 986,
+  "xyz": [
+   3.88,
+   -5.194,
+   -3.46
+  ],
+  "yaw": -1.571,
+  "pitch": 0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.54,
+   "depth": -7.88
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 178.4
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-7-ledge-south",
+  "file": "tools/claude/shots/r0612-shrine/sh-7-ledge-south.jpg",
+  "ms": 984,
+  "xyz": [
+   3.9,
+   -5.194,
+   -2.7
+  ],
+  "yaw": -0.75,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4.7,
+   "depth": -7.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 167.4
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-token",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-token.jpg",
+  "ms": 981,
+  "xyz": [
+   4.11,
+   -5.252,
+   -3.493
+  ],
+  "yaw": -1.571,
+  "pitch": -0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.507,
+   "depth": -8.11
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 177.2
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-teacup",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-teacup.jpg",
+  "ms": 982,
+  "xyz": [
+   4.03,
+   -5.252,
+   -3.679
+  ],
+  "yaw": -1.571,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.321,
+   "depth": -8.030000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 164.3
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-christopher",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-christopher.jpg",
+  "ms": 972,
+  "xyz": [
+   3.99,
+   -5.252,
+   -3.518
+  ],
+  "yaw": -1.571,
+  "pitch": -0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.482,
+   "depth": -7.99
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 170.9
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-marble",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-marble.jpg",
+  "ms": 976,
+  "xyz": [
+   3.97,
+   -5.252,
+   -4.17
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -3.83,
+   "depth": -7.970000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 181.4
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-votives",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-votives.jpg",
+  "ms": 984,
+  "xyz": [
+   4.12,
+   -5.252,
+   -3.2
+  ],
+  "yaw": -1.271,
+  "pitch": 0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.8,
+   "depth": -8.120000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 169.6
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-card",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-card.jpg",
+  "ms": 983,
+  "xyz": [
+   4.45,
+   -5.252,
+   -3.521
+  ],
+  "yaw": -1.571,
+  "pitch": 0.9,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.479,
+   "depth": -8.45
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 160.5
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-bell",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-bell.jpg",
+  "ms": 984,
+  "xyz": [
+   4.3,
+   -5.252,
+   -2.944
+  ],
+  "yaw": -1.571,
+  "pitch": 1.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4.944,
+   "depth": -8.3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 816,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 176.8
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-along",
+  "file": "tools/claude/shots/r0612-shrine/sh-8-along.jpg",
+  "ms": 983,
+  "xyz": [
+   3.9,
+   -5.252,
+   -4.28
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -3.7199999999999998,
+   "depth": -7.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 837,
+   "textures": 1418,
+   "programs": 98,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 161.7
+  },
+  "errors": []
+ }
+]

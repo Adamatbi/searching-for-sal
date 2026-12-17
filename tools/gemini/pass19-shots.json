@@ -1,0 +1,146 @@
+[
+  {
+    "name": "01-street-spawn-fps-check",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-tube-run-copper-8mm",
+    "x": -11.547,
+    "z": 4.5,
+    "yaw": 0.0,
+    "pitch": 0.02,
+    "size": 3,
+    "floor": -0.155
+  },
+  {
+    "name": "03-tube-chamber-44-sideb-8mm",
+    "x": -11.547,
+    "z": 8.23,
+    "yaw": 0.28,
+    "pitch": 0.04,
+    "size": 3,
+    "floor": -0.155
+  },
+  {
+    "name": "04-tube-chamber-46-market-8mm",
+    "x": -11.547,
+    "z": 0.59,
+    "yaw": 0.28,
+    "pitch": 0.04,
+    "size": 3,
+    "floor": -0.155
+  },
+  {
+    "name": "05-tube-chamber-47-lucas-8mm",
+    "x": 22.897,
+    "z": -1.71,
+    "yaw": -2.85,
+    "pitch": 0.04,
+    "size": 3,
+    "floor": -0.155
+  },
+  {
+    "name": "06-tube-chamber-48-coffee-8mm",
+    "x": -11.547,
+    "z": -10.06,
+    "yaw": 0.28,
+    "pitch": 0.04,
+    "size": 3,
+    "floor": -0.155
+  },
+  {
+    "name": "07-tube-chamber-50-lenox-8mm",
+    "x": -11.547,
+    "z": -17.54,
+    "yaw": 0.28,
+    "pitch": 0.04,
+    "size": 3,
+    "floor": -0.155
+  },
+  {
+    "name": "08-tube-chamber-51-clocks-8mm",
+    "x": 22.897,
+    "z": -15.78,
+    "yaw": -2.85,
+    "pitch": 0.04,
+    "size": 3,
+    "floor": -0.155
+  },
+  {
+    "name": "09-tube-exchange-hatch-8mm",
+    "x": 3.22,
+    "z": -3.46,
+    "yaw": -1.57,
+    "pitch": -0.05,
+    "size": 3,
+    "floor": -0.327
+  },
+  {
+    "name": "10-bakery-cellar-lit-7cm",
+    "x": 12.6,
+    "z": 11.4,
+    "yaw": 1.05,
+    "pitch": 0.08,
+    "size": 2,
+    "floor": -2.68
+  },
+  {
+    "name": "11-bakery-cellar-coal-peel-7cm",
+    "x": 12.5,
+    "z": 11.9,
+    "yaw": 1.95,
+    "pitch": 0.06,
+    "size": 2,
+    "floor": -2.68
+  },
+  {
+    "name": "12-bakery-cellar-ash-pit-8mm",
+    "x": 12.25,
+    "z": 11.15,
+    "yaw": 1.57,
+    "pitch": 0.02,
+    "size": 3,
+    "floor": -2.68
+  },
+  {
+    "name": "13-dee-darkroom-red-50-4f-175m",
+    "x": -8.2,
+    "z": -21.2,
+    "yaw": 2.35,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 10.4
+  },
+  {
+    "name": "14-ed-dispatch-51-2f-175m",
+    "x": 16.8,
+    "z": -18.2,
+    "yaw": -1.57,
+    "pitch": -0.1,
+    "size": 0,
+    "floor": 4.1
+  },
+  {
+    "name": "15-dancers-barre-51-3f-175m",
+    "x": 17.2,
+    "z": -16.2,
+    "yaw": -1.57,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 7.25
+  },
+  {
+    "name": "16-sol-clock-weights-47-2f-7cm",
+    "x": 16.8,
+    "z": -1.2,
+    "yaw": 0.0,
+    "pitch": -0.15,
+    "size": 2,
+    "floor": 4.1
+  }
+]

@@ -1,0 +1,464 @@
+[
+ {
+  "name": "ruth-7-west-side",
+  "file": "tools/claude/shots/r0530-new-places/ruth-7-west-side.jpg",
+  "ms": 742,
+  "xyz": [
+   -6.7,
+   4.165,
+   16.25
+  ],
+  "yaw": -1.571,
+  "pitch": 0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.25,
+   "depth": 2.7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130
+  },
+  "errors": []
+ },
+ {
+  "name": "ruth-8-west-side",
+  "file": "tools/claude/shots/r0530-new-places/ruth-8-west-side.jpg",
+  "ms": 732,
+  "xyz": [
+   -6.535,
+   4.107,
+   16.25
+  ],
+  "yaw": -1.571,
+  "pitch": 0.22,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.25,
+   "depth": 2.535
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.7
+  },
+  "errors": []
+ },
+ {
+  "name": "ruth-8-east-side",
+  "file": "tools/claude/shots/r0530-new-places/ruth-8-east-side.jpg",
+  "ms": 724,
+  "xyz": [
+   -6.46,
+   4.107,
+   16.25
+  ],
+  "yaw": 1.571,
+  "pitch": 0.22,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.25,
+   "depth": 2.46
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130
+  },
+  "errors": []
+ },
+ {
+  "name": "ruth-8-along",
+  "file": "tools/claude/shots/r0530-new-places/ruth-8-along.jpg",
+  "ms": 742,
+  "xyz": [
+   -6.52,
+   4.107,
+   16.4
+  ],
+  "yaw": 0,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.399999999999999,
+   "depth": 2.5199999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.8
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-7-0",
+  "file": "tools/claude/shots/r0530-new-places/imani-7-0.jpg",
+  "ms": 734,
+  "xyz": [
+   -7.906,
+   7.315,
+   1.558
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.1
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-7-1",
+  "file": "tools/claude/shots/r0530-new-places/imani-7-1.jpg",
+  "ms": 722,
+  "xyz": [
+   -7.906,
+   7.315,
+   1.558
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.2
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-7-2",
+  "file": "tools/claude/shots/r0530-new-places/imani-7-2.jpg",
+  "ms": 728,
+  "xyz": [
+   -7.906,
+   7.315,
+   1.558
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 846,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.3
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-7-3",
+  "file": "tools/claude/shots/r0530-new-places/imani-7-3.jpg",
+  "ms": 780,
+  "xyz": [
+   -7.906,
+   7.315,
+   1.558
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.3
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-8-0",
+  "file": "tools/claude/shots/r0530-new-places/imani-8-0.jpg",
+  "ms": 719,
+  "xyz": [
+   -7.906,
+   7.257,
+   1.558
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.9
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-8-2",
+  "file": "tools/claude/shots/r0530-new-places/imani-8-2.jpg",
+  "ms": 715,
+  "xyz": [
+   -7.906,
+   7.257,
+   1.558
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.8
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-175-ctx",
+  "file": "tools/claude/shots/r0530-new-places/imani-175-ctx.jpg",
+  "ms": 728,
+  "xyz": [
+   -7,
+   8.865,
+   1.4
+  ],
+  "yaw": 1.743,
+  "pitch": -0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.6000000000000001,
+   "depth": 3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.8
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-7-to-case",
+  "file": "tools/claude/shots/r0530-new-places/ken-7-to-case.jpg",
+  "ms": 725,
+  "xyz": [
+   -6.47,
+   10.465,
+   8.189
+  ],
+  "yaw": 2.681,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.4699999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 129.8
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-8-to-case",
+  "file": "tools/claude/shots/r0530-new-places/ken-8-to-case.jpg",
+  "ms": 732,
+  "xyz": [
+   -6.55,
+   10.411,
+   8.33
+  ],
+  "yaw": 2.74,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.67,
+   "depth": 2.55
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.6
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-175-ctx",
+  "file": "tools/claude/shots/r0530-new-places/ken-175-ctx.jpg",
+  "ms": 740,
+  "xyz": [
+   -5.6,
+   12.015,
+   8.4
+  ],
+  "yaw": 1.642,
+  "pitch": -0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.5999999999999996,
+   "depth": 1.5999999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.4
+  },
+  "errors": []
+ }
+]

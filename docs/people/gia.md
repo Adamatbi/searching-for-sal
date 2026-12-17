@@ -38,7 +38,7 @@ Every week we give them a position from an actual game and a job to do. Get out 
 
 This week we’ve got Manny’s game up there, just where he gave away the second rook. Gita found the moves in a school composition book his mother keeps under the register on Grand Street.
 
-I spent most of Tuesday down on the floor playing it out on the little traveling set under our desk. I tried taking that rook. I tried leaving it right where it was. There’s a very pretty thing he can do with a knight in either case. I wonder how early he saw it.
+I spent most of Tuesday playing it out on the little traveling set in my lap. I tried taking that rook. I tried leaving it right where it was. There’s a very pretty thing he can do with a knight in either case. I wonder how early he saw it.
 
 He’s coming at ten to go over it with us. I’d like a picture of the two of us with the board if you can manage it. I’ll have the horse back in his hand by then.
 

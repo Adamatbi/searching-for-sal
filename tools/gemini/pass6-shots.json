@@ -1,0 +1,146 @@
+[
+  {
+    "name": "01-street-spawn-fps-ao",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-roof-44-worldseries-antenna",
+    "x": -6.5,
+    "z": 12.0,
+    "yaw": 1.57,
+    "pitch": -0.15,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "03-roof-46-pigeon-loft-garden",
+    "x": -6.0,
+    "z": 5.4,
+    "yaw": 2.55,
+    "pitch": -0.05,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "04-roof-48-slates-walkway",
+    "x": -8.6,
+    "z": -4.8,
+    "yaw": -2.4,
+    "pitch": -0.18,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "05-roof-48-birdie-7cm",
+    "x": -5.45,
+    "z": -9.65,
+    "yaw": -2.4,
+    "pitch": -0.25,
+    "size": 2,
+    "floor": 13.55
+  },
+  {
+    "name": "06-roof-50-sunset-chairs-sketch",
+    "x": -5.8,
+    "z": -15.4,
+    "yaw": 2.35,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "07-roof-45-quilt-laundry",
+    "x": 17.5,
+    "z": 8.8,
+    "yaw": -0.45,
+    "pitch": -0.04,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "08-roof-47-laundry-chair",
+    "x": 19.8,
+    "z": 5.4,
+    "yaw": -2.7,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "09-roof-49-receiver-south",
+    "x": 19.5,
+    "z": -5.2,
+    "yaw": 3.1,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "10-roof-51-skylight-glass-turret",
+    "x": 18.2,
+    "z": -14.2,
+    "yaw": -2.7,
+    "pitch": -0.14,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "11-roof-51-sparrow-nest-7cm",
+    "x": 18.25,
+    "z": -13.78,
+    "yaw": -2.95,
+    "pitch": -0.15,
+    "size": 2,
+    "floor": 13.55
+  },
+  {
+    "name": "12-roof-51-sparrow-nest-8mm",
+    "x": 18.12,
+    "z": -13.98,
+    "yaw": -2.75,
+    "pitch": -0.1,
+    "size": 3,
+    "floor": 13.55
+  },
+  {
+    "name": "13-roof-46-rear-coping-yards",
+    "x": -11.9,
+    "z": 4.8,
+    "yaw": 1.7,
+    "pitch": -0.45,
+    "size": 0,
+    "floor": 13.55
+  },
+  {
+    "name": "14-yard-47-airshaft-7cm-up",
+    "x": 28.84,
+    "z": 5.65,
+    "yaw": 0,
+    "pitch": 0.72,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "15-mouse-hole-7cm-macro-dof",
+    "x": -11.08,
+    "z": 4.46,
+    "yaw": -1.55,
+    "pitch": -0.08,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "16-film-strip-8mm-macro-dof",
+    "x": 3.05,
+    "z": 12.8,
+    "yaw": 0.12,
+    "pitch": 0.05,
+    "size": 3,
+    "floor": 0
+  }
+]

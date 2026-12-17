@@ -1,3 +1,4 @@
+import { focused, opticsPass } from './lens.js';
 import * as T from 'three';
 
 // Use the camera depth buffer in metres. Reconstruct the normal from the
@@ -14,9 +15,23 @@ const sampling = `
    float d=texture2D(depth,uv).x;
    return planes.x/(1.-d*(1.-planes.x/planes.y));
  }
- vec3 pos(vec2 uv){return vec3((uv-.5)*extent,-1.)*zAt(uv);}
- vec3 tangent(vec2 offset,vec3 p){
-  vec3 a=pos(v+offset)-p,b=p-pos(v-offset);
+ // The lighting pass is smaller than the depth texture. Reconstruct
+ // each point at the centre of the texel whose depth we actually read.
+ // Otherwise a grazing plane occludes itself at regular pixel intervals.
+ vec3 texelAt(ivec2 p){
+   ivec2 s=textureSize(depth,0);
+   ivec2 i=clamp(p,ivec2(0),s-ivec2(1));
+   float d=texelFetch(depth,i,0).x;
+   float z=planes.x/(1.-d*(1.-planes.x/planes.y));
+   vec2 centre=(vec2(i)+.5)/vec2(s);
+   return vec3((centre-.5)*extent,-1.)*z;
+ }
+ vec3 pos(vec2 uv){return texelAt(ivec2(uv*vec2(textureSize(depth,0))));}
+ vec3 tangent(ivec2 c,ivec2 stepBy,vec3 p){
+  vec3 a=texelAt(c+stepBy)-p,b=p-texelAt(c-stepBy);
+  float da=dot(a,a),db=dot(b,b);
+  if(da<1.e-24)return b;
+  if(db<1.e-24)return a;
   return abs(a.z)<abs(b.z)?a:b;
  }
  float random(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711,.00583715))));}
@@ -34,7 +49,8 @@ const lighting =
   float noise=random(gl_FragCoord.xy);
   float occ=0.;
   if(-p.z<26.){
-    vec3 n=normalize(cross(tangent(vec2(pixel.x,0.),p),tangent(vec2(0.,pixel.y),p)));
+    ivec2 anchor=ivec2(v*vec2(textureSize(depth,0)));
+    vec3 n=normalize(cross(tangent(anchor,ivec2(1,0),p),tangent(anchor,ivec2(0,1),p)));
     float radius=clamp(-p.z*.116,.0008,.69);
     vec2 stepUV=radius/(-p.z*extent);
     float a=noise*6.2831853;
@@ -46,7 +62,7 @@ const lighting =
       float d=length(diff)+.00001;
       occ+=max(0.,dot(n,diff)/d-.067)*(1.-smoothstep(.0,radius,d));
     }
-    occ=min(.68,occ*.223)*(1.-smoothstep(14.,26.,-p.z));
+    occ=min(.68,occ*(.211+.065*(1.-smoothstep(2.4,4.8,-p.z))))*(1.-smoothstep(14.,26.,-p.z));
   }
   float inscatter=0.;
   vec3 ray=normalize(p);
@@ -70,10 +86,11 @@ const lighting =
 `;
 const develop =
   sampling +
+  focused +
   `
  uniform sampler2D light;
  void main(){
-  vec3 base=texture2D(frame,v).rgb;
+  vec3 base=developLens(texture2D(frame,v).rgb);
   vec3 lightSum=texture2D(light,v).rgb*2.;
   float halo=0.;
   vec2 axis=vec2(1.,0.);
@@ -125,6 +142,7 @@ export function cameraPass(renderer, eye, sun, shadow, sunMatrix) {
     m.frustumCulled = false;
     return m;
   }
+  const focus = opticsPass(renderer, pass, common, cam, sampling);
   const ambient = pass(lighting),
     final = pass(develop);
   return (scene, { x: w, y: h }) => {
@@ -140,6 +158,7 @@ export function cameraPass(renderer, eye, sun, shadow, sunMatrix) {
     renderer.render(scene, eye);
     renderer.setRenderTarget(light);
     renderer.render(ambient, cam);
+    focus(w, h, eye);
     renderer.setRenderTarget(null);
     renderer.render(final, cam);
   };

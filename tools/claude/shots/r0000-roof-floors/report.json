@@ -1,0 +1,200 @@
+[
+ {
+  "name": "k1-51-skylight-standing-175-down",
+  "file": "tools/claude/shots/r0000-roof-floors/k1-51-skylight-standing-175-down.jpg",
+  "ms": 1058,
+  "xyz": [
+   18.15,
+   15.165,
+   -19.8
+  ],
+  "yaw": 0,
+  "pitch": -1.35,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.8000000000000007,
+   "depth": 2.799999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 288,
+   "textures": 865,
+   "programs": 39,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.2
+  },
+  "errors": []
+ },
+ {
+  "name": "k2-48-front-slope-175-down",
+  "file": "tools/claude/shots/r0000-roof-floors/k2-48-front-slope-175-down.jpg",
+  "ms": 1068,
+  "xyz": [
+   -4.4,
+   15.165,
+   -8.3
+  ],
+  "yaw": -1.571,
+  "pitch": -1.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.3000000000000007,
+   "depth": 0.40000000000000036
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 312,
+   "textures": 866,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.2
+  },
+  "errors": []
+ },
+ {
+  "name": "k3-49-mansard-edge-175-down",
+  "file": "tools/claude/shots/r0000-roof-floors/k3-49-mansard-edge-175-down.jpg",
+  "ms": 1062,
+  "xyz": [
+   15.4,
+   15.165,
+   -5.8
+  ],
+  "yaw": 1.571,
+  "pitch": -1.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 2.2,
+   "depth": 0.05000000000000071
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.9
+  },
+  "errors": []
+ },
+ {
+  "name": "k4-48-mid-34cm-in-slate",
+  "file": "tools/claude/shots/r0000-roof-floors/k4-48-mid-34cm-in-slate.jpg",
+  "ms": 1032,
+  "xyz": [
+   -7.65,
+   13.864,
+   -6.05
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -1.9499999999999993,
+   "depth": 3.6500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.4
+  },
+  "errors": []
+ },
+ {
+  "name": "k5-48-mid-7cm-in-slate",
+  "file": "tools/claude/shots/r0000-roof-floors/k5-48-mid-7cm-in-slate.jpg",
+  "ms": 1034,
+  "xyz": [
+   -7.4,
+   13.615,
+   -9.05
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 1.0500000000000007,
+   "depth": 3.4000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.4
+  },
+  "errors": []
+ },
+ {
+  "name": "k6-48-front-34cm-street",
+  "file": "tools/claude/shots/r0000-roof-floors/k6-48-front-34cm-street.jpg",
+  "ms": 1036,
+  "xyz": [
+   -4.4,
+   13.864,
+   -8.3
+  ],
+  "yaw": -1.571,
+  "pitch": -0.6,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.3000000000000007,
+   "depth": 0.40000000000000036
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 59
+  },
+  "errors": []
+ }
+]

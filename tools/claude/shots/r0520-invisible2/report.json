@@ -1,0 +1,299 @@
+[
+ {
+  "name": "f1-7cm-yard-fence",
+  "file": "tools/claude/shots/r0520-invisible2/f1-7cm-yard-fence.jpg",
+  "ms": 799,
+  "xyz": [
+   -17,
+   0.065,
+   -3.18
+  ],
+  "yaw": -3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.82,
+   "depth": 13
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 754,
+   "textures": 1290,
+   "programs": 78,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 247.8
+  },
+  "errors": []
+ },
+ {
+  "name": "f2-8mm-yard-fence",
+  "file": "tools/claude/shots/r0520-invisible2/f2-8mm-yard-fence.jpg",
+  "ms": 776,
+  "xyz": [
+   -17,
+   0.007,
+   -3.08
+  ],
+  "yaw": -3.142,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.92,
+   "depth": 13
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 754,
+   "textures": 1290,
+   "programs": 78,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 258.3
+  },
+  "errors": []
+ },
+ {
+  "name": "f3-175-yard-fence",
+  "file": "tools/claude/shots/r0520-invisible2/f3-175-yard-fence.jpg",
+  "ms": 790,
+  "xyz": [
+   -17,
+   1.615,
+   -4.6
+  ],
+  "yaw": -3.142,
+  "pitch": -0.25,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -3.4000000000000004,
+   "depth": 13
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 754,
+   "textures": 1290,
+   "programs": 78,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 241.1
+  },
+  "errors": []
+ },
+ {
+  "name": "t1-7cm-cafe-table",
+  "file": "tools/claude/shots/r0520-invisible2/t1-7cm-cafe-table.jpg",
+  "ms": 825,
+  "xyz": [
+   -7.25,
+   0.065,
+   -6.82
+  ],
+  "yaw": -2.356,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -1.1799999999999997,
+   "depth": 3.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 803,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 243.3
+  },
+  "errors": []
+ },
+ {
+  "name": "t2-8mm-cafe-table",
+  "file": "tools/claude/shots/r0520-invisible2/t2-8mm-cafe-table.jpg",
+  "ms": 816,
+  "xyz": [
+   -7.25,
+   0.007,
+   -6.78
+  ],
+  "yaw": -2.356,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -1.2199999999999989,
+   "depth": 3.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 803,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 245.9
+  },
+  "errors": []
+ },
+ {
+  "name": "t3-175-cafe-table",
+  "file": "tools/claude/shots/r0520-invisible2/t3-175-cafe-table.jpg",
+  "ms": 787,
+  "xyz": [
+   -8.2,
+   1.615,
+   -7.7
+  ],
+  "yaw": -2.356,
+  "pitch": -0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -0.3000000000000007,
+   "depth": 4.199999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 803,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 241.8
+  },
+  "errors": []
+ },
+ {
+  "name": "s1-7cm-owl-stand",
+  "file": "tools/claude/shots/r0520-invisible2/s1-7cm-owl-stand.jpg",
+  "ms": 779,
+  "xyz": [
+   18.45,
+   0.075,
+   -10.97
+  ],
+  "yaw": -2.356,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.011,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -2.9700000000000006,
+   "depth": 3.0999999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 810,
+   "textures": 1291,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 251.8
+  },
+  "errors": []
+ },
+ {
+  "name": "s2-7cm-owl-long",
+  "file": "tools/claude/shots/r0520-invisible2/s2-7cm-owl-long.jpg",
+  "ms": 783,
+  "xyz": [
+   16.6,
+   0.065,
+   -11.76
+  ],
+  "yaw": -2.356,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.76,
+   "depth": 1.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 810,
+   "textures": 1291,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 239.4
+  },
+  "errors": []
+ },
+ {
+  "name": "s3-175-owl",
+  "file": "tools/claude/shots/r0520-invisible2/s3-175-owl.jpg",
+  "ms": 791,
+  "xyz": [
+   17.2,
+   1.615,
+   -9.4
+  ],
+  "yaw": -0.349,
+  "pitch": -0.4,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.4000000000000004,
+   "depth": 1.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 810,
+   "textures": 1291,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 249
+  },
+  "errors": []
+ }
+]

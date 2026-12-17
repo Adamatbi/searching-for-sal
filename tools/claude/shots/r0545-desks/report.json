@@ -1,0 +1,398 @@
+[
+ {
+  "name": "lou-7-west",
+  "file": "tools/claude/shots/r0545-desks/lou-7-west.jpg",
+  "ms": 735,
+  "xyz": [
+   17.58,
+   4.979,
+   7.69
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4.31,
+   "depth": 2.2299999999999986
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.2
+  },
+  "errors": []
+ },
+ {
+  "name": "lou-7-east",
+  "file": "tools/claude/shots/r0545-desks/lou-7-east.jpg",
+  "ms": 776,
+  "xyz": [
+   19.18,
+   4.979,
+   7.69
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4.31,
+   "depth": 3.83
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.7
+  },
+  "errors": []
+ },
+ {
+  "name": "lou-8-mid",
+  "file": "tools/claude/shots/r0545-desks/lou-8-mid.jpg",
+  "ms": 740,
+  "xyz": [
+   18.13,
+   4.921,
+   7.79
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.914,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -4.21,
+   "depth": 2.7799999999999994
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.8
+  },
+  "errors": []
+ },
+ {
+  "name": "mina-7-west",
+  "file": "tools/claude/shots/r0545-desks/mina-7-west.jpg",
+  "ms": 775,
+  "xyz": [
+   -6.66,
+   4.979,
+   -3.687
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.313000000000001,
+   "depth": 2.66
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.4
+  },
+  "errors": []
+ },
+ {
+  "name": "mina-7-east",
+  "file": "tools/claude/shots/r0545-desks/mina-7-east.jpg",
+  "ms": 722,
+  "xyz": [
+   -5.06,
+   4.979,
+   -3.687
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.313000000000001,
+   "depth": 1.0600000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.1
+  },
+  "errors": []
+ },
+ {
+  "name": "mina-8-mid",
+  "file": "tools/claude/shots/r0545-desks/mina-8-mid.jpg",
+  "ms": 778,
+  "xyz": [
+   -6.11,
+   4.921,
+   -3.587
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.914,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.413,
+   "depth": 2.1100000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.4
+  },
+  "errors": []
+ },
+ {
+  "name": "artie-7-west",
+  "file": "tools/claude/shots/r0545-desks/artie-7-west.jpg",
+  "ms": 751,
+  "xyz": [
+   -6.75,
+   4.979,
+   -13.67
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -4.33,
+   "depth": 2.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186
+  },
+  "errors": []
+ },
+ {
+  "name": "artie-7-east",
+  "file": "tools/claude/shots/r0545-desks/artie-7-east.jpg",
+  "ms": 734,
+  "xyz": [
+   -5.15,
+   4.979,
+   -13.67
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -4.33,
+   "depth": 1.1500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185
+  },
+  "errors": []
+ },
+ {
+  "name": "artie-8-mid",
+  "file": "tools/claude/shots/r0545-desks/artie-8-mid.jpg",
+  "ms": 765,
+  "xyz": [
+   -6.2,
+   4.921,
+   -13.57
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.914,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -4.43,
+   "depth": 2.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.1
+  },
+  "errors": []
+ },
+ {
+  "name": "ed-7-west",
+  "file": "tools/claude/shots/r0545-desks/ed-7-west.jpg",
+  "ms": 742,
+  "xyz": [
+   16.83,
+   4.979,
+   -22.36
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -4.359999999999999,
+   "depth": 1.4799999999999986
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.2
+  },
+  "errors": []
+ },
+ {
+  "name": "ed-7-east",
+  "file": "tools/claude/shots/r0545-desks/ed-7-east.jpg",
+  "ms": 741,
+  "xyz": [
+   18.43,
+   4.979,
+   -22.36
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.914,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -4.359999999999999,
+   "depth": 3.08
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.4
+  },
+  "errors": []
+ },
+ {
+  "name": "ed-8-mid",
+  "file": "tools/claude/shots/r0545-desks/ed-8-mid.jpg",
+  "ms": 730,
+  "xyz": [
+   17.38,
+   4.921,
+   -22.26
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.914,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -4.259999999999998,
+   "depth": 2.0299999999999994
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.1
+  },
+  "errors": []
+ }
+]

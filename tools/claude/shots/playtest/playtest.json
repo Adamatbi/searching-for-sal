@@ -1,0 +1,1041 @@
+[
+ {
+  "name": "fps at start view",
+  "ms": 3009,
+  "moved": 0,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:00",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:00",
+   "ratio": "1.75 m"
+  },
+  "extra": {
+   "fps": 60.2
+  }
+ },
+ {
+  "name": "W 2s (walk north)",
+  "ms": 2220,
+  "moved": 6.171,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:00",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -1.935,
+    1.615,
+    3.434
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.4343726203094604,
+    "depth": -2.0651229674454497
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:02",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "Shift+W 1s (run)",
+  "ms": 1129,
+  "moved": 1.503,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -1.935,
+    1.615,
+    3.434
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.4343726203094604,
+    "depth": -2.0651229674454497
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:02",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:03",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "ArrowLeft 1s (turn)",
+  "ms": 1124,
+  "moved": 0,
+  "dy": 0,
+  "dyaw": 1.94,
+  "before": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:03",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:04",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "H hint",
+  "ms": 937,
+  "moved": 0,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:04",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": "Behind the espresso bar at Village Coffee. ",
+   "guide": null,
+   "timer": "00:05",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "H hint again",
+  "ms": 925,
+  "moved": 0,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": "Behind the espresso bar at Village Coffee. ",
+   "guide": null,
+   "timer": "00:05",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": "Behind the espresso bar at Village Coffee. Tap Hint again to hide the arrow.",
+   "guide": "↙  This way  ·  1.6 m",
+   "timer": "00:06",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "Q shrink to 34 cm",
+  "ms": 1016,
+  "moved": 0,
+  "dy": -1.301,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -3.408,
+    1.615,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": "Behind the espresso bar at Village Coffee. Tap Hint again to hide the arrow.",
+   "guide": "↙  This way  ·  1.6 m",
+   "timer": "00:06",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -3.408,
+    0.314,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 1,
+   "stature": 0.34,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": "Behind the espresso bar at Village Coffee. Tap Hint again to hide the arrow.",
+   "guide": "↓  This way  ·  68 cm",
+   "timer": "00:07",
+   "ratio": "34 cm"
+  }
+ },
+ {
+  "name": "W 2s at 34 cm",
+  "ms": 2124,
+  "moved": 1.295,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -3.408,
+    0.314,
+    3.133
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 1,
+   "stature": 0.34,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -1.1326716106320935,
+    "depth": -0.5919448980111279
+   },
+   "note": "Behind the espresso bar at Village Coffee. Tap Hint again to hide the arrow.",
+   "guide": "↓  This way  ·  68 cm",
+   "timer": "00:07",
+   "ratio": "34 cm"
+  },
+  "after": {
+   "xyz": [
+    -4.342,
+    0.314,
+    4.03
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 1,
+   "stature": 0.34,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.029510496398445,
+    "depth": 0.34225100297631705
+   },
+   "note": null,
+   "guide": "↓  This way  ·  2.0 m",
+   "timer": "00:09",
+   "ratio": "34 cm"
+  }
+ },
+ {
+  "name": "Q shrink to 7 cm",
+  "ms": 953,
+  "moved": 0,
+  "dy": -0.249,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -4.342,
+    0.314,
+    4.03
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 1,
+   "stature": 0.34,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.029510496398445,
+    "depth": 0.34225100297631705
+   },
+   "note": null,
+   "guide": "↓  This way  ·  2.0 m",
+   "timer": "00:09",
+   "ratio": "34 cm"
+  },
+  "after": {
+   "xyz": [
+    -4.342,
+    0.065,
+    4.03
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 2,
+   "stature": 0.07,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.029510496398445,
+    "depth": 0.34225100297631705
+   },
+   "note": null,
+   "guide": "↓  This way  ·  73 cm",
+   "timer": "00:10",
+   "ratio": "7 cm"
+  }
+ },
+ {
+  "name": "W 2s at 7 cm",
+  "ms": 2124,
+  "moved": 0.679,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -4.342,
+    0.065,
+    4.03
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 2,
+   "stature": 0.07,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.029510496398445,
+    "depth": 0.34225100297631705
+   },
+   "note": null,
+   "guide": "↓  This way  ·  73 cm",
+   "timer": "00:10",
+   "ratio": "7 cm"
+  },
+  "after": {
+   "xyz": [
+    -4.9,
+    0.065,
+    4.417
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 2,
+   "stature": 0.07,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.417359640191542,
+    "depth": 0.8995372298934976
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.3 m",
+   "timer": "00:12",
+   "ratio": "7 cm"
+  }
+ },
+ {
+  "name": "Q shrink to 8 mm",
+  "ms": 1034,
+  "moved": 0,
+  "dy": -0.058,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -4.9,
+    0.065,
+    4.417
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 2,
+   "stature": 0.07,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.417359640191542,
+    "depth": 0.8995372298934976
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.3 m",
+   "timer": "00:12",
+   "ratio": "7 cm"
+  },
+  "after": {
+   "xyz": [
+    -4.9,
+    0.007,
+    4.417
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 3,
+   "stature": 0.008,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.417359640191542,
+    "depth": 0.8995372298934976
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.4 m",
+   "timer": "00:13",
+   "ratio": "8 mm"
+  }
+ },
+ {
+  "name": "W 3s at 8 mm",
+  "ms": 3124,
+  "moved": 0.117,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -4.9,
+    0.007,
+    4.417
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 3,
+   "stature": 0.008,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.417359640191542,
+    "depth": 0.8995372298934976
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.4 m",
+   "timer": "00:13",
+   "ratio": "8 mm"
+  },
+  "after": {
+   "xyz": [
+    -4.996,
+    0.007,
+    4.484
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 3,
+   "stature": 0.008,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.4842170940500514,
+    "depth": 0.9956022562017237
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.5 m",
+   "timer": "00:16",
+   "ratio": "8 mm"
+  }
+ },
+ {
+  "name": "E E E grow back",
+  "ms": 1558,
+  "moved": 0,
+  "dy": 1.608,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -4.996,
+    0.007,
+    4.484
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 3,
+   "stature": 0.008,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.4842170940500514,
+    "depth": 0.9956022562017237
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.5 m",
+   "timer": "00:16",
+   "ratio": "8 mm"
+  },
+  "after": {
+   "xyz": [
+    -4.996,
+    1.615,
+    4.484
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.4842170940500514,
+    "depth": 0.9956022562017237
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.6 m",
+   "timer": "00:18",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "R reset",
+  "ms": 756,
+  "moved": 6.702,
+  "dy": 0,
+  "dyaw": -1.94,
+  "before": {
+   "xyz": [
+    -4.996,
+    1.615,
+    4.484
+   ],
+   "yaw": 2.179,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": 0,
+    "center": 2,
+    "u": -2.4842170940500514,
+    "depth": 0.9956022562017237
+   },
+   "note": null,
+   "guide": "↓  This way  ·  1.6 m",
+   "timer": "00:18",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": "Back on Hudson Street.",
+   "guide": "↑  This way  ·  14.8 m",
+   "timer": "00:19",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "teleport to Side B door",
+  "ms": 3,
+  "moved": 3.746,
+  "dy": 0,
+  "dyaw": 1.332,
+  "before": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": "Back on Hudson Street.",
+   "guide": "↑  This way  ·  14.8 m",
+   "timer": "00:19",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -3.2,
+    1.615,
+    12
+   ],
+   "yaw": 1.571,
+   "pitch": 0,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 0,
+    "depth": -0.7999999999999998
+   },
+   "note": "Back on Hudson Street.",
+   "guide": "↑  This way  ·  14.8 m",
+   "timer": "00:19",
+   "ratio": "1.75 m"
+  },
+  "extra": {
+   "xyz": [
+    -3.2,
+    1.615,
+    12
+   ],
+   "yaw": 1.571,
+   "pitch": 0,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 0,
+    "depth": -0.7999999999999998
+   }
+  }
+ },
+ {
+  "name": "W 3s into Side B",
+  "ms": 3124,
+  "moved": 8.401,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -3.2,
+    1.615,
+    12
+   ],
+   "yaw": 1.571,
+   "pitch": 0,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 0,
+    "depth": -0.7999999999999998
+   },
+   "note": "Back on Hudson Street.",
+   "guide": "→  Shrink  ·  17.5 m",
+   "timer": "00:19",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -11.601,
+    1.615,
+    12
+   ],
+   "yaw": 1.571,
+   "pitch": 0,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 0,
+    "depth": 7.60073885000001
+   },
+   "note": null,
+   "guide": "↓  This way  ·  8.1 m",
+   "timer": "00:22",
+   "ratio": "1.75 m"
+  }
+ },
+ {
+  "name": "visit easy hide 0",
+  "ms": 1,
+  "moved": 11.42,
+  "dy": 0.006,
+  "dyaw": -1.332,
+  "before": {
+   "xyz": [
+    -11.601,
+    1.615,
+    12
+   ],
+   "yaw": 1.571,
+   "pitch": 0,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 0,
+    "depth": 7.60073885000001
+   },
+   "note": null,
+   "guide": "↓  This way  ·  8.1 m",
+   "timer": "00:22",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -0.474,
+    1.621,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:00",
+   "ratio": "1.75 m"
+  },
+  "extra": {
+   "name": "Behind the deli counter",
+   "ok": false
+  }
+ },
+ {
+  "name": "F tag",
+  "ms": 2135,
+  "moved": 0,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:00",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:02",
+   "ratio": "1.75 m"
+  },
+  "extra": {
+   "dialog": null
+  }
+ },
+ {
+  "name": "Escape menu",
+  "ms": 833,
+  "moved": 0,
+  "dy": 0,
+  "dyaw": 0,
+  "before": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:02",
+   "ratio": "1.75 m"
+  },
+  "after": {
+   "xyz": [
+    -0.474,
+    1.615,
+    9.43
+   ],
+   "yaw": 0.239,
+   "pitch": 0.024,
+   "size": 0,
+   "stature": 1.75,
+   "feet": 0,
+   "here": {
+    "left": true,
+    "i": -1,
+    "center": 12,
+    "u": 2.5700000000000003,
+    "depth": -3.526
+   },
+   "note": null,
+   "guide": null,
+   "timer": "00:02",
+   "ratio": "1.75 m"
+  },
+  "extra": {
+   "dialog": null
+  }
+ }
+]

@@ -1,0 +1,662 @@
+[
+ {
+  "name": "vera-175-ctx",
+  "file": "tools/claude/shots/r0530-vera/vera-175-ctx.jpg",
+  "ms": 815,
+  "xyz": [
+   17.3,
+   12.015,
+   1.98
+  ],
+  "yaw": 1.571,
+  "pitch": -0.4,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.020000000000000018,
+   "depth": 1.950000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 856,
+   "textures": 1344,
+   "programs": 77,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 244.5
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-7-out",
+  "file": "tools/claude/shots/r0530-vera/vera-7-out.jpg",
+  "ms": 795,
+  "xyz": [
+   16.75,
+   10.465,
+   1.981
+  ],
+  "yaw": 1.571,
+  "pitch": 0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.018999999999999906,
+   "depth": 1.4000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 155.4
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-7-in-back",
+  "file": "tools/claude/shots/r0530-vera/vera-7-in-back.jpg",
+  "ms": 751,
+  "xyz": [
+   16.3,
+   10.465,
+   1.981
+  ],
+  "yaw": 1.571,
+  "pitch": 0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.018999999999999906,
+   "depth": 0.9500000000000011
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 152
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-7-in-up",
+  "file": "tools/claude/shots/r0530-vera/vera-7-in-up.jpg",
+  "ms": 716,
+  "xyz": [
+   16.15,
+   10.465,
+   1.981
+  ],
+  "yaw": -1.571,
+  "pitch": 0.75,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.018999999999999906,
+   "depth": 0.7999999999999989
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 159.4
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-7-in-south",
+  "file": "tools/claude/shots/r0530-vera/vera-7-in-south.jpg",
+  "ms": 716,
+  "xyz": [
+   16.141,
+   10.465,
+   1.9
+  ],
+  "yaw": 3.142,
+  "pitch": 0.2,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.10000000000000009,
+   "depth": 0.7909999999999986
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 139.5
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-7-in-north",
+  "file": "tools/claude/shots/r0530-vera/vera-7-in-north.jpg",
+  "ms": 717,
+  "xyz": [
+   16.141,
+   10.465,
+   2.06
+  ],
+  "yaw": 0,
+  "pitch": 0.2,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.06000000000000005,
+   "depth": 0.7909999999999986
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 148.8
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-8-keyhole-out",
+  "file": "tools/claude/shots/r0530-vera/vera-8-keyhole-out.jpg",
+  "ms": 750,
+  "xyz": [
+   16.52,
+   10.407,
+   1.981
+  ],
+  "yaw": 1.571,
+  "pitch": 0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.018999999999999906,
+   "depth": 1.17
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 143.3
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-8-in-back",
+  "file": "tools/claude/shots/r0530-vera/vera-8-in-back.jpg",
+  "ms": 734,
+  "xyz": [
+   16,
+   10.407,
+   1.981
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.018999999999999906,
+   "depth": 0.6500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 160.8
+  },
+  "errors": []
+ },
+ {
+  "name": "vera-8-to-light",
+  "file": "tools/claude/shots/r0530-vera/vera-8-to-light.jpg",
+  "ms": 717,
+  "xyz": [
+   16.141,
+   10.407,
+   1.8
+  ],
+  "yaw": 0.743,
+  "pitch": 0.35,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.19999999999999996,
+   "depth": 0.7909999999999986
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 860,
+   "textures": 1347,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 146.8
+  },
+  "errors": []
+ },
+ {
+  "name": "sequins-8-0",
+  "file": "tools/claude/shots/r0530-vera/sequins-8-0.jpg",
+  "ms": 734,
+  "xyz": [
+   -6.607,
+   10.407,
+   -8.531
+  ],
+  "yaw": 0,
+  "pitch": -0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5310000000000006,
+   "depth": 2.607
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 873,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 161
+  },
+  "errors": []
+ },
+ {
+  "name": "sequins-8-1",
+  "file": "tools/claude/shots/r0530-vera/sequins-8-1.jpg",
+  "ms": 725,
+  "xyz": [
+   -6.607,
+   10.407,
+   -8.531
+  ],
+  "yaw": 1.571,
+  "pitch": -0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5310000000000006,
+   "depth": 2.607
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 873,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 138.7
+  },
+  "errors": []
+ },
+ {
+  "name": "sequins-8-2",
+  "file": "tools/claude/shots/r0530-vera/sequins-8-2.jpg",
+  "ms": 722,
+  "xyz": [
+   -6.607,
+   10.407,
+   -8.531
+  ],
+  "yaw": 3.142,
+  "pitch": -0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5310000000000006,
+   "depth": 2.607
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 873,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 154.7
+  },
+  "errors": []
+ },
+ {
+  "name": "sequins-8-3",
+  "file": "tools/claude/shots/r0530-vera/sequins-8-3.jpg",
+  "ms": 767,
+  "xyz": [
+   -6.607,
+   10.407,
+   -8.531
+  ],
+  "yaw": -1.571,
+  "pitch": -0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5310000000000006,
+   "depth": 2.607
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 880,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 152.4
+  },
+  "errors": []
+ },
+ {
+  "name": "sequins-7-0",
+  "file": "tools/claude/shots/r0530-vera/sequins-7-0.jpg",
+  "ms": 721,
+  "xyz": [
+   -6.607,
+   10.465,
+   -8.531
+  ],
+  "yaw": 0,
+  "pitch": -0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5310000000000006,
+   "depth": 2.607
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 880,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 138.8
+  },
+  "errors": []
+ },
+ {
+  "name": "sequins-7-2",
+  "file": "tools/claude/shots/r0530-vera/sequins-7-2.jpg",
+  "ms": 730,
+  "xyz": [
+   -6.607,
+   10.465,
+   -8.531
+  ],
+  "yaw": 3.142,
+  "pitch": -0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5310000000000006,
+   "depth": 2.607
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 880,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 156.3
+  },
+  "errors": []
+ },
+ {
+  "name": "yard48-7",
+  "file": "tools/claude/shots/r0530-vera/yard48-7.jpg",
+  "ms": 739,
+  "xyz": [
+   -15.75,
+   0.065,
+   -8.25
+  ],
+  "yaw": 0,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.25,
+   "depth": 11.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 880,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 160.1
+  },
+  "errors": []
+ },
+ {
+  "name": "yard48-175",
+  "file": "tools/claude/shots/r0530-vera/yard48-175.jpg",
+  "ms": 740,
+  "xyz": [
+   -15.75,
+   1.615,
+   -7.5
+  ],
+  "yaw": 0,
+  "pitch": -0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -0.5,
+   "depth": 11.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 880,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 136.8
+  },
+  "errors": []
+ },
+ {
+  "name": "yard49-7",
+  "file": "tools/claude/shots/r0530-vera/yard49-7.jpg",
+  "ms": 726,
+  "xyz": [
+   27.1,
+   0.065,
+   -9.85
+  ],
+  "yaw": 0,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.8499999999999996,
+   "depth": 11.750000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 880,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 140.7
+  },
+  "errors": []
+ },
+ {
+  "name": "front48-7",
+  "file": "tools/claude/shots/r0530-vera/front48-7.jpg",
+  "ms": 744,
+  "xyz": [
+   -4.98,
+   0.065,
+   -3.95
+  ],
+  "yaw": 0,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.05,
+   "depth": 0.9800000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 881,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 153.8
+  },
+  "errors": []
+ },
+ {
+  "name": "front48-175",
+  "file": "tools/claude/shots/r0530-vera/front48-175.jpg",
+  "ms": 736,
+  "xyz": [
+   -4.98,
+   1.615,
+   -3.2
+  ],
+  "yaw": 0,
+  "pitch": -0.6,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.8,
+   "depth": 0.9800000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 885,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 137.7
+  },
+  "errors": []
+ }
+]

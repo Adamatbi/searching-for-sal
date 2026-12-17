@@ -1,0 +1,200 @@
+[
+ {
+  "name": "q01-facade-y5",
+  "file": "tools/claude/shots/probe2/q01-facade-y5.jpg",
+  "ms": 973,
+  "xyz": [
+   1.2,
+   5.6,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 3.985,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -5.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48
+  },
+  "errors": []
+ },
+ {
+  "name": "q02-facade-y8",
+  "file": "tools/claude/shots/probe2/q02-facade-y8.jpg",
+  "ms": 985,
+  "xyz": [
+   1.2,
+   8.7,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 7.085,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -5.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.3
+  },
+  "errors": []
+ },
+ {
+  "name": "q03-facade-y12",
+  "file": "tools/claude/shots/probe2/q03-facade-y12.jpg",
+  "ms": 982,
+  "xyz": [
+   1.2,
+   11.9,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 10.285,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -5.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.4
+  },
+  "errors": []
+ },
+ {
+  "name": "q04-facade-y14",
+  "file": "tools/claude/shots/probe2/q04-facade-y14.jpg",
+  "ms": 985,
+  "xyz": [
+   1.2,
+   14.6,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 12.985,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -5.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.5
+  },
+  "errors": []
+ },
+ {
+  "name": "q05-north-corner-from-perry",
+  "file": "tools/claude/shots/probe2/q05-north-corner-from-perry.jpg",
+  "ms": 978,
+  "xyz": [
+   -0.5,
+   1.7,
+   -27.5
+  ],
+  "yaw": 2.5,
+  "pitch": 0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.085,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 9.5,
+   "depth": -3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.1
+  },
+  "errors": []
+ },
+ {
+  "name": "q06-south-corner-from-charles",
+  "file": "tools/claude/shots/probe2/q06-south-corner-from-charles.jpg",
+  "ms": 982,
+  "xyz": [
+   -0.5,
+   1.7,
+   21.5
+  ],
+  "yaw": 0.62,
+  "pitch": 0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.085,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -9.5,
+   "depth": -3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 281,
+   "textures": 754,
+   "programs": 33,
+   "children": 1958,
+   "pixelRatio": 1,
+   "heapMB": 48.1
+  },
+  "errors": []
+ }
+]

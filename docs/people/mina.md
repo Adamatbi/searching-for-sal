@@ -48,7 +48,7 @@ Sal consulted his wrist. “Where are you going?”
 
 That took some thought. Mina threaded a needle with pink silk and began the T. By the second S they’d settled on the aquarium at Coney Island, a destination for which Sal felt entitled to all six new buttons plus the spare.
 
-While they negotiated the return trip, Mina got down on her knees. Under her worktable she kept a little tailor’s shop Dinah had made from the contents of her sewing basket. There were two wooden spools for the customers to sit on. A scrap of green wool hung from a hook.
+While they negotiated the return trip, Mina got down on her knees. On the bottom shelf of the linen press she kept a little tailor’s shop Dinah had made from the contents of her sewing basket. There were two wooden spools for the customers to sit on. A scrap of green wool hung from a hook.
 
 She snipped off a square for a pocket.
 

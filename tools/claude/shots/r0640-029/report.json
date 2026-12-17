@@ -1,0 +1,266 @@
+[
+ {
+  "name": "ruth-8-west-side",
+  "file": "tools/claude/shots/r0640-029/ruth-8-west-side.jpg",
+  "ms": 827,
+  "xyz": [
+   -6.535,
+   4.107,
+   16.25
+  ],
+  "yaw": -1.571,
+  "pitch": 0.22,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.25,
+   "depth": 2.535
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 955,
+   "textures": 1428,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 258.9
+  },
+  "errors": []
+ },
+ {
+  "name": "ruth-8-along",
+  "file": "tools/claude/shots/r0640-029/ruth-8-along.jpg",
+  "ms": 748,
+  "xyz": [
+   -6.52,
+   4.107,
+   16.4
+  ],
+  "yaw": 0,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.399999999999999,
+   "depth": 2.5199999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 963,
+   "textures": 1428,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 256.2
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-7-0",
+  "file": "tools/claude/shots/r0640-029/imani-7-0.jpg",
+  "ms": 733,
+  "xyz": [
+   -7.906,
+   7.315,
+   1.558
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 963,
+   "textures": 1410,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 246
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-7-2",
+  "file": "tools/claude/shots/r0640-029/imani-7-2.jpg",
+  "ms": 733,
+  "xyz": [
+   -7.906,
+   7.315,
+   1.558
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 970,
+   "textures": 1415,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 256.4
+  },
+  "errors": []
+ },
+ {
+  "name": "imani-8-0",
+  "file": "tools/claude/shots/r0640-029/imani-8-0.jpg",
+  "ms": 733,
+  "xyz": [
+   -7.906,
+   7.257,
+   1.558
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0.44199999999999995,
+   "depth": 3.9059999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 970,
+   "textures": 1415,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 267.4
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-8-to-case",
+  "file": "tools/claude/shots/r0640-029/ken-8-to-case.jpg",
+  "ms": 738,
+  "xyz": [
+   -6.55,
+   10.411,
+   8.33
+  ],
+  "yaw": 2.74,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.67,
+   "depth": 2.55
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 970,
+   "textures": 1401,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 247.6
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-7-pillow",
+  "file": "tools/claude/shots/r0640-029/ken-7-pillow.jpg",
+  "ms": 736,
+  "xyz": [
+   -6.5,
+   10.468,
+   8.36
+  ],
+  "yaw": 2.356,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.6400000000000006,
+   "depth": 2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 970,
+   "textures": 1401,
+   "programs": 104,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 253
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-8-front",
+  "file": "tools/claude/shots/r0640-029/ken-8-front.jpg",
+  "ms": 743,
+  "xyz": [
+   -6.66,
+   10.411,
+   8.4
+  ],
+  "yaw": -2.505,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.5999999999999996,
+   "depth": 2.66
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 972,
+   "textures": 1402,
+   "programs": 105,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 265.5
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,666 @@
+{
+ "about": "A real micro-place for each of the 50 hard (7 cm) hides, replacing miniature models and under-table displays. Rules: (1) tiny places are real places that exist on any old city block and that a lost thing could reach; (2) scale is time: at 7 cm finds are decades old, at 8 mm centuries; every find carries a readable date or cause; (3) one quiet wonder per place, grounded in real physics or biology. `i` is the index in hides[2] as of 23:10 ET; `now` is the current label. Coordinates are unchanged unless noted. Keep labels short: they are the hint text.",
+ "dating_tags": {
+  "token": "NYC subway tokens 1953–2003; the 1953 token has a 'Y' cut-out, 1970 small 'solid' token, 1980s 'bullseye' token, 1995 brass-and-steel two-tone",
+  "metrocard": "MetroCard 1994–(sales ended with OMNY); swipe-gold color; magnetic stripe",
+  "tire_dot": "Tyre sidewall DOT code ends in a 4-digit week+year, e.g. 3419 = week 34 of 2019",
+  "penny": "Wheat-ear cent 1909–1958; Lincoln Memorial cent 1959–2008; shield cent 2010–",
+  "repair_marks": "Watch and clock repairers scratch initials and dates inside cases; a case can carry a century of marks",
+  "tuner_marks": "Piano tuners pencil their name and date on the pinblock or soundboard",
+  "price_stickers": "Used goods carry layered price stickers, oldest at the bottom",
+  "backprint": "Photo-lab prints carry a date and lab code printed on the back"
+ },
+ "places": [
+  {
+   "i": 0,
+   "now": "In the skirting behind the market’s deli case",
+   "label": "Inside the wall behind the market’s deli case",
+   "place": "The real cavity between the 1836 brick party wall and the lath-and-plaster skin, reached through a mouse-gnawed gap in the skirting (keep the existing hole and room position).",
+   "finds": [
+    "Lath strips with horsehair-plaster 'keys' squeezed between them like frozen surf",
+    "A plasterer's note in pencil on a lath: 'Wm. Doyle plastered this wall Oct 1871 — whoever reads this, good luck' (46 was raised a storey in 1871; see buildings.json)",
+    "A green glass bottle with a paper label, left by a workman",
+    "A mouse nest of shredded deli receipts and one gold candy-bar wrapper",
+    "Last war's newspaper wadded as draught-stopping: 'NOV. 12, 1918' mastheads (stuffing walls with paper was common)"
+   ],
+   "wonder": "When the deli compressor cycles, the cavity breathes: a thread of dust lifts and settles in time with it.",
+   "light": "Cold white light leaks through the gap from the deli case; a warm slot from the floorboards above."
+  },
+  {
+   "i": 1,
+   "now": "In the café planter, among mushrooms",
+   "label": "Among the ink caps in the café planter",
+   "place": "Keep the planter. Real autumn mushrooms after the 3 pm rain: shaggy ink caps (Coprinus comatus), which dissolve into black ink as they age.",
+   "finds": [
+    "Ink caps at three stages: closed white shag, opening, and melting into black drips",
+    "A wooden coffee stirrer used by someone to write in the ink on a napkin: 'IT WRITES'",
+    "Cigarette-free: sugar-packet corners, a lost earring back, a lid tab"
+   ],
+   "wonder": "The ink caps really were used as ink. One dissolved cap has dripped a perfect black dot onto a fallen leaf, like a full stop.",
+   "light": "Backlit by the café window; the shaggy scales glow at their tips."
+  },
+  {
+   "i": 2,
+   "now": "Under the newspaper rack across the street",
+   "label": "keep",
+   "place": "Under the newspaper rack across the street, where the bundles are cut open every morning.",
+   "finds": [
+    "Yellow plastic bundle straps and rubber bands",
+    "A scratch-off ticket and its silver shavings",
+    "An obsolete MetroCard",
+    "This morning's date on a torn bundle label"
+   ],
+   "wonder": "The straps lie where the delivery driver's knife dropped them at 5 am. Count them and you know how many bundles came today.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both."
+  },
+  {
+   "i": 3,
+   "now": "Under the first taxi, near the engine",
+   "label": "keep",
+   "place": "Keep. Underbody per 004 §7 cm cars: oil pan with drain plug, exhaust with heat shield, a drip of oil turning rainbow in the wet, the dry rectangle under the car.",
+   "finds": [
+    "The oil pan and its drain plug, with a mechanic's paint dot from the last change",
+    "The exhaust's heat shield, still ticking as it cools",
+    "A rainbow oil drip on the dry rectangle (the cab parked after the shower, so its patch is wet; see 008)"
+   ],
+   "wonder": "The hot exhaust above you ticks as it cools, and the air shimmers: the only warm air on the street.",
+   "light": "Dark under the chassis. Warm light from the cab's own glowing dashboard leaks down past the pedals."
+  },
+  {
+   "i": 4,
+   "now": "Under the coffee table by the corner",
+   "label": "Under the wobbly café table by the corner",
+   "place": "Keep the table. The sidewalk falls 2% toward the curb for drainage, so one foot rocks.",
+   "finds": [
+    "A sugar packet folded four times and jammed under the short foot",
+    "Chewing gum on the underside of the top, dated by colour: pink (this week), grey (last year), black (old)",
+    "A dog's water bowl with a ginkgo leaf and a drowned bee in it, chalk sign 'DOGS DRINK FREE'"
+   ],
+   "wonder": "The folded sugar packet is printed with a 1990s café logo: this table has been rocking for thirty years.",
+   "light": "Dappled through the lattice of the chair seats."
+  },
+  {
+   "i": 5,
+   "now": "Under the taxi across the street",
+   "label": "keep",
+   "place": "Keep; read the tyre's DOT week and year at 7 cm.",
+   "finds": [
+    "The tyre's DOT code: a four-digit week and year moulded in the sidewall, e.g. 3823 for the 38th week of 2023",
+    "Tread wear bars",
+    "A pebble wedged in the tread"
+   ],
+   "wonder": "The tyre's sidewall is a cliff of raised letters. One of them tells you the week it was born.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both."
+  },
+  {
+   "i": 6,
+   "now": "In the model subway under the turntable",
+   "label": "Inside the dollar bin at Side B Records",
+   "place": "The bottom of the crate under the listening station, between record sleeves.",
+   "finds": [
+    "Price stickers layered four deep on one sleeve: $1.99 over $4 over $12 over $28",
+    "A yellow plastic 45 rpm adapter (the 'spider'): at 7 cm a six-armed star you can stand inside",
+    "A guitar pick, a subway token (1970), a ticket stub from the Fillmore East (1968–71)"
+   ],
+   "wonder": "The spider adapter turns slowly when the turntable above is playing, though nothing touches it.",
+   "light": "Warm from the listening lamp; black vinyl reflects it in grooved rings."
+  },
+  {
+   "i": 7,
+   "now": "At the chess tournament beside the rear banquette",
+   "label": "Down the back of the café banquette",
+   "place": "The crevice between the banquette seat and backrest, the classic lost-things gap.",
+   "finds": [
+    "A wheat-ear penny (1944) and a dime (1964, the last silver year)",
+    "A loyalty card with nine of ten stamps",
+    "A ballpoint pen from a 1980s savings bank",
+    "Crumbs of a croissant, a hair tie"
+   ],
+   "wonder": "The ninth stamp on the card is dated today.",
+   "light": "Dim; light enters as a long slit from above."
+  },
+  {
+   "i": 8,
+   "now": "In the paper village beneath the book table",
+   "label": "Among the things found in books at Lenox Books",
+   "place": "The bookseller's shoebox of things found inside used books, on the low shelf by the till.",
+   "finds": [
+    "A photo-booth strip (1971), a pressed four-leaf clover, a Third Avenue El transfer, a love note used as a bookmark",
+    "A 1950s library due-date card stamped five times"
+   ],
+   "wonder": "One bookmark is a ticket from tonight's film at the Bijou (Ruth's last show).",
+   "light": "Soft window light down the spine canyons."
+  },
+  {
+   "i": 9,
+   "now": "In the castle beneath the train set",
+   "label": "Under the train layout at Tiny Town",
+   "place": "The real underside of a model railroad: plywood benchwork, wiring and terminal strips.",
+   "finds": [
+    "Colour-coded wires stapled in bundles, a toggle panel labelled in tape",
+    "A 1950s transformer with a red handle",
+    "A fallen tiny conductor figure, a lost track pin, plaster drips from the scenery above"
+   ],
+   "wonder": "When the train passes overhead, the whole benchwork hums and the dust jumps.",
+   "light": "Shadowy; light from the shop through the gaps between layout boards."
+  },
+  {
+   "i": 10,
+   "now": "Beside the back table at Luca’s Pizza",
+   "label": "In the flour drift under Luca’s bench",
+   "place": "Under the dough bench in the back: semolina and flour drifts like snow dunes.",
+   "finds": [
+    "A dough-scraper, an order ticket from the 1990s still on its spike, a bottle cap of a Brooklyn beer (Rheingold, closed 1976)"
+   ],
+   "wonder": "The flour drifts form ripples, like dunes, where the oven's draught crosses the floor.",
+   "light": "The orange glow of the oven mouth."
+  },
+  {
+   "i": 11,
+   "now": "At the tiny concert inside the speaker cabinet",
+   "label": "Inside the upright piano at the Night Owl",
+   "place": "Behind the lower front panel of the bar's upright (move the hide).",
+   "finds": [
+    "Tuners' pencil marks on the pinblock: 'tuned A. Rossi 3/14/31', '6/1958', 'R. Alvarez 1987', '2019'",
+    "A subway token (1983), a guitar pick, a cocktail napkin with a set list"
+   ],
+   "wonder": "When June plays at nine (the Night Owl's trio), the hammers move overhead like a slow wave.",
+   "light": "Amber from the bar through the fretwork."
+  },
+  {
+   "i": 12,
+   "now": "Among the gears under the clockmaker’s bench",
+   "label": "Inside the tall-case clock at Brass & Bell",
+   "place": "Inside the trunk of the tall-case clock: the pendulum overhead and two weights descending on chains.",
+   "finds": [
+    "Repair marks scratched inside the case door: 'J.A. 1908', 'M.K. 3/71', 'S.B. 10/26'",
+    "A pencilled note: 'set back 1 hr Sun Nov 1'"
+   ],
+   "wonder": "The pendulum swings overhead; the weights really do descend as game time passes.",
+   "light": "A slot of light through the glass door."
+  },
+  {
+   "i": 13,
+   "now": "With the little basil pot in the tree bed near the café",
+   "label": "keep (fix plant per 003-C)",
+   "place": "Basil gone to seed, its tips blackened by cold. Basil is damaged below about 10 °C, and late-October nights here drop that low.",
+   "finds": [
+    "Basil seed heads like small brown towers",
+    "A frost-blackened leaf",
+    "A plastic plant label sun-bleached to white"
+   ],
+   "wonder": "Brush a flower spike and the seeds rattle like a tiny maraca.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both."
+  },
+  {
+   "i": 14,
+   "now": "At tea with two acorn stools by the record shop",
+   "label": "Among the daffodil bulbs in the tree pit by the record shop",
+   "place": "Freshly turned soil in the tree pit; a torn paper bag of bulbs from the Daffodil Project (New Yorkers for Parks, free bulbs every autumn since 2001, a living 9/11 memorial).",
+   "finds": [
+    "Bulbs at 7 cm are boulders in papery tunics with root plates",
+    "A trowel, a laminated card on a chopstick: 'BULBS PLANTED 10/28 — PLEASE DON'T DIG — 3F'"
+   ],
+   "wonder": "One bulb planted last year already shows a pale green tip.",
+   "light": "Low sun under the tree canopy; tunics translucent."
+  },
+  {
+   "i": 15,
+   "now": "In the sewing supplies under the tree by the newsstand",
+   "label": "In the newspaper straps by the newsstand",
+   "place": "The tree pit beside the newsstand, where bundle straps and rubber bands collect.",
+   "finds": [
+    "Yellow plastic bundle straps, rubber bands, a lottery scratch-off with silver dust",
+    "An obsolete MetroCard (the newest token of time at this scale)"
+   ],
+   "wonder": "Lottery-ticket silver drifts in the soil like frost, and the rubber bands are slack red rivers.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both."
+  },
+  {
+   "i": 16,
+   "now": "Beside a nest of speckled eggs on the clock shop side",
+   "label": "By the fallen sparrows’ nest on the clock shop side",
+   "place": "An empty house-sparrow nest blown down from the street tree.",
+   "finds": [
+    "Woven from cassette tape, dental floss, a MetroCard sliver and cigarette filters (sparrows line nests with butts; the nicotine keeps mites down)"
+   ],
+   "wonder": "A strand of cassette tape still holds a few seconds of 1980s music; at 8 mm you can see its magnetic dust.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both. The tree's canopy above lets drops fall from the shower an hour ago."
+  },
+  {
+   "i": 17,
+   "now": "Beside the tiny pumpkins across from the coffee shop",
+   "label": "Beside the Jack Be Little pumpkins across from the coffee shop",
+   "place": "Keep but make them the real 7 cm variety with ribbed skins, corky stems and one gnawed by a squirrel.",
+   "finds": [
+    "Ribbed skins",
+    "Corky stems",
+    "One gnawed by a squirrel, with tooth marks in parallel pairs"
+   ],
+   "wonder": "At 7 cm each pumpkin is a house-sized orange dome, and the gnawed one has a doorway.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both. The pumpkins sit in the market's warm window light."
+  },
+  {
+   "i": 18,
+   "now": "Near the miniature skiff across from the record shop",
+   "label": "By the paper boat in the tree-pit puddle",
+   "place": "A rain puddle in the tree pit; a paper boat folded from a Tiny Town flyer by a child.",
+   "finds": [
+    "Ginkgo leaves, a honey-locust pod, an oil-sheen rainbow"
+   ],
+   "wonder": "The puddle reflects the sky and the facades above it; at 7 cm it is a lake.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both. The puddle is the brightest thing at your feet: it reflects the sunlit upper facades across the street."
+  },
+  {
+   "i": 19,
+   "now": "By the snail garden at the tree past the bicycle",
+   "label": "keep (snails are real; fix creek per 003-C)",
+   "place": "The snail garden at the tree pit past the bicycle. Snails come out after rain, and the shower ended at 3:10.",
+   "finds": [
+    "Two garden snails with banded shells",
+    "A shell bleached white, empty",
+    "Silver trails across the kerb"
+   ],
+   "wonder": "Snail trails dry to silver lace on the curb.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both."
+  },
+  {
+   "i": 20,
+   "now": "At the chessboard past the pumpkin crates",
+   "label": "Under the pumpkin crate",
+   "place": "The gap under Hudson Market's sidewalk display crate.",
+   "finds": [
+    "The farm's stencil on the slats, straw, a squashed Concord grape, a price tag '3 for $10'"
+   ],
+   "wonder": "Under the crate the straw is a golden forest, and the squashed grape is a purple pond with a wasp drinking at its edge.",
+   "light": "Shade under the crate. Bars of warm market light come through the gaps between the slats."
+  },
+  {
+   "i": 21,
+   "now": "By the tiny subway entrance across the street from the hydrant",
+   "label": "On the vault lights by the toy shop",
+   "place": "Replace the model subway entrance. The real thing: sidewalk vault-light panels (glass prisms set in iron) over 45's cellar, the 1921 bakery's oven room (see ticket 010).",
+   "finds": [
+    "Prisms turned violet by a century of sun (the manganese in the glass)",
+    "One cracked prism patched with grey cement"
+   ],
+   "wonder": "Looking down through a prism you see the old bake oven's arch below.",
+   "light": "Violet glow in the prisms."
+  },
+  {
+   "i": 22,
+   "now": "By the broken string of pearls below the red coupe",
+   "label": "keep",
+   "place": "Under the red coupe, where a pearl necklace broke.",
+   "finds": [
+    "Pearls scattered along the kerb and into the gutter",
+    "The knotted silk thread: good pearls are knotted between each one so a break loses only one",
+    "The clasp, still closed"
+   ],
+   "wonder": "Each pearl reflects the whole street in miniature, upside down.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both."
+  },
+  {
+   "i": 23,
+   "now": "By the loose film under the wagon with luggage on top",
+   "label": "keep",
+   "place": "Under the station wagon with luggage on the roof, where a roll of film fell from a bag.",
+   "finds": [
+    "A 35 mm film canister and its leader tongue",
+    "A luggage tag from a ferry",
+    "A dropped tourist map folded to the West Village"
+   ],
+   "wonder": "The film's leader has been pulled out, and through its orange base the street turns amber.",
+   "light": "Street level, 5:05 pm: the street is in the west buildings' shadow. Cool sky light from above, warm shop windows, and the wet pavement doubling both."
+  },
+  {
+   "i": 24,
+   "now": "Beside the oil pan on the dark car behind the cab",
+   "label": "keep",
+   "place": "The dry rectangle under the dark car (008). It was parked before the 2:40 shower, so the asphalt under it is pale and dry while the street around it is black and wet.",
+   "finds": [
+    "An oil drip with a rainbow skin: a film of oil a few hundred nanometres thick on the rainwater that ran under the sill",
+    "A parking ticket blown off a windshield on Tuesday (alternate-side day), two days under here and still legible",
+    "A MetroCard with 25¢ on it, the yellow-and-blue card that OMNY replaced, kept 'just in case' and then dropped"
+   ],
+   "wonder": "Lie flat in the dark and look out: the world is a bright band between tyre and kerb, and every passer-by is a pair of feet.",
+   "light": "Dark under the car. The only light is the bright wet street outside, bounced up onto the oil pan's underside."
+  },
+  {
+   "i": 25,
+   "now": "Next to the spilled letters by the southern hydrant",
+   "label": "keep; add the hydrant's pentagonal nut and cast foundry date",
+   "place": "The kerb by the southern hydrant. A hydrant is a dated object: its bonnet carries the foundry's name and the year it was cast. The operating nut is a pentagon so only the FDNY's five-sided wrench will turn it.",
+   "finds": [
+    "The spilled mail from a broken rubber band: a seed catalogue for Fern (46 · 4F), a jury summons, a postcard of the White Horse from the 1960s",
+    "Spray-paint mark-out arrows from the water-main job. Utility colours are a real code: blue for water, red for electric, yellow for gas, orange for telecom",
+    "A cap chain whose links are climbable loops at 7 cm"
+   ],
+   "wonder": "At 7 cm the pentagon nut is a five-sided tower, its edges rounded by ninety years of wrenches.",
+   "light": "The wet pavement mirrors the sky. The hydrant's red is the brightest colour at your eye level."
+  },
+  {
+   "i": 26,
+   "now": "Floor 2 • The Projectionist’s workbench above Side B Records",
+   "label": "In Ruth’s film-trim bin",
+   "place": "The bin under the rewind bench where trimmed frames fall.",
+   "finds": [
+    "35 mm trims: each frame a tiny photograph you can read at 7 cm",
+    "Changeover cue dots in the frame corners",
+    "A 1962 trailer frame, a Bijou ticket stub"
+   ],
+   "wonder": "Under Ruth's bench lamp, one trim held up to the light throws a tiny moving-picture frame onto the floorboards.",
+   "light": "Ruth's bench lamp (44 is a west-side front room: no sun at 5 pm). Through the trims the lamp light turns amber and magenta."
+  },
+  {
+   "i": 27,
+   "now": "Floor 3 • among Mina’s tiny buildings above Side B Records",
+   "label": "On the corkboard between Mina and Theo’s rooms",
+   "place": "A cork cliff full of pinholes from decades of tenants.",
+   "finds": [
+    "Tape scraps, the corner of a 1994 Knicks schedule (the year they reached the Finals), a drawing pin holding a fragment of a 1970s concert flyer",
+    "Rust rings around old pinholes, darker the older they are",
+    "A curled fortune-cookie slip in the deepest hole"
+   ],
+   "wonder": "Every pinhole is a day someone wanted to remember something. At 7 cm the board is a cliff face of small dark caves.",
+   "light": "Lamp light rakes across the cork, so every pinhole is a shadowed cave."
+  },
+  {
+   "i": 28,
+   "now": "Floor 4 • beneath Ken’s type case above Side B Records",
+   "label": "In Ken’s hellbox",
+   "place": "The printer's 'hellbox' of broken type beside the case.",
+   "finds": [
+    "Mirror-image letters in lead",
+    "A 'pied' line, type that spilled and was never sorted back",
+    "The most worn letter, e",
+    "An 'fi' ligature, one piece of metal because the f's hook would hit the i's dot"
+   ],
+   "wonder": "Read the hellbox backwards, the way a compositor does. One line is still locked together, and it says GOODNIGHT HUDSON.",
+   "light": "West side, front room, high up: no direct sun, but the sunlit cornices across the street glow, and that reflected orange is the room's main light."
+  },
+  {
+   "i": 29,
+   "now": "Floor 2 • The Navigator’s workbench above Tiny Town Toys",
+   "label": "In Lou’s coil of line",
+   "place": "Lou Byrne's (45 · 2F) coil of manila line on the floor: a spiral canyon at 7 cm.",
+   "finds": [
+    "A fid for splicing, a sailmaker's palm",
+    "A longshoremen's union button from Pier 46, the real pier at the foot of Charles St",
+    "A monkey's fist, the weighted knot that lets a heaving line be thrown to a pier"
+   ],
+   "wonder": "Walk the spiral inward and it gets darker and quieter. At the centre is the line's end, whipped with blue twine.",
+   "light": "East side, floor 2: below the shadow line the west buildings cast (about 9.7 m), so it's in shade. Bright reflected sky comes off the wet street."
+  },
+  {
+   "i": 30,
+   "now": "Floor 3 • at the twins’ wooden fort above Tiny Town Toys",
+   "label": "In the shoebox of photos under the bunk",
+   "place": "Prints of the Parks' old row house.",
+   "finds": [
+    "Lab-dated prints from 1987 to 2004: the processing date is printed on the back of each",
+    "A school-picture wallet print",
+    "A lock of hair in wax paper",
+    "A negative strip where every face is reversed"
+   ],
+   "wonder": "Lay the prints in date order and the Parks' old row house grows a porch, loses a tree and gains a dog.",
+   "light": "East side, floor 3: the shadow line crosses the window, so a bar of low gold sun lies across the ceiling."
+  },
+  {
+   "i": 31,
+   "now": "Floor 4 • by Mrs Park’s patchwork samples above Tiny Town Toys",
+   "label": "In Mrs Park’s scrap basket",
+   "place": "Fabric from sixty years of family clothes.",
+   "finds": [
+    "A needle threader stamped with a woman's profile, the classic tin kind",
+    "A thimble worn through on one side",
+    "A bobbin of grey thread",
+    "Scraps from sixty years of the family's clothes, each pencilled on the selvage with whose it was and the year"
+   ],
+   "wonder": "The scraps make a family tree you can walk through: a school-uniform plaid, a wedding silk, a baby blanket's flannel.",
+   "light": "East side, floor 4: direct WSW sun at 8.6°, long and low across the floor. The basket sits in the beam and the loose thread ends turn gold."
+  },
+  {
+   "i": 32,
+   "now": "Floor 2 • The Painter’s workbench above Hudson Market",
+   "label": "On the ridge of Iris’s palette",
+   "place": "Decades of dried paint skins piled into strata on the palette edge.",
+   "finds": [
+    "A cadmium-red stratum from the year Iris painted only the White Horse's sign",
+    "A bead of cerulean like a glass marble",
+    "A dog hair sealed in a 2014 layer",
+    "Mixing notes pencilled on masking tape"
+   ],
+   "wonder": "Cut through the ridge like a road cut and you can read her years in colours: the cold blues of her first winters here, up to this October's oranges.",
+   "light": "West side, front room: no sun at 5:05. Cool sky light from the street, plus a warm bounce off the sunlit upper facades across Hudson. (That cool, even light is why painters like east-facing rooms.)"
+  },
+  {
+   "i": 33,
+   "now": "Floor 3 • beside Imani’s birthday candles above Hudson Market",
+   "label": "In the gap beside Imani’s stove",
+   "place": "The classic gap between stove and counter.",
+   "finds": [
+    "A birthday candle",
+    "A twist tie",
+    "A 1999 takeout menu",
+    "Jules's hospital ID clip",
+    "One ditalini"
+   ],
+   "wonder": "The gap is a time capsule sealed with grease. Everything that fell in since 1999 is still in the order it fell.",
+   "light": "Dark, except a thin blade of blue from the stove's pilot light."
+  },
+  {
+   "i": 34,
+   "now": "Floor 4 • under Fern’s seed table above Hudson Market",
+   "label": "In Fern’s seed drawer",
+   "place": "A drawer of labelled seed envelopes.",
+   "finds": [
+    "Maple samaras",
+    "Striped sunflower seeds",
+    "Nasturtium seeds wrinkled like tiny brains",
+    "Two Daffodil Project bulbs left over from planting the tree pits"
+   ],
+   "wonder": "Each envelope says where the parent plant grew, in Fern's hand: 'Charles St tree pit, 2019'.",
+   "light": "West side, front room, high up: no direct sun, but the sunlit cornices across the street glow, and that reflected orange is the room's main light."
+  },
+  {
+   "i": 35,
+   "now": "Floor 2 • The Watchmaker’s workbench above Luca’s Pizza",
+   "label": "In Sol’s movement tray",
+   "place": "Sol Bell's (47 · 2F) movement tray. This replaces the orrery, which duplicates Asha's.",
+   "finds": [
+    "Ruby jewels like red glass apples, a hairspring, repair marks inside a case back: 'J.A. 1908', 'S.B. 10/26'"
+   ],
+   "wonder": "Under the loupe, the oldest repair mark inside the case back is signed J.A. 1908: Auerbach, who founded the watch shop at 51 across the street.",
+   "light": "East side, floor 2: below the shadow line the west buildings cast (about 9.7 m), so it's in shade. Bright reflected sky comes off the wet street. Most of the light is the work lamp, magnified by the loupe."
+  },
+  {
+   "i": 36,
+   "now": "Floor 3 • by Otis’s model schooner above Luca’s Pizza",
+   "label": "Under the mast step of Otis’s skiff",
+   "place": "The dinghy Otis is restoring.",
+   "finds": [
+    "A 1946 dime under the mast step, the first year of the Roosevelt dime",
+    "Bronze boat nails",
+    "A curl of cedar shaving"
+   ],
+   "wonder": "A coin under the mast is a sailors' custom for luck. Otis chose a 1946 dime because that's the year his father was born.",
+   "light": "East side, floor 3: the shadow line crosses the window, so a bar of low gold sun lies across the ceiling."
+  },
+  {
+   "i": 37,
+   "now": "Floor 4 • under Vera’s chart table above Luca’s Pizza",
+   "label": "On Vera’s windowsill among the ladybugs",
+   "place": "West-facing sash on an east-side building: in the 5 pm sun (002).",
+   "finds": [
+    "Asian lady beetles gathering in the sash corners to overwinter, as they do on sunny west walls in late October",
+    "Chart weights and dividers",
+    "A dried lavender sprig in the sash pocket"
+   ],
+   "wonder": "No two beetles have the same number of spots. At 7 cm they're slow orange tortoises warming up in a row.",
+   "light": "East side, floor 4: direct WSW sun at 8.6°, long and low across the floor. The sill is the warmest place on the block, which is why the beetles chose it."
+  },
+  {
+   "i": 38,
+   "now": "Floor 2 • The Tailor’s workbench above Village Coffee Co.",
+   "label": "Under Mina’s treadle",
+   "place": "Under Mina Adler's (48 · 2F) treadle: the cast-iron fretwork of a treadle sewing machine.",
+   "finds": [
+    "Pins",
+    "Chalk dust",
+    "A thimble",
+    "A pattern piece pencilled 'for Celeste's swan'",
+    "A serial number cast into the iron bed: 1912"
+   ],
+   "wonder": "At 7 cm the treadle's iron fretwork is a cathedral window, and the chalk dust under it is a snowfield crossed by pin tracks.",
+   "light": "West side, front room: no sun at 5:05. Cool sky light from the street, plus a warm bounce off the sunlit upper facades across Hudson."
+  },
+  {
+   "i": 39,
+   "now": "Floor 3 • by the sheet music at The Duet above Village Coffee Co.",
+   "label": "Inside the Duet’s upright",
+   "place": "In the Duet's (Ari and Luis, 48 · 3F) piano bench. Using the bench keeps it distinct from hide 11 (inside the Night Owl's upright).",
+   "finds": [
+    "A fake book with a cracked spine",
+    "A metronome key",
+    "Sheet music marked in two hands: Ari's pencil fingering, Luis's ink"
+   ],
+   "wonder": "Two handwritings argue in the margins of the same song: 'slower' in pencil, 'no' in ink.",
+   "light": "West side, front room: no sun at 5:05. Cool sky light from the street, plus a warm bounce off the sunlit upper facades across Hudson."
+  },
+  {
+   "i": 40,
+   "now": "Floor 4 • by the little dress form above Village Coffee Co.",
+   "label": "In the sequins under Celeste’s cutting table",
+   "place": "Under Celeste's cutting table in 48's attic, on boards worn smooth by 197 years of feet.",
+   "finds": [
+    "Sequins and marabou from the swan costume for Saturday's Village Halloween Parade (31 Oct)",
+    "A broken needle",
+    "A sketch with a tally: 'feathers: 412'"
+   ],
+   "wonder": "When someone walks across the attic, the sequins on the floor throw tiny moving stars across the sloped ceiling.",
+   "light": "48's dormers face the street (east), so there's no direct sun. The reflected glow of 49's sunlit mansard across Hudson lights the sequins."
+  },
+  {
+   "i": 41,
+   "now": "Floor 2 • The Pianist’s workbench above The Night Owl",
+   "label": "In June’s piano bench",
+   "place": "In June Lee's (49 · 2F) piano bench: the hinged lid opens onto sixty years of music.",
+   "finds": [
+    "1940s sheet music",
+    "A set list: 'Two seats at the back'",
+    "A pencil stub",
+    "A Night Owl matchbook from 1961, the year the jazz room started"
+   ],
+   "wonder": "The set list is from the very first Wednesday set in 1961, in June's teacher's hand.",
+   "light": "East side, floor 2: below the shadow line the west buildings cast (about 9.7 m), so it's in shade. Bright reflected sky comes off the wet street. Below, the Night Owl's neon owl blinks on and off against the ceiling."
+  },
+  {
+   "i": 42,
+   "now": "Floor 3 • between Kay’s printing blocks above The Night Owl",
+   "label": "In Kay’s paste-up tray",
+   "place": "Avoids a second type case.",
+   "finds": [
+    "Waxed column strips from hot-wax paste-up",
+    "A craft knife",
+    "A half-used 1979 sheet of rub-down letters",
+    "A non-repro blue pencil"
+   ],
+   "wonder": "Kay's notes are in non-repro blue, a colour the printing camera couldn't see. At 7 cm you can read instructions that were never meant to be printed.",
+   "light": "East side, floor 3: the shadow line crosses the window, so a bar of low gold sun lies across the ceiling. A gold bar crosses the tray at 5 pm."
+  },
+  {
+   "i": 43,
+   "now": "Floor 4 • under Mel’s newspaper desk above The Night Owl",
+   "label": "In Mel’s stack of last editions",
+   "place": "In Mel's (49 · 4F) stack of last editions: the final issues of New York papers, collected one by one.",
+   "finds": [
+    "Last editions: the New York Herald Tribune (1966), the World Journal Tribune (1967), The New York Sun (30 Sep 2008), the Village Voice's last weekly print issue (September 2017)",
+    "String from the bundles",
+    "A coffee ring on the Herald Tribune's masthead"
+   ],
+   "wonder": "Each last edition is folded open to its own farewell.",
+   "light": "East side, floor 4: direct WSW sun at 8.6°, long and low across the floor. The newsprint glows orange."
+  },
+  {
+   "i": 44,
+   "now": "Floor 2 • The Writer’s workbench above Lenox Books",
+   "label": "Under Artie’s typewriter",
+   "place": "Under Artie North's (50 · 2F) typewriter, on the felt pad that muffles the keys.",
+   "finds": [
+    "Eraser crumbs",
+    "A carbon sheet that kept a mirror image of chapter seven's first page (the original was lost in a cab)",
+    "A dried bottle of correction fluid",
+    "A pink wheel eraser with its brush"
+   ],
+   "wonder": "Hold the carbon up to the window and chapter seven reads backwards: the only copy left.",
+   "light": "West side, front room: no sun at 5:05. Cool sky light from the street, plus a warm bounce off the sunlit upper facades across Hudson. The street lamps aren't on yet (sunset 5:55)."
+  },
+  {
+   "i": 45,
+   "now": "Floor 3 • at the pocket chessboard above Lenox Books",
+   "label": "Inside the Gambit’s chess clock",
+   "place": "Avoids a third chessboard.",
+   "finds": [
+    "Two clock movements",
+    "The red flag that falls when time runs out",
+    "A repair tag from Brass & Bell (51), dated 1979"
+   ],
+   "wonder": "Inside the case two clockworks face each other like rivals, and only one may run at a time.",
+   "light": "Dim. A thread of lamp light comes through each dial's glass."
+  },
+  {
+   "i": 46,
+   "now": "Floor 4 • beside Dee’s camera above Lenox Books",
+   "label": "In Dee’s darkroom tray",
+   "place": "In Dee Ruiz's (50 · 4F) darkroom tray, in the bathroom she blacks out with a towel under the door.",
+   "finds": [
+    "Fixer crystals like frost",
+    "A loupe, a giant lens at 7 cm",
+    "Negative strips",
+    "A test strip of seven grey steps"
+   ],
+   "wonder": "Under the red safelight, a print still in the tray slowly shows the block's roofline as seen from 51's turret.",
+   "light": "Red safelight."
+  },
+  {
+   "i": 47,
+   "now": "Floor 2 • The Conductor’s workbench above Brass & Bell",
+   "label": "In Ed’s ticket-punch confetti",
+   "place": "In Ed Vega's (51 · 2F) ticket-punch confetti. This replaces the second toy train.",
+   "finds": [
+    "Confetti in many shapes. Each conductor's punch cut a unique, registered shape (stars, crescents, hearts), so a punched ticket could be traced to who punched it",
+    "A brass ticket punch",
+    "A 1970s commuter ticket with three holes"
+   ],
+   "wonder": "Sort the confetti by shape and you get a census of every conductor Ed worked beside.",
+   "light": "East side, floor 2: below the shadow line the west buildings cast (about 9.7 m), so it's in shade. Bright reflected sky comes off the wet street."
+  },
+  {
+   "i": 48,
+   "now": "Floor 3 • behind Nina’s miniature proscenium above Brass & Bell",
+   "label": "In Dario’s gel swatch book",
+   "place": "In Nina and Dario's (51 · 3F, the dancers' flat) gel swatch book. Dario studies lighting design, and this is his book of coloured filters.",
+   "finds": [
+    "Numbered gel swatches",
+    "Two cut out to make a home-made coloured lamp",
+    "A cue sheet from a student show"
+   ],
+   "wonder": "Coloured shadows when light passes through the sheets. At 7 cm, stand behind the open book and the floor becomes a stained-glass window.",
+   "light": "East side, floor 3: the shadow line crosses the window, so a bar of low gold sun lies across the ceiling. Holding the book up into the beam turns the room every colour in order."
+  },
+  {
+   "i": 49,
+   "now": "Floor 4 • among Asha’s planets above Brass & Bell",
+   "label": "keep the orrery",
+   "place": "Keep Asha's orrery (51 · 4F) as the only one on the block, and show its brass gearing.",
+   "finds": [
+    "The maker's name and the year 1906 (the building's) engraved under the base",
+    "One moon replaced long ago by a pearl shirt button",
+    "A tiny oil can"
+   ],
+   "wonder": "Turn the crank and the gears count off a year. One moon is a pearl button that somebody substituted long ago.",
+   "light": "The brightest room on the block at 5 pm: the turret's west windows plus Asha's skylight (which needs glass, see 012)."
+  }
+ ]
+}

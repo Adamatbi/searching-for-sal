@@ -1,0 +1,299 @@
+[
+ {
+  "name": "d01-dig-full",
+  "file": "tools/claude/shots/r0405-dig/d01-dig-full.jpg",
+  "ms": 992,
+  "xyz": [
+   -17.7,
+   1.615,
+   15.75
+  ],
+  "yaw": 1.479,
+  "pitch": -0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.75,
+   "depth": 13.7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120
+  },
+  "errors": []
+ },
+ {
+  "name": "d02-ramp-top-7cm",
+  "file": "tools/claude/shots/r0405-dig/d02-ramp-top-7cm.jpg",
+  "ms": 978,
+  "xyz": [
+   -18.56,
+   0.065,
+   15.64
+  ],
+  "yaw": 1.571,
+  "pitch": -0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.6400000000000006,
+   "depth": 14.559999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120.2
+  },
+  "errors": []
+ },
+ {
+  "name": "d03-bottom-west-7cm",
+  "file": "tools/claude/shots/r0405-dig/d03-bottom-west-7cm.jpg",
+  "ms": 979,
+  "xyz": [
+   -19,
+   -0.226,
+   15.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.291,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.6400000000000006,
+   "depth": 15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 119.9
+  },
+  "errors": []
+ },
+ {
+  "name": "d04-bottom-north-7cm",
+  "file": "tools/claude/shots/r0405-dig/d04-bottom-north-7cm.jpg",
+  "ms": 982,
+  "xyz": [
+   -19.1,
+   -0.233,
+   15.8
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.8000000000000007,
+   "depth": 15.100000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120.5
+  },
+  "errors": []
+ },
+ {
+  "name": "d05-bottom-south-7cm",
+  "file": "tools/claude/shots/r0405-dig/d05-bottom-south-7cm.jpg",
+  "ms": 974,
+  "xyz": [
+   -19.1,
+   -0.233,
+   15.5
+  ],
+  "yaw": 3.142,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.5,
+   "depth": 15.100000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 667,
+   "textures": 1127,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120
+  },
+  "errors": []
+ },
+ {
+  "name": "d06-up-from-bottom-7cm",
+  "file": "tools/claude/shots/r0405-dig/d06-up-from-bottom-7cm.jpg",
+  "ms": 976,
+  "xyz": [
+   -19.1,
+   -0.233,
+   15.64
+  ],
+  "yaw": -1.571,
+  "pitch": 0.6,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.6400000000000006,
+   "depth": 15.100000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120.4
+  },
+  "errors": []
+ },
+ {
+  "name": "d07-toothbrush-8mm",
+  "file": "tools/claude/shots/r0405-dig/d07-toothbrush-8mm.jpg",
+  "ms": 970,
+  "xyz": [
+   -19.135,
+   -0.291,
+   15.86
+  ],
+  "yaw": 3.142,
+  "pitch": 0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.8599999999999994,
+   "depth": 15.135000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120.5
+  },
+  "errors": []
+ },
+ {
+  "name": "d08-doll-8mm",
+  "file": "tools/claude/shots/r0405-dig/d08-doll-8mm.jpg",
+  "ms": 986,
+  "xyz": [
+   -19.2,
+   -0.291,
+   15.404
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.404,
+   "depth": 15.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 120.8
+  },
+  "errors": []
+ },
+ {
+  "name": "d09-kitchen-8mm",
+  "file": "tools/claude/shots/r0405-dig/d09-kitchen-8mm.jpg",
+  "ms": 984,
+  "xyz": [
+   -19.23,
+   -0.291,
+   15.73
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.298,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.7300000000000004,
+   "depth": 15.23
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 688,
+   "textures": 1128,
+   "programs": 75,
+   "children": 3285,
+   "pixelRatio": 1,
+   "heapMB": 121.1
+  },
+  "errors": []
+ }
+]

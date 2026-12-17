@@ -1,0 +1,344 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T05:57:41.210Z",
+  "sourceBytes": 1509155,
+  "capturedAt": "2026-12-17T06:00:05.748Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 9138680,
+    "geometries": 380,
+    "textures": 907,
+    "clock": 0.09159999999999946
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.67,
+    "maxFrameMs": 16.8,
+    "approxFps": 60
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-brass-bell-overview-175m",
+      "file": "tools/gemini/shots/pass7/01-brass-bell-overview-175m.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          16.2,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-brass-bell-counter-bell-clocks",
+      "file": "tools/gemini/shots/pass7/02-brass-bell-counter-bell-clocks.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          16.3,
+          1.61525,
+          -16.6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.25,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-brass-bell-wall-clocks-cuckoo",
+      "file": "tools/gemini/shots/pass7/03-brass-bell-wall-clocks-cuckoo.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          18.2,
+          1.61525,
+          -17.6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -0.55,
+        "pitch": 0.14,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-brass-bell-bench-34cm",
+      "file": "tools/gemini/shots/pass7/04-brass-bell-bench-34cm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          16.3,
+          0.31382000000000004,
+          -20.5
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -1.52,
+        "pitch": -0.28,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-brass-bell-strap-climb-7cm",
+      "file": "tools/gemini/shots/pass7/05-brass-bell-strap-climb-7cm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          16.03,
+          0.06461000000000001,
+          -20.573
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": 0.25,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-brass-bell-bench-mat-7cm",
+      "file": "tools/gemini/shots/pass7/06-brass-bell-bench-mat-7cm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          16.82,
+          0.06461000000000001,
+          -20.42
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-brass-bell-992b-watch-8mm",
+      "file": "tools/gemini/shots/pass7/07-brass-bell-992b-watch-8mm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          17.05,
+          0.945644,
+          -20.42
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-brass-bell-992b-ticket-8mm",
+      "file": "tools/gemini/shots/pass7/08-brass-bell-992b-ticket-8mm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          17.18,
+          0.945644,
+          -20.22
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-brass-bell-clock-latch-7cm",
+      "file": "tools/gemini/shots/pass7/09-brass-bell-clock-latch-7cm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          19.65,
+          0.06461000000000001,
+          -14.27
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-brass-bell-clock-interior-7cm",
+      "file": "tools/gemini/shots/pass7/10-brass-bell-clock-interior-7cm.png",
+      "locationLabel": "Brass & Bell",
+      "state": {
+        "xyz": [
+          19.25,
+          0.06461000000000001,
+          -14.27
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": 0.2,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-roof-51-sparrow-nest-rebuilt-7cm",
+      "file": "tools/gemini/shots/pass7/11-roof-51-sparrow-nest-rebuilt-7cm.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          17.55,
+          13.61461,
+          -14.305
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.1,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-roof-51-sparrow-cog-8mm",
+      "file": "tools/gemini/shots/pass7/12-roof-51-sparrow-cog-8mm.png",
+      "locationLabel": "51 Hudson · Roof",
+      "state": {
+        "xyz": [
+          17.88,
+          13.557384,
+          -14.305
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-shaft-47-aerogram-7cm",
+      "file": "tools/gemini/shots/pass7/13-shaft-47-aerogram-7cm.png",
+      "locationLabel": "47 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28.35,
+          0.06461000000000001,
+          6.22
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.35,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-shaft-47-aerogram-cave-8mm",
+      "file": "tools/gemini/shots/pass7/14-shaft-47-aerogram-cave-8mm.png",
+      "locationLabel": "47 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28.53,
+          0.007384000000000001,
+          6.28
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.4,
+        "pitch": -0.02,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-shaft-47-tin-van-7cm",
+      "file": "tools/gemini/shots/pass7/15-shaft-47-tin-van-7cm.png",
+      "locationLabel": "47 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          27.78,
+          0.06461000000000001,
+          5.64
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-street-spawn-check",
+      "file": "tools/gemini/shots/pass7/16-street-spawn-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "At the rear market shelves",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 2612,
+    "frames": 33
+  }
+}

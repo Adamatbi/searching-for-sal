@@ -1,0 +1,101 @@
+[
+ {
+  "name": "st0-175-stairs",
+  "file": "tools/claude/shots/r0505-stairs45/st0-175-stairs.jpg",
+  "ms": 781,
+  "xyz": [
+   26,
+   4.001,
+   12.4
+  ],
+  "yaw": 3.142,
+  "pitch": -0.35,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 2.386,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.40000000000000036,
+   "depth": 10.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 128.2
+  },
+  "errors": []
+ },
+ {
+  "name": "st4-34cm-stairs",
+  "file": "tools/claude/shots/r0505-stairs45/st4-34cm-stairs.jpg",
+  "ms": 784,
+  "xyz": [
+   25.95,
+   2.989,
+   12.9
+  ],
+  "yaw": 3.142,
+  "pitch": -0.2,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 2.675,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.9000000000000004,
+   "depth": 10.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 128
+  },
+  "errors": []
+ },
+ {
+  "name": "st5-7cm-stairs-side",
+  "file": "tools/claude/shots/r0505-stairs45/st5-7cm-stairs-side.jpg",
+  "ms": 785,
+  "xyz": [
+   25.85,
+   3.348,
+   13.95
+  ],
+  "yaw": -1.571,
+  "pitch": -0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 3.283,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.9499999999999993,
+   "depth": 10.500000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127.6
+  },
+  "errors": []
+ }
+]

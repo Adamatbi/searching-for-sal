@@ -1,0 +1,101 @@
+[
+ {
+  "name": "b02-oven-full-B",
+  "file": "tools/claude/shots/r0330-cellar-ab/b02-oven-full-B.jpg",
+  "ms": 2585,
+  "xyz": [
+   13.9,
+   -1.065,
+   9.55
+  ],
+  "yaw": 1.571,
+  "pitch": 0.08,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.4499999999999993,
+   "depth": -1.4499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 644,
+   "textures": 1051,
+   "programs": 67,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 224.5
+  },
+  "errors": []
+ },
+ {
+  "name": "b05-bins-full-B",
+  "file": "tools/claude/shots/r0330-cellar-ab/b05-bins-full-B.jpg",
+  "ms": 2583,
+  "xyz": [
+   13.4,
+   -1.065,
+   12.2
+  ],
+  "yaw": 2.266,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.1999999999999993,
+   "depth": -1.9499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 644,
+   "textures": 1051,
+   "programs": 67,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 241.4
+  },
+  "errors": []
+ },
+ {
+  "name": "b06-coal-door-full-B",
+  "file": "tools/claude/shots/r0330-cellar-ab/b06-coal-door-full-B.jpg",
+  "ms": 2587,
+  "xyz": [
+   13.6,
+   -1.065,
+   13
+  ],
+  "yaw": -2.001,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1,
+   "depth": -1.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 644,
+   "textures": 1051,
+   "programs": 67,
+   "children": 3140,
+   "pixelRatio": 1,
+   "heapMB": 226
+  },
+  "errors": []
+ }
+]

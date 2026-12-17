@@ -1,0 +1,206 @@
+[
+ {
+  "name": "Floor 2 • The Painter’s workbench above Hudson Market",
+  "file": "tools/claude/shots/r0112-recheck/v01-palette-7cm.jpg",
+  "ms": 1359,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.645,
+   4.165,
+   4.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.6400000000000006,
+   "depth": 1.6445000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 384,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 93.6
+  },
+  "errors": []
+ },
+ {
+  "name": "By the snail garden at the tree past the bicycle",
+  "file": "tools/claude/shots/r0112-recheck/v02-snail-8mm.jpg",
+  "ms": 973,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   0.502,
+   0.007,
+   -0.46
+  ],
+  "yaw": 1.571,
+  "pitch": 1.392,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2.46,
+   "depth": -4.5018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 384,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 82.3
+  },
+  "errors": []
+ },
+ {
+  "name": "v04-bezel-8mm-above",
+  "file": "tools/claude/shots/r0112-recheck/v04-bezel-8mm-above.jpg",
+  "ms": 975,
+  "xyz": [
+   17.099,
+   0.962,
+   -20.42
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.955,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4200000000000017,
+   "depth": 1.7490000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 384,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 91.2
+  },
+  "errors": []
+ },
+ {
+  "name": "v05-bezel-8mm-side",
+  "file": "tools/claude/shots/r0112-recheck/v05-bezel-8mm-side.jpg",
+  "ms": 984,
+  "xyz": [
+   17.134,
+   0.955,
+   -20.375
+  ],
+  "yaw": 0,
+  "pitch": -0.45,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.948,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.375,
+   "depth": 1.7840000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 384,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 100.4
+  },
+  "errors": []
+ },
+ {
+  "name": "Inside the tall-case clock at Brass & Bell",
+  "file": "tools/claude/shots/r0112-recheck/v09-hide12-7cm.jpg",
+  "ms": 1006,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   19.177,
+   0.065,
+   -13.868
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.826500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 409,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 96.6
+  },
+  "errors": []
+ },
+ {
+  "name": "v10-latch-gap-7cm",
+  "file": "tools/claude/shots/r0112-recheck/v10-latch-gap-7cm.jpg",
+  "ms": 1001,
+  "xyz": [
+   19.56,
+   0.065,
+   -14.27
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.7300000000000004,
+   "depth": 4.209999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 409,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 95
+  },
+  "errors": []
+ }
+]

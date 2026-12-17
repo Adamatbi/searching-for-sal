@@ -1,0 +1,1190 @@
+[
+ {
+  "name": "26Ruth-7-0",
+  "file": "tools/claude/shots/r0525-residents/26Ruth-7-0.jpg",
+  "ms": 585,
+  "xyz": [
+   -6.601,
+   4.165,
+   16.183
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.183,
+   "depth": 2.601
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 767,
+   "textures": 1289,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 129.6
+  },
+  "errors": []
+ },
+ {
+  "name": "26Ruth-7-1",
+  "file": "tools/claude/shots/r0525-residents/26Ruth-7-1.jpg",
+  "ms": 520,
+  "xyz": [
+   -6.601,
+   4.165,
+   16.183
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.183,
+   "depth": 2.601
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 767,
+   "textures": 1289,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.3
+  },
+  "errors": []
+ },
+ {
+  "name": "26Ruth-7-2",
+  "file": "tools/claude/shots/r0525-residents/26Ruth-7-2.jpg",
+  "ms": 539,
+  "xyz": [
+   -6.601,
+   4.165,
+   16.183
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.183,
+   "depth": 2.601
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 767,
+   "textures": 1289,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.1
+  },
+  "errors": []
+ },
+ {
+  "name": "26Ruth-7-3",
+  "file": "tools/claude/shots/r0525-residents/26Ruth-7-3.jpg",
+  "ms": 556,
+  "xyz": [
+   -6.601,
+   4.165,
+   16.183
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.183,
+   "depth": 2.601
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 819,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.4
+  },
+  "errors": []
+ },
+ {
+  "name": "26Ruth-8-0",
+  "file": "tools/claude/shots/r0525-residents/26Ruth-8-0.jpg",
+  "ms": 534,
+  "xyz": [
+   -6.601,
+   4.107,
+   16.183
+  ],
+  "yaw": 0,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.183,
+   "depth": 2.601
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 819,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.6
+  },
+  "errors": []
+ },
+ {
+  "name": "26Ruth-8-2",
+  "file": "tools/claude/shots/r0525-residents/26Ruth-8-2.jpg",
+  "ms": 524,
+  "xyz": [
+   -6.601,
+   4.107,
+   16.183
+  ],
+  "yaw": 3.142,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.183,
+   "depth": 2.601
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 819,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130
+  },
+  "errors": []
+ },
+ {
+  "name": "27Clara-7-0",
+  "file": "tools/claude/shots/r0525-residents/27Clara-7-0.jpg",
+  "ms": 543,
+  "xyz": [
+   -7.016,
+   7.315,
+   12.372
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.3719999999999999,
+   "depth": 3.016
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 819,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.5
+  },
+  "errors": []
+ },
+ {
+  "name": "27Clara-7-1",
+  "file": "tools/claude/shots/r0525-residents/27Clara-7-1.jpg",
+  "ms": 529,
+  "xyz": [
+   -7.016,
+   7.315,
+   12.372
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.3719999999999999,
+   "depth": 3.016
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 819,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.8
+  },
+  "errors": []
+ },
+ {
+  "name": "27Clara-7-2",
+  "file": "tools/claude/shots/r0525-residents/27Clara-7-2.jpg",
+  "ms": 527,
+  "xyz": [
+   -7.016,
+   7.315,
+   12.372
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.3719999999999999,
+   "depth": 3.016
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 819,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.7
+  },
+  "errors": []
+ },
+ {
+  "name": "27Clara-7-3",
+  "file": "tools/claude/shots/r0525-residents/27Clara-7-3.jpg",
+  "ms": 561,
+  "xyz": [
+   -7.016,
+   7.315,
+   12.372
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.3719999999999999,
+   "depth": 3.016
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 822,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.8
+  },
+  "errors": []
+ },
+ {
+  "name": "27Clara-8-0",
+  "file": "tools/claude/shots/r0525-residents/27Clara-8-0.jpg",
+  "ms": 532,
+  "xyz": [
+   -7.016,
+   7.257,
+   12.372
+  ],
+  "yaw": 0,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.3719999999999999,
+   "depth": 3.016
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 822,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.7
+  },
+  "errors": []
+ },
+ {
+  "name": "27Clara-8-2",
+  "file": "tools/claude/shots/r0525-residents/27Clara-8-2.jpg",
+  "ms": 523,
+  "xyz": [
+   -7.016,
+   7.257,
+   12.372
+  ],
+  "yaw": 3.142,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.3719999999999999,
+   "depth": 3.016
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 822,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.3
+  },
+  "errors": []
+ },
+ {
+  "name": "28Ken-7-0",
+  "file": "tools/claude/shots/r0525-residents/28Ken-7-0.jpg",
+  "ms": 543,
+  "xyz": [
+   -6.47,
+   10.465,
+   8.189
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.4700000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 822,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.5
+  },
+  "errors": []
+ },
+ {
+  "name": "28Ken-7-1",
+  "file": "tools/claude/shots/r0525-residents/28Ken-7-1.jpg",
+  "ms": 524,
+  "xyz": [
+   -6.47,
+   10.465,
+   8.189
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.4700000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 822,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.6
+  },
+  "errors": []
+ },
+ {
+  "name": "28Ken-7-2",
+  "file": "tools/claude/shots/r0525-residents/28Ken-7-2.jpg",
+  "ms": 527,
+  "xyz": [
+   -6.47,
+   10.465,
+   8.189
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.4700000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 822,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.6
+  },
+  "errors": []
+ },
+ {
+  "name": "28Ken-7-3",
+  "file": "tools/claude/shots/r0525-residents/28Ken-7-3.jpg",
+  "ms": 566,
+  "xyz": [
+   -6.47,
+   10.465,
+   8.189
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.4700000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 825,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131
+  },
+  "errors": []
+ },
+ {
+  "name": "28Ken-8-0",
+  "file": "tools/claude/shots/r0525-residents/28Ken-8-0.jpg",
+  "ms": 532,
+  "xyz": [
+   -6.47,
+   10.407,
+   8.189
+  ],
+  "yaw": 0,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.4700000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 825,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.6
+  },
+  "errors": []
+ },
+ {
+  "name": "28Ken-8-2",
+  "file": "tools/claude/shots/r0525-residents/28Ken-8-2.jpg",
+  "ms": 518,
+  "xyz": [
+   -6.47,
+   10.407,
+   8.189
+  ],
+  "yaw": 3.142,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.811,
+   "depth": 2.4700000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 825,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 132.6
+  },
+  "errors": []
+ },
+ {
+  "name": "29Lou-7-0",
+  "file": "tools/claude/shots/r0525-residents/29Lou-7-0.jpg",
+  "ms": 532,
+  "xyz": [
+   19.588,
+   4.165,
+   8.38
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.620000000000001,
+   "depth": 4.238000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 825,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 132.6
+  },
+  "errors": []
+ },
+ {
+  "name": "29Lou-7-1",
+  "file": "tools/claude/shots/r0525-residents/29Lou-7-1.jpg",
+  "ms": 585,
+  "xyz": [
+   19.588,
+   4.165,
+   8.38
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.620000000000001,
+   "depth": 4.238000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 839,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.4
+  },
+  "errors": []
+ },
+ {
+  "name": "29Lou-7-2",
+  "file": "tools/claude/shots/r0525-residents/29Lou-7-2.jpg",
+  "ms": 518,
+  "xyz": [
+   19.588,
+   4.165,
+   8.38
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.620000000000001,
+   "depth": 4.238000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 839,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.4
+  },
+  "errors": []
+ },
+ {
+  "name": "29Lou-7-3",
+  "file": "tools/claude/shots/r0525-residents/29Lou-7-3.jpg",
+  "ms": 522,
+  "xyz": [
+   19.588,
+   4.165,
+   8.38
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.620000000000001,
+   "depth": 4.238000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 839,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.6
+  },
+  "errors": []
+ },
+ {
+  "name": "29Lou-8-0",
+  "file": "tools/claude/shots/r0525-residents/29Lou-8-0.jpg",
+  "ms": 526,
+  "xyz": [
+   19.588,
+   4.107,
+   8.38
+  ],
+  "yaw": 0,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.620000000000001,
+   "depth": 4.238000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 839,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 133.5
+  },
+  "errors": []
+ },
+ {
+  "name": "29Lou-8-2",
+  "file": "tools/claude/shots/r0525-residents/29Lou-8-2.jpg",
+  "ms": 518,
+  "xyz": [
+   19.588,
+   4.107,
+   8.38
+  ],
+  "yaw": 3.142,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.620000000000001,
+   "depth": 4.238000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 839,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 133
+  },
+  "errors": []
+ },
+ {
+  "name": "36Otis-7-0",
+  "file": "tools/claude/shots/r0525-residents/36Otis-7-0.jpg",
+  "ms": 533,
+  "xyz": [
+   18.061,
+   7.315,
+   -2.434
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.434,
+   "depth": 2.7110000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 841,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.7
+  },
+  "errors": []
+ },
+ {
+  "name": "36Otis-7-1",
+  "file": "tools/claude/shots/r0525-residents/36Otis-7-1.jpg",
+  "ms": 581,
+  "xyz": [
+   18.061,
+   7.315,
+   -2.434
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.434,
+   "depth": 2.7110000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 844,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 133.2
+  },
+  "errors": []
+ },
+ {
+  "name": "36Otis-7-2",
+  "file": "tools/claude/shots/r0525-residents/36Otis-7-2.jpg",
+  "ms": 518,
+  "xyz": [
+   18.061,
+   7.315,
+   -2.434
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.434,
+   "depth": 2.7110000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 844,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 132.9
+  },
+  "errors": []
+ },
+ {
+  "name": "36Otis-7-3",
+  "file": "tools/claude/shots/r0525-residents/36Otis-7-3.jpg",
+  "ms": 522,
+  "xyz": [
+   18.061,
+   7.315,
+   -2.434
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.434,
+   "depth": 2.7110000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 844,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.6
+  },
+  "errors": []
+ },
+ {
+  "name": "36Otis-8-0",
+  "file": "tools/claude/shots/r0525-residents/36Otis-8-0.jpg",
+  "ms": 529,
+  "xyz": [
+   18.061,
+   7.257,
+   -2.434
+  ],
+  "yaw": 0,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.434,
+   "depth": 2.7110000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 844,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 132.9
+  },
+  "errors": []
+ },
+ {
+  "name": "36Otis-8-2",
+  "file": "tools/claude/shots/r0525-residents/36Otis-8-2.jpg",
+  "ms": 532,
+  "xyz": [
+   18.061,
+   7.257,
+   -2.434
+  ],
+  "yaw": 3.142,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.434,
+   "depth": 2.7110000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 844,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 133.3
+  },
+  "errors": []
+ },
+ {
+  "name": "37Vera-7-0",
+  "file": "tools/claude/shots/r0525-residents/37Vera-7-0.jpg",
+  "ms": 534,
+  "xyz": [
+   16.052,
+   10.465,
+   2.747
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.7469999999999999,
+   "depth": 0.702
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.3
+  },
+  "errors": []
+ },
+ {
+  "name": "37Vera-7-1",
+  "file": "tools/claude/shots/r0525-residents/37Vera-7-1.jpg",
+  "ms": 565,
+  "xyz": [
+   16.052,
+   10.465,
+   2.747
+  ],
+  "yaw": 1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.7469999999999999,
+   "depth": 0.702
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.4
+  },
+  "errors": []
+ },
+ {
+  "name": "37Vera-7-2",
+  "file": "tools/claude/shots/r0525-residents/37Vera-7-2.jpg",
+  "ms": 519,
+  "xyz": [
+   16.052,
+   10.465,
+   2.747
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.7469999999999999,
+   "depth": 0.702
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.8
+  },
+  "errors": []
+ },
+ {
+  "name": "37Vera-7-3",
+  "file": "tools/claude/shots/r0525-residents/37Vera-7-3.jpg",
+  "ms": 523,
+  "xyz": [
+   16.052,
+   10.465,
+   2.747
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.7469999999999999,
+   "depth": 0.702
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 132.3
+  },
+  "errors": []
+ },
+ {
+  "name": "37Vera-8-0",
+  "file": "tools/claude/shots/r0525-residents/37Vera-8-0.jpg",
+  "ms": 527,
+  "xyz": [
+   16.052,
+   10.407,
+   2.747
+  ],
+  "yaw": 0,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.7469999999999999,
+   "depth": 0.702
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 132.6
+  },
+  "errors": []
+ },
+ {
+  "name": "37Vera-8-2",
+  "file": "tools/claude/shots/r0525-residents/37Vera-8-2.jpg",
+  "ms": 515,
+  "xyz": [
+   16.052,
+   10.407,
+   2.747
+  ],
+  "yaw": 3.142,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.7469999999999999,
+   "depth": 0.702
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 131.3
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,794 @@
+[
+ {
+  "name": "s1-start",
+  "file": "tools/claude/shots/r0005-review/s1-start.jpg",
+  "ms": 1044,
+  "xyz": [
+   -0.474,
+   1.615,
+   9.43
+  ],
+  "yaw": 0.239,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5700000000000003,
+   "depth": -3.526
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s2-road-north",
+  "file": "tools/claude/shots/r0005-review/s2-road-north.jpg",
+  "ms": 1031,
+  "xyz": [
+   5.6,
+   1.495,
+   14
+  ],
+  "yaw": 0,
+  "pitch": 0.04,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -2,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.5
+  },
+  "errors": []
+ },
+ {
+  "name": "s3-road-south",
+  "file": "tools/claude/shots/r0005-review/s3-road-south.jpg",
+  "ms": 1032,
+  "xyz": [
+   5.6,
+   1.495,
+   -18
+  ],
+  "yaw": 3.142,
+  "pitch": 0.04,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s4-east-facades-lit",
+  "file": "tools/claude/shots/r0005-review/s4-east-facades-lit.jpg",
+  "ms": 1036,
+  "xyz": [
+   3,
+   1.495,
+   -3
+  ],
+  "yaw": -1.571,
+  "pitch": 0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -5,
+   "depth": -7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s5-west-facades-shade",
+  "file": "tools/claude/shots/r0005-review/s5-west-facades-shade.jpg",
+  "ms": 1033,
+  "xyz": [
+   8.5,
+   1.495,
+   -3
+  ],
+  "yaw": 1.571,
+  "pitch": 0.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 5,
+   "depth": -6.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 344,
+   "textures": 868,
+   "programs": 41,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s6-tinytown-back-shelves",
+  "file": "tools/claude/shots/r0005-review/s6-tinytown-back-shelves.jpg",
+  "ms": 1133,
+  "xyz": [
+   17.5,
+   1.615,
+   12.5
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.5,
+   "depth": 2.1500000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.8
+  },
+  "errors": []
+ },
+ {
+  "name": "h1-south-skyline",
+  "file": "tools/claude/shots/r0005-review/h1-south-skyline.jpg",
+  "ms": 1040,
+  "xyz": [
+   5.6,
+   1.495,
+   12
+  ],
+  "yaw": 3.142,
+  "pitch": 0.07,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 57.7
+  },
+  "errors": []
+ },
+ {
+  "name": "h2-north-skyline",
+  "file": "tools/claude/shots/r0005-review/h2-north-skyline.jpg",
+  "ms": 1067,
+  "xyz": [
+   5.6,
+   1.495,
+   -14
+  ],
+  "yaw": 0,
+  "pitch": 0.07,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -4,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.5
+  },
+  "errors": []
+ },
+ {
+  "name": "h3-northeast",
+  "file": "tools/claude/shots/r0005-review/h3-northeast.jpg",
+  "ms": 1066,
+  "xyz": [
+   0.5,
+   1.615,
+   -21
+  ],
+  "yaw": -0.75,
+  "pitch": 0.18,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 3,
+   "depth": -4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 59.1
+  },
+  "errors": []
+ },
+ {
+  "name": "h4-charles-west",
+  "file": "tools/claude/shots/r0005-review/h4-charles-west.jpg",
+  "ms": 1032,
+  "xyz": [
+   -2,
+   1.615,
+   19.6
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -7.600000000000001,
+   "depth": -2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.3
+  },
+  "errors": []
+ },
+ {
+  "name": "h5-charles-east",
+  "file": "tools/claude/shots/r0005-review/h5-charles-east.jpg",
+  "ms": 1029,
+  "xyz": [
+   13,
+   1.615,
+   19.6
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 7.600000000000001,
+   "depth": -2.3499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 59.1
+  },
+  "errors": []
+ },
+ {
+  "name": "h6-perry-west",
+  "file": "tools/claude/shots/r0005-review/h6-perry-west.jpg",
+  "ms": 1037,
+  "xyz": [
+   -2,
+   1.615,
+   -25.4
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 7.399999999999999,
+   "depth": -2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.3
+  },
+  "errors": []
+ },
+ {
+  "name": "h7-perry-east",
+  "file": "tools/claude/shots/r0005-review/h7-perry-east.jpg",
+  "ms": 1034,
+  "xyz": [
+   13,
+   1.615,
+   -25.4
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -7.399999999999999,
+   "depth": -2.3499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58
+  },
+  "errors": []
+ },
+ {
+  "name": "h8-little-house",
+  "file": "tools/claude/shots/r0005-review/h8-little-house.jpg",
+  "ms": 1033,
+  "xyz": [
+   -6,
+   1.7,
+   21.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.085,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -9.64,
+   "depth": 2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.2
+  },
+  "errors": []
+ },
+ {
+  "name": "y1-45-back-door-out",
+  "file": "tools/claude/shots/r0005-review/y1-45-back-door-out.jpg",
+  "ms": 1028,
+  "xyz": [
+   25.6,
+   1.615,
+   16
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 4,
+   "depth": 10.250000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.8
+  },
+  "errors": []
+ },
+ {
+  "name": "y2-45-yard-north",
+  "file": "tools/claude/shots/r0005-review/y2-45-yard-north.jpg",
+  "ms": 1037,
+  "xyz": [
+   28.8,
+   1.615,
+   15.2
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 3.1999999999999993,
+   "depth": 13.450000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.4
+  },
+  "errors": []
+ },
+ {
+  "name": "y3-45-yard-rear-facade",
+  "file": "tools/claude/shots/r0005-review/y3-45-yard-rear-facade.jpg",
+  "ms": 1061,
+  "xyz": [
+   31.5,
+   1.615,
+   13.5
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.5,
+   "depth": 16.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.9
+  },
+  "errors": []
+ },
+ {
+  "name": "y4-48-yard-north",
+  "file": "tools/claude/shots/r0005-review/y4-48-yard-north.jpg",
+  "ms": 1036,
+  "xyz": [
+   -17.5,
+   1.615,
+   -9.5
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 1.5,
+   "depth": 13.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 59.3
+  },
+  "errors": []
+ },
+ {
+  "name": "y5-48-yard-rear-facade",
+  "file": "tools/claude/shots/r0005-review/y5-48-yard-rear-facade.jpg",
+  "ms": 1026,
+  "xyz": [
+   -20.5,
+   1.615,
+   -8.5
+  ],
+  "yaw": -1.571,
+  "pitch": 0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5,
+   "depth": 16.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.8
+  },
+  "errors": []
+ },
+ {
+  "name": "y6-west-roof-over-coping",
+  "file": "tools/claude/shots/r0005-review/y6-west-roof-over-coping.jpg",
+  "ms": 1038,
+  "xyz": [
+   -11.6,
+   15.165,
+   0.5
+  ],
+  "yaw": 1.571,
+  "pitch": -0.55,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.5,
+   "depth": 7.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.9
+  },
+  "errors": []
+ },
+ {
+  "name": "y7-east-roof-over-coping",
+  "file": "tools/claude/shots/r0005-review/y7-east-roof-over-coping.jpg",
+  "ms": 1036,
+  "xyz": [
+   22.9,
+   15.165,
+   4.5
+  ],
+  "yaw": -1.571,
+  "pitch": -0.55,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 2.5,
+   "depth": 7.549999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 59.3
+  },
+  "errors": []
+ },
+ {
+  "name": "y8-west-yards-aerial",
+  "file": "tools/claude/shots/r0005-review/y8-west-yards-aerial.jpg",
+  "ms": 1030,
+  "xyz": [
+   -18.5,
+   26,
+   -3
+  ],
+  "yaw": 0,
+  "pitch": -1.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 24.385,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -5,
+   "depth": 14.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.6
+  },
+  "errors": []
+ },
+ {
+  "name": "y9-east-yards-aerial",
+  "file": "tools/claude/shots/r0005-review/y9-east-yards-aerial.jpg",
+  "ms": 1037,
+  "xyz": [
+   29.8,
+   26,
+   -3
+  ],
+  "yaw": 0,
+  "pitch": -1.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 24.385,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 5,
+   "depth": 14.450000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.2
+  },
+  "errors": []
+ },
+ {
+  "name": "y10-47-shaft-34cm",
+  "file": "tools/claude/shots/r0005-review/y10-47-shaft-34cm.jpg",
+  "ms": 1029,
+  "xyz": [
+   29.2,
+   0.314,
+   6
+  ],
+  "yaw": 1.571,
+  "pitch": 0.5,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 4,
+   "depth": 13.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 345,
+   "textures": 868,
+   "programs": 42,
+   "children": 2272,
+   "pixelRatio": 1,
+   "heapMB": 58.6
+  },
+  "errors": []
+ }
+]

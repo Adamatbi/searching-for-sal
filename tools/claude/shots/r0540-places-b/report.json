@@ -1,0 +1,1190 @@
+[
+ {
+  "name": "41June-0",
+  "file": "tools/claude/shots/r0540-places-b/41June-0.jpg",
+  "ms": 530,
+  "xyz": [
+   18.337,
+   4.165,
+   -11.948
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.9480000000000004,
+   "depth": 2.987
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 906,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.1
+  },
+  "errors": []
+ },
+ {
+  "name": "41June-1",
+  "file": "tools/claude/shots/r0540-places-b/41June-1.jpg",
+  "ms": 601,
+  "xyz": [
+   18.337,
+   4.165,
+   -11.948
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.9480000000000004,
+   "depth": 2.987
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.8
+  },
+  "errors": []
+ },
+ {
+  "name": "41June-2",
+  "file": "tools/claude/shots/r0540-places-b/41June-2.jpg",
+  "ms": 533,
+  "xyz": [
+   18.337,
+   4.165,
+   -11.948
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.9480000000000004,
+   "depth": 2.987
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.1
+  },
+  "errors": []
+ },
+ {
+  "name": "41June-3",
+  "file": "tools/claude/shots/r0540-places-b/41June-3.jpg",
+  "ms": 523,
+  "xyz": [
+   18.337,
+   4.165,
+   -11.948
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.9480000000000004,
+   "depth": 2.987
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.2
+  },
+  "errors": []
+ },
+ {
+  "name": "42Kay-0",
+  "file": "tools/claude/shots/r0540-places-b/42Kay-0.jpg",
+  "ms": 529,
+  "xyz": [
+   18.236,
+   7.315,
+   -8.518
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.5180000000000007,
+   "depth": 2.886000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186
+  },
+  "errors": []
+ },
+ {
+  "name": "42Kay-1",
+  "file": "tools/claude/shots/r0540-places-b/42Kay-1.jpg",
+  "ms": 580,
+  "xyz": [
+   18.236,
+   7.315,
+   -8.518
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.5180000000000007,
+   "depth": 2.886000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.9
+  },
+  "errors": []
+ },
+ {
+  "name": "42Kay-2",
+  "file": "tools/claude/shots/r0540-places-b/42Kay-2.jpg",
+  "ms": 517,
+  "xyz": [
+   18.236,
+   7.315,
+   -8.518
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.5180000000000007,
+   "depth": 2.886000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.8
+  },
+  "errors": []
+ },
+ {
+  "name": "42Kay-3",
+  "file": "tools/claude/shots/r0540-places-b/42Kay-3.jpg",
+  "ms": 523,
+  "xyz": [
+   18.236,
+   7.315,
+   -8.518
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.5180000000000007,
+   "depth": 2.886000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.7
+  },
+  "errors": []
+ },
+ {
+  "name": "43Mel-0",
+  "file": "tools/claude/shots/r0540-places-b/43Mel-0.jpg",
+  "ms": 528,
+  "xyz": [
+   20.438,
+   10.465,
+   -4.376
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 3.6239999999999997,
+   "depth": 5.087999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 913,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.5
+  },
+  "errors": []
+ },
+ {
+  "name": "43Mel-1",
+  "file": "tools/claude/shots/r0540-places-b/43Mel-1.jpg",
+  "ms": 580,
+  "xyz": [
+   20.438,
+   10.465,
+   -4.376
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 3.6239999999999997,
+   "depth": 5.087999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 914,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.3
+  },
+  "errors": []
+ },
+ {
+  "name": "43Mel-2",
+  "file": "tools/claude/shots/r0540-places-b/43Mel-2.jpg",
+  "ms": 519,
+  "xyz": [
+   20.438,
+   10.465,
+   -4.376
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 3.6239999999999997,
+   "depth": 5.087999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 914,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.8
+  },
+  "errors": []
+ },
+ {
+  "name": "43Mel-3",
+  "file": "tools/claude/shots/r0540-places-b/43Mel-3.jpg",
+  "ms": 523,
+  "xyz": [
+   20.438,
+   10.465,
+   -4.376
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 3.6239999999999997,
+   "depth": 5.087999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 914,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 187.5
+  },
+  "errors": []
+ },
+ {
+  "name": "44Artie-0",
+  "file": "tools/claude/shots/r0540-places-b/44Artie-0.jpg",
+  "ms": 528,
+  "xyz": [
+   -7.31,
+   4.165,
+   -14.254
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -3.746000000000002,
+   "depth": 3.3099999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 915,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.7
+  },
+  "errors": []
+ },
+ {
+  "name": "44Artie-1",
+  "file": "tools/claude/shots/r0540-places-b/44Artie-1.jpg",
+  "ms": 524,
+  "xyz": [
+   -7.31,
+   4.165,
+   -14.254
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -3.746000000000002,
+   "depth": 3.3099999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 915,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.7
+  },
+  "errors": []
+ },
+ {
+  "name": "44Artie-2",
+  "file": "tools/claude/shots/r0540-places-b/44Artie-2.jpg",
+  "ms": 525,
+  "xyz": [
+   -7.31,
+   4.165,
+   -14.254
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -3.746000000000002,
+   "depth": 3.3099999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 915,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.7
+  },
+  "errors": []
+ },
+ {
+  "name": "44Artie-3",
+  "file": "tools/claude/shots/r0540-places-b/44Artie-3.jpg",
+  "ms": 547,
+  "xyz": [
+   -7.31,
+   4.165,
+   -14.254
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -3.746000000000002,
+   "depth": 3.3099999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 917,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.6
+  },
+  "errors": []
+ },
+ {
+  "name": "45chess-0",
+  "file": "tools/claude/shots/r0540-places-b/45chess-0.jpg",
+  "ms": 521,
+  "xyz": [
+   -5.875,
+   7.315,
+   -17.572
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -0.4280000000000008,
+   "depth": 1.875
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 917,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.3
+  },
+  "errors": []
+ },
+ {
+  "name": "45chess-1",
+  "file": "tools/claude/shots/r0540-places-b/45chess-1.jpg",
+  "ms": 524,
+  "xyz": [
+   -5.875,
+   7.315,
+   -17.572
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -0.4280000000000008,
+   "depth": 1.875
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 917,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.5
+  },
+  "errors": []
+ },
+ {
+  "name": "45chess-2",
+  "file": "tools/claude/shots/r0540-places-b/45chess-2.jpg",
+  "ms": 538,
+  "xyz": [
+   -5.875,
+   7.315,
+   -17.572
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -0.4280000000000008,
+   "depth": 1.875
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 917,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.2
+  },
+  "errors": []
+ },
+ {
+  "name": "45chess-3",
+  "file": "tools/claude/shots/r0540-places-b/45chess-3.jpg",
+  "ms": 552,
+  "xyz": [
+   -5.875,
+   7.315,
+   -17.572
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -0.4280000000000008,
+   "depth": 1.875
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 918,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.5
+  },
+  "errors": []
+ },
+ {
+  "name": "46Dee-0",
+  "file": "tools/claude/shots/r0540-places-b/46Dee-0.jpg",
+  "ms": 530,
+  "xyz": [
+   -8.566,
+   10.465,
+   -20.804
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.8039999999999985,
+   "depth": 4.566000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 918,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.4
+  },
+  "errors": []
+ },
+ {
+  "name": "46Dee-1",
+  "file": "tools/claude/shots/r0540-places-b/46Dee-1.jpg",
+  "ms": 531,
+  "xyz": [
+   -8.566,
+   10.465,
+   -20.804
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.8039999999999985,
+   "depth": 4.566000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 918,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.4
+  },
+  "errors": []
+ },
+ {
+  "name": "46Dee-2",
+  "file": "tools/claude/shots/r0540-places-b/46Dee-2.jpg",
+  "ms": 538,
+  "xyz": [
+   -8.566,
+   10.465,
+   -20.804
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.8039999999999985,
+   "depth": 4.566000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 918,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186
+  },
+  "errors": []
+ },
+ {
+  "name": "46Dee-3",
+  "file": "tools/claude/shots/r0540-places-b/46Dee-3.jpg",
+  "ms": 534,
+  "xyz": [
+   -8.566,
+   10.465,
+   -20.804
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2.8039999999999985,
+   "depth": 4.566000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 918,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.6
+  },
+  "errors": []
+ },
+ {
+  "name": "47Ed-0",
+  "file": "tools/claude/shots/r0540-places-b/47Ed-0.jpg",
+  "ms": 524,
+  "xyz": [
+   16.568,
+   4.165,
+   -21.626
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.6260000000000012,
+   "depth": 1.2180000000000017
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 918,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 187
+  },
+  "errors": []
+ },
+ {
+  "name": "47Ed-1",
+  "file": "tools/claude/shots/r0540-places-b/47Ed-1.jpg",
+  "ms": 543,
+  "xyz": [
+   16.568,
+   4.165,
+   -21.626
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.6260000000000012,
+   "depth": 1.2180000000000017
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 923,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.5
+  },
+  "errors": []
+ },
+ {
+  "name": "47Ed-2",
+  "file": "tools/claude/shots/r0540-places-b/47Ed-2.jpg",
+  "ms": 533,
+  "xyz": [
+   16.568,
+   4.165,
+   -21.626
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.6260000000000012,
+   "depth": 1.2180000000000017
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 927,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185
+  },
+  "errors": []
+ },
+ {
+  "name": "47Ed-3",
+  "file": "tools/claude/shots/r0540-places-b/47Ed-3.jpg",
+  "ms": 522,
+  "xyz": [
+   16.568,
+   4.165,
+   -21.626
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -3.6260000000000012,
+   "depth": 1.2180000000000017
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 927,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 187.6
+  },
+  "errors": []
+ },
+ {
+  "name": "48dancer-0",
+  "file": "tools/claude/shots/r0540-places-b/48dancer-0.jpg",
+  "ms": 534,
+  "xyz": [
+   19.358,
+   7.315,
+   -18.177
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.1769999999999996,
+   "depth": 4.008000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 927,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.6
+  },
+  "errors": []
+ },
+ {
+  "name": "48dancer-1",
+  "file": "tools/claude/shots/r0540-places-b/48dancer-1.jpg",
+  "ms": 560,
+  "xyz": [
+   19.358,
+   7.315,
+   -18.177
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.1769999999999996,
+   "depth": 4.008000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 927,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 184.6
+  },
+  "errors": []
+ },
+ {
+  "name": "48dancer-2",
+  "file": "tools/claude/shots/r0540-places-b/48dancer-2.jpg",
+  "ms": 532,
+  "xyz": [
+   19.358,
+   7.315,
+   -18.177
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.1769999999999996,
+   "depth": 4.008000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 927,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 187.6
+  },
+  "errors": []
+ },
+ {
+  "name": "48dancer-3",
+  "file": "tools/claude/shots/r0540-places-b/48dancer-3.jpg",
+  "ms": 524,
+  "xyz": [
+   19.358,
+   7.315,
+   -18.177
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -0.1769999999999996,
+   "depth": 4.008000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 927,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.9
+  },
+  "errors": []
+ },
+ {
+  "name": "49Asha-0",
+  "file": "tools/claude/shots/r0540-places-b/49Asha-0.jpg",
+  "ms": 527,
+  "xyz": [
+   17.458,
+   10.465,
+   -16.724
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.2759999999999998,
+   "depth": 2.1079999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 927,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 188.2
+  },
+  "errors": []
+ },
+ {
+  "name": "49Asha-1",
+  "file": "tools/claude/shots/r0540-places-b/49Asha-1.jpg",
+  "ms": 566,
+  "xyz": [
+   17.458,
+   10.465,
+   -16.724
+  ],
+  "yaw": 1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.2759999999999998,
+   "depth": 2.1079999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.8
+  },
+  "errors": []
+ },
+ {
+  "name": "49Asha-2",
+  "file": "tools/claude/shots/r0540-places-b/49Asha-2.jpg",
+  "ms": 532,
+  "xyz": [
+   17.458,
+   10.465,
+   -16.724
+  ],
+  "yaw": 3.142,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.2759999999999998,
+   "depth": 2.1079999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.4
+  },
+  "errors": []
+ },
+ {
+  "name": "49Asha-3",
+  "file": "tools/claude/shots/r0540-places-b/49Asha-3.jpg",
+  "ms": 523,
+  "xyz": [
+   17.458,
+   10.465,
+   -16.724
+  ],
+  "yaw": -1.571,
+  "pitch": -0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.2759999999999998,
+   "depth": 2.1079999999999988
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 928,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 188.2
+  },
+  "errors": []
+ }
+]

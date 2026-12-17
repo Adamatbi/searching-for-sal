@@ -1,0 +1,200 @@
+[
+ {
+  "name": "gr-7-third-from-street",
+  "file": "tools/claude/shots/r0614-grates/gr-7-third-from-street.jpg",
+  "ms": 1172,
+  "xyz": [
+   2.146,
+   -0.055,
+   6.75
+  ],
+  "yaw": 0,
+  "pitch": -0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.75,
+   "depth": -6.146
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 838,
+   "textures": 1418,
+   "programs": 99,
+   "children": 4649,
+   "pixelRatio": 1,
+   "heapMB": 145
+  },
+  "errors": []
+ },
+ {
+  "name": "gr-8-third-at-bars",
+  "file": "tools/claude/shots/r0614-grates/gr-8-third-at-bars.jpg",
+  "ms": 1013,
+  "xyz": [
+   2.146,
+   -0.113,
+   6.24
+  ],
+  "yaw": 0,
+  "pitch": -0.6,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.24,
+   "depth": -6.146
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 843,
+   "textures": 1418,
+   "programs": 100,
+   "children": 4657,
+   "pixelRatio": 1,
+   "heapMB": 147.3
+  },
+  "errors": []
+ },
+ {
+  "name": "gr-8-third-down",
+  "file": "tools/claude/shots/r0614-grates/gr-8-third-down.jpg",
+  "ms": 985,
+  "xyz": [
+   2.146,
+   -0.113,
+   6.15
+  ],
+  "yaw": 0,
+  "pitch": -1.45,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.15,
+   "depth": -6.146
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1418,
+   "programs": 100,
+   "children": 4657,
+   "pixelRatio": 1,
+   "heapMB": 146.7
+  },
+  "errors": []
+ },
+ {
+  "name": "gr-7-first-from-street",
+  "file": "tools/claude/shots/r0614-grates/gr-7-first-from-street.jpg",
+  "ms": 984,
+  "xyz": [
+   9.18,
+   -0.055,
+   -8.85
+  ],
+  "yaw": 0,
+  "pitch": -0.35,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -0.12,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.8499999999999996,
+   "depth": -6.17
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1418,
+   "programs": 100,
+   "children": 4657,
+   "pixelRatio": 1,
+   "heapMB": 146.5
+  },
+  "errors": []
+ },
+ {
+  "name": "gr-7-shaft-up",
+  "file": "tools/claude/shots/r0614-grates/gr-7-shaft-up.jpg",
+  "ms": 982,
+  "xyz": [
+   2.146,
+   -5.455,
+   6.15
+  ],
+  "yaw": 0,
+  "pitch": 1.45,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.15,
+   "depth": -6.146
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1418,
+   "programs": 100,
+   "children": 4657,
+   "pixelRatio": 1,
+   "heapMB": 146.1
+  },
+  "errors": []
+ },
+ {
+  "name": "gr-8-shaft-foot",
+  "file": "tools/claude/shots/r0614-grates/gr-8-shaft-foot.jpg",
+  "ms": 998,
+  "xyz": [
+   2.2,
+   -5.513,
+   6.05
+  ],
+  "yaw": 0.3,
+  "pitch": 0.4,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -4.05,
+   "depth": -6.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 845,
+   "textures": 1418,
+   "programs": 100,
+   "children": 4657,
+   "pixelRatio": 1,
+   "heapMB": 147
+  },
+  "errors": []
+ }
+]

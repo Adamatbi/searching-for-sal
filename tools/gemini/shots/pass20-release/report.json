@@ -1,0 +1,17 @@
+{
+  "source": "index.html",
+  "sourceMtime": "2026-12-17T11:14:27.170Z",
+  "sourceBytes": 2103475,
+  "capturedAt": "2026-12-17T11:24:59.098Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": null,
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 22.5,
+    "maxFrameMs": 33.4,
+    "approxFps": 44.4
+  },
+  "checks": null,
+  "shots": []
+}

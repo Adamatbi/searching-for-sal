@@ -1,0 +1,29 @@
+== storey level 0.01
+134 meshes reach the area
+h=0.07: visitor stands at 583 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 666 grid points, 0 see a walk-through surface; 0 objects
+== storey level 0.22
+134 meshes reach the area
+h=0.07: visitor stands at 596 grid points, 58 see a walk-through surface; 2 objects
+    32  617:76 CylinderGeometry #a77f66 LIT,INK  e.g. [20.94,10.08,[21.15,0.236,10.444]]
+    29  617:75 CylinderGeometry #a77f66 LIT,INK  e.g. [20.94,10.16,[21.147,0.236,9.953]]
+h=0.008: visitor stands at 676 grid points, 110 see a walk-through surface; 3 objects
+   779  622:294 BoxGeometry #9bb6b2 LIT,INK  e.g. [20.98,9.96,[21.034,0.214,9.974]]
+     1  622:272 BoxGeometry #fff7e3 LIT,INK  e.g. [20.9,10.92,[20.891,0.214,10.917]]
+     1  622:789 BoxGeometry #a77f66 LIT,INK  e.g. [21.3,10.76,[21.326,0.214,10.805]]
+== storey level 0.43
+134 meshes reach the area
+h=0.07: visitor stands at 568 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 679 grid points, 23 see a walk-through surface; 7 objects
+     9  617:82 CylinderGeometry #fff7e3 LIT,INK  e.g. [21.3,10.12,[21.326,0.422,10.165]]
+     7  617:81 CylinderGeometry #fff7e3 LIT,INK  e.g. [21.46,10.16,[21.476,0.422,10.164]]
+     5  617:79 CylinderGeometry #fff7e3 LIT,INK  e.g. [21.46,9.84,[21.474,0.422,9.864]]
+     4  617:80 CylinderGeometry #fff7e3 LIT,INK  e.g. [21.3,9.84,[21.331,0.422,9.858]]
+     4  617:83 CylinderGeometry #f2d8ab LIT,INK  e.g. [21.3,10.08,[21.324,0.422,10.094]]
+     3  617:84 CylinderGeometry #f2d8ab LIT,INK  e.g. [21.3,10.16,[21.324,0.422,10.146]]
+     2  622:802 BoxGeometry #80acac LIT,INK  e.g. [21.38,10.36,[21.358,0.422,10.398]]
+== storey level 0.64
+134 meshes reach the area
+h=0.07: visitor stands at 574 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 654 grid points, 1 see a walk-through surface; 1 objects
+     1  622:288 BoxGeometry #fff7e3 LIT,INK  e.g. [20.9,10.92,[20.891,0.63,10.917]]

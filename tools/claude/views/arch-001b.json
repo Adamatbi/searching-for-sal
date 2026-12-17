@@ -1,0 +1,10 @@
+[
+ {"name":"u46-seam-level","mode":"fly","x":8,"y":10.5,"z":4.5,"yaw":1.5708,"pitch":0.0,"n":0},
+ {"name":"u46-seam-high","mode":"fly","x":8.5,"y":12.5,"z":2.0,"yaw":1.5708,"pitch":-0.18,"n":0},
+ {"name":"u48-pitched-roof","mode":"fly","x":6,"y":14,"z":-8,"yaw":1.5708,"pitch":-0.05,"n":0},
+ {"name":"u49-mansard","mode":"fly","x":4.5,"y":13,"z":-8,"yaw":-1.5708,"pitch":0.05,"n":0},
+ {"name":"u51-turret","mode":"fly","x":3,"y":12,"z":-12,"yaw":-0.95,"pitch":0.12,"n":0},
+ {"name":"u50-parapet","mode":"fly","x":6,"y":12,"z":-12,"yaw":0.94,"pitch":0.12,"n":0},
+ {"name":"u44-roof-7cm","x":-8,"z":12,"yaw":0,"pitch":-0.05,"n":2,"level":13.55},
+ {"name":"u47-roof-34cm","x":19.5,"z":2,"yaw":3.14159,"pitch":0.0,"n":1,"level":13.55}
+]

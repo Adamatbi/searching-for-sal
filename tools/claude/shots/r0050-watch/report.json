@@ -1,0 +1,134 @@
+[
+ {
+  "name": "w1-bench-full",
+  "file": "tools/claude/shots/r0050-watch/w1-bench-full.jpg",
+  "ms": 991,
+  "xyz": [
+   16.55,
+   1.45,
+   -20.42
+  ],
+  "yaw": -1.571,
+  "pitch": -0.75,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.165,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4200000000000017,
+   "depth": 1.200000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 891,
+   "programs": 45,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 73.9
+  },
+  "errors": []
+ },
+ {
+  "name": "w2-bench-34cm",
+  "file": "tools/claude/shots/r0050-watch/w2-bench-34cm.jpg",
+  "ms": 977,
+  "xyz": [
+   16.85,
+   1.12,
+   -20.37
+  ],
+  "yaw": -1.571,
+  "pitch": -0.55,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0.806,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.370000000000001,
+   "depth": 1.5000000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 894,
+   "programs": 47,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 74.2
+  },
+  "errors": []
+ },
+ {
+  "name": "w3-watch-7cm",
+  "file": "tools/claude/shots/r0050-watch/w3-watch-7cm.jpg",
+  "ms": 1080,
+  "xyz": [
+   17.084,
+   1.002,
+   -20.64
+  ],
+  "yaw": 2.942,
+  "pitch": -0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.937,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.6400000000000006,
+   "depth": 1.734
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 399,
+   "textures": 896,
+   "programs": 49,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 74.6
+  },
+  "errors": []
+ },
+ {
+  "name": "w4-watch-8mm",
+  "file": "tools/claude/shots/r0050-watch/w4-watch-8mm.jpg",
+  "ms": 1000,
+  "xyz": [
+   17.124,
+   0.944,
+   -20.47
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.937,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4700000000000024,
+   "depth": 1.7739999999999991
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 399,
+   "textures": 896,
+   "programs": 49,
+   "children": 2496,
+   "pixelRatio": 1,
+   "heapMB": 75.1
+  },
+  "errors": []
+ }
+]

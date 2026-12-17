@@ -1,0 +1,233 @@
+[
+ {
+  "name": "k01-castle-34cm",
+  "file": "tools/claude/shots/r0355-castle-schooner/k01-castle-34cm.jpg",
+  "ms": 980,
+  "xyz": [
+   16.726,
+   0.314,
+   10.029
+  ],
+  "yaw": -1.144,
+  "pitch": -0.2,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -1.971,
+   "depth": 1.3759999999999994
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.6
+  },
+  "errors": []
+ },
+ {
+  "name": "k02-castle-7cm",
+  "file": "tools/claude/shots/r0355-castle-schooner/k02-castle-7cm.jpg",
+  "ms": 981,
+  "xyz": [
+   17.076,
+   0.065,
+   9.829
+  ],
+  "yaw": -1.326,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.1709999999999994,
+   "depth": 1.7260000000000009
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 117.5
+  },
+  "errors": []
+ },
+ {
+  "name": "k03-castle-8mm",
+  "file": "tools/claude/shots/r0355-castle-schooner/k03-castle-8mm.jpg",
+  "ms": 984,
+  "xyz": [
+   17.236,
+   0.007,
+   9.779
+  ],
+  "yaw": -1.571,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.221,
+   "depth": 1.886000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.9
+  },
+  "errors": []
+ },
+ {
+  "name": "k04-castle-8mm-around",
+  "file": "tools/claude/shots/r0355-castle-schooner/k04-castle-8mm-around.jpg",
+  "ms": 978,
+  "xyz": [
+   17.276,
+   0.007,
+   9.809
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.1910000000000007,
+   "depth": 1.9260000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 117.6
+  },
+  "errors": []
+ },
+ {
+  "name": "o01-schooner-34cm",
+  "file": "tools/claude/shots/r0355-castle-schooner/o01-schooner-34cm.jpg",
+  "ms": 991,
+  "xyz": [
+   16.02,
+   7.564,
+   0.73
+  ],
+  "yaw": -1.249,
+  "pitch": -0.15,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -1.27,
+   "depth": 0.6699999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.5
+  },
+  "errors": []
+ },
+ {
+  "name": "o02-schooner-7cm",
+  "file": "tools/claude/shots/r0355-castle-schooner/o02-schooner-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   16.47,
+   7.315,
+   0.58
+  ],
+  "yaw": -1.249,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -1.42,
+   "depth": 1.1200000000000028
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.8
+  },
+  "errors": []
+ },
+ {
+  "name": "o03-schooner-8mm",
+  "file": "tools/claude/shots/r0355-castle-schooner/o03-schooner-8mm.jpg",
+  "ms": 983,
+  "xyz": [
+   16.59,
+   7.257,
+   0.53
+  ],
+  "yaw": -1.571,
+  "pitch": 0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 7.25,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -1.47,
+   "depth": 1.2400000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 117.2
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,200 @@
+[
+ {
+  "name": "p01-smoke-7cm",
+  "file": "tools/claude/shots/r0115-people/p01-smoke-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   -2.45,
+   0.065,
+   -2.68
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4.68,
+   "depth": -1.5499999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 409,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 76.8
+  },
+  "errors": []
+ },
+ {
+  "name": "p02-smoke-8mm",
+  "file": "tools/claude/shots/r0115-people/p02-smoke-8mm.jpg",
+  "ms": 964,
+  "xyz": [
+   -2.86,
+   0.007,
+   -2.62
+  ],
+  "yaw": 1.571,
+  "pitch": 0.18,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 4.62,
+   "depth": -1.1400000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 409,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 76.5
+  },
+  "errors": []
+ },
+ {
+  "name": "p03-edition-7cm",
+  "file": "tools/claude/shots/r0115-people/p03-edition-7cm.jpg",
+  "ms": 984,
+  "xyz": [
+   11.75,
+   0.065,
+   -0.05
+  ],
+  "yaw": -1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -2.05,
+   "depth": -3.5999999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 417,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 76.9
+  },
+  "errors": []
+ },
+ {
+  "name": "p04-commuter-7cm",
+  "file": "tools/claude/shots/r0115-people/p04-commuter-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   -2.25,
+   0.065,
+   -15.46
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -2.539999999999999,
+   "depth": -1.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 417,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 77.2
+  },
+  "errors": []
+ },
+ {
+  "name": "p05-writer-7cm",
+  "file": "tools/claude/shots/r0115-people/p05-writer-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   -1,
+   0.065,
+   -9.36
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 1.3599999999999994,
+   "depth": -3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 417,
+   "textures": 912,
+   "programs": 50,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 76.7
+  },
+  "errors": []
+ },
+ {
+  "name": "p06-manny-7cm",
+  "file": "tools/claude/shots/r0115-people/p06-manny-7cm.jpg",
+  "ms": 982,
+  "xyz": [
+   -0.2,
+   0.065,
+   16.2
+  ],
+  "yaw": 1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -4.199999999999999,
+   "depth": -3.8
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 424,
+   "textures": 914,
+   "programs": 52,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 77.2
+  },
+  "errors": []
+ }
+]

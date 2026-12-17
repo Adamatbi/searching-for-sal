@@ -1,0 +1,200 @@
+[
+ {
+  "name": "u0-7cm-steep",
+  "file": "tools/claude/shots/r0505-clockup/u0-7cm-steep.jpg",
+  "ms": 674,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": 0,
+  "pitch": 1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.5
+  },
+  "errors": []
+ },
+ {
+  "name": "u1-7cm-steep",
+  "file": "tools/claude/shots/r0505-clockup/u1-7cm-steep.jpg",
+  "ms": 681,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": 1.571,
+  "pitch": 1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 125.9
+  },
+  "errors": []
+ },
+ {
+  "name": "u2-7cm-steep",
+  "file": "tools/claude/shots/r0505-clockup/u2-7cm-steep.jpg",
+  "ms": 667,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": 3.142,
+  "pitch": 1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 125.9
+  },
+  "errors": []
+ },
+ {
+  "name": "u3-7cm-steep",
+  "file": "tools/claude/shots/r0505-clockup/u3-7cm-steep.jpg",
+  "ms": 675,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": -1.571,
+  "pitch": 1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.3
+  },
+  "errors": []
+ },
+ {
+  "name": "u4-7cm-straight-up",
+  "file": "tools/claude/shots/r0505-clockup/u4-7cm-straight-up.jpg",
+  "ms": 676,
+  "xyz": [
+   18.998,
+   0.065,
+   -13.868
+  ],
+  "yaw": 0,
+  "pitch": 1.5,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.6480000000000015
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.1
+  },
+  "errors": []
+ },
+ {
+  "name": "u5-175-clock",
+  "file": "tools/claude/shots/r0505-clockup/u5-175-clock.jpg",
+  "ms": 685,
+  "xyz": [
+   17.6,
+   1.615,
+   -14.6
+  ],
+  "yaw": -1.9,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.3999999999999986,
+   "depth": 2.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 851,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 126.3
+  },
+  "errors": []
+ }
+]

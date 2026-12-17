@@ -1,0 +1,134 @@
+[
+ {
+  "name": "sh-7-ledge",
+  "file": "tools/claude/shots/r0637-final/sh-7-ledge.jpg",
+  "ms": 1005,
+  "xyz": [
+   3.88,
+   -5.194,
+   -3.46
+  ],
+  "yaw": -1.571,
+  "pitch": 0.08,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.54,
+   "depth": -7.88
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 976,
+   "textures": 1393,
+   "programs": 105,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 144.2
+  },
+  "errors": []
+ },
+ {
+  "name": "sh-8-teacup",
+  "file": "tools/claude/shots/r0637-final/sh-8-teacup.jpg",
+  "ms": 981,
+  "xyz": [
+   4.03,
+   -5.252,
+   -3.679
+  ],
+  "yaw": -1.571,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.259,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.321,
+   "depth": -8.030000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 976,
+   "textures": 1393,
+   "programs": 105,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 144.4
+  },
+  "errors": []
+ },
+ {
+  "name": "b05-bins-full",
+  "file": "tools/claude/shots/r0637-final/b05-bins-full.jpg",
+  "ms": 986,
+  "xyz": [
+   13.4,
+   -1.065,
+   12.2
+  ],
+  "yaw": 2.266,
+  "pitch": -0.1,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.1999999999999993,
+   "depth": -1.9499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 976,
+   "textures": 1390,
+   "programs": 105,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 144.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c03-bins-foot-7cm",
+  "file": "tools/claude/shots/r0637-final/c03-bins-foot-7cm.jpg",
+  "ms": 990,
+  "xyz": [
+   12.4,
+   -2.615,
+   12.3
+  ],
+  "yaw": 2.415,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -2.68,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0.3000000000000007,
+   "depth": -2.9499999999999993
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 976,
+   "textures": 1390,
+   "programs": 105,
+   "children": 4731,
+   "pixelRatio": 1,
+   "heapMB": 144.1
+  },
+  "errors": []
+ }
+]

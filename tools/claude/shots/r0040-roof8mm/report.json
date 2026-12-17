@@ -1,0 +1,167 @@
+[
+ {
+  "name": "d1-drip-8mm",
+  "file": "tools/claude/shots/r0040-roof8mm/d1-drip-8mm.jpg",
+  "ms": 976,
+  "xyz": [
+   18.576,
+   13.561,
+   -15.243
+  ],
+  "yaw": 1.571,
+  "pitch": 0.25,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.554,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.756999999999998,
+   "depth": 3.226000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 69.9
+  },
+  "errors": []
+ },
+ {
+  "name": "d2-drip-7cm",
+  "file": "tools/claude/shots/r0040-roof8mm/d2-drip-7cm.jpg",
+  "ms": 968,
+  "xyz": [
+   18.456,
+   13.615,
+   -14.793
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.2070000000000007,
+   "depth": 3.106
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 69.6
+  },
+  "errors": []
+ },
+ {
+  "name": "d3-drain-8mm",
+  "file": "tools/claude/shots/r0040-roof8mm/d3-drain-8mm.jpg",
+  "ms": 981,
+  "xyz": [
+   19.849,
+   13.557,
+   -14.143
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.8569999999999993,
+   "depth": 4.4990000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.1
+  },
+  "errors": []
+ },
+ {
+  "name": "d4-blisters-8mm",
+  "file": "tools/claude/shots/r0040-roof8mm/d4-blisters-8mm.jpg",
+  "ms": 967,
+  "xyz": [
+   19.35,
+   13.616,
+   -14.9
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.609,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.1000000000000014,
+   "depth": 4.000000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70.2
+  },
+  "errors": []
+ },
+ {
+  "name": "d5-into-sun-8mm",
+  "file": "tools/claude/shots/r0040-roof8mm/d5-into-sun-8mm.jpg",
+  "ms": 981,
+  "xyz": [
+   19.6,
+   13.557,
+   -15.6
+  ],
+  "yaw": 2.283,
+  "pitch": 0.02,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.3999999999999986,
+   "depth": 4.250000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 354,
+   "textures": 878,
+   "programs": 44,
+   "children": 2407,
+   "pixelRatio": 1,
+   "heapMB": 70
+  },
+  "errors": []
+ }
+]

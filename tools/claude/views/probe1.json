@@ -1,0 +1,10 @@
+[
+ {"name":"p01-market-sign-close","x":0.2,"z":6.5,"yaw":1.25,"pitch":0.42},
+ {"name":"p02-shop-ceiling-bars","x":-7.5,"z":-8.0,"yaw":1.5708,"pitch":0.55},
+ {"name":"p03-north-corner-side","mode":"fly","x":-1.5,"y":1.7,"z":-22.2,"yaw":2.2,"pitch":0.25},
+ {"name":"p04-south-corner-side","mode":"fly","x":-1.5,"y":1.7,"z":16.3,"yaw":0.95,"pitch":0.25},
+ {"name":"p05-top-floor-windows","x":9.4,"z":-8.0,"yaw":1.5708,"pitch":0.78},
+ {"name":"p06-rear-of-block-air","mode":"fly","x":-30,"y":18,"z":-3,"yaw":-1.5708,"pitch":-0.35},
+ {"name":"p07-stairhall-rear-window","x":-14.0,"z":-6.5,"yaw":1.5708,"pitch":0.05,"level":4.1},
+ {"name":"p08-aerial-block","mode":"fly","x":5.6,"y":42,"z":30,"yaw":0,"pitch":-0.72}
+]

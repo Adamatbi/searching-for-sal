@@ -1,3 +1,5 @@
+import { teaTable } from './homes/afterwork.js';
+import { baysFor } from './addresses.js';
 // Little prints, in the same inks as the tenants' rugs. Cut-paper shapes
 // are drawn in canvas space to preserve fine lettering at tiny scales.
 import { pi, group, wall, box, pole, plane, ball, ring, add, line } from './render.js';
@@ -204,66 +206,25 @@ export function printArt(c, i, ink, paper) {
     rect((k * 3619) % 359, (k * k * 83) % 463, 1 + (k % 3), 1, k % 2 ? '#f6d48922' : '#22131828');
 }
 
-const oak = 0xbc8150,
-  walnut = 0x794128,
-  ink = 0x252426;
-function teaTable(id, accent) {
-  // Built from the end of a packing crate. The taper of the legs leaves
-  // open space underneath for little explorers.
-  const h = 0.413;
-  for (const s of [-1, 1])
-    for (const a of [-1, 1]) {
-      line(s * 0.492, 0, a * 0.273, s * 0.443, h, a * 0.225, 0.033, walnut);
-      pole(s * 0.491, 0.023, a * 0.268, 0.032, 0.046, brass);
-    }
-  wall(0, h, 0, 1.157, 0.054, 0.694, oak, 'wood');
-  for (let j = 0; j < 4; j++) {
-    group(-0.229, 0.458 + j * 0.044, 0.051, j * 0.114 - 0.16, () => {
-      box(0, 0, 0, 0.341, 0.044, 0.252, [ink, 0x612320, 0x2e4639, accent][j]);
-      box(-0.004, 0, 0.005, 0.34, 0.037, 0.246, cream);
-    });
-  }
-  plane(-0.229, 0.613, 0.051, 0.313, 0.242, cream, 'print' + ((id + 2) % 8), 0.181, -pi / 2);
-  for (const x of [0.224, 0.42]) {
-    pole(x, 0.447, 0, 0.093, 0.013, cream);
-    pole(x, 0.501, 0, 0.054, 0.096, accent);
-    pole(x, 0.552, 0, 0.049, 0.007, 0x453126);
-    ring(x + 0.054, 0.506, 0, 0.027, 0.007, accent);
-  }
-  if (id === 1 || id === 5) {
-    plane(
-      0.021,
-      0.443,
-      -0.174,
-      0.286,
-      0.194,
-      cream,
-      label(
-        'date' + id,
-        id === 1
-          ? 'DAY SAIL   •   PIER 46|Two passengers|06:10  •  bring gloves'
-          : 'THE NIGHT OWL|June Lee Trio|Guest list     S. + 1',
-        '#eddebe',
-        '#4d211a',
-        'Georgia',
-        1.53,
-      ),
-      0.083,
-      -pi / 2,
-    );
-  }
-}
 export function keepsakes(id, accent) {
   // Window radiators with cast ribs, elbows and a bright bleed valve.
-  const x = [1.24, -1.2, 1.22, -1.24, 1.27, 1.24, -1.22, 1.27][id];
-  group(x, 0, -0.312, 0, () => {
-    for (const y of [0.11, 0.474]) line(-0.515, y, 0, 0.52, y, 0, 0.032, iron);
-    for (let k = 0; k < 14; k++) add('cushion', -0.487 + k * 0.075, 0.298, 0, 0.066, 0.461, 0.173, 0x908676);
-    for (const s of [-1, 1]) pole(0.441 * s, 0.087, 0, 0.022, 0.174, iron);
-    line(-0.474, 0.112, 0, -0.621, 0.112, 0, 0.028, iron);
-    pole(-0.62, 0.087, 0, 0.024, 0.17, brass);
-    ring(-0.62, 0.183, 0, 0.04, 0.009, 0x862b1c, pi / 2);
-  });
+  const x = baysFor(id, 1)[[2, 1, 1, 1, 1, 2, 1, 2][id]];
+  group(
+    x,
+    0,
+    -0.316,
+    0,
+    () => {
+      for (const y of [0.11, 0.474]) line(-0.515, y, 0, 0.52, y, 0, 0.032, iron);
+      for (let k = 0; k < 14; k++)
+        add('cushion', -0.487 + k * 0.075, 0.298, 0, 0.066, 0.461, 0.173, 0x908676);
+      for (const s of [-1, 1]) pole(0.441 * s, 0.087, 0, 0.022, 0.174, iron);
+      line(-0.474, 0.112, 0, -0.621, 0.112, 0, 0.028, iron);
+      pole(-0.62, 0.087, 0, 0.024, 0.17, brass);
+      ring(-0.62, 0.183, 0, 0.04, 0.009, 0x862b1c, pi / 2);
+    },
+    0.765,
+  );
   if (id === 0 || id === 3 || id === 6) {
     // A dry pressed leaf tucked into an old programme behind the heater.
     group(x + 0.19, 0.005, -0.441, 0.332, () => {
@@ -292,12 +253,12 @@ export function keepsakes(id, accent) {
   const table = [
     null,
     [1.366, -2.206, -1.57],
-    [3.04, -2.256, 0.03],
+    [3.04, -2.256, pi + 0.03],
     [2.817, -2.447, -1.57],
     [-2.109, -2.876, 0.04],
-    [2.64, -2.793, 0.09],
-    [-1.792, -2.351, -0.13],
-    [2.681, -2.694, 1.57],
+    [2.64, -2.793, pi + 0.09],
+    [-1.792, -2.351, pi - 0.13],
+    [2.681, -2.694, -1.57],
   ][id];
   if (table) group(table[0], 0, table[1], table[2], () => teaTable(id, accent));
 }

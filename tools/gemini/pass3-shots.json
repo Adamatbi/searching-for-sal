@@ -1,0 +1,22 @@
+[
+  { "name": "01-street-west-facades-up", "x": 11.5, "z": 6.0, "yaw": 1.15, "pitch": 0.28, "size": 0, "floor": 0 },
+  { "name": "02-street-west-north-up", "x": 11.5, "z": -10.0, "yaw": 1.25, "pitch": 0.28, "size": 0, "floor": 0 },
+  { "name": "03-street-east-facades-up", "x": -0.2, "z": 6.0, "yaw": -1.15, "pitch": 0.28, "size": 0, "floor": 0 },
+  { "name": "04-street-east-north-up", "x": -0.2, "z": -10.0, "yaw": -1.25, "pitch": 0.28, "size": 0, "floor": 0 },
+  { "name": "05-storefront-44-sideb", "x": 1.2, "z": 12.0, "yaw": 1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "06-storefront-46-market", "x": 1.2, "z": 2.0, "yaw": 1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "07-storefront-48-coffee", "x": 1.2, "z": -8.0, "yaw": 1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "08-storefront-50-lenox", "x": 1.2, "z": -18.0, "yaw": 1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "09-storefront-45-tinytown", "x": 10.2, "z": 12.0, "yaw": -1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "10-storefront-47-lucas", "x": 10.2, "z": 2.0, "yaw": -1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "11-storefront-49-nightowl", "x": 10.2, "z": -8.0, "yaw": -1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "12-storefront-51-bell", "x": 10.2, "z": -18.0, "yaw": -1.57, "pitch": 0.04, "size": 0, "floor": 0 },
+  { "name": "13-threshold-44-mosaic", "x": -3.1, "z": 12.0, "yaw": 1.57, "pitch": -0.78, "size": 1, "floor": 0 },
+  { "name": "14-threshold-47-mosaic", "x": 14.5, "z": 2.3, "yaw": -1.57, "pitch": -0.78, "size": 1, "floor": 0 },
+  { "name": "15-threshold-49-mosaic", "x": 14.5, "z": -7.9, "yaw": -1.57, "pitch": -0.78, "size": 1, "floor": 0 },
+  { "name": "16-threshold-51-mosaic", "x": 14.5, "z": -18.25, "yaw": -1.57, "pitch": -0.78, "size": 1, "floor": 0 },
+  { "name": "17-verify-8mm-film-rushes", "x": 3.05, "z": 12.8, "yaw": 0.03, "pitch": -0.46, "size": 3, "floor": 0 },
+  { "name": "18-verify-8mm-film-close", "x": 3.027, "z": 12.808, "yaw": -0.27, "pitch": -1.06, "size": 3, "floor": 0 },
+  { "name": "19-apt-48-f4-attic", "x": -9.5, "z": -8.0, "yaw": -1.45, "pitch": 0.05, "size": 0, "floor": 10.4 },
+  { "name": "20-apt-49-f4-mansard", "x": 20.5, "z": -8.0, "yaw": 1.45, "pitch": 0.05, "size": 0, "floor": 10.4 }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "01-street-spawn-fps-check",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-sideb-overview-175m",
+    "x": -4.9,
+    "z": 12.2,
+    "yaw": 1.57,
+    "pitch": -0.05,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "03-sideb-racks-turntable-175m",
+    "x": -6.8,
+    "z": 13.8,
+    "yaw": 0.45,
+    "pitch": -0.14,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "04-sideb-counter-amp-175m",
+    "x": -7.8,
+    "z": 12.6,
+    "yaw": 1.55,
+    "pitch": -0.12,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "05-sideb-turntable-desk-7cm",
+    "x": -5.9,
+    "z": 9.34,
+    "yaw": 1.57,
+    "pitch": -0.12,
+    "size": 2,
+    "floor": 0.99
+  },
+  {
+    "name": "06-sideb-dollar-crate-7cm",
+    "x": -7.72,
+    "z": 10.683,
+    "yaw": 1.57,
+    "pitch": -0.04,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "07-sideb-tube-amp-7cm",
+    "x": -9.95,
+    "z": 10.97,
+    "yaw": 1.57,
+    "pitch": 0.04,
+    "size": 2,
+    "floor": 0.362
+  },
+  {
+    "name": "08-sideb-tube-amp-cathedral-8mm",
+    "x": -10.05,
+    "z": 10.97,
+    "yaw": 1.57,
+    "pitch": 0.14,
+    "size": 3,
+    "floor": 0.362
+  },
+  {
+    "name": "09-verify-privy-dig-7cm",
+    "x": -18.8,
+    "z": 15.64,
+    "yaw": 1.57,
+    "pitch": -0.12,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "10-verify-51-tabby-cat-7cm",
+    "x": 29.8,
+    "z": -18.5,
+    "yaw": -2.3,
+    "pitch": -0.02,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "11-verify-51-roof-gossamer-8mm",
+    "x": 18.078,
+    "z": -15.103,
+    "yaw": 1.57,
+    "pitch": 0.08,
+    "size": 3,
+    "floor": 13.55
+  },
+  {
+    "name": "12-verify-roof-46-moss-8mm",
+    "x": -7.8,
+    "z": 2.0,
+    "yaw": 0.4,
+    "pitch": -0.22,
+    "size": 3,
+    "floor": 13.55
+  },
+  {
+    "name": "13-sideb-sleeves-closeup-34cm",
+    "x": -6.3,
+    "z": 12.3,
+    "yaw": 1.57,
+    "pitch": -0.05,
+    "size": 1,
+    "floor": 0
+  },
+  {
+    "name": "14-verify-47-fig-bark-7cm",
+    "x": 28.0,
+    "z": 2.0,
+    "yaw": -1.57,
+    "pitch": 0.1,
+    "size": 2,
+    "floor": 0
+  }
+]

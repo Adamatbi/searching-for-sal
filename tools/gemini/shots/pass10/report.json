@@ -1,0 +1,306 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T07:12:16.885Z",
+  "sourceBytes": 1714149,
+  "capturedAt": "2026-12-17T07:13:40.175Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 16411744,
+    "geometries": 458,
+    "textures": 930,
+    "clock": 0.1250999999999999
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.66,
+    "maxFrameMs": 16.8,
+    "approxFps": 60
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-oneway-bikelane",
+      "file": "tools/gemini/shots/pass10/01-street-spawn-oneway-bikelane.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-street-mid-bikelane-north",
+      "file": "tools/gemini/shots/pass10/02-street-mid-bikelane-north.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          2.25,
+          1.49525,
+          9
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-bikelane-stencil-34cm",
+      "file": "tools/gemini/shots/pass10/03-bikelane-stencil-34cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          2.35,
+          0.19382000000000005,
+          3.2
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": 0.05,
+        "pitch": -0.25,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-sal-cab-exterior-3q",
+      "file": "tools/gemini/shots/pass10/04-sal-cab-exterior-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          6.45,
+          1.49525,
+          -7.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.55,
+        "pitch": -0.14,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-sal-cab-driver-meter",
+      "file": "tools/gemini/shots/pass10/05-sal-cab-driver-meter.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          2.735,
+          1.49525,
+          -4.364
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.64,
+        "pitch": -0.618,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-sal-cab-rear-livery",
+      "file": "tools/gemini/shots/pass10/06-sal-cab-rear-livery.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          6.2,
+          1.49525,
+          -1.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.62,
+        "pitch": -0.16,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-sal-cab-underbody-7cm",
+      "file": "tools/gemini/shots/pass10/07-sal-cab-underbody-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          4.32,
+          -0.05538999999999998,
+          -1.55
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-cherry-coupe-3q",
+      "file": "tools/gemini/shots/pass10/08-cherry-coupe-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          6.3,
+          1.49525,
+          4.4
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -2.5,
+        "pitch": -0.14,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-estate-wagon-3q",
+      "file": "tools/gemini/shots/pass10/09-estate-wagon-3q.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          6.5,
+          1.49525,
+          -12.8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.55,
+        "pitch": -0.14,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-unit-wagon-drivetrain-8mm",
+      "file": "tools/gemini/shots/pass10/10-unit-wagon-drivetrain-8mm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          4.36,
+          -0.112616,
+          15.65
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-sal-cab-wheel-brake-7cm",
+      "file": "tools/gemini/shots/pass10/11-sal-cab-wheel-brake-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          3.1,
+          -0.05538999999999998,
+          -5.45
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-cherry-dry-patch-7cm",
+      "file": "tools/gemini/shots/pass10/12-cherry-dry-patch-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          7.1,
+          -0.05538999999999998,
+          7.41
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": -0.12,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-manhole-steam-7cm",
+      "file": "tools/gemini/shots/pass10/13-manhole-steam-7cm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          3.91,
+          -0.05538999999999998,
+          4.35
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-bikelane-posts-8mm",
+      "file": "tools/gemini/shots/pass10/14-bikelane-posts-8mm.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          3.15,
+          -0.112616,
+          1.5
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.35,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "By the listening station at Side B Records",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 2761,
+    "frames": 39
+  }
+}

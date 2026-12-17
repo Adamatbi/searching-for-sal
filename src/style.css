@@ -648,6 +648,60 @@ kbd {
   }
 }
 
-body.unframed :is(header, footer, #aim, #guide, #note) {
+#climb {
+  position: absolute;
+  bottom: min(26%, 154px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 11px 17px;
+  font-weight: 600;
+  gap: 9px;
+  white-space: nowrap;
+  color: var(--gold);
+  background: #201e1bd9;
+}
+@media (pointer: coarse) {
+  #climb kbd {
+    display: none;
+  }
+}
+body.unframed :is(header, footer, #aim, #guide, #note, #climb) {
   display: none;
+}
+
+#note.sighting {
+  padding: 14px 24px 16px;
+  max-width: min(90vw, 440px);
+  font:
+    18px/1.31 Georgia,
+    serif;
+  text-wrap: pretty;
+  background: rgba(22, 19, 15, 0.89);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+}
+.speaker {
+  display: block;
+  font:
+    700 11px/1.2 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  color: var(--gold);
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+@media (max-width: 660px), (max-height: 511px) {
+  #note.sighting {
+    font-size: 16px;
+    padding: 10px 15px;
+  }
+}
+@media (max-height: 499px) and (pointer: coarse) {
+  #note.sighting {
+    max-width: 50vw;
+    bottom: 76px;
+  }
 }

@@ -1,0 +1,695 @@
+[
+ {
+  "name": "a01-start",
+  "file": "tools/claude/shots/r2328-street/a01-start.jpg",
+  "ms": 983,
+  "xyz": [
+   -0.474,
+   1.615,
+   9.43
+  ],
+  "yaw": 0.239,
+  "pitch": 0.024,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5700000000000003,
+   "depth": -3.526
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 278,
+   "textures": 823,
+   "programs": 33,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.1
+  },
+  "errors": []
+ },
+ {
+  "name": "a02-left-sidewalk-north",
+  "file": "tools/claude/shots/r2328-street/a02-left-sidewalk-north.jpg",
+  "ms": 982,
+  "xyz": [
+   0.5,
+   1.615,
+   0
+  ],
+  "yaw": 0.05,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2,
+   "depth": -4.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 278,
+   "textures": 823,
+   "programs": 33,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.5
+  },
+  "errors": []
+ },
+ {
+  "name": "a03-right-sidewalk-north",
+  "file": "tools/claude/shots/r2328-street/a03-right-sidewalk-north.jpg",
+  "ms": 999,
+  "xyz": [
+   12.5,
+   1.615,
+   12
+  ],
+  "yaw": -0.05,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": -2.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 288,
+   "textures": 824,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.2
+  },
+  "errors": []
+ },
+ {
+  "name": "a04-right-sidewalk-south",
+  "file": "tools/claude/shots/r2328-street/a04-right-sidewalk-south.jpg",
+  "ms": 1000,
+  "xyz": [
+   12.5,
+   1.615,
+   -18
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": -2.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.9
+  },
+  "errors": []
+ },
+ {
+  "name": "a05-left-sidewalk-south",
+  "file": "tools/claude/shots/r2328-street/a05-left-sidewalk-south.jpg",
+  "ms": 984,
+  "xyz": [
+   -1,
+   1.615,
+   -18
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": -3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 53.9
+  },
+  "errors": []
+ },
+ {
+  "name": "a06-road-north",
+  "file": "tools/claude/shots/r2328-street/a06-road-north.jpg",
+  "ms": 983,
+  "xyz": [
+   5.6,
+   1.495,
+   14
+  ],
+  "yaw": 0,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -2,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.5
+  },
+  "errors": []
+ },
+ {
+  "name": "a07-road-south",
+  "file": "tools/claude/shots/r2328-street/a07-road-south.jpg",
+  "ms": 983,
+  "xyz": [
+   5.6,
+   1.495,
+   -20
+  ],
+  "yaw": 3.142,
+  "pitch": 0.02,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 2,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54
+  },
+  "errors": []
+ },
+ {
+  "name": "a08-north-closure",
+  "file": "tools/claude/shots/r2328-street/a08-north-closure.jpg",
+  "ms": 967,
+  "xyz": [
+   5.6,
+   1.495,
+   -19.5
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.5,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.5
+  },
+  "errors": []
+ },
+ {
+  "name": "a09-south-closure",
+  "file": "tools/claude/shots/r2328-street/a09-south-closure.jpg",
+  "ms": 972,
+  "xyz": [
+   5.6,
+   1.495,
+   13
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -1,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.7
+  },
+  "errors": []
+ },
+ {
+  "name": "a10-west-facades-up",
+  "file": "tools/claude/shots/r2328-street/a10-west-facades-up.jpg",
+  "ms": 978,
+  "xyz": [
+   8.5,
+   1.495,
+   -3
+  ],
+  "yaw": 1.571,
+  "pitch": 0.42,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 5,
+   "depth": -6.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.3
+  },
+  "errors": []
+ },
+ {
+  "name": "a11-east-facades-up",
+  "file": "tools/claude/shots/r2328-street/a11-east-facades-up.jpg",
+  "ms": 983,
+  "xyz": [
+   3,
+   1.495,
+   -3
+  ],
+  "yaw": -1.571,
+  "pitch": 0.42,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -5,
+   "depth": -7
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.8
+  },
+  "errors": []
+ },
+ {
+  "name": "a20-sky-canopy",
+  "file": "tools/claude/shots/r2328-street/a20-sky-canopy.jpg",
+  "ms": 966,
+  "xyz": [
+   0.6,
+   1.615,
+   -4
+  ],
+  "yaw": 0.3,
+  "pitch": 0.95,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4,
+   "depth": -4.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.1
+  },
+  "errors": []
+ },
+ {
+  "name": "a21-pavement-down",
+  "file": "tools/claude/shots/r2328-street/a21-pavement-down.jpg",
+  "ms": 970,
+  "xyz": [
+   -0.5,
+   1.615,
+   5
+  ],
+  "yaw": 0.2,
+  "pitch": -0.95,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -3,
+   "depth": -3.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.7
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-sideb",
+  "file": "tools/claude/shots/r2328-street/a3-front-sideb.jpg",
+  "ms": 979,
+  "xyz": [
+   0.9,
+   1.633,
+   12
+  ],
+  "yaw": 1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.018,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": -4.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.3
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-market",
+  "file": "tools/claude/shots/r2328-street/a3-front-market.jpg",
+  "ms": 967,
+  "xyz": [
+   0.9,
+   1.615,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": -4.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.9
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-coffee",
+  "file": "tools/claude/shots/r2328-street/a3-front-coffee.jpg",
+  "ms": 983,
+  "xyz": [
+   0.9,
+   1.615,
+   -8
+  ],
+  "yaw": 1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -4.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-books",
+  "file": "tools/claude/shots/r2328-street/a3-front-books.jpg",
+  "ms": 967,
+  "xyz": [
+   0.9,
+   1.615,
+   -18
+  ],
+  "yaw": 1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": -4.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.6
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-tinytown",
+  "file": "tools/claude/shots/r2328-street/a3-front-tinytown.jpg",
+  "ms": 981,
+  "xyz": [
+   10.4,
+   1.615,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": -4.949999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 55.5
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-lucas",
+  "file": "tools/claude/shots/r2328-street/a3-front-lucas.jpg",
+  "ms": 966,
+  "xyz": [
+   10.4,
+   1.632,
+   2
+  ],
+  "yaw": -1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": -4.949999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.2
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-nightowl",
+  "file": "tools/claude/shots/r2328-street/a3-front-nightowl.jpg",
+  "ms": 967,
+  "xyz": [
+   10.4,
+   1.615,
+   -8
+  ],
+  "yaw": -1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": 0,
+   "depth": -4.949999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.4
+  },
+  "errors": []
+ },
+ {
+  "name": "a3-front-brassbell",
+  "file": "tools/claude/shots/r2328-street/a3-front-brassbell.jpg",
+  "ms": 967,
+  "xyz": [
+   10.4,
+   1.615,
+   -18
+  ],
+  "yaw": -1.571,
+  "pitch": 0.06,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 0,
+   "depth": -4.949999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 320,
+   "textures": 826,
+   "programs": 35,
+   "children": 2060,
+   "pixelRatio": 1,
+   "heapMB": 54.9
+  },
+  "errors": []
+ }
+]

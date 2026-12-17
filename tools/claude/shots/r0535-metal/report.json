@@ -1,0 +1,200 @@
+[
+ {
+  "name": "ken-7-pillow",
+  "file": "tools/claude/shots/r0535-metal/ken-7-pillow.jpg",
+  "ms": 733,
+  "xyz": [
+   -6.5,
+   10.468,
+   8.36
+  ],
+  "yaw": 2.356,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.6400000000000006,
+   "depth": 2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.9
+  },
+  "errors": []
+ },
+ {
+  "name": "ken-8-front",
+  "file": "tools/claude/shots/r0535-metal/ken-8-front.jpg",
+  "ms": 728,
+  "xyz": [
+   -6.66,
+   10.411,
+   8.4
+  ],
+  "yaw": -2.505,
+  "pitch": 0.08,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 10.404,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.5999999999999996,
+   "depth": 2.66
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.2
+  },
+  "errors": []
+ },
+ {
+  "name": "sol-7-0",
+  "file": "tools/claude/shots/r0535-metal/sol-7-0.jpg",
+  "ms": 734,
+  "xyz": [
+   15.956,
+   4.165,
+   -1.261
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.261,
+   "depth": 0.6059999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 129.4
+  },
+  "errors": []
+ },
+ {
+  "name": "sol-7-1",
+  "file": "tools/claude/shots/r0535-metal/sol-7-1.jpg",
+  "ms": 798,
+  "xyz": [
+   15.956,
+   4.165,
+   -1.261
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.261,
+   "depth": 0.6059999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 847,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.3
+  },
+  "errors": []
+ },
+ {
+  "name": "sol-7-2",
+  "file": "tools/claude/shots/r0535-metal/sol-7-2.jpg",
+  "ms": 734,
+  "xyz": [
+   15.956,
+   4.165,
+   -1.261
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.261,
+   "depth": 0.6059999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 848,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 129.4
+  },
+  "errors": []
+ },
+ {
+  "name": "sol-7-3",
+  "file": "tools/claude/shots/r0535-metal/sol-7-3.jpg",
+  "ms": 724,
+  "xyz": [
+   15.956,
+   4.165,
+   -1.261
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.261,
+   "depth": 0.6059999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 848,
+   "textures": 1290,
+   "programs": 79,
+   "children": 4131,
+   "pixelRatio": 1,
+   "heapMB": 130.1
+  },
+  "errors": []
+ }
+]

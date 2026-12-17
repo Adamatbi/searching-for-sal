@@ -42,7 +42,7 @@ Her father suggested she try calling a game herself.
 
 This was news to Jules.
 
-On her next night off she sat down at the window at two in the morning. The street was empty for a good long while. She got the five little red-capped bottles out of the model she was making of the nurses’ station under her table and stood them on the sill. With the bell of the little stethoscope for home plate she worked out a complicated rundown between third and home.
+On her next night off she sat down at the window at two in the morning. The street was empty for a good long while. She got the five little red-capped bottles out of the model she was making of the nurses’ station and stood them on the sill. With the bell of the little stethoscope for home plate she worked out a complicated rundown between third and home.
 
 Then a yellow cab pulled up. A bride got out backwards on her hands and knees. A second bride came out the same way. Between them they hauled out an enormous white dog.
 

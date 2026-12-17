@@ -50,7 +50,7 @@ After supper I dug out my school music. I’d kept it for the drawings of horses
 
 I’ve got a job singing at a wedding on Sunday. By Monday I ought to be able to make good on a dozen oysters apiece and the train fare up there.
 
-In the meantime I’ve set up a little cello and a copy of the music under the table by our window. It’s a souvenir my father bought at my last school concert. I had to put a bit of chewing gum under the spike to get it to stand.
+In the meantime I’ve set up a little cello and a copy of the music on the music stand by our window. It’s a souvenir my father bought at my last school concert. I had to put a bit of chewing gum under the spike to get it to stand.
 
 Ari’s working up the waltz for an encore. We’ve agreed to let my father choose the subject of conversation.
 

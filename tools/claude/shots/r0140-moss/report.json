@@ -1,0 +1,103 @@
+[
+ {
+  "name": "m01-moss-8mm",
+  "file": "tools/claude/shots/r0140-moss/m01-moss-8mm.jpg",
+  "ms": 980,
+  "xyz": [
+   18.456,
+   13.561,
+   -14.99
+  ],
+  "yaw": 0,
+  "pitch": 0.06,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.554,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.009999999999998,
+   "depth": 3.106
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 372,
+   "textures": 911,
+   "programs": 49,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 81.6
+  },
+  "errors": []
+ },
+ {
+  "name": "m02-moss-7cm-down",
+  "file": "tools/claude/shots/r0140-moss/m02-moss-7cm-down.jpg",
+  "ms": 985,
+  "xyz": [
+   18.456,
+   13.66,
+   -14.86
+  ],
+  "yaw": 0,
+  "pitch": -0.75,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.595,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.1400000000000006,
+   "depth": 3.106
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 372,
+   "textures": 911,
+   "programs": 49,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 81.9
+  },
+  "errors": []
+ },
+ {
+  "name": "m03-moss-34cm",
+  "file": "tools/claude/shots/r0140-moss/m03-moss-34cm.jpg",
+  "ms": 978,
+  "xyz": [
+   18.456,
+   13.864,
+   -14.45
+  ],
+  "yaw": 0,
+  "pitch": -0.35,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.5500000000000007,
+   "depth": 3.106
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 372,
+   "textures": 911,
+   "programs": 49,
+   "children": 2628,
+   "pixelRatio": 1,
+   "heapMB": 87.4
+  },
+  "errors": [
+   "Uncaught ReferenceError: t is not defined"
+  ]
+ }
+]

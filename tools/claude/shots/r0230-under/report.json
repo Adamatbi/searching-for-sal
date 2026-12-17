@@ -1,0 +1,200 @@
+[
+ {
+  "name": "u01-door-full-low",
+  "file": "tools/claude/shots/r0230-under/u01-door-full-low.jpg",
+  "ms": 982,
+  "xyz": [
+   -12.85,
+   5.715,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 8.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 103.8
+  },
+  "errors": []
+ },
+ {
+  "name": "u02-door-34cm-close",
+  "file": "tools/claude/shots/r0230-under/u02-door-34cm-close.jpg",
+  "ms": 979,
+  "xyz": [
+   -12.45,
+   4.414,
+   12.5
+  ],
+  "yaw": -1.321,
+  "pitch": -0.1,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.5,
+   "depth": 8.45
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 104.3
+  },
+  "errors": []
+ },
+ {
+  "name": "u03-under-8mm-along",
+  "file": "tools/claude/shots/r0230-under/u03-under-8mm-along.jpg",
+  "ms": 981,
+  "xyz": [
+   -11.94,
+   4.107,
+   12.95
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.9499999999999993,
+   "depth": 7.9399999999999995
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 104.2
+  },
+  "errors": []
+ },
+ {
+  "name": "u04-under-8mm-up",
+  "file": "tools/claude/shots/r0230-under/u04-under-8mm-up.jpg",
+  "ms": 971,
+  "xyz": [
+   -11.96,
+   4.107,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": 0.75,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 7.960000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 103.7
+  },
+  "errors": []
+ },
+ {
+  "name": "u05-mat-8mm",
+  "file": "tools/claude/shots/r0230-under/u05-mat-8mm.jpg",
+  "ms": 980,
+  "xyz": [
+   -12.3,
+   4.107,
+   12.7
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6999999999999993,
+   "depth": 8.3
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 103.8
+  },
+  "errors": []
+ },
+ {
+  "name": "u06-mat-7cm-down",
+  "file": "tools/claude/shots/r0230-under/u06-mat-7cm-down.jpg",
+  "ms": 968,
+  "xyz": [
+   -12.42,
+   4.165,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.6,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 8.42
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 105.2
+  },
+  "errors": []
+ }
+]

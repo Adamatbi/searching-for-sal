@@ -1,5 +1,11 @@
-import { second, artFor, keepsake } from './homes/editions.js';
-import { workroom, studios } from './flats.js';
+import { pendulum, pedals } from './homes/afterwork.js';
+import { seamKit } from './homes/family.js';
+import { schooner } from './homes/river.js';
+import { handhold } from './perches.js';
+import { point } from './render.js';
+import { artiesDesk, wastebasket } from './homes/royal.js';
+import { second, artFor } from './homes/editions.js';
+import { studios } from './flats.js';
 // The tenants know one another. Each has received a different handwritten
 // postcard from Sal and left work in progress along the old party wall.
 import { box, wall, pole, plane, group, add, line, canvas, solid, pi } from './render.js';
@@ -49,10 +55,6 @@ function letter(id) {
     c.fillText(b, 25, 198, 440);
     c.font = 'italic bold 38px Georgia';
     c.fillText('Sal', 337, 279);
-  });
-  group((id % 2 ? 1 : -1) * 0.63, 0, -7.17 + id * 0.036, -0.83 + id * 0.26, () => {
-    box(0, 0.002, 0, 0.284, 0.003, 0.178, paper);
-    plane(0, 0.004, 0, 0.284, 0.178, cream, key, pi, -pi / 2);
   });
 }
 function pot(x, y, z, s, id) {
@@ -281,57 +283,27 @@ function entry(id, accent) {
     });
 }
 function studio(id, accent, plaster) {
-  const table = [0, 1, 4, 6, 7].includes(id);
+  const table = [1, 4, 6, 7].includes(id);
   if (table) {
+    handhold(
+      ['projector cart', 'boat bench', '', '', 'sewing table', '', 'Artie’s desk', 'dispatch desk'][id],
+      point(0, 0, 0),
+      point(1, 0, 0),
+      1.88,
+      0.736,
+      0.814,
+      false,
+      0.306,
+    );
     wall(0, 0.777, 0, 1.88, 0.074, 0.736, oak, 'wood');
     for (let s of [-1, 1]) {
       wall(s * 0.822, 0.37, 0, 0.094, 0.74, 0.643, mahogany, 'wood');
       for (let j = 0; j < 3; j++) box(s * 0.821, 0.172 + j * 0.183, 0.323, 0.078, 0.012, 0.009, brass);
     }
-    trunk(0.322, 0, -0.04, 0.716, accent);
-    stack(-0.44, 0.001, 0.048, id, 4 + id);
   }
   switch (id) {
-    case 0:
-      box(-0.18, 1.054, 0, 0.622, 0.482, 0.33, iron);
-      box(-0.18, 0.867, 0, 0.772, 0.088, 0.413, ink);
-      for (let s of [-1, 1]) {
-        const x = -0.18 + s * 0.273;
-        face(x, 1.47, 0, 0.242, 0.115, ink);
-        face(x, 1.47, 0.066, 0.236, 0.021, brass);
-        for (let i = 0; i < 6; i++) {
-          const t = (i * pi) / 3;
-          face(x + 0.143 * Math.cos(t), 1.47 + 0.143 * Math.sin(t), 0.08, 0.064, 0.014, ink);
-        }
-        face(x, 1.47, 0.091, 0.034, 0.059, iron);
-      }
-      line(0.11, 1.135, 0, 0.399, 1.135, 0, 0.089, brass);
-      line(0.387, 1.135, 0, 0.423, 1.135, 0, 0.108, ink);
-      for (let j = 0; j < 9; j++) box(-0.345 + j * 0.041, 1.072, 0.17, 0.022, 0.172, 0.011, ink);
-      for (let j = 0; j < 5; j++) pole(0.656, 0.845 + j * 0.055, 0, 0.219, 0.05, j % 2 ? iron : 0x777765);
-      break;
     case 1:
-      box(0, 0.856, 0, 1.22, 0.084, 0.282, mahogany, 'wood');
-      add('ball', 0, 1.03, 0, 1.73, 0.367, 0.337, mahogany);
-      box(0, 1.119, 0, 1.477, 0.054, 0.293, cream);
-      for (let j = 0; j < 3; j++) {
-        const x = (j - 1) * 0.452,
-          h = j === 1 ? 0.915 : 0.705;
-        pole(x, 1.133 + h / 2, 0, 0.013, h, brass);
-        line(x, 1.13 + h, 0, x + 0.405, 1.133, 0, 0.004, mahogany);
-        for (let k = 0; k < 19; k++)
-          box(
-            x - 0.011 * (k + 1),
-            1.098 + h - k * h * 0.047,
-            0,
-            0.022 * (k + 1),
-            h * 0.049,
-            0.012,
-            k % 5 ? cream : plaster,
-          );
-        box(x + 0.07, 1.111 + h, 0, 0.142, 0.065, 0.012, red);
-      }
-      for (let j = 0; j < 12; j++) face(-0.62 + j * 0.111, 1.071, 0.164, 0.021, 0.021, ink);
+      schooner();
       break;
     case 2:
       solid(0, 0.816, 0, 1.06, 1.63, 0.69);
@@ -384,14 +356,12 @@ function studio(id, accent, plaster) {
           -a,
         );
       }
-      for (let a of [-0.89, 1.08])
-        line(0, 1.817, 0.317, Math.sin(a) * 0.19, 1.817 + Math.cos(a) * 0.19, 0.317, 0.011, ink);
-      box(0, 0.967, 0.265, 0.019, 0.92, 0.018, brass);
-      face(0, 0.544, 0.274, 0.147, 0.035, brass);
+      pendulum();
       for (let s of [-1, 1]) pole(0.167 * s, 1.051 + 0.11 * s, 0.273, 0.034, 0.505, brass);
       trunk(-0.697, 0, 0, 0.596, green);
       break;
     case 4:
+      seamKit();
       box(-0.178, 0.872, 0, 0.719, 0.105, 0.298, iron);
       box(-0.428, 1.086, 0, 0.144, 0.372, 0.216, ink);
       box(-0.203, 1.249, 0, 0.576, 0.117, 0.195, ink);
@@ -414,7 +384,7 @@ function studio(id, accent, plaster) {
         box(x, 0.828, 0.319, 0.034, 0.036, 0.217, cream);
         if (![2, 6].includes(j % 7)) box(x + 0.018, 0.86, 0.284, 0.018, 0.042, 0.147, ink);
       }
-      for (let j = 0; j < 3; j++) box(-0.077 + j * 0.077, 0.061, 0.283, 0.058, 0.043, 0.182, brass);
+      pedals();
       box(0, 1.054, 0.229, 0.624, 0.409, 0.015, cream);
       for (let j = 0; j < 4; j++)
         for (let k = 0; k < 5; k++) box(0, 0.934 + j * 0.08 + k * 0.008, 0.239, 0.587, 0.002, 0.003, iron);
@@ -431,14 +401,7 @@ function studio(id, accent, plaster) {
       stack(-0.451, 1.335, 0, id, 3);
       break;
     case 6:
-      box(-0.212, 0.873, 0.038, 0.564, 0.118, 0.364, iron);
-      box(-0.212, 0.995, -0.074, 0.546, 0.174, 0.174, ink);
-      line(-0.519, 1.093, -0.116, 0.095, 1.093, -0.116, 0.047, iron);
-      for (let j = 0; j < 4; j++)
-        for (let i = 0; i < 11; i++) pole(-0.43 + 0.043 * i, 0.954, 0.03 + 0.049 * j, 0.017, 0.042, cream);
-      box(-0.21, 1.217, -0.174, 0.291, 0.333, 0.012, cream);
-      for (let j = 0; j < 9; j++)
-        box(-0.21, 1.143 + j * 0.024, -0.166, 0.211 + 0.05 * Math.sin(j), 0.004, 0.004, ink);
+      artiesDesk();
       stack(0.53, 0.814, 0, id, 5);
       break;
     case 7:
@@ -453,32 +416,10 @@ function studio(id, accent, plaster) {
 }
 export function dress(id, accent, plaster) {
   letter(id);
+  if (id === 6) wastebasket();
   entry(id, accent);
   const [, , , x, z, yaw] = studios[id];
-  group(x, 0, z, yaw, () => studio(id, accent, plaster));
+  if (id) group(x, 0, z, yaw, () => studio(id, accent, plaster));
   const plantX = [0.28, 0.27, 0.31, 1.76, -0.49, 0.48, 0.62, 1.8][id];
   pot(plantX, 0.001, -0.66, 0.87 + id * 0.068, id);
-  workroom(id, () => {
-    if (id) keepsake(second[id], -1.832, 0.875, -1.981, -0.175);
-    stack(-3.49, 0.874, -1.92, id, 4 + (id % 4));
-    group(-2.243, 0.875, -1.978, 0.32, () => {
-      pole(0, 0.071, 0, 0.059, 0.142, accent);
-      pole(0, 0.143, 0, 0.053, 0.003, ink);
-      for (let j = 0; j < 7; j++) {
-        const a = Math.sin(j * 13) * 0.065,
-          b = Math.cos(j * 13) * 0.065;
-        line(
-          a * 0.43,
-          0.112,
-          b * 0.43,
-          a,
-          0.239 + 0.032 * Math.sin(j),
-          b,
-          0.006,
-          paint[(j + id) % 8],
-          'twig',
-        );
-      }
-    });
-  });
 }

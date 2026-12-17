@@ -1,0 +1,373 @@
+[
+ {
+  "name": "Floor 2 • The Painter’s workbench above Hudson Market",
+  "file": "tools/claude/shots/r0100-verify/v01-palette-7cm.jpg",
+  "ms": 1064,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.645,
+   4.165,
+   4.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.6400000000000006,
+   "depth": 1.6445000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.2
+  },
+  "errors": []
+ },
+ {
+  "name": "By the snail garden at the tree past the bicycle",
+  "file": "tools/claude/shots/r0100-verify/v02-snail-8mm.jpg",
+  "ms": 982,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   0.502,
+   0.007,
+   -0.46
+  ],
+  "yaw": 1.571,
+  "pitch": 1.392,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2.46,
+   "depth": -4.5018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Writer’s workbench above Lenox Books",
+  "file": "tools/claude/shots/r0100-verify/v03-typewriter-7cm.jpg",
+  "ms": 986,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.712,
+   4.165,
+   -21.834
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 3.8339999999999996,
+   "depth": 1.711500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 75.8
+  },
+  "errors": []
+ },
+ {
+  "name": "v04-bezel-8mm-above",
+  "file": "tools/claude/shots/r0100-verify/v04-bezel-8mm-above.jpg",
+  "ms": 986,
+  "xyz": [
+   17.099,
+   0.962,
+   -20.42
+  ],
+  "yaw": -1.571,
+  "pitch": -0.62,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.955,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.4200000000000017,
+   "depth": 1.7490000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 75.9
+  },
+  "errors": []
+ },
+ {
+  "name": "v05-bezel-8mm-side",
+  "file": "tools/claude/shots/r0100-verify/v05-bezel-8mm-side.jpg",
+  "ms": 981,
+  "xyz": [
+   17.134,
+   0.955,
+   -20.375
+  ],
+  "yaw": 0,
+  "pitch": -0.45,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.948,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -2.375,
+   "depth": 1.7840000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.9
+  },
+  "errors": []
+ },
+ {
+  "name": "v06-wheel-8mm-approach",
+  "file": "tools/claude/shots/r0100-verify/v06-wheel-8mm-approach.jpg",
+  "ms": 1020,
+  "xyz": [
+   17.9,
+   13.557,
+   -14.305
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.6950000000000003,
+   "depth": 2.549999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.6
+  },
+  "errors": []
+ },
+ {
+  "name": "v07-wheel-8mm-close",
+  "file": "tools/claude/shots/r0100-verify/v07-wheel-8mm-close.jpg",
+  "ms": 979,
+  "xyz": [
+   17.945,
+   13.557,
+   -14.305
+  ],
+  "yaw": -1.571,
+  "pitch": -0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.6950000000000003,
+   "depth": 2.5950000000000006
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.1
+  },
+  "errors": []
+ },
+ {
+  "name": "v08-bell-full",
+  "file": "tools/claude/shots/r0100-verify/v08-bell-full.jpg",
+  "ms": 983,
+  "xyz": [
+   16.4,
+   1.4,
+   -16.3
+  ],
+  "yaw": -0.909,
+  "pitch": -0.148,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.215,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 1.6999999999999993,
+   "depth": 1.049999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 381,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 77.4
+  },
+  "errors": []
+ },
+ {
+  "name": "Inside the tall-case clock at Brass & Bell",
+  "file": "tools/claude/shots/r0100-verify/v09-hide12-7cm.jpg",
+  "ms": 1028,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   19.177,
+   0.065,
+   -13.868
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4.132,
+   "depth": 3.826500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 76.7
+  },
+  "errors": []
+ },
+ {
+  "name": "v10-latch-gap-7cm",
+  "file": "tools/claude/shots/r0100-verify/v10-latch-gap-7cm.jpg",
+  "ms": 982,
+  "xyz": [
+   19.56,
+   0.065,
+   -14.27
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.7300000000000004,
+   "depth": 4.209999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 77.6
+  },
+  "errors": []
+ },
+ {
+  "name": "v11-clock-full",
+  "file": "tools/claude/shots/r0100-verify/v11-clock-full.jpg",
+  "ms": 976,
+  "xyz": [
+   17.6,
+   1.5,
+   -14.6
+  ],
+  "yaw": -1.9,
+  "pitch": -0.2,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.115,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.3999999999999986,
+   "depth": 2.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 406,
+   "textures": 910,
+   "programs": 47,
+   "children": 2612,
+   "pixelRatio": 1,
+   "heapMB": 77.3
+  },
+  "errors": []
+ }
+]

@@ -26,11 +26,11 @@ On the flap in Nell’s best business hand it said *Please audition these.*
 
 ## II. Eight speaking parts
 
-Mina had a nice deep box left over from a shipment of model trees. She cut a window in the lid and showed Theo how to score a fold with the back of a knife. They lined the box with midnight blue paper and hung the fish in it at three different depths.
+Clara had a nice deep box left over from a shipment of model trees. She cut a window in the lid and showed Theo how to score a fold with the back of a knife. They lined the box with midnight blue paper and hung the fish in it at three different depths.
 
-The tank fit under his drafting table. From the floor you could reach up behind it and work the mouths with a finger. Theo spent an evening down there trying out the eight voices. Through the wall he could hear Mina laughing at exactly the wrong places.
+The tank fit the bottom shelf of the record cabinet. From the floor you could reach behind it and work the mouths with a finger. Theo spent an evening down there trying out the eight voices. Through the wall he could hear Clara laughing at exactly the wrong places.
 
-He pinned a drawing of the whole arrangement on the corkboard between their bedrooms. Mina added a plan showing where a second person might fit if Theo took his shoes off.
+He pinned a drawing of the whole arrangement on the corkboard between their bedrooms. Clara added a plan showing where a second person might fit if Theo took his shoes off.
 
 On Sunday their mother brought Nell downtown on the D train. She left them at the foot of the stairs and went over to Canal Street to price a zipper by the yard.
 
@@ -40,7 +40,7 @@ Theo got as far as the third fish, a lady with very good teeth who’d swallowed
 
 “Where do I sit?”
 
-He showed her Mina’s plan.
+He showed her Clara’s plan.
 
 “No, I mean on the train. When I come down by myself. Which end for the stairs?”
 

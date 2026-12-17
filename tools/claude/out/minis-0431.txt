@@ -1,0 +1,37 @@
+== cinema44 (-6.01, 8.09)
+77 (76 of them instances) meshes reach the area
+h=0.07: visitor stands at 1027 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 1088 grid points, 0 see a walk-through surface; 0 objects
+== regatta45 (16.475, 9.4)
+115 (114 of them instances) meshes reach the area
+h=0.07: visitor stands at 1100 grid points, 68 see a walk-through surface; 1 objects
+   136  812:30 BoxGeometry #e3dacb LIT,INK  e.g. [15.975,8.9,[15.551,4.124,8.786]]
+h=0.008: visitor stands at 698 grid points, 0 see a walk-through surface; 0 objects
+== gallery46 (-5.64, 4.71)
+37 (36 of them instances) meshes reach the area
+h=0.07: visitor stands at 1118 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 1155 grid points, 0 see a walk-through surface; 0 objects
+== orrery47 (17.39, -1.97)
+46 (45 of them instances) meshes reach the area
+h=0.07: visitor stands at 1127 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 1136 grid points, 0 see a walk-through surface; 0 objects
+== spools48 (-5.59, -10.39)
+65 (64 of them instances) meshes reach the area
+h=0.07: visitor stands at 1095 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 1113 grid points, 0 see a walk-through surface; 0 objects
+== drums49 (16.73, -10.22)
+58 (57 of them instances) meshes reach the area
+h=0.07: visitor stands at 1107 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 1156 grid points, 0 see a walk-through surface; 0 objects
+== press50 (-6.06, -21.98)
+56 (55 of them instances) meshes reach the area
+h=0.07: visitor stands at 880 grid points, 0 see a walk-through surface; 0 objects
+h=0.008: visitor stands at 1155 grid points, 0 see a walk-through surface; 0 objects
+== train51 (16.648, -19.32)
+76 (75 of them instances) meshes reach the area
+h=0.07: visitor stands at 1103 grid points, 9 see a walk-through surface; 8 objects
+    12  2870:2 CylinderGeometry #63625d LIT,INK  e.g. [16.718,-19.13,[16.718,4.144,-19.125]]
+     6  2869:15 BoxGeometry #559993 LIT,INK  e.g. [16.628,-19.4,[16.64,4.144,-19.407]]
+     4  2869:10 BoxGeometry #559993 LIT,INK  e.g. [16.598,-19.4,[16.645,4.144,-19.387]]
+     4  2869:5 BoxGeometry #559993 LIT,INK  e.g. [16.658,-19.22,[16.689,4.144,-19.105]]
+h=0.008: visitor stands at 1113 grid points, 0 see a walk-through surface; 0 objects

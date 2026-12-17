@@ -1,0 +1,458 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T05:04:40.921Z",
+  "sourceBytes": 1462391,
+  "capturedAt": "2026-12-17T05:05:55.619Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 9138516,
+    "geometries": 288,
+    "textures": 865,
+    "clock": 0.09989999999999964
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 33.33,
+    "maxFrameMs": 33.4,
+    "approxFps": 30
+  },
+  "checks": {
+    "totalHides": 85,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-verify-spawn-plaque",
+      "file": "tools/gemini/shots/pass5/01-verify-spawn-plaque.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-verify-47-lucas-struts",
+      "file": "tools/gemini/shots/pass5/02-verify-47-lucas-struts.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.61525,
+          3.4
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.35,
+        "pitch": 0.1,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-verify-49-nightowl-struts",
+      "file": "tools/gemini/shots/pass5/03-verify-49-nightowl-struts.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-verify-48-attic-soffit",
+      "file": "tools/gemini/shots/pass5/04-verify-48-attic-soffit.png",
+      "locationLabel": "The Costume Shop",
+      "state": {
+        "xyz": [
+          -9.5,
+          12.01525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-verify-49-mansard-pips",
+      "file": "tools/gemini/shots/pass5/05-verify-49-mansard-pips.png",
+      "locationLabel": "Hal’s studio",
+      "state": {
+        "xyz": [
+          20.5,
+          12.01525,
+          -10.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.45,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-yard-44-west",
+      "file": "tools/gemini/shots/pass5/06-yard-44-west.png",
+      "locationLabel": "44 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -16.8,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-yard-46-west",
+      "file": "tools/gemini/shots/pass5/07-yard-46-west.png",
+      "locationLabel": "46 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -16.8,
+          1.61525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-yard-48-west-open",
+      "file": "tools/gemini/shots/pass5/08-yard-48-west-open.png",
+      "locationLabel": "48 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -16.8,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-yard-50-west",
+      "file": "tools/gemini/shots/pass5/09-yard-50-west.png",
+      "locationLabel": "50 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -16.8,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-yard-45-east-open",
+      "file": "tools/gemini/shots/pass5/10-yard-45-east-open.png",
+      "locationLabel": "45 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28.2,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-yard-47-east",
+      "file": "tools/gemini/shots/pass5/11-yard-47-east.png",
+      "locationLabel": "47 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28.2,
+          1.61525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-yard-49-east",
+      "file": "tools/gemini/shots/pass5/12-yard-49-east.png",
+      "locationLabel": "49 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28.2,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-yard-51-east",
+      "file": "tools/gemini/shots/pass5/13-yard-51-east.png",
+      "locationLabel": "51 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          28.2,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-yard-west-look-back-up",
+      "file": "tools/gemini/shots/pass5/14-yard-west-look-back-up.png",
+      "locationLabel": "48 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -20.5,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": 0.25,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-yard-east-look-back-up",
+      "file": "tools/gemini/shots/pass5/15-yard-east-look-back-up.png",
+      "locationLabel": "45 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          31.8,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": 0.25,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-yard-48-7cm-micro",
+      "file": "tools/gemini/shots/pass5/16-yard-48-7cm-micro.png",
+      "locationLabel": "48 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -18.5,
+          0.06461000000000001,
+          -8.2
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0.8,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "17-yard-45-7cm-bike-chalk",
+      "file": "tools/gemini/shots/pass5/17-yard-45-7cm-bike-chalk.png",
+      "locationLabel": "45 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          30.8,
+          0.06461000000000001,
+          10.6
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.2,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "18-yard-fence-gap-7cm",
+      "file": "tools/gemini/shots/pass5/18-yard-fence-gap-7cm.png",
+      "locationLabel": "48 Hudson · Back yard",
+      "state": {
+        "xyz": [
+          -18.8,
+          0.06461000000000001,
+          -3.6
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": -0.1,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "19-roof-46-over-rear-yard",
+      "file": "tools/gemini/shots/pass5/19-roof-46-over-rear-yard.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -11.5,
+          15.16525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.42,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "20-roof-47-over-rear-yard",
+      "file": "tools/gemini/shots/pass5/20-roof-47-over-rear-yard.png",
+      "locationLabel": "47 Hudson · Roof",
+      "state": {
+        "xyz": [
+          23,
+          15.16525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.42,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "21-roof-46-7cm-ballast-drain",
+      "file": "tools/gemini/shots/pass5/21-roof-46-7cm-ballast-drain.png",
+      "locationLabel": "46 Hudson · Roof",
+      "state": {
+        "xyz": [
+          -7.8,
+          13.61461,
+          2
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0.4,
+        "pitch": -0.22,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    },
+    {
+      "name": "22-roof-47-7cm-drain",
+      "file": "tools/gemini/shots/pass5/22-roof-47-7cm-drain.png",
+      "locationLabel": "47 Hudson · Roof",
+      "state": {
+        "xyz": [
+          19.2,
+          13.61461,
+          1.5
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -0.4,
+        "pitch": -0.2,
+        "won": false,
+        "spot": "Among the toys at Tiny Town",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      15,
+      20,
+      50
+    ],
+    "meshes": 2272,
+    "frames": 33
+  }
+}

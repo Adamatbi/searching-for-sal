@@ -10,7 +10,7 @@ Then Buster died.
 
 Ken slept till nine for a week. He got a tremendous amount of work done on his graduate project. He was photographing lines of type in the few minutes between the time he finished setting them by hand and the time he rolled on the ink. In a good enlargement you could see the little dents in the face of a letter where somebody had dropped it on the floor.
 
-He moved his worktable under the window to catch the light coming sideways across the metal. He took the cushion out of the hollow beneath the table and slid his open case of type in there.
+He moved his worktable under the window to catch the light coming sideways across the metal. He gave the bottom shelf of the bookcase to his specimens and slid the empty type case in at the end.
 
 By the second week he was waking up at five again.
 

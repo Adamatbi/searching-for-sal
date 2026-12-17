@@ -1,0 +1,351 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T09:42:53.032Z",
+  "sourceBytes": 1995944,
+  "capturedAt": "2026-12-17T09:46:37.895Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 16849464,
+    "geometries": 707,
+    "textures": 1221,
+    "clock": 0.09160000000000036
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 20.83,
+    "maxFrameMs": 33.3,
+    "approxFps": 48
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [
+      {
+        "name": "In the café planter, among mushrooms",
+        "reachable": true,
+        "free": false,
+        "route": false
+      }
+    ],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-fps-check",
+      "file": "tools/gemini/shots/pass16/01-street-spawn-fps-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-lenox-books-overview-175m",
+      "file": "tools/gemini/shots/pass16/02-lenox-books-overview-175m.png",
+      "locationLabel": "Lenox Books",
+      "state": {
+        "xyz": [
+          -4.8,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-lenox-checkout-min-hold-175m",
+      "file": "tools/gemini/shots/pass16/03-lenox-checkout-min-hold-175m.png",
+      "locationLabel": "Lenox Books",
+      "state": {
+        "xyz": [
+          -5.1,
+          1.61525,
+          -20.55
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.72,
+        "pitch": -0.52,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-lenox-atlas-cave-7cm",
+      "file": "tools/gemini/shots/pass16/04-lenox-atlas-cave-7cm.png",
+      "locationLabel": "Lenox Books",
+      "state": {
+        "xyz": [
+          -7.05,
+          0.06461000000000001,
+          -19.92
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.57,
+        "pitch": -0.02,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-lenox-shoebox-8mm",
+      "file": "tools/gemini/shots/pass16/05-lenox-shoebox-8mm.png",
+      "locationLabel": "Lenox Books",
+      "state": {
+        "xyz": [
+          -7.5,
+          0.007384000000000001,
+          -19.88
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.57,
+        "pitch": -0.1,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-night-owl-piano-7cm",
+      "file": "tools/gemini/shots/pass16/06-night-owl-piano-7cm.png",
+      "locationLabel": "The Night Owl",
+      "state": {
+        "xyz": [
+          20.97,
+          0.06461000000000001,
+          -11.35
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-night-owl-piano-8mm",
+      "file": "tools/gemini/shots/pass16/07-night-owl-piano-8mm.png",
+      "locationLabel": "The Night Owl",
+      "state": {
+        "xyz": [
+          20.97,
+          0.007384000000000001,
+          -11.72
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0,
+        "pitch": 0.12,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-night-owl-bar-mirror-175m",
+      "file": "tools/gemini/shots/pass16/08-night-owl-bar-mirror-175m.png",
+      "locationLabel": "The Night Owl",
+      "state": {
+        "xyz": [
+          17.5,
+          1.61525,
+          -9.6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -2.42,
+        "pitch": -0.04,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-ruth-flat-44-2f-175m",
+      "file": "tools/gemini/shots/pass16/09-ruth-flat-44-2f-175m.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -5.2,
+          5.715249999999999,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-ruth-bathroom-44-2f-175m",
+      "file": "tools/gemini/shots/pass16/10-ruth-bathroom-44-2f-175m.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -10.55,
+          5.715249999999999,
+          10.1
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.15,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-ruth-bathroom-tile-8mm",
+      "file": "tools/gemini/shots/pass16/11-ruth-bathroom-tile-8mm.png",
+      "locationLabel": "The Projectionist",
+      "state": {
+        "xyz": [
+          -10.65,
+          4.107384,
+          9.35
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.25,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-suite-bathroom-44-3f-175m",
+      "file": "tools/gemini/shots/pass16/12-suite-bathroom-44-3f-175m.png",
+      "locationLabel": "Greenwich House",
+      "state": {
+        "xyz": [
+          -10.55,
+          8.86525,
+          9.55
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.18,
+        "pitch": -0.2,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-suite-living-44-3f-175m",
+      "file": "tools/gemini/shots/pass16/13-suite-living-44-3f-175m.png",
+      "locationLabel": "Theo’s room",
+      "state": {
+        "xyz": [
+          -5.4,
+          8.86525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-artie-50-2f-175m",
+      "file": "tools/gemini/shots/pass16/14-artie-50-2f-175m.png",
+      "locationLabel": "The Writer",
+      "state": {
+        "xyz": [
+          -5.2,
+          5.715249999999999,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-asha-51-4f-175m",
+      "file": "tools/gemini/shots/pass16/15-asha-51-4f-175m.png",
+      "locationLabel": "Asha’s place",
+      "state": {
+        "xyz": [
+          16.5,
+          12.01525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-verify-sideb-crate-34cm",
+      "file": "tools/gemini/shots/pass16/16-verify-sideb-crate-34cm.png",
+      "locationLabel": "Side B Records",
+      "state": {
+        "xyz": [
+          -7.4,
+          0.31382000000000004,
+          10.6
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": 2.25,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "In the grape arbor behind Village Coffee",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 3877,
+    "frames": 33
+  }
+}

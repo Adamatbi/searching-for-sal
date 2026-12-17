@@ -1,0 +1,344 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T09:21:17.663Z",
+  "sourceBytes": 1985964,
+  "capturedAt": "2026-12-17T09:21:25.130Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 16257912,
+    "geometries": 646,
+    "textures": 1229,
+    "clock": 0.10839999999999964
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 22.5,
+    "maxFrameMs": 33.4,
+    "approxFps": 44.4
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-fps-check",
+      "file": "tools/gemini/shots/pass15/01-street-spawn-fps-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-tinytown-overview-175m",
+      "file": "tools/gemini/shots/pass15/02-tinytown-overview-175m.png",
+      "locationLabel": "Tiny Town Toys",
+      "state": {
+        "xyz": [
+          16.4,
+          1.61525,
+          12.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.65,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-tinytown-dollhouse-34cm",
+      "file": "tools/gemini/shots/pass15/03-tinytown-dollhouse-34cm.png",
+      "locationLabel": "Tiny Town Toys",
+      "state": {
+        "xyz": [
+          19.95,
+          0.31382000000000004,
+          10.53
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -1.57,
+        "pitch": 0.1,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-tinytown-dollhouse-interior-7cm",
+      "file": "tools/gemini/shots/pass15/04-tinytown-dollhouse-interior-7cm.png",
+      "locationLabel": "Tiny Town Toys",
+      "state": {
+        "xyz": [
+          20.78,
+          0.06461000000000001,
+          10.53
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": -1.57,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-tinytown-dollhouse-8mm",
+      "file": "tools/gemini/shots/pass15/05-tinytown-dollhouse-8mm.png",
+      "locationLabel": "Tiny Town Toys",
+      "state": {
+        "xyz": [
+          21.05,
+          0.010884000000000001,
+          10.45
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.35,
+        "pitch": 0.14,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-hudson-market-overview-175m",
+      "file": "tools/gemini/shots/pass15/06-hudson-market-overview-175m.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -4.8,
+          1.61525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.65,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-hudson-market-biscuit-cat-175m",
+      "file": "tools/gemini/shots/pass15/07-hudson-market-biscuit-cat-175m.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -5.6,
+          1.61525,
+          2.75
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.79,
+        "pitch": -0.45,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-hudson-market-mousehole-7cm",
+      "file": "tools/gemini/shots/pass15/08-hudson-market-mousehole-7cm.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -11.2,
+          0.06461000000000001,
+          4.35
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 2.35,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-hudson-market-readingroom-8mm",
+      "file": "tools/gemini/shots/pass15/09-hudson-market-readingroom-8mm.png",
+      "locationLabel": "Hudson Market",
+      "state": {
+        "xyz": [
+          -11.28,
+          0.007384000000000001,
+          4.46
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.57,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-lucas-pizza-overview-175m",
+      "file": "tools/gemini/shots/pass15/10-lucas-pizza-overview-175m.png",
+      "locationLabel": "Luca’s Pizza",
+      "state": {
+        "xyz": [
+          16.4,
+          1.61525,
+          2.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-lucas-woodbox-order-7cm",
+      "file": "tools/gemini/shots/pass15/11-lucas-woodbox-order-7cm.png",
+      "locationLabel": "Luca’s Pizza",
+      "state": {
+        "xyz": [
+          21.26,
+          0.06461000000000001,
+          -1.5
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0.05,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-lucas-woodbox-slip-8mm",
+      "file": "tools/gemini/shots/pass15/12-lucas-woodbox-slip-8mm.png",
+      "locationLabel": "Luca’s Pizza",
+      "state": {
+        "xyz": [
+          21.24,
+          0.007384000000000001,
+          -1.86
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.25,
+        "pitch": -0.18,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-village-coffee-overview-175m",
+      "file": "tools/gemini/shots/pass15/13-village-coffee-overview-175m.png",
+      "locationLabel": "Village Coffee Co.",
+      "state": {
+        "xyz": [
+          -4.8,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": -0.06,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-village-coffee-seam-8mm",
+      "file": "tools/gemini/shots/pass15/14-village-coffee-seam-8mm.png",
+      "locationLabel": "Village Coffee Co.",
+      "state": {
+        "xyz": [
+          -10.18,
+          0.007384000000000001,
+          -12.08
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.78,
+        "pitch": -0.14,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-night-owl-overview-175m",
+      "file": "tools/gemini/shots/pass15/15-night-owl-overview-175m.png",
+      "locationLabel": "The Night Owl",
+      "state": {
+        "xyz": [
+          16.4,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-night-owl-stage-bar-34cm",
+      "file": "tools/gemini/shots/pass15/16-night-owl-stage-bar-34cm.png",
+      "locationLabel": "The Night Owl",
+      "state": {
+        "xyz": [
+          18.6,
+          0.31382000000000004,
+          -7.8
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -0.7,
+        "pitch": 0.1,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 3518,
+    "frames": 45
+  }
+}

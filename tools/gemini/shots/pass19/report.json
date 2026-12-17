@@ -1,0 +1,344 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T10:54:26.823Z",
+  "sourceBytes": 2083116,
+  "capturedAt": "2026-12-17T11:00:06.861Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 18078864,
+    "geometries": 780,
+    "textures": 1372,
+    "clock": 0.14160000000000036
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 24.17,
+    "maxFrameMs": 33.4,
+    "approxFps": 41.4
+  },
+  "checks": {
+    "totalHides": 92,
+    "hideFailures": [],
+    "thresholds": [],
+    "tubes": [],
+    "rooms": [],
+    "hallViews": [],
+    "street": []
+  },
+  "shots": [
+    {
+      "name": "01-street-spawn-fps-check",
+      "file": "tools/gemini/shots/pass19/01-street-spawn-fps-check.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.474,
+          1.61525,
+          9.43
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 0.239,
+        "pitch": 0.024,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-tube-run-copper-8mm",
+      "file": "tools/gemini/shots/pass19/02-tube-run-copper-8mm.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          -11.547,
+          -0.147616,
+          4.5
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0,
+        "pitch": 0.02,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-tube-chamber-44-sideb-8mm",
+      "file": "tools/gemini/shots/pass19/03-tube-chamber-44-sideb-8mm.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          -11.547,
+          -0.147616,
+          8.23
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.28,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-tube-chamber-46-market-8mm",
+      "file": "tools/gemini/shots/pass19/04-tube-chamber-46-market-8mm.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          -11.547,
+          -0.147616,
+          0.59
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.28,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-tube-chamber-47-lucas-8mm",
+      "file": "tools/gemini/shots/pass19/05-tube-chamber-47-lucas-8mm.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          22.897,
+          -0.147616,
+          -1.71
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -2.85,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-tube-chamber-48-coffee-8mm",
+      "file": "tools/gemini/shots/pass19/06-tube-chamber-48-coffee-8mm.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          -11.547,
+          -0.147616,
+          -10.06
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.28,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-tube-chamber-50-lenox-8mm",
+      "file": "tools/gemini/shots/pass19/07-tube-chamber-50-lenox-8mm.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          -11.547,
+          -0.147616,
+          -17.54
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.28,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-tube-chamber-51-clocks-8mm",
+      "file": "tools/gemini/shots/pass19/08-tube-chamber-51-clocks-8mm.png",
+      "locationLabel": "Pneumatic post",
+      "state": {
+        "xyz": [
+          22.897,
+          -0.147616,
+          -15.78
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -2.85,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-tube-exchange-hatch-8mm",
+      "file": "tools/gemini/shots/pass19/09-tube-exchange-hatch-8mm.png",
+      "locationLabel": "Pneumatic post · Cross line",
+      "state": {
+        "xyz": [
+          3.22,
+          -0.319616,
+          -3.46
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -1.57,
+        "pitch": -0.05,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-bakery-cellar-lit-7cm",
+      "file": "tools/gemini/shots/pass19/10-bakery-cellar-lit-7cm.png",
+      "locationLabel": "45 Hudson · The old bakery",
+      "state": {
+        "xyz": [
+          12.6,
+          -2.61539,
+          11.4
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.05,
+        "pitch": 0.08,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-bakery-cellar-coal-peel-7cm",
+      "file": "tools/gemini/shots/pass19/11-bakery-cellar-coal-peel-7cm.png",
+      "locationLabel": "45 Hudson · The old bakery",
+      "state": {
+        "xyz": [
+          12.5,
+          -2.61539,
+          11.9
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 1.95,
+        "pitch": 0.06,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-bakery-cellar-ash-pit-8mm",
+      "file": "tools/gemini/shots/pass19/12-bakery-cellar-ash-pit-8mm.png",
+      "locationLabel": "45 Hudson · The old bakery",
+      "state": {
+        "xyz": [
+          12.25,
+          -2.672616,
+          11.15
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 1.57,
+        "pitch": 0.02,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-dee-darkroom-red-50-4f-175m",
+      "file": "tools/gemini/shots/pass19/13-dee-darkroom-red-50-4f-175m.png",
+      "locationLabel": "Gallery West",
+      "state": {
+        "xyz": [
+          -8.2,
+          12.01525,
+          -21.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 2.35,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-ed-dispatch-51-2f-175m",
+      "file": "tools/gemini/shots/pass19/14-ed-dispatch-51-2f-175m.png",
+      "locationLabel": "The Conductor",
+      "state": {
+        "xyz": [
+          16.8,
+          5.715249999999999,
+          -18.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.1,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-dancers-barre-51-3f-175m",
+      "file": "tools/gemini/shots/pass19/15-dancers-barre-51-3f-175m.png",
+      "locationLabel": "Dario’s room",
+      "state": {
+        "xyz": [
+          17.2,
+          8.86525,
+          -16.2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": -0.08,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-sol-clock-weights-47-2f-7cm",
+      "file": "tools/gemini/shots/pass19/16-sol-clock-weights-47-2f-7cm.png",
+      "locationLabel": "The Watchmaker",
+      "state": {
+        "xyz": [
+          16.8,
+          4.16461,
+          -1.2
+        ],
+        "size": 2,
+        "stature": 0.07,
+        "yaw": 0,
+        "pitch": -0.15,
+        "won": false,
+        "spot": "Near the coffee tables",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      17,
+      22,
+      53
+    ],
+    "meshes": 4537,
+    "frames": 39
+  }
+}

@@ -1,12 +1,59 @@
+import { riderFaces } from './riders.js';
+import { lampPower, switchLight } from './moment.js';
 import { crossings } from './crossings.js';
 import * as T from 'three';
-import { scene, pi, rand, canvas, textures, plane, pick, add } from './render.js';
+import { scene, pi, rand, canvas, textures, plane, pick, add, shapes } from './render.js';
 import { steam, lights } from './block.js';
-import { person, updatePeople, spawnNeighbors } from './characters.js';
+import { person, updatePeople, spawnNeighbors, neighbors } from './characters.js';
 export { person };
 
 function leafArt() {
-  canvas('maple', 128, 128, (c, w, h) => {
+  // Actual curvature at a few centimetres. Raised edges turn towards
+  // the light, wet leaves collapse into the film by the curb.
+  for (const sign of [-1, 1]) {
+    const g = (shapes[sign === 1 ? 'cupped' : 'rolled'] = new T.PlaneGeometry(1, 1, 6, 5).rotateX(-pi / 2));
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i),
+        v = p.getZ(i),
+        l = sign * x;
+      const y =
+        (0.89 + v * sign) * x * x * 3.7 +
+        v * v * (1.52 + sign) +
+        Math.abs(x) * (0.12 + 0.17 * Math.sin(26 * v)) +
+        l * 0.24;
+      p.setY(i, Math.max(0, y));
+    }
+    g.computeVertexNormals();
+  }
+  canvas('fan', 256, 256, (c) => {
+    c.scale(2, 2);
+    const fan = new Path2D(
+      'M64 89Q46 58 9 53 Q7 39 20 34L21 27L25 29Q32 15 48 18L54 12L62 14L64 38L68 17L74 19L76 14Q102 11 115 38L113 43L121 49Q75 68 64 89',
+    );
+    const g = c.createLinearGradient(0, 9, 0, 94);
+    g.addColorStop(0, '#bf7f41');
+    g.addColorStop(0.13, '#fcf2c3');
+    g.addColorStop(0.79, '#f6deb2');
+    g.addColorStop(1, '#886632');
+    c.fillStyle = g;
+    c.fill(fan);
+    c.strokeStyle = '#9d6c40';
+    c.lineWidth = 1.62;
+    c.stroke(new Path2D('M64 86Q67 104 60 126'));
+    c.clip(fan);
+    c.lineWidth = 0.49;
+    for (let j = -25; j <= 25; j++) {
+      const a = j / 21;
+      c.strokeStyle = j % 4 ? '#97662765' : '#fff9d393';
+      c.beginPath();
+      c.moveTo(64, 91);
+      c.quadraticCurveTo(64 + a * 23, 42 + 27 * a * a, 64 + 74 * a, 3 + 29 * a * a);
+      c.stroke();
+    }
+  });
+  canvas('maple', 384, 384, (c, w, h) => {
+    c.scale(3, 3);
     c.translate(64, 64);
     c.scale(6, 6);
     let path = new Path2D(
@@ -21,6 +68,16 @@ function leafArt() {
     c.lineWidth = 0.25;
     c.stroke(new Path2D('M.5 9 Q-.5 5 0 -9 M0 3L-6 -3M0 3L6 -3M0 0L-2 -5M0 1L2 -5M0 3L-4 4M0 3L4 4'));
     c.clip(path);
+    for (let j = 0; j < 56; j++) {
+      const s = j % 2 ? 1 : -1;
+      const v = 0.315 * (j / 2) - 7;
+      c.lineWidth = 0.04;
+      c.strokeStyle = '#f4c88693';
+      c.beginPath();
+      c.moveTo(0, v + 2.62);
+      c.quadraticCurveTo(s * 3, v + 1.11, s * 6.78, v - 3);
+      c.stroke();
+    }
     c.fillStyle = '#672a1990';
     for (let i = 0; i < 120; i++) c.fillRect(rand(-9, 9), rand(-8, 5), 0.36, 0.36);
   });
@@ -56,7 +113,27 @@ export function litter() {
     if (Math.abs(x - 1.66) < 0.125 || Math.abs(x - 9.64) < 0.125) continue;
     const y = x > 1.66 && x < 9.64 ? -0.12 : 0;
     const w = rand(0.047, 0.196);
-    plane(x, y + rand(0.00045, 0.0012), z, w, w, pick(colors), 'maple', rand(0, pi * 2), -pi * 0.5);
+    const curl = rand(0.0028, 0.0145),
+      tint = pick(colors),
+      a = rand(0, pi * 2);
+    const ginkgo = i % 5 === 0 || (z < -16 && i % 3 === 1);
+    const k = ginkgo ? w * 0.717 : w;
+    const damp = y < 0 && Math.min(Math.abs(x - 1.72), Math.abs(x - 9.58)) < 0.52;
+    add(
+      i % 3 ? 'cupped' : 'rolled',
+      x,
+      y + 0.00029,
+      z,
+      k,
+      (curl * (damp ? 0.159 : 1) * k) / 0.129,
+      k,
+      ginkgo ? (i % 3 ? 0xffcd33 : 0xe9ab19) : tint,
+      ginkgo ? 'fan' : 'maple',
+      0,
+      a,
+      0,
+      damp ? 'dew' : 'petal',
+    );
   }
   for (let i = 0; i < 2900; i++) {
     const x = rand(-3.9, 1.55),
@@ -67,7 +144,19 @@ export function litter() {
   for (let i = 0; i < 18; i++) {
     const x = rand(-3.5, 1.3),
       z = rand(-12, 9);
-    plane(x, 0.0009, z, 0.102, 0.145, 0xdcc99d, 'flyer', rand(0, pi), -pi / 2);
+    plane(
+      x,
+      0.0009,
+      z,
+      0.102,
+      0.145,
+      0xdcc99d,
+      i % 5 === 1 ? 'bill104' : i % 7 ? 'handbill' + (i % 7) : 'trioFoil',
+      rand(0, pi),
+      -pi / 2,
+      0,
+      'paper',
+    );
   }
 }
 // The glow around every lamp and all steam are two batched draws. Motion
@@ -78,9 +167,9 @@ function particleLayer(haze) {
   const g = new T.InstancedBufferGeometry().copy(new T.PlaneGeometry());
   const data = [],
     sizes = [];
-  for (const [p, w, h] of records)
+  for (const [p, w, h, streetLamp] of records)
     for (let j = 0; j < n; j++) {
-      data.push(p.x, p.y, p.z, j);
+      data.push(p.x, p.y, p.z, streetLamp ? -1 : j);
       sizes.push(w, h || w);
     }
   g.instanceCount = data.length / 4;
@@ -92,11 +181,13 @@ function particleLayer(haze) {
     blending: haze ? T.NormalBlending : T.AdditiveBlending,
     uniforms: {
       time: { value: 0 },
+      lampPower,
       diffuse: { value: haze ? textures.mist : textures.pool },
       tone: { value: new T.Color(haze ? 0xffecd8 : 0xffb348) },
     },
     defines: haze ? { STEAM: 1 } : {},
     vertexShader: `
+    ${switchLight}
     attribute vec4 source;
     attribute vec2 extent;
     uniform float time;varying vec2 st;varying float strength;
@@ -112,7 +203,7 @@ function particleLayer(haze) {
        strength=.31*min(f*8.,1.)*(1.-f);
      #else
        p+=normalize(cameraPosition-p)*size.x*.17;
-       strength=.29+.029*sin(6.*time+p.x);
+       strength=(.29+.029*sin(6.*time+p.x))*(i<0.?lanternPower(source.z):1.);
      #endif
      vec4 pos=viewMatrix*vec4(p,1.);
      pos.xy+=position.xy*size;
@@ -125,6 +216,7 @@ function particleLayer(haze) {
   });
   const obj = new T.Mesh(g, mat);
   obj.frustumCulled = false;
+  obj.layers.enable(1);
   obj.renderOrder = haze ? 3 : 2;
   scene.add(obj);
   return mat.uniforms.time;
@@ -133,6 +225,7 @@ export function animateStreet() {
   const glints = particleLayer(false),
     haze = particleLayer(true);
   spawnNeighbors();
+  const passing = riderFaces(neighbors);
   const traffic = crossings();
   const leaf = new T.InstancedMesh(
     new T.PlaneGeometry(),
@@ -140,6 +233,7 @@ export function animateStreet() {
     123,
   );
   leaf.frustumCulled = false;
+  leaf.layers.enable(1);
   const origins = [];
   for (let j = 0; j < leaf.count; j++) {
     leaf.setColorAt(j, new T.Color(pick([0xffb02c, 0xff8834, 0xf46c19, 0xf6ae31])));
@@ -171,6 +265,7 @@ export function animateStreet() {
   scene.add(mote);
   return (t, peopleTime = t, animate = true) => {
     traffic(t);
+    passing(t);
     leaf.visible = animate;
     updatePeople(peopleTime, t);
     mote.position.set(Math.sin(t * 0.31) * 0.53, Math.cos(t * 0.64) * 0.15, Math.cos(t * 0.31) * 0.6);

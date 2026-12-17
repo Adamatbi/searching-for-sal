@@ -28,7 +28,7 @@ She’d brought a coconut custard pie.
 
 ## II. The back of the ticket
 
-They each had a quarter of it. Connie took her shoes off and sat down on the floor to get a better look at the little brass planets going around under Asha’s worktable.
+They each had a quarter of it. Connie took her shoes off and sat down on the floor to get a better look at the little brass planets turning in Asha’s orrery.
 
 “Which one’s us?”
 

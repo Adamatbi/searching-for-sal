@@ -1,0 +1,299 @@
+[
+ {
+  "name": "t01-7cm-toilet-10cm",
+  "file": "tools/claude/shots/r0500-flat45/t01-7cm-toilet-10cm.jpg",
+  "ms": 677,
+  "xyz": [
+   22.45,
+   4.165,
+   8.775
+  ],
+  "yaw": -1.571,
+  "pitch": 0.1,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.2249999999999996,
+   "depth": 7.1
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127.8
+  },
+  "errors": []
+ },
+ {
+  "name": "t02-7cm-inside-toilet",
+  "file": "tools/claude/shots/r0500-flat45/t02-7cm-inside-toilet.jpg",
+  "ms": 683,
+  "xyz": [
+   22.7,
+   4.165,
+   8.775
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.2249999999999996,
+   "depth": 7.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127.8
+  },
+  "errors": []
+ },
+ {
+  "name": "t03-8mm-inside-toilet",
+  "file": "tools/claude/shots/r0500-flat45/t03-8mm-inside-toilet.jpg",
+  "ms": 739,
+  "xyz": [
+   22.75,
+   4.107,
+   8.775
+  ],
+  "yaw": 1.571,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -3.2249999999999996,
+   "depth": 7.4
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 127.5
+  },
+  "errors": []
+ },
+ {
+  "name": "w01-8mm-inside-wainscot",
+  "file": "tools/claude/shots/r0500-flat45/w01-8mm-inside-wainscot.jpg",
+  "ms": 686,
+  "xyz": [
+   24.407,
+   4.107,
+   12
+  ],
+  "yaw": 0,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 9.057
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 128.4
+  },
+  "errors": []
+ },
+ {
+  "name": "w02-7cm-at-wainscot",
+  "file": "tools/claude/shots/r0500-flat45/w02-7cm-at-wainscot.jpg",
+  "ms": 675,
+  "xyz": [
+   24.25,
+   4.165,
+   12
+  ],
+  "yaw": -1.571,
+  "pitch": 0.3,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": 8.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 128.5
+  },
+  "errors": []
+ },
+ {
+  "name": "st1-7cm-stairs-up",
+  "file": "tools/claude/shots/r0500-flat45/st1-7cm-stairs-up.jpg",
+  "ms": 683,
+  "xyz": [
+   25.9,
+   3.145,
+   13.6
+  ],
+  "yaw": 3.142,
+  "pitch": 0.15,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 3.081,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 1.5999999999999996,
+   "depth": 10.549999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 128.8
+  },
+  "errors": []
+ },
+ {
+  "name": "st2-7cm-stringer",
+  "file": "tools/claude/shots/r0500-flat45/st2-7cm-stringer.jpg",
+  "ms": 685,
+  "xyz": [
+   25.5,
+   3.609,
+   14.4
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 3.544,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2.4000000000000004,
+   "depth": 10.15
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 128.8
+  },
+  "errors": []
+ },
+ {
+  "name": "st3-8mm-stairs",
+  "file": "tools/claude/shots/r0500-flat45/st3-8mm-stairs.jpg",
+  "ms": 680,
+  "xyz": [
+   25.9,
+   3.32,
+   14
+  ],
+  "yaw": 3.142,
+  "pitch": 0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 3.312,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": 2,
+   "depth": 10.549999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 128.7
+  },
+  "errors": []
+ },
+ {
+  "name": "p01-8mm-under-partition-skirt",
+  "file": "tools/claude/shots/r0500-flat45/p01-8mm-under-partition-skirt.jpg",
+  "ms": 692,
+  "xyz": [
+   23.2,
+   4.107,
+   9.5
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.5,
+   "depth": 7.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 849,
+   "textures": 1230,
+   "programs": 78,
+   "children": 3902,
+   "pixelRatio": 1,
+   "heapMB": 129
+  },
+  "errors": []
+ }
+]

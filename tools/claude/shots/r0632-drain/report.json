@@ -1,0 +1,200 @@
+[
+ {
+  "name": "dr-7-scupper",
+  "file": "tools/claude/shots/r0632-drain/dr-7-scupper.jpg",
+  "ms": 1272,
+  "xyz": [
+   9.7,
+   -5.451,
+   1.881
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.515,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.119,
+   "depth": -5.65
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1421,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 257.1
+  },
+  "errors": []
+ },
+ {
+  "name": "dr-8-scupper",
+  "file": "tools/claude/shots/r0632-drain/dr-8-scupper.jpg",
+  "ms": 986,
+  "xyz": [
+   9.79,
+   -5.508,
+   1.881
+  ],
+  "yaw": -1.571,
+  "pitch": -0.05,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -5.515,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.119,
+   "depth": -5.5600000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1421,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 246.2
+  },
+  "errors": []
+ },
+ {
+  "name": "dr-8-recess-rail",
+  "file": "tools/claude/shots/r0632-drain/dr-8-recess-rail.jpg",
+  "ms": 982,
+  "xyz": [
+   9.92,
+   -6.526,
+   1.881
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -6.533,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.119,
+   "depth": -5.43
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1422,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 258.2
+  },
+  "errors": []
+ },
+ {
+  "name": "dr-7-recess-rail",
+  "file": "tools/claude/shots/r0632-drain/dr-7-recess-rail.jpg",
+  "ms": 981,
+  "xyz": [
+   9.9,
+   -6.468,
+   1.6
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -6.533,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.3999999999999999,
+   "depth": -5.449999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1422,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 239.8
+  },
+  "errors": []
+ },
+ {
+  "name": "dr-8-recess-train",
+  "file": "tools/claude/shots/r0632-drain/dr-8-recess-train.jpg",
+  "ms": 979,
+  "xyz": [
+   9.92,
+   -6.526,
+   1.881
+  ],
+  "yaw": -1.571,
+  "pitch": 0.5,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -6.533,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.119,
+   "depth": -5.43
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 895,
+   "textures": 1422,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 253.1
+  },
+  "errors": []
+ },
+ {
+  "name": "dr-7-recess-along",
+  "file": "tools/claude/shots/r0632-drain/dr-7-recess-along.jpg",
+  "ms": 1091,
+  "xyz": [
+   9.92,
+   -6.468,
+   1.35
+  ],
+  "yaw": 3.142,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -6.533,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -0.6499999999999999,
+   "depth": -5.43
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 919,
+   "textures": 1426,
+   "programs": 102,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 242
+  },
+  "errors": []
+ }
+]

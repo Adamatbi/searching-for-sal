@@ -1,0 +1,167 @@
+[
+ {
+  "name": "r01-51-threads-toward-sun-8mm",
+  "file": "tools/claude/shots/r0350-gossamer/r01-51-threads-toward-sun-8mm.jpg",
+  "ms": 989,
+  "xyz": [
+   18.75,
+   13.557,
+   -15.42
+  ],
+  "yaw": 1.821,
+  "pitch": 0.18,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.5799999999999983,
+   "depth": 3.4000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 714,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.2
+  },
+  "errors": []
+ },
+ {
+  "name": "r02-51-threads-toward-sun-7cm",
+  "file": "tools/claude/shots/r0350-gossamer/r02-51-threads-toward-sun-7cm.jpg",
+  "ms": 983,
+  "xyz": [
+   18.95,
+   13.615,
+   -15.42
+  ],
+  "yaw": 1.821,
+  "pitch": 0.12,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.5799999999999983,
+   "depth": 3.5999999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 716,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.9
+  },
+  "errors": []
+ },
+ {
+  "name": "r03-51-threads-away-8mm",
+  "file": "tools/claude/shots/r0350-gossamer/r03-51-threads-away-8mm.jpg",
+  "ms": 985,
+  "xyz": [
+   17.3,
+   13.557,
+   -15.4
+  ],
+  "yaw": -1.571,
+  "pitch": 0.18,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.6000000000000014,
+   "depth": 1.950000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 716,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.3
+  },
+  "errors": []
+ },
+ {
+  "name": "r04-51-tank-34cm",
+  "file": "tools/claude/shots/r0350-gossamer/r04-51-tank-34cm.jpg",
+  "ms": 980,
+  "xyz": [
+   19.2,
+   13.92,
+   -15.2
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 13.606,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.8000000000000007,
+   "depth": 3.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 716,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.3
+  },
+  "errors": []
+ },
+ {
+  "name": "r05-47-threads-toward-sun-8mm",
+  "file": "tools/claude/shots/r0350-gossamer/r05-47-threads-toward-sun-8mm.jpg",
+  "ms": 981,
+  "xyz": [
+   19.4,
+   13.616,
+   3.45
+  ],
+  "yaw": 1.771,
+  "pitch": 0.2,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.609,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 1.4500000000000002,
+   "depth": 4.049999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 717,
+   "textures": 1065,
+   "programs": 74,
+   "children": 3190,
+   "pixelRatio": 1,
+   "heapMB": 116.9
+  },
+  "errors": []
+ }
+]

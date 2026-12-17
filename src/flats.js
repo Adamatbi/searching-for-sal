@@ -1,3 +1,4 @@
+import { bathroom, bathtub } from './homes/plumbing.js';
 import { flatWashroom } from './homes/washroom.js';
 import { galleyDetails, headboard } from './homes/supper.js';
 import { second } from './homes/editions.js';
@@ -11,7 +12,7 @@ const oak = 0xbe8652,
 const china = 0xf7e4c8,
   blue = 0x1b455e;
 const half = pi / 2;
-// Each resident has a place to work, a small project below it, and
+// Each resident has a place to work, and
 // somewhere to sit. Angles are measured relative to the window wall.
 export const studios = [
   // desk x,z,yaw   equipment x,z,yaw   seating x,z,yaw,scale
@@ -27,20 +28,6 @@ export const studios = [
 export function workroom(id, build) {
   const [x, z, yaw] = studios[id];
   group(x, 0, z, yaw, () => group(2.71, 0, 1.64, 0, build));
-}
-export function underDesk(id) {
-  const [x, z, yaw] = studios[id];
-  const [a, b] = [
-    [-0.34, 0.05],
-    [0.512, -0.14],
-    [0.07, -0.183],
-    [-0.14, 0.09],
-    [0.23, 0.206],
-    [0.035, 0.144],
-    [-0.17, -0.146],
-    [0.12, -0.117],
-  ][id];
-  return [x + a * Math.cos(yaw) + b * Math.sin(yaw), -z + a * Math.sin(yaw) - b * Math.cos(yaw)];
 }
 function cup(x, y, z, c) {
   pole(x, y + 0.052, z, 0.046, 0.096, c);
@@ -61,37 +48,8 @@ function galley(id, s, accent) {
   wall(edge * s, 1.5, z - d + 0.23, 0.117, 3, 0.477, 0xb99c76);
   box(edge * s, 2.69, z - d / 2, 0.127, 0.62, d, 0xb99c76);
   for (const a of [0.608, d - 0.469]) box(s * edge, 1.21, z - a, 0.165, 2.42, 0.071, trim);
-  plane(mid * s, 0.002, z - d / 2, len, d, china, 'wash', 0, -half);
-  // Porcelain washstand, brass taps, towels, mirror and a roll-rim tub.
-  group(mid * s, 0, -7.49, 0, () => {
-    wall(-s * 0.623, 0.386, 0, 0.763, 0.77, 0.604, trim, 'wood');
-    ball(-s * 0.623, 0.794, 0, 0.814, 0.213, 0.623, china);
-    ball(-s * 0.623, 0.859, 0.033, 0.693, 0.097, 0.477, 0xccc8bd);
-    box(-s * 0.623, 1.618, -0.302, 0.853, 0.917, 0.047, brass);
-    plane(-s * 0.623, 1.618, -0.275, 0.779, 0.844, 0x959b9c, 'silvering');
-    box(-s * 0.623, 2.169, -0.254, 0.695, 0.08, 0.089, tin);
-    box(-s * 0.623, 2.169, -0.199, 0.593, 0.057, 0.038, china, 'white', 0, 0, 0, 'glow');
-    for (let i = 0; i < 3; i++)
-      add(
-        'cushion',
-        0.14 * s,
-        1.012 + i * 0.08,
-        -0.129,
-        0.474,
-        0.091,
-        0.242,
-        i === 1 ? accent : china,
-        'velvet',
-      );
-    line(-s * 0.623, 0.862, -0.206, -s * 0.623, 1.059, -0.206, 0.017, tin);
-    line(-s * 0.623, 1.059, -0.206, -s * 0.623, 1.059, -0.041, 0.017, tin);
-    for (const a of [-1, 1]) pole(-s * 0.623 + a * 0.123, 0.917, -0.201, 0.029, 0.068, tin);
-    box(s * 0.141, 0.554, -0.126, 0.435, 0.719, 0.246, china);
-    pole(s * 0.141, 0.194, 0.23, 0.172, 0.387, china);
-    ball(s * 0.141, 0.426, 0.223, 0.429, 0.177, 0.55, china);
-    ring(s * 0.141, 0.496, 0.23, 0.176, 0.033, cream, half);
-  });
   const tubX = (4.85 - 0.51) * s;
+  bathroom(second[id], s, (mid - 0.623) * s, (mid + 0.141) * s, tubX, mid * s, z - d / 2, len, d, true);
   flatWashroom((mid - 0.623) * s, tubX, s, accent, second[id]);
   // Exposed copper riser and ceramic cross handles above the bath.
   line(tubX, 0.47, -7.77, tubX, 2.211, -7.77, 0.014, tin);
@@ -104,8 +62,7 @@ function galley(id, s, accent) {
     ball(tubX + s * a * 0.161, 0.717, -7.648, 0.021, 0.021, 0.022, a < 0 ? 0x9a3429 : blue);
   }
   line(tubX, 0.59, -7.764, tubX, 0.59, -7.549, 0.024, tin);
-  wall(tubX, 0.212, z - d / 2, 0.929, 0.423, d - 0.277, china);
-  box(tubX, 0.423, z - d / 2, 0.742, 0.009, d - 0.42, 0xaab6b0);
+  bathtub(tubX, z - d / 2, s, d - 0.277, 1, id);
   for (let k = 0; k < 9; k++) {
     const u = 0.187 + k * 0.059;
     add('drape', tubX - s * 0.454, 1.433, z - u, 0.19, 1.965, 0.102, accent, 'velvet', 0, half);
@@ -114,8 +71,22 @@ function galley(id, s, accent) {
   line(tubX - s * 0.454, 2.44, z, tubX - s * 0.454, 2.44, -7.87, 0.023, brass);
   for (let k = 0; k < 3; k++) {
     const h = 0.166 + 0.072 * Math.cos(k * 5);
-    pole(tubX + 0.219 * s, 0.431 + h / 2, z - 0.278 - k * 0.132, 0.048, h, [green, blue, 0xac6642][k]);
-    pole(tubX + 0.219 * s, 0.448 + h, z - 0.278 - k * 0.132, 0.024, 0.034, china);
+    pole(
+      tubX + 0.263 * s,
+      0.433 + h / 2,
+      z - d / 2 + (d - 0.277) * 0.286 + (0.13 - k * 0.13),
+      0.048,
+      h,
+      [green, blue, 0xac6642][k],
+    );
+    pole(
+      tubX + 0.263 * s,
+      0.448 + h,
+      z - d / 2 + (d - 0.277) * 0.286 + (0.13 - k * 0.13),
+      0.024,
+      0.034,
+      china,
+    );
   }
   ball(mid * s, 2.836, z - d / 2, 0.389, 0.22, 0.389, cream, 'white', 'glow');
   const c = trim;
@@ -209,27 +180,6 @@ function newel(x, z, id) {
   glow(x, 0.771, z, 0.431);
 }
 export function flat(id, accent, plaster) {
-  if (!id)
-    canvas('silvering', 384, 448, (c, w, h) => {
-      const g = c.createLinearGradient(0, 0, w, h);
-      ['#909998', '#eee2cb', '#b9c6c6', '#f4ede2', '#99948b'].forEach((v, j) => g.addColorStop(j / 4, v));
-      c.fillStyle = g;
-      c.fillRect(0, 0, w, h);
-      for (let k = 0; k < 17; k++) {
-        c.fillStyle = '#fff2de22';
-        c.fillRect(0, k * 26, w, 1);
-      }
-    });
-  if (!id)
-    canvas('wash', 512, 416, (c, w, h) => {
-      c.fillStyle = '#d2c6a7';
-      c.fillRect(0, 0, w, h);
-      for (let i = 0; i < 16; i++)
-        for (let j = 0; j < 13; j++) {
-          c.fillStyle = (i + j) % 2 ? '#5e766d' : '#ebe3d8';
-          c.fillRect(i * 32, j * 32, 31, 31);
-        }
-    });
   const s = id % 2 ? -1 : 1;
   galley(id, s, accent);
   // Each bed has its own relationship to the living space. Full walls
@@ -240,7 +190,7 @@ export function flat(id, accent, plaster) {
     wall(-s * (4.84 - w / 2), 1.493, -4.737, w, 2.986, 0.13, plaster);
     if (id === 0) {
       box(x, 1.591, -4.647, 2.649, 1.61, 0.105, ink);
-      plane(x, 1.594, -4.589, 2.544, 1.501, china, 'white', 0, 0, 0, 'cinema');
+      plane(x, 1.594, -4.589, 2.544, 1.501, 0xffffff, 'neighbours', 0, 0, 0, 'cinema');
       for (const k of [-1, 1])
         add('drape', x + k * 1.431, 1.43, -4.533, 0.396, 2.85, 0.342, accent, 'velvet');
     } else {
@@ -266,14 +216,10 @@ export function flat(id, accent, plaster) {
   }
   newel(-s * 1.633, -7.037, id);
   const a = id % 4 === 2 || id === 4;
-  if (a || id === 5 || id === 0) {
-    // Paint stool, draped cutting table, piano bench or projector reels.
+  if (a || id === 5) {
+    // Paint stool, draped cutting table, or piano bench.
     const [, , , ex, ez, ey] = studios[id];
     group(ex, 0, ez, ey, () => {
-      if (id === 0) {
-        for (let k = 0; k < 8; k++) pole(-0.22, 0.033 + k * 0.066, 0.658, 0.239, 0.065, k % 2 ? tin : iron);
-        return;
-      }
       if (id === 4) {
         wall(0, 0.796, 1.319, 1.994, 0.084, 0.709, oak, 'wood');
         for (let k of [-1, 1]) wall(k * 0.894, 0.388, 1.319, 0.129, 0.778, 0.676, oak, 'wood');

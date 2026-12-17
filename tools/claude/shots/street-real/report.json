@@ -1,0 +1,200 @@
+[
+ {
+  "name": "s01-road-north-centre",
+  "file": "tools/claude/shots/street-real/s01-road-north-centre.jpg",
+  "ms": 1011,
+  "xyz": [
+   5.6,
+   1.495,
+   15
+  ],
+  "yaw": 0,
+  "pitch": -0.08,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 283,
+   "textures": 800,
+   "programs": 35,
+   "children": 2019,
+   "pixelRatio": 1,
+   "heapMB": 167.6
+  },
+  "errors": []
+ },
+ {
+  "name": "s02-overhead-road",
+  "file": "tools/claude/shots/street-real/s02-overhead-road.jpg",
+  "ms": 982,
+  "xyz": [
+   5.6,
+   24,
+   -3
+  ],
+  "yaw": 0,
+  "pitch": -1.45,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 22.385,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -5,
+   "depth": -9.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 289,
+   "textures": 801,
+   "programs": 35,
+   "children": 2019,
+   "pixelRatio": 1,
+   "heapMB": 187.4
+  },
+  "errors": []
+ },
+ {
+  "name": "s03-east-sidewalk-south",
+  "file": "tools/claude/shots/street-real/s03-east-sidewalk-south.jpg",
+  "ms": 983,
+  "xyz": [
+   12.5,
+   1.615,
+   -14
+  ],
+  "yaw": 3.142,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4,
+   "depth": -2.8499999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 315,
+   "textures": 802,
+   "programs": 35,
+   "children": 2019,
+   "pixelRatio": 1,
+   "heapMB": 177.2
+  },
+  "errors": []
+ },
+ {
+  "name": "s04-west-sidewalk-north",
+  "file": "tools/claude/shots/street-real/s04-west-sidewalk-north.jpg",
+  "ms": 981,
+  "xyz": [
+   -1.5,
+   1.615,
+   12
+  ],
+  "yaw": 0,
+  "pitch": -0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 0,
+   "depth": -2.5
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 315,
+   "textures": 802,
+   "programs": 35,
+   "children": 2019,
+   "pixelRatio": 1,
+   "heapMB": 193
+  },
+  "errors": []
+ },
+ {
+  "name": "s05-residential-door-46",
+  "file": "tools/claude/shots/street-real/s05-residential-door-46.jpg",
+  "ms": 971,
+  "xyz": [
+   -2.2,
+   1.615,
+   2
+  ],
+  "yaw": 1.571,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 0,
+   "depth": -1.7999999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 315,
+   "textures": 802,
+   "programs": 35,
+   "children": 2019,
+   "pixelRatio": 1,
+   "heapMB": 170.9
+  },
+  "errors": []
+ },
+ {
+  "name": "s06-corner-perry-curb",
+  "file": "tools/claude/shots/street-real/s06-corner-perry-curb.jpg",
+  "ms": 983,
+  "xyz": [
+   1.2,
+   1.615,
+   -21.5
+  ],
+  "yaw": -0.8,
+  "pitch": -0.25,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 3.5,
+   "depth": -5.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 315,
+   "textures": 802,
+   "programs": 35,
+   "children": 2019,
+   "pixelRatio": 1,
+   "heapMB": 175
+  },
+  "errors": []
+ }
+]

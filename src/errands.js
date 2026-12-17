@@ -20,7 +20,7 @@ const plans = [
     [-1.74, -2.13, -1.94, 10, 'watch', [-0.42, -5.11]],
     [-2.54, -2.86, -1.13, 12, 'nod'],
     [0.31, -8.79, 1.37, 13, 'taxi', [-0.38, -3.44]],
-    [-3.01, -18.62, -1.62, 11, 'watch', [0.13, -13.61], [-1.23, -17.22]],
+    [-3.01, -18.62, -1.62, 11, 'watch', [-0.106, -10.44], [-0.095, -13.61], [-1.23, -17.22]],
   ],
   // Jogging intervals punctuated by a stretch, checking a wristwatch,
   // waving to Manny and a long pause to browse the record shop.

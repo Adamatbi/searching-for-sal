@@ -1,0 +1,122 @@
+// A second support at the same X/Z as the floor below. Keep the
+// terrain in the prop's own frame so even a turned or scaled workbench
+// has a single source of dimensions for movement and rendering.
+const cells = new Map();
+const key = (x, z) => Math.floor(x) * 128 + Math.floor(z);
+const { abs, max, min, hypot, floor } = Math;
+function local(o, axis, width, length, sample) {
+  const dx = axis.x - o.x,
+    dz = axis.z - o.z;
+  const k = dx * dx + dz * dz;
+  const p = {
+    x: o.x,
+    z: o.z,
+    y: o.y,
+    co: dx / k,
+    si: dz / k,
+    X(u, v) {
+      return o.x + dx * u - dz * v;
+    },
+    Z(u, v) {
+      return o.z + dz * u + dx * v;
+    },
+    sample,
+  };
+  const w = hypot(width, length) * Math.sqrt(k);
+  for (let i = floor(o.x - w); i <= o.x + w; i++)
+    for (let j = floor(o.z - w); j <= o.z + w; j++) {
+      const index = key(i, j);
+      if (!cells.has(index)) cells.set(index, []);
+      cells.get(index).push(p);
+    }
+  return p;
+}
+
+export function fold(u, v) {
+  const t = Math.max(0, (0.708 * (u + 0.5) + 0.292 * (v + 0.5) - 0.535) / 0.465);
+  return t * t * (0.52 + 0.48 * t);
+}
+export function liftedSheet(o, axis, width, depth, rise) {
+  local(o, axis, width * 0.5, depth * 0.5, (u, v, base, from, h) => {
+    if (abs(u) > width * 0.5 || abs(v) > depth * 0.5 || h > 0.071 || Math.abs(base - o.y) > 0.006) return;
+    const y = o.y + rise * fold(u / width, v / depth);
+    if (h <= 0.009 && from < base + 0.00005 && y - base > 0.005) {
+      // From outside the curl the player can enter the shadow below.
+      return y - base > h + 0.00022 ? base : NaN;
+    }
+    return Math.max(y, base);
+  });
+}
+// A small raised part registered on another support. The intersection
+// with the top changes only after the visitor scrambles up its edge.
+export function ledge(o, axis, width, depth, rise, circular = false) {
+  local(o, axis, width * 0.5, depth * 0.5, (u, v, base, from, h) => {
+    if (h > 0.071 || abs(o.y - base) > 0.0034) return;
+    if (circular ? (u / width) ** 2 + (v / depth) ** 2 > 0.25 : abs(u) > width * 0.5 || abs(v) > depth * 0.5)
+      return;
+    const y = o.y + rise;
+    if (y - from > Math.max(h * 1.45, 0.0084)) return NaN;
+    return Math.max(y, base);
+  });
+}
+export const turnout = 0.026;
+export function ramp(height, depth, length, v) {
+  const d = depth * 0.5 + turnout;
+  return height * min(1, max(0, 1 - (v - d) / length));
+}
+export function workshop(o, axis, width, depth, height, side, span, length, via) {
+  const start = depth / 2 + turnout;
+  const end = start + length;
+  const p = local(o, axis, width / 2, end, (u, v, base, from, h) => {
+    if (Math.abs(o.y - base) > 0.023) return;
+    if (abs(u) < width * 0.5 && abs(v) < depth * 0.5) {
+      if (from > o.y + height - 0.149) return h > 0.071 ? NaN : o.y + height;
+      return;
+    }
+    if (abs(u - side) > span * 0.5 || v < depth * 0.5 - 0.003 || v > end) return;
+    const y = o.y + ramp(height, depth, length, v);
+    if (h <= 0.071 && Math.abs(from - y) < 0.036) return y;
+    // The strip overhead is open below, right up to its lower edge.
+    if (from + h > y - 0.004) return NaN;
+  });
+  Object.assign(p, { width, depth, height, side, span, end, start, via });
+}
+// Fine contact shapes on a raised surface share its reference height.
+export function stockHeight(x, z, y, base) {
+  const items = cells.get(key(x, z));
+  if (items)
+    for (const o of items) {
+      if (!o.height || y < o.y + o.height - 0.003) continue;
+      const dx = x - o.x,
+        dz = z - o.z;
+      if (abs(o.co * dx + o.si * dz) < o.width * 0.5 && abs(o.co * dz - o.si * dx) < o.depth * 0.5)
+        return o.y + o.height;
+    }
+  return base;
+}
+export function surfaceAt(x, z, from, h, base) {
+  const items = cells.get(key(x, z));
+  if (!items || base < 0) return base;
+  let floor = base;
+  for (const o of items) {
+    const dx = x - o.x,
+      dz = z - o.z;
+    const here = o.sample(o.co * dx + o.si * dz, o.co * dz - o.si * dx, floor, from, h);
+    if (here !== undefined) floor = here;
+  }
+  return floor;
+}
+export function returnVia(x, z, y) {
+  const items = cells.get(key(x, z));
+  if (!items) return;
+  for (const o of items) {
+    if (!o.via || y < o.y + 0.041 || y > o.y + o.height + 0.07) continue;
+    const dx = x - o.x,
+      dz = z - o.z;
+    const u = o.co * dx + o.si * dz,
+      v = o.co * dz - o.si * dx;
+    if (abs(u) > o.width * 0.5 || v < -o.depth * 0.5 || v > o.end) continue;
+    const w = v < o.start - 0.044 || abs(u - o.side) > o.span * 0.41 ? o.start - 0.008 : o.end + 0.033;
+    return [o.X(o.side, w), o.Z(o.side, w), o.via];
+  }
+}

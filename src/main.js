@@ -1,4 +1,40 @@
-import { below, underfoot, station, track, invert, tunnelGuide } from './conduit.js';
+import { platformName, inLocal } from './survey.js';
+import { stationWorks } from './station.js';
+import { bulletin } from './homes/channel.js';
+import { excavation } from './dig.js';
+import { inCellar, stem, basementRoute, basementFloor } from './subgrade.js';
+import { firstEvening, photocells } from './moment.js';
+import { markHeight } from './asphalt.js';
+import { lastSteps } from './last-steps.js';
+import {
+  curbWitnesses,
+  shopWitnesses,
+  streetWitnesses,
+  upstairsWitnesses,
+  beyondWitnesses,
+  pairWithWitnesses,
+} from './witness.js';
+import { withinReach, activate } from './touch.js';
+import { surfaceAt, returnVia } from './perches.js';
+import { lens } from './lens.js';
+import { stepMotion } from './footstep.js';
+import { fineFits, fineFooting } from './contact.js';
+import { safeRoof, fitsAttic } from './eaves.js';
+import { additionalHides } from './beyond.js';
+import { ladderControl } from './climb.js';
+import { nextTo, plugs } from './curb.js';
+import {
+  below,
+  underfoot,
+  station,
+  track,
+  invert,
+  tunnelGuide,
+  steerPost,
+  branchDistance,
+  crossing,
+  hatchX,
+} from './conduit.js';
 import { underways } from './underways.js';
 import { greetManny } from './sidewalk.js';
 import { furnishSidewalk } from './characters.js';
@@ -10,23 +46,27 @@ import { block } from './block.js';
 import { shops } from './shops.js';
 import { street, streetHides } from './street.js';
 import { route, clear } from './route.js';
-import { address, elevation, world, floors, floorIndex, inHall } from './geography.js';
+import { address, elevation, world, floors, floorIndex, inHall, onSlate } from './geography.js';
 import { apartmentName, upstairsHides } from './upstairs.js';
 import { storeInfo, shopHides } from './interiors.js';
 import { atmosphere } from './skyline.js';
 import { animateStreet, person, litter } from './life.js';
 import { soundscape } from './sound.js';
+import { cityRate } from './time.js';
 import { icon } from './icons.js';
 
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s) => document.querySelector(s),
   view = $('#view'),
   menu = $('#panel'),
-  audio = soundscape();
+  audio = soundscape(),
+  strideMotion = stepMotion(audio.land, reduced),
+  climb = ladderControl($('#climb'));
 const modes = ['Easy', 'Medium', 'Hard'],
   heights = [1.75, 0.34, 0.07, 0.008],
   sizes = [1.73, 0.316, 0.064];
 const rules = [
-  'Sal is life-size. Explore the street and all eight shops.',
+  'Sal is life-size. Check the street, shops, yards and roofs.',
   'Sal is 32 cm tall. Look around furniture, street corners and open apartments.',
   'Sal is only 6 cm tall. Shrink to slip inside small spaces.',
 ];
@@ -40,21 +80,21 @@ const hides = [
     ['Behind the deli counter', -9.77, 3.39, door, inside, [-7.52, 1.12], [-9.8, 1.1]],
     ['At the rear market shelves', -9.69, -0.85, door, inside, [-6.66, 0.62]],
     ['Near the coffee tables', -2.82, -8.14],
-    ['Past the yellow cab', 3.92, -7.16],
+    ['Past the yellow cab', ...nextTo('sal', 1.49, -2.79)],
     ['Across from the market', 12.06, 4.83],
     ['By the newsstand', 13.54, -2.52],
     ['Near the corner of Perry Street', -0.03, -14.25],
-    ['Beside the red coupe', 8.12, 8.14],
+    ['Beside the red coupe', ...nextTo('cherry', -1.45, 0.89)],
   ],
   [
-    ['Under a café table', -2.21, -4.65, [-1.02, -4.66]],
+    ['By the café chairs on the market side', -2.338, -4.573, [-1.02, -4.66]],
     ['Inside the market, by the pears', -5.75, 1.39, door, inside],
     ['Between the back shelves and the counter', -9.86, 4.04, door, inside, [-7.18, 5.73], [-9.86, 5.73]],
     ['Behind the chalkboard', -2.82, 2.86, [-2.36, 3.57]],
     ['Beside a bicycle wheel', 0.275, 3.79],
-    ['By the rear wheel of the yellow cab', 2.15, -5.48],
+    ['By the rear wheel of the yellow cab', ...nextTo('sal', -1.061, 1.56)],
     ['Near the newsstand', 12.4, -0.28],
-    ['Beside the fire hydrant across the road', 10.13, -7.85],
+    ['Beside the fire hydrant across the road', plugs[1][0] + 0.402, plugs[1][1] + 0.214],
   ],
   [
     [
@@ -70,9 +110,9 @@ const hides = [
     ],
     ['In the café planter, among mushrooms', -3.045, -6.57, [-2.25, -6.5]],
     ['Under the newspaper rack across the street', 13.26, -0.91, [12.33, -1]],
-    ['Under the first taxi, near the engine', 3.45, -3.35, [2.02, -3.43]],
-    ['Under the coffee table by the corner', -1.75, -11.58, [-1.12, -11.58]],
-    ['Under the taxi across the street', 8.26, -9.38, [6.72, -9.42]],
+    ['Under the first taxi, near the engine', ...nextTo('sal', 0.1, -0.56)],
+    ['By the last café chair before the corner', -1.646, -11.731, [-1.12, -11.58]],
+    ['Under the taxi across the street', ...nextTo('uptown', 0.141, -0.02)],
   ],
 ];
 let sal,
@@ -92,7 +132,8 @@ let paused = false,
   lastRouteCheck = 0,
   guide = false,
   notification;
-let updateStreet,
+let markRoute,
+  updateStreet,
   updateDetails,
   last = 0,
   clock = 0,
@@ -106,7 +147,7 @@ let joyX = 0,
 const keys = new Set(),
   clamp = (x, l, h) => Math.min(h, Math.max(l, x));
 const time = () => [(seconds / 60) | 0, seconds % 60 | 0].map((n) => String(n).padStart(2, '0')).join(':');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 let feet = 0,
   celebrateUntil = 0;
 const cells = new Map();
@@ -123,17 +164,41 @@ function indexBlock() {
     const { name } = storeInfo(i, left);
     spot[0] = spot[0] + ' above ' + name;
   }
-  hides.forEach((a, d) => a.push(...shopHides[d]));
+  hides.forEach((a, d) => {
+    pairWithWitnesses(a, curbWitnesses[d]);
+    pairWithWitnesses(shopHides[d], shopWitnesses[d]);
+    pairWithWitnesses(
+      upstairsHides.filter((s) => (s.difficulty ?? 2) === d),
+      upstairsWitnesses[d],
+    );
+    a.push(...shopHides[d]);
+  });
+  pairWithWitnesses(streetHides, streetWitnesses);
   hides[2].push(...streetHides);
   for (const target of upstairsHides) hides[target.difficulty ?? 2].push(target);
+  const offset = hides.map((s) => s.length);
+  additionalHides(hides);
+  hides.forEach((a, d) => pairWithWitnesses(a.slice(offset[d]), beyondWitnesses[d]));
+  for (const [d, choices] of hides.entries()) for (const spot of choices) spot.clearance = heights[d];
 }
+let notePlace;
 function notify(text, ms = 4000) {
+  notePlace =
+    text === 'Back on Hudson Street.'
+      ? 'Hudson Street0'
+      : text.startsWith('Aim the')
+        ? $('h1').textContent + floorIndex(feet)
+        : null;
   clearTimeout(notification);
+  $('#note').classList.remove('sighting');
   $('#note').textContent = text;
   $('#note').hidden = false;
   notification = setTimeout(() => ($('#note').hidden = true), ms);
 }
 function reset() {
+  lens.cut = true;
+  strideMotion.cancel();
+  climb.cancel();
   feet = 0;
   yaw = 0.239;
   pitch = 0.024;
@@ -146,16 +211,57 @@ function reset() {
   directions = null;
 }
 function syncSize() {
+  lens.height = stature;
   $('#minus').disabled = size === heights.length - 1;
   $('#plus').disabled = size === 0;
   $('#ratio').textContent = ['1.75 m', '34 cm', '7 cm', '8 mm'][size];
   audio.depth(size);
+}
+// Face a usable approach, including at the scale of a watch case. A wide
+// corridor wins over a long narrow slit. Keep the same pose on replay.
+function approachAngle(x, z, y, h, point) {
+  if (Array.isArray(point)) {
+    const [u, v] = point;
+    const span = Math.hypot(u - x, v - z);
+    const f = Math.min(1, (h * 4.2) / Math.max(0.001, span));
+    if (span > h * 0.74 && clear(fits, [x, z, y], [x + (u - x) * f, z + (v - z) * f], h))
+      return Math.atan2(u - x, v - z);
+  }
+  const rays = Array.from({ length: 48 }, (_, j) => {
+    const angle = (j * Math.PI) / 24;
+    const dx = Math.sin(angle) * h * 0.171,
+      dz = Math.cos(angle) * h * 0.171;
+    let i = 1,
+      a = y;
+    for (; i <= 24; i++) {
+      if (!fits(x + dx * i, z + dz * i, h, a)) break;
+      a = footing(x + dx * i, z + dz * i, a, h);
+      if (Math.abs(a - y) > 0.49 * h) break;
+    }
+    return i;
+  });
+  let best = -Infinity,
+    angle = 0;
+  for (let j = 0; j < 48; j++) {
+    const sample = (n) => rays[(n + 48) % 48];
+    let openness = sample(j) * 5;
+    for (let k = 1; k < 6; k++) openness += (6 - k) * 0.24 * (sample(j - k) + sample(j + k));
+    const a = (j * Math.PI) / 24;
+    const path = Math.atan2(-0.474 - x, 9.43 - z);
+    openness += Math.cos(a - path) * 0.069;
+    if (openness > best) {
+      best = openness;
+      angle = a;
+    }
+  }
+  return angle;
 }
 function newRound(d, forced) {
   const choices = hides[d].filter((p) => p !== spot);
   spot = forced || choices[Math.floor(Math.random() * choices.length)];
   difficulty = d;
   hints = seconds = 0;
+  hintButton(0);
   guide = playing = won = false;
   document.body.classList.remove('unframed');
   $('#timer span').textContent = '00:00';
@@ -167,22 +273,40 @@ function newRound(d, forced) {
   $('#note').hidden = true;
   const [, x, z] = spot,
     h = sizes[d];
-  sal.place(x, elevation(x, z, spot.floor ?? 0), z, h);
+  const level = elevation(x, z, spot.floor ?? 0);
+  spot.facing ??= approachAngle(x, z, level, heights[d], spot.at(-1));
+  sal.place(x, level, z, h, spot.facing);
   reset();
   resume();
   if (d) notify(rules[d]);
 }
 // World units are metres. The player is a vertical capsule approximated by a
 // footprint and a height interval. Resolve the two axes separately to slide.
+function floorAt(x, z, from, h) {
+  const base =
+    excavation(x, z, from, h) ??
+    basementFloor(x, z, from, h) ??
+    underfoot(x, z, from, h) ??
+    surfaceAt(x, z, from, h, elevation(x, z, from));
+  return h < 0.11 && base === -0.12 ? base + markHeight(x, z) : base;
+}
 function footing(x, z, from, h) {
-  return underfoot(x, z, from, h) ?? elevation(x, z, from);
+  const base = floorAt(x, z, from, h);
+  return fineFooting(x, z, base, h);
 }
 function fits(x, z, h, from = 0) {
   const r = 0.157 * h,
-    y = footing(x, z, from, h);
+    base = floorAt(x, z, from, h),
+    y = fineFooting(x, z, base, h);
   if (!Number.isFinite(y)) return false;
   if (Math.abs(y - from) > 0.161) return false;
+  // Back courts are open air at apartment height.
+  if (y >= floors[1] && y < floors[4] && (x < -15.02 || x > 26.37 || z > 17 || z < -23)) return false;
+  if (base === floors[3] && !fitsAttic(address(x, z), h)) return false;
+  if (y > 11.29 && (floorIndex(y) === 4 || onSlate(address(x, z), y)) && !safeRoof(address(x, z), h))
+    return false;
   const nearby = cells.get(Math.floor(x) * 128 + Math.floor(z));
+  if (!fineFits(x, z, y, h, base)) return false;
   if (!nearby) return true;
   for (const { min, max } of nearby) {
     if (
@@ -200,13 +324,21 @@ function fits(x, z, h, from = 0) {
 }
 function resizeBody(step) {
   if (!ready || won || paused) return;
+  if (climb.active) {
+    notify('Finish climbing to change size.', 1450);
+    return;
+  }
   const n = clamp(size + step, 0, heights.length - 1);
   if (n === size) return;
+  if (strideMotion.busy) {
+    strideMotion.cancel();
+    feet = footing(eye.position.x, eye.position.z, feet, stature);
+  }
   if (!fits(eye.position.x, eye.position.z, heights[n], feet)) {
     notify(
       step < 0
         ? 'There’s no room to grow here. Step into the open first.'
-        : 'Step clear of the vent before shrinking.',
+        : 'Step into the open before shrinking.',
       2400,
     );
     return;
@@ -237,16 +369,26 @@ function move(dt) {
   const turn = +keys.has('ArrowRight') - keys.has('ArrowLeft'),
     tilt = +keys.has('ArrowDown') - keys.has('ArrowUp');
   if (turn || tilt) look(dt * turn * 1.94, dt * tilt * 1.59);
+  if (climb.active) {
+    feet = climb.travel(p, dt, stature, !reduced);
+    p.y = feet + stature * 0.923;
+    directions = null;
+    return;
+  }
   const strafe = +keys.has('KeyD') - keys.has('KeyA') + joyX;
   const forward = +keys.has('KeyW') - keys.has('KeyS') + joyZ;
-  const moving = !!(strafe || forward);
+  const moving = !strideMotion.busy && !!(strafe || forward);
   if (moving) {
     let speed =
       Math.min(3.17, 0.224 * Math.min(1, stature / 0.07) + 1.65 * stature) *
       (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 2 : 1);
     // The long copper runs carry a tailwind between stations.
-    if (feet === invert) {
-      const { offset, d } = station(p.x, p.z);
+    if (feet < -0.151 && feet > -0.39 && Math.abs(p.z - crossing) < 0.02 && branchDistance(p.x) > 0.017) {
+      const ends = Math.min(branchDistance(p.x), Math.abs(p.x - hatchX));
+      speed *= 2.2 + 38 * T.MathUtils.smoothstep(ends, 0.094, 0.85);
+    } else if (feet === invert) {
+      const { offset: stationDistance, d } = station(p.x, p.z);
+      const offset = Math.min(stationDistance, Math.abs(p.z - crossing));
       if (Math.abs(d - track) < 0.022) speed *= 2 + 30 * T.MathUtils.smoothstep(offset, 0.13, 0.68);
       else speed *= 1.65;
     }
@@ -257,18 +399,34 @@ function move(dt) {
     const anchor = sal.position,
       clearance = 0.157 * cm + 0.114 * sal.scale.y;
     const away = (x, z) =>
-      Math.abs(feet - anchor.y + sal.scale.y * 0.5) > 0.2 ||
+      feet >= anchor.y + sal.scale.y ||
+      feet + cm <= anchor.y ||
       Math.hypot(x - anchor.x, z - anchor.z) > clearance ||
       Math.hypot(x - anchor.x, z - anchor.z) > Math.hypot(p.x - anchor.x, p.z - anchor.z);
+    const advance = (u, v) => {
+      if (!away(u, v) || !fits(u, v, cm, feet)) return;
+      const next = footing(u, v, feet, cm);
+      if (strideMotion.begin(p, u, v, feet, next, cm)) {
+        feet = next;
+        return true;
+      }
+      p.x = u;
+      p.z = v;
+      feet = next;
+    };
     for (let i = 0; i < n; i++) {
-      if (away(p.x + x, p.z) && fits(p.x + x, p.z, cm, feet)) {
-        p.x += x;
-        feet = footing(p.x, p.z, feet, cm);
+      if (z && feet > -2.12 && feet < -1.72 && p.x > 11.497 && p.x < 12.05 && p.z > 10.436 && p.z < 12.454) {
+        const [mid, y] = stem(p.z + z);
+        if (
+          Math.abs(y + 0.021 - feet) < 0.046 &&
+          Math.abs(p.x - mid) < 0.027 &&
+          advance(p.x + clamp(mid - p.x, -Math.abs(z) * 0.75, Math.abs(z) * 0.75), p.z)
+        )
+          break;
       }
-      if (away(p.x, p.z + z) && fits(p.x, p.z + z, cm, feet)) {
-        p.z += z;
-        feet = footing(p.x, p.z, feet, cm);
-      }
+      const steer = cm < 0.012 && feet <= 0 ? steerPost(p.x, p.z, feet, x) : 0;
+      if (steer && advance(p.x, p.z + steer)) break;
+      if ((x && advance(p.x + x, p.z)) || (z && advance(p.x, p.z + z))) break;
     }
     const greeting = greetManny(p.x, p.z);
     if (greeting) notify(greeting, 4800);
@@ -276,22 +434,44 @@ function move(dt) {
     playing = true;
   }
   const bob = moving && !reduced ? 0.009 * Math.sin(stride) : 0;
-  p.y = feet + stature * (0.923 + bob);
+  p.y = strideMotion.tick(p, dt, feet, stature) + stature * (0.923 + bob);
   eye.near = Math.min(0.078, stature * 0.113);
   eye.updateProjectionMatrix();
+  climb.approach(p, feet, yaw, cm, fits, withinReach(eye)?.title);
   const { depth, i, left, u } = address(p.x, p.z);
-  const name = below(p.x, feet)
-    ? 'Pneumatic post'
-    : inHall({ depth, i, left, u }, feet)
-      ? 'Stair hall'
-      : depth > 0
-        ? feet > 3
-          ? apartmentName(i, left, u, depth, feet)
-          : storeInfo(i, left).name
-        : p.x > 12 && Math.abs(p.z + 1) < 2
-          ? 'Newsstand'
-          : 'Hudson Street';
+  const name = inLocal(feet)
+    ? platformName(p.x, p.z, feet)
+    : inCellar(feet)
+      ? '45 Hudson · The old bakery'
+      : below(p.x, feet)
+        ? feet < -0.157
+          ? 'Pneumatic post · Cross line'
+          : 'Pneumatic post'
+        : depth > 11.02 && feet < 0.25
+          ? 44 + 2 * (i + 1) + Number(!left) + ' Hudson · Back yard'
+          : inHall({ depth, i, left, u }, feet)
+            ? 'Stair hall'
+            : depth > 0
+              ? feet >= floors[4] || onSlate({ i, left, depth }, feet)
+                ? 46 + 2 * i + Number(!left) + ' Hudson · Roof'
+                : feet > 3
+                  ? apartmentName(i, left, u, depth, feet)
+                  : storeInfo(i, left).name
+              : p.x > 12 && Math.abs(p.z + 1) < 2
+                ? 'Newsstand'
+                : 'Hudson Street';
   if ($('h1').textContent !== name) $('h1').textContent = name;
+  if (notePlace && notePlace !== name + floorIndex(feet)) {
+    $('#note').hidden = true;
+    notePlace = null;
+  }
+}
+function hintButton(stage) {
+  const button = $('#hint');
+  const title = ['Ask a neighbor', 'Reveal the hiding place', 'Show the route', 'Hide the route'][stage];
+  button.title = title + ' (H)';
+  button.setAttribute('aria-label', title);
+  button.querySelector('span').textContent = ['Hint', 'Place', 'Route', 'Hide'][stage];
 }
 function hint() {
   if (!ready || won || paused) return;
@@ -302,18 +482,27 @@ function hint() {
     guide = false;
     directions = null;
     $('#note').hidden = true;
+    hintButton(2);
     return;
   }
-  hints++;
-  if (hints === 1) notify(spot[0] + '. ' + (difficulty === 2 ? 'Try shrinking to 7 cm.' : ''));
-  else {
+  hints = Math.min(hints + 1, 3);
+  hintButton(hints);
+  if (hints === 1) {
+    const [who, line] = spot.sighting;
+    notify('“' + line + '”', 8200);
+    const source = document.createElement('span');
+    source.textContent = who;
+    source.className = 'speaker';
+    const note = $('#note');
+    note.prepend(source);
+    note.classList.add('sighting');
+  } else if (hints === 2) {
+    const size = difficulty === 2 ? 'Try 7 cm.' : difficulty === 1 ? 'Try 34 cm.' : '';
+    notify(spot[0] + (size ? ' · ' + size : ''), 6700);
+  } else {
     guide = true;
     $('#guide').hidden = false;
-    notify(
-      hints === 2
-        ? spot[0] + '. Tap Hint again to hide the arrow.'
-        : 'The marker leads to Sal. Look up or down and press F to tag him.',
-    );
+    notify('Follow the arrow to Sal. Press F or tap him to tag.', 3800);
   }
 }
 function updateGuide() {
@@ -322,12 +511,22 @@ function updateGuide() {
     here = [p.x, p.z, feet],
     h = heights[size],
     now = performance.now();
-  if (below(p.x, feet)) {
-    const [x, z] = tunnelGuide(p.x, p.z);
+  if (climb.active) {
+    $('#guide').textContent = climb.crossing
+      ? 'Climbing…'
+      : climb.mast
+        ? 'Return to the sidewalk'
+        : 'Return to the roof';
+    return;
+  }
+  const wayBack = basementRoute(p.x, p.z, feet) ?? returnVia(p.x, p.z, feet);
+  if (wayBack || below(p.x, feet)) {
+    const [x, z, via] = wayBack || tunnelGuide(p.x, p.z);
     const angle = Math.atan2(x - p.x, p.z - z) + yaw;
     $('#guide').textContent =
       ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'][((Math.round((angle * 4) / Math.PI) % 8) + 8) % 8] +
-      '  Up to the shop';
+      '  ' +
+      (via || 'Up to the shop');
     directions = null;
     return;
   }
@@ -355,11 +554,24 @@ function updateGuide() {
   const shrink =
     (final && size < difficulty && d < 1.3) || (size < 2 && !clear(fits, here, directions[0], h));
   const label = shrink ? 'Shrink' : final ? 'Sal' : 'This way';
-  const text = arrow + '  ' + label + '  ·  ' + (d < 1 ? Math.round(d * 100) + ' cm' : d.toFixed(1) + ' m');
+  const text =
+    arrow +
+    '  ' +
+    label +
+    (final ? '  ·  ' + (d < 1 ? Math.round(d * 100) + ' cm' : d.toFixed(1) + ' m') : '');
   if ($('#guide').textContent !== text) $('#guide').textContent = text;
 }
 const ray = new T.Raycaster(),
   hit = new T.Vector3();
+function use(u = 0, v = 0) {
+  if (won || paused || !ready) return false;
+  playing = true;
+  return climb.engage() || tag(u, v) || activate(eye, u, v, audio, notify);
+}
+$('#climb').onclick = () => {
+  use();
+  $('#climb').blur();
+};
 function tag(u = 0, v = 0) {
   if (won || paused || !ready || below(eye.position.x, feet)) return false;
   playing = true;
@@ -382,10 +594,12 @@ function tag(u = 0, v = 0) {
   }
   won = true;
   $('#note').hidden = $('#guide').hidden = true;
+  climb.cancel();
+  firstEvening();
   audio.win();
   sal.celebrate();
   clearKeys();
-  celebrateUntil = performance.now() + 1420;
+  celebrateUntil = performance.now() + 2140;
   return true;
 }
 function resize() {
@@ -408,12 +622,22 @@ function frame(now) {
     } else if (now > celebrateUntil) show('win');
     // Simulated street time and perceived time separate as you shrink.
     // Keep movement, the search timer and Sal's response in real seconds.
-    const rate = 0.064 + 0.936 * Math.sqrt(stature / heights[0]);
+    const rate = cityRate(stature);
+    photocells(dt, reduced);
     if (streetMotion) clock += dt * rate;
     characterTime += dt * (won ? 1 : rate);
-    audio.listen(eye.position, feet, rate, yaw);
+    audio.listen(eye.position, feet, rate, yaw, clock, streetMotion);
+    markRoute(
+      guide && !won && !climb.active && !below(eye.position.x, feet) ? directions : null,
+      feet,
+      stature,
+      footing,
+    );
     updateDetails(feet);
+    bulletin(clock, eye.position);
     updateStreet(clock, characterTime, streetMotion);
+    lens.height = stature;
+    lens.quality = quality;
     draw(clock);
     // Resolution reduction only after sustained slow frames, not during shader startup.
     if (playing && quality > 0.64) {
@@ -459,6 +683,7 @@ function show(which) {
       row('level', 'Difficulty · ' + modes[difficulty], 'levels') +
       row('home', 'Return to the start', 'back') +
       row('motion', 'Street motion · ' + (streetMotion ? 'On' : 'Off'), 'clock') +
+      row('lens', 'Close focus · ' + (lens.enabled ? 'On' : 'Off'), 'focus') +
       row('help', 'How to play', 'question');
   } else if (which === 'level') {
     content.innerHTML =
@@ -481,7 +706,7 @@ function show(which) {
     content.innerHTML =
       '<h2>Searching for Sal</h2><p>Find the cabbie in the yellow checks and flat cap. ' +
       rules[difficulty] +
-      '</p><p><strong>WASD</strong> to walk, Shift to run. Click to capture the mouse, Esc to release it. You can also drag or use the arrow keys to look.</p><p><strong>Q</strong> shrinks you. <strong>E</strong> makes you grow. Time slows as you shrink. At 8 mm, look for gaps around ovens and baseboards.</p><p>Match Sal’s size or go smaller. Click Sal or aim the dot at him and press <strong>F</strong>. Press H for a clue and again for directions. Press V to hide or show the interface, R to return to the street and M for sound.</p><p>On touchscreens, steer with the left pad, swipe to look and tap Sal to tag him.</p>' +
+      '</p><p><strong>WASD</strong> to walk, Shift to run. Click to capture the mouse, Esc to release it or pause. You can also drag or use the arrow keys to look.</p><p><strong>Q</strong> shrinks you. <strong>E</strong> makes you grow. Time slows as you shrink. At 8 mm, look for gaps around ovens and baseboards.</p><p>Match Sal’s size or go smaller. Click Sal or aim the dot at him and press <strong>F</strong>. Press <strong>H</strong> for a neighbor’s tip, twice for the hiding place and a third time for an arrow. Press again to hide it. Press V to hide or show the interface, R to return to the street and M for sound.</p><p>On touchscreens, steer with the left pad, swipe to look and tap Sal to tag him.</p>' +
       primary('play', 'Resume');
   } else {
     content.innerHTML =
@@ -518,6 +743,10 @@ menu.onclick = (e) => {
     streetMotion = !streetMotion;
     show('menu');
     $('#content [data-do="motion"]').focus();
+  } else if (a === 'lens') {
+    lens.enabled = !lens.enabled;
+    show('menu');
+    $('#content [data-do="lens"]').focus();
   } else if (a === 'home') {
     reset();
     resume();
@@ -565,14 +794,19 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyV') document.body.classList.toggle('unframed');
   if (e.code === 'KeyQ') resizeBody(1);
   if (e.code === 'KeyE') resizeBody(-1);
-  if (e.code === 'KeyF' && !tag()) notify('Aim the center dot at Sal to tag him.', 1600);
+  if (e.code === 'KeyF' && !use()) notify('Aim the center dot at Sal to tag him.', 1600);
   if (e.code === 'KeyH') hint();
   if (e.code === 'KeyR') {
     reset();
     notify('Back on Hudson Street.', 1350);
   }
   if (e.code === 'KeyM') $('#audio').click();
-  if (e.code === 'Escape' && !document.pointerLockElement) show('menu');
+  if (e.code === 'Escape' && !document.pointerLockElement) {
+    // Suppress the browser's cancel on the dialog we just opened. A
+    // fresh keypress when paused still reaches its native cancel event.
+    e.preventDefault();
+    show('menu');
+  }
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
 let wheelTime = 0;
@@ -608,13 +842,13 @@ view.onpointercancel = () => (drag = null);
 view.onpointerup = (e) => {
   if (paused || won) return;
   if (document.pointerLockElement === view) {
-    tag();
+    use();
     return;
   }
   if (!drag || e.pointerId !== drag.id) return;
   const click = drag.n < 6;
   drag = null;
-  if (!click || tag((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2)) return;
+  if (!click || use((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2)) return;
   if (e.pointerType === 'mouse') view.requestPointerLock?.()?.catch(() => notify('Drag to look around.'));
 };
 document.onpointerlockchange = () => {
@@ -653,14 +887,17 @@ async function init() {
   pigeons();
   furnishSidewalk();
   underways();
+  stationWorks();
   indexBlock();
   finish();
   atmosphere();
   reflections();
   updateStreet = animateStreet();
+  markRoute = lastSteps();
   updateDetails = streetScale();
   updateDetails(0);
   sal = person('sal', 1.73, 0, 0, 0);
+  lens.subject = sal;
   ready = true;
   resize();
   newRound(0);

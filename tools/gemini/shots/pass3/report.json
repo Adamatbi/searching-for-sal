@@ -1,0 +1,412 @@
+{
+  "source": ".local/test.html",
+  "sourceMtime": "2026-12-17T04:18:41.385Z",
+  "sourceBytes": 1414976,
+  "capturedAt": "2026-12-17T04:18:53.647Z",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stats": {
+    "backingBytes": 9138248,
+    "geometries": 257,
+    "textures": 797,
+    "clock": 0.18329999999999974
+  },
+  "budget": null,
+  "fps": {
+    "avgFrameMs": 16.67,
+    "maxFrameMs": 16.7,
+    "approxFps": 60
+  },
+  "checks": null,
+  "shots": [
+    {
+      "name": "01-street-west-facades-up",
+      "file": "tools/gemini/shots/pass3/01-street-west-facades-up.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.5,
+          1.61525,
+          6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.15,
+        "pitch": 0.28,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "02-street-west-north-up",
+      "file": "tools/gemini/shots/pass3/02-street-west-north-up.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          11.5,
+          1.61525,
+          -10
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.25,
+        "pitch": 0.28,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "03-street-east-facades-up",
+      "file": "tools/gemini/shots/pass3/03-street-east-facades-up.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.2,
+          1.61525,
+          6
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.15,
+        "pitch": 0.28,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "04-street-east-north-up",
+      "file": "tools/gemini/shots/pass3/04-street-east-north-up.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -0.2,
+          1.61525,
+          -10
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.25,
+        "pitch": 0.28,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "05-storefront-44-sideb",
+      "file": "tools/gemini/shots/pass3/05-storefront-44-sideb.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          1.2,
+          1.63325,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "06-storefront-46-market",
+      "file": "tools/gemini/shots/pass3/06-storefront-46-market.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          1.2,
+          1.61525,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "07-storefront-48-coffee",
+      "file": "tools/gemini/shots/pass3/07-storefront-48-coffee.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          1.2,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "08-storefront-50-lenox",
+      "file": "tools/gemini/shots/pass3/08-storefront-50-lenox.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          1.2,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "09-storefront-45-tinytown",
+      "file": "tools/gemini/shots/pass3/09-storefront-45-tinytown.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.61525,
+          12
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "10-storefront-47-lucas",
+      "file": "tools/gemini/shots/pass3/10-storefront-47-lucas.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.63199,
+          2
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "11-storefront-49-nightowl",
+      "file": "tools/gemini/shots/pass3/11-storefront-49-nightowl.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.61525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "12-storefront-51-bell",
+      "file": "tools/gemini/shots/pass3/12-storefront-51-bell.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          10.2,
+          1.61525,
+          -18
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.57,
+        "pitch": 0.04,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "13-threshold-44-mosaic",
+      "file": "tools/gemini/shots/pass3/13-threshold-44-mosaic.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          -3.1,
+          0.31382000000000004,
+          12
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": 1.57,
+        "pitch": -0.78,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "14-threshold-47-mosaic",
+      "file": "tools/gemini/shots/pass3/14-threshold-47-mosaic.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          14.5,
+          0.31382000000000004,
+          2.3
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -1.57,
+        "pitch": -0.78,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "15-threshold-49-mosaic",
+      "file": "tools/gemini/shots/pass3/15-threshold-49-mosaic.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          14.5,
+          0.31382000000000004,
+          -7.9
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -1.57,
+        "pitch": -0.78,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "16-threshold-51-mosaic",
+      "file": "tools/gemini/shots/pass3/16-threshold-51-mosaic.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          14.5,
+          0.31382000000000004,
+          -18.25
+        ],
+        "size": 1,
+        "stature": 0.34,
+        "yaw": -1.57,
+        "pitch": -0.78,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "17-verify-8mm-film-rushes",
+      "file": "tools/gemini/shots/pass3/17-verify-8mm-film-rushes.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          3.05,
+          -0.112616,
+          12.8
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": 0.03,
+        "pitch": -0.46,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "18-verify-8mm-film-close",
+      "file": "tools/gemini/shots/pass3/18-verify-8mm-film-close.png",
+      "locationLabel": "Hudson Street",
+      "state": {
+        "xyz": [
+          3.027,
+          -0.112616,
+          12.808
+        ],
+        "size": 3,
+        "stature": 0.008,
+        "yaw": -0.27,
+        "pitch": -1.06,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "19-apt-48-f4-attic",
+      "file": "tools/gemini/shots/pass3/19-apt-48-f4-attic.png",
+      "locationLabel": "The Costume Shop",
+      "state": {
+        "xyz": [
+          -9.5,
+          12.01525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": -1.45,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    },
+    {
+      "name": "20-apt-49-f4-mansard",
+      "file": "tools/gemini/shots/pass3/20-apt-49-f4-mansard.png",
+      "locationLabel": "Mel’s studio",
+      "state": {
+        "xyz": [
+          20.5,
+          12.01525,
+          -8
+        ],
+        "size": 0,
+        "stature": 1.75,
+        "yaw": 1.45,
+        "pitch": 0.05,
+        "won": false,
+        "spot": "Near the oven at Luca’s Pizza",
+        "guide": false
+      }
+    }
+  ],
+  "track": {
+    "counts": [
+      15,
+      20,
+      50
+    ],
+    "meshes": 2015,
+    "frames": 39
+  }
+}

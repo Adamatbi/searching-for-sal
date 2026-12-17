@@ -1,0 +1,146 @@
+[
+  {
+    "name": "01-brass-bell-overview-175m",
+    "x": 16.2,
+    "z": -18.0,
+    "yaw": -1.57,
+    "pitch": -0.04,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-brass-bell-counter-bell-clocks",
+    "x": 16.3,
+    "z": -16.6,
+    "yaw": -1.25,
+    "pitch": -0.22,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "03-brass-bell-wall-clocks-cuckoo",
+    "x": 18.2,
+    "z": -17.6,
+    "yaw": -0.55,
+    "pitch": 0.14,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "04-brass-bell-bench-34cm",
+    "x": 16.3,
+    "z": -20.5,
+    "yaw": -1.52,
+    "pitch": -0.28,
+    "size": 1,
+    "floor": 0.937
+  },
+  {
+    "name": "05-brass-bell-strap-climb-7cm",
+    "x": 16.03,
+    "z": -20.573,
+    "yaw": -1.57,
+    "pitch": 0.25,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "06-brass-bell-bench-mat-7cm",
+    "x": 16.82,
+    "z": -20.42,
+    "yaw": -1.57,
+    "pitch": -0.22,
+    "size": 2,
+    "floor": 0.937
+  },
+  {
+    "name": "07-brass-bell-992b-watch-8mm",
+    "x": 17.05,
+    "z": -20.42,
+    "yaw": -1.57,
+    "pitch": -0.18,
+    "size": 3,
+    "floor": 0.937
+  },
+  {
+    "name": "08-brass-bell-992b-ticket-8mm",
+    "x": 17.18,
+    "z": -20.22,
+    "yaw": 0.0,
+    "pitch": -0.12,
+    "size": 3,
+    "floor": 0.937
+  },
+  {
+    "name": "09-brass-bell-clock-latch-7cm",
+    "x": 19.65,
+    "z": -14.27,
+    "yaw": 1.57,
+    "pitch": 0.05,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "10-brass-bell-clock-interior-7cm",
+    "x": 19.25,
+    "z": -14.27,
+    "yaw": 1.57,
+    "pitch": 0.2,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "11-roof-51-sparrow-nest-rebuilt-7cm",
+    "x": 17.55,
+    "z": -14.305,
+    "yaw": -1.57,
+    "pitch": -0.1,
+    "size": 2,
+    "floor": 13.55
+  },
+  {
+    "name": "12-roof-51-sparrow-cog-8mm",
+    "x": 17.88,
+    "z": -14.305,
+    "yaw": -1.57,
+    "pitch": -0.12,
+    "size": 3,
+    "floor": 13.55
+  },
+  {
+    "name": "13-shaft-47-aerogram-7cm",
+    "x": 28.35,
+    "z": 6.22,
+    "yaw": -1.35,
+    "pitch": -0.12,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "14-shaft-47-aerogram-cave-8mm",
+    "x": 28.53,
+    "z": 6.28,
+    "yaw": -1.4,
+    "pitch": -0.02,
+    "size": 3,
+    "floor": 0
+  },
+  {
+    "name": "15-shaft-47-tin-van-7cm",
+    "x": 27.78,
+    "z": 5.64,
+    "yaw": -1.57,
+    "pitch": -0.05,
+    "size": 2,
+    "floor": 0
+  },
+  {
+    "name": "16-street-spawn-check",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  }
+]

@@ -1,0 +1,422 @@
+[
+ {
+  "name": "At the tiny concert inside the speaker cabinet",
+  "file": "tools/claude/shots/look-around/h11-a.jpg",
+  "ms": 999,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   17.804,
+   0.065,
+   -9.975
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.9749999999999996,
+   "depth": 2.4544999999999977
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 277,
+   "textures": 755,
+   "programs": 32,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 162.4
+  },
+  "errors": []
+ },
+ {
+  "name": "At the tiny concert inside the speaker cabinet",
+  "file": "tools/claude/shots/look-around/h11-b.jpg",
+  "ms": 1001,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   18.046,
+   0.065,
+   -9.975
+  ],
+  "yaw": 1.571,
+  "pitch": 0.006,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.9749999999999996,
+   "depth": 2.6959999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 176.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • among Mina’s tiny buildings above Side B Records",
+  "file": "tools/claude/shots/look-around/h27-a.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.096,
+   7.315,
+   13.47
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -1.4700000000000006,
+   "depth": 1.0955000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 163.8
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • among Mina’s tiny buildings above Side B Records",
+  "file": "tools/claude/shots/look-around/h27-b.jpg",
+  "ms": 984,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   -7.211,
+   7.564,
+   15.244
+  ],
+  "yaw": -0.829,
+  "pitch": -0.094,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -3.244181512882049,
+   "depth": 3.21069362815794
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 153.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • beside Imani’s birthday candles above Hudson Market",
+  "file": "tools/claude/shots/look-around/h33-a.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.096,
+   7.315,
+   0.75
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.25,
+   "depth": 1.0955000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 165.6
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • beside Imani’s birthday candles above Hudson Market",
+  "file": "tools/claude/shots/look-around/h33-b.jpg",
+  "ms": 986,
+  "ok": true,
+  "k": 4,
+  "xyz": [
+   -8.086,
+   7.564,
+   0.253
+  ],
+  "yaw": -1.746,
+  "pitch": -0.086,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 1.747427317839339,
+   "depth": 4.0863481405165984
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 178
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 3 • by the sheet music at The Duet above Village Coffee Co.",
+  "file": "tools/claude/shots/look-around/h39-b.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   -7.211,
+   7.564,
+   -8.51
+  ],
+  "yaw": -0.829,
+  "pitch": -0.094,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 7.25,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 0.5098184871179505,
+   "depth": 3.21069362815794
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 158.9
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • beside Dee’s camera above Lenox Books",
+  "file": "tools/claude/shots/look-around/h46-b.jpg",
+  "ms": 986,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   -7.962,
+   10.714,
+   -16.531
+  ],
+  "yaw": -0.829,
+  "pitch": -0.094,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": -1.4691815128820487,
+   "depth": 3.9616936281579402
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 165.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • beneath Ken’s type case above Side B Records",
+  "file": "tools/claude/shots/look-around/h28-b.jpg",
+  "ms": 980,
+  "ok": true,
+  "k": 4,
+  "xyz": [
+   -8.086,
+   10.714,
+   10.253
+  ],
+  "yaw": -1.746,
+  "pitch": -0.086,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.747427317839339,
+   "depth": 4.0863481405165984
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 176
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • under Fern’s seed table above Hudson Market",
+  "file": "tools/claude/shots/look-around/h34-b.jpg",
+  "ms": 984,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   -7.437,
+   10.714,
+   4.131
+  ],
+  "yaw": -0.829,
+  "pitch": -0.094,
+  "size": 1,
+  "stature": 0.34,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.1311815128820486,
+   "depth": 3.43669362815794
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 58.3
+  },
+  "errors": []
+ },
+ {
+  "name": "In the skirting behind the market’s deli case",
+  "file": "tools/claude/shots/look-around/h00-b.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -11.285,
+   0.065,
+   4.43
+  ],
+  "yaw": 1.571,
+  "pitch": 0.008,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.4299999999999997,
+   "depth": 7.285
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 73.2
+  },
+  "errors": []
+ },
+ {
+  "name": "Near the miniature skiff across from the record shop",
+  "file": "tools/claude/shots/look-around/h18-b.jpg",
+  "ms": 989,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   11.082,
+   0.081,
+   9.547
+  ],
+  "yaw": 1.571,
+  "pitch": 0.008,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.4529999999999994,
+   "depth": -4.268000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 294,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 57.4
+  },
+  "errors": []
+ }
+]

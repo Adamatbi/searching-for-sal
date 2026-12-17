@@ -1,0 +1,386 @@
+[
+ {
+  "name": "c-f2-the-projectionists-workbench-above-side--towin",
+  "x": -8.27,
+  "z": 8.04,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-projectionists-workbench-above-side--fromwin",
+  "x": -4.7,
+  "z": 8.04,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-among-minas-tiny-buildings-above-side-b--towin",
+  "x": -7.8740000000000006,
+  "z": 13.47,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-among-minas-tiny-buildings-above-side-b--fromwin",
+  "x": -4.7,
+  "z": 13.47,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-beneath-kens-type-case-above-side-b-reco-towin",
+  "x": -7.8740000000000006,
+  "z": 10.75,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-beneath-kens-type-case-above-side-b-reco-fromwin",
+  "x": -4.7,
+  "z": 10.75,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f2-the-navigators-workbench-above-tiny-town-towin",
+  "x": 19.215,
+  "z": 9.911999999999999,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-navigators-workbench-above-tiny-town-fromwin",
+  "x": 16.05,
+  "z": 9.911999999999999,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-at-the-twins-wooden-fort-above-tiny-town-towin",
+  "x": 19.224,
+  "z": 13.375,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-at-the-twins-wooden-fort-above-tiny-town-fromwin",
+  "x": 16.05,
+  "z": 13.375,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-by-mrs-parks-patchwork-samples-above-tin-towin",
+  "x": 19.224,
+  "z": 14.283999999999999,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-by-mrs-parks-patchwork-samples-above-tin-fromwin",
+  "x": 16.05,
+  "z": 14.283999999999999,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f2-the-painters-workbench-above-hudson-mark-towin",
+  "x": -8.423,
+  "z": 4.640000000000001,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-painters-workbench-above-hudson-mark-fromwin",
+  "x": -4.7,
+  "z": 4.640000000000001,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-beside-imanis-birthday-candles-above-hud-towin",
+  "x": -7.8740000000000006,
+  "z": 0.75,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-beside-imanis-birthday-candles-above-hud-fromwin",
+  "x": -4.7,
+  "z": 0.75,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-under-ferns-seed-table-above-hudson-mark-towin",
+  "x": -8.1,
+  "z": 2.357,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-under-ferns-seed-table-above-hudson-mark-fromwin",
+  "x": -4.7,
+  "z": 2.357,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f2-the-watchmakers-workbench-above-lucas-pi-towin",
+  "x": 20.130000000000003,
+  "z": -2.0600000000000005,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-watchmakers-workbench-above-lucas-pi-fromwin",
+  "x": 16.05,
+  "z": -2.0600000000000005,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-by-otiss-model-schooner-above-lucas-pizz-towin",
+  "x": 19.224,
+  "z": 0.53,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-by-otiss-model-schooner-above-lucas-pizz-fromwin",
+  "x": 16.05,
+  "z": 0.53,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-under-veras-chart-table-above-lucas-pizz-towin",
+  "x": 19.32,
+  "z": -1.17,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-under-veras-chart-table-above-lucas-pizz-fromwin",
+  "x": 16.05,
+  "z": -1.17,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f2-the-tailors-workbench-above-village-coff-towin",
+  "x": -7.984,
+  "z": -10.620000000000001,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-tailors-workbench-above-village-coff-fromwin",
+  "x": -4.7,
+  "z": -10.620000000000001,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-by-the-sheet-music-at-the-duet-above-vil-towin",
+  "x": -7.8740000000000006,
+  "z": -10.283999999999999,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-by-the-sheet-music-at-the-duet-above-vil-fromwin",
+  "x": -4.7,
+  "z": -10.283999999999999,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-by-the-little-dress-form-above-village-c-towin",
+  "x": -7.987,
+  "z": -11.602,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-by-the-little-dress-form-above-village-c-fromwin",
+  "x": -4.7,
+  "z": -11.602,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f2-the-pianists-workbench-above-the-night-o-towin",
+  "x": 19.186,
+  "z": -10.185,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-pianists-workbench-above-the-night-o-fromwin",
+  "x": 16.05,
+  "z": -10.185,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-between-kays-printing-blocks-above-the-n-towin",
+  "x": 19.224,
+  "z": -9.47,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-between-kays-printing-blocks-above-the-n-fromwin",
+  "x": 16.05,
+  "z": -9.47,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-under-mels-newspaper-desk-above-the-nigh-towin",
+  "x": 19.224,
+  "z": -6.75,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-under-mels-newspaper-desk-above-the-nigh-fromwin",
+  "x": 16.05,
+  "z": -6.75,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f2-the-writers-workbench-above-lenox-books-towin",
+  "x": -8.49,
+  "z": -21.834,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-writers-workbench-above-lenox-books-fromwin",
+  "x": -4.7,
+  "z": -21.834,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-at-the-pocket-chessboard-above-lenox-boo-towin",
+  "x": -7.8740000000000006,
+  "z": -20.284,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-at-the-pocket-chessboard-above-lenox-boo-fromwin",
+  "x": -4.7,
+  "z": -20.284,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-beside-dees-camera-above-lenox-books-towin",
+  "x": -8.625,
+  "z": -18.305,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-beside-dees-camera-above-lenox-books-fromwin",
+  "x": -4.7,
+  "z": -18.305,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f2-the-conductors-workbench-above-brass--be-towin",
+  "x": 19.365000000000002,
+  "z": -19.2,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f2-the-conductors-workbench-above-brass--be-fromwin",
+  "x": 16.05,
+  "z": -19.2,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 4.1
+ },
+ {
+  "name": "c-f3-behind-ninas-miniature-proscenium-above--towin",
+  "x": 19.224,
+  "z": -19.47,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f3-behind-ninas-miniature-proscenium-above--fromwin",
+  "x": 16.05,
+  "z": -19.47,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 7.25
+ },
+ {
+  "name": "c-f4-among-ashas-planets-above-brass--bell-towin",
+  "x": 19.355,
+  "z": -21.309,
+  "yaw": 1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ },
+ {
+  "name": "c-f4-among-ashas-planets-above-brass--bell-fromwin",
+  "x": 16.05,
+  "z": -21.309,
+  "yaw": -1.5707963267948966,
+  "pitch": -0.12,
+  "level": 10.4
+ }
+]

@@ -1,0 +1,167 @@
+[
+ {
+  "name": "c1-cafe-pedestal-outside",
+  "file": "tools/claude/shots/clip-proof/c1-cafe-pedestal-outside.jpg",
+  "ms": 991,
+  "xyz": [
+   -1.75,
+   0.065,
+   -11.48
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.4800000000000004,
+   "depth": -2.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 290,
+   "textures": 757,
+   "programs": 33,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 82
+  },
+  "errors": []
+ },
+ {
+  "name": "c2-cafe-pedestal-inside",
+  "file": "tools/claude/shots/clip-proof/c2-cafe-pedestal-inside.jpg",
+  "ms": 983,
+  "xyz": [
+   -1.75,
+   0.065,
+   -11.255
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 3.255000000000001,
+   "depth": -2.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 290,
+   "textures": 757,
+   "programs": 33,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 103.1
+  },
+  "errors": []
+ },
+ {
+  "name": "c3-pianist-spool-outside",
+  "file": "tools/claude/shots/clip-proof/c3-pianist-spool-outside.jpg",
+  "ms": 982,
+  "xyz": [
+   16.585,
+   4.165,
+   -9.96
+  ],
+  "yaw": 3.93,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.9600000000000009,
+   "depth": 1.2350000000000012
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 291,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 85.4
+  },
+  "errors": []
+ },
+ {
+  "name": "c4-pianist-spool-inside",
+  "file": "tools/claude/shots/clip-proof/c4-pianist-spool-inside.jpg",
+  "ms": 989,
+  "xyz": [
+   16.702,
+   4.165,
+   -10.074
+  ],
+  "yaw": 3.93,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -2.074,
+   "depth": 1.352000000000002
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 291,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 93.5
+  },
+  "errors": []
+ },
+ {
+  "name": "c5-conductor-train-inside",
+  "file": "tools/claude/shots/clip-proof/c5-conductor-train-inside.jpg",
+  "ms": 978,
+  "xyz": [
+   16.662,
+   4.165,
+   -19.378
+  ],
+  "yaw": 0.526,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": -1.3780000000000001,
+   "depth": 1.3119999999999994
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 291,
+   "textures": 757,
+   "programs": 34,
+   "children": 1967,
+   "pixelRatio": 1,
+   "heapMB": 101.2
+  },
+  "errors": []
+ }
+]

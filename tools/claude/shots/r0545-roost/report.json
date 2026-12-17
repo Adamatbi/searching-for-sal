@@ -1,0 +1,200 @@
+[
+ {
+  "name": "roost-8-in-e",
+  "file": "tools/claude/shots/r0545-roost/roost-8-in-e.jpg",
+  "ms": 737,
+  "xyz": [
+   17.62,
+   13.557,
+   -14.305
+  ],
+  "yaw": -1.571,
+  "pitch": 0.1,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.6950000000000003,
+   "depth": 2.2700000000000014
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 930,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.5
+  },
+  "errors": []
+ },
+ {
+  "name": "roost-8-mid-e",
+  "file": "tools/claude/shots/r0545-roost/roost-8-mid-e.jpg",
+  "ms": 733,
+  "xyz": [
+   17.75,
+   13.557,
+   -14.305
+  ],
+  "yaw": -1.571,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.6950000000000003,
+   "depth": 2.4000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 930,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.5
+  },
+  "errors": []
+ },
+ {
+  "name": "roost-8-mid-w",
+  "file": "tools/claude/shots/r0545-roost/roost-8-mid-w.jpg",
+  "ms": 766,
+  "xyz": [
+   17.85,
+   13.557,
+   -14.305
+  ],
+  "yaw": 1.571,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.6950000000000003,
+   "depth": 2.5000000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 932,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.1
+  },
+  "errors": []
+ },
+ {
+  "name": "roost-8-up",
+  "file": "tools/claude/shots/r0545-roost/roost-8-up.jpg",
+  "ms": 717,
+  "xyz": [
+   17.75,
+   13.557,
+   -14.305
+  ],
+  "yaw": -1.571,
+  "pitch": 0.8,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.6950000000000003,
+   "depth": 2.4000000000000004
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 932,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 186.7
+  },
+  "errors": []
+ },
+ {
+  "name": "roost-7-ctx",
+  "file": "tools/claude/shots/r0545-roost/roost-7-ctx.jpg",
+  "ms": 716,
+  "xyz": [
+   17.3,
+   13.615,
+   -14.305
+  ],
+  "yaw": -1.571,
+  "pitch": 0,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.6950000000000003,
+   "depth": 1.950000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 932,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.8
+  },
+  "errors": []
+ },
+ {
+  "name": "roost-175-ctx",
+  "file": "tools/claude/shots/r0545-roost/roost-175-ctx.jpg",
+  "ms": 735,
+  "xyz": [
+   16.6,
+   15.165,
+   -14
+  ],
+  "yaw": -1.571,
+  "pitch": -0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 13.55,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 4,
+   "depth": 1.2500000000000018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 932,
+   "textures": 1348,
+   "programs": 80,
+   "children": 4302,
+   "pixelRatio": 1,
+   "heapMB": 185.9
+  },
+  "errors": []
+ }
+]

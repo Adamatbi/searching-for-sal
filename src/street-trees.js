@@ -278,11 +278,25 @@ export function trees() {
             );
           }
         }
+        // The leaders keep growing skyward through the gap between
+        // spreading limbs. Shoot lengths taper toward the growing tip.
+        let lead = [-0.043 * Math.cos(spin), 2.5 * height, 0.034 * Math.sin(spin)];
+        for (let n = 0; n < 5; n++) {
+          const a = spin + n * 2.4,
+            b = n === 4 ? 0.373 : 0.669;
+          const tip = [lead[0] + rand(-0.17, 0.17), lead[1] + b + lift * 0.12, lead[2] + rand(-0.132, 0.17)];
+          const gauge = 0.115 - n * 0.021;
+          line(...lead, ...tip, gauge, bark, 'bough', 'bark');
+          if (n)
+            for (const sgn of [-1, 1])
+              grow(...tip, a + sgn * 1.49, rand(0.53, 0.97), rand(0.264, 1.34), gauge * 0.48, 2);
+          lead = tip;
+        }
         for (let j = 0; j < 11; j++) {
           const a = 2.4 * j + spin;
           if (i === 0 && Math.sin(a) < -0.29) continue;
           const X = 0.465 * Math.sin(a);
-          // Leave the clearings for a nest, pond or work table unscratched.
+          // Leave the clearings for a nest, puddle or seedlings unscratched.
           const heading = Math.cos(a);
           const short = i !== 0 && (i % 2 ? 1 : -1) * heading > 0.53 && Math.abs(X) < 0.257;
           const Z = (short ? 0.426 : 0.717) * heading;

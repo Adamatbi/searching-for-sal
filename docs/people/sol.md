@@ -32,9 +32,9 @@ Sol read the postcard over the phone to Lucy, who wanted to know what sort of mo
 
 She had. Under his strongest glass you could see two passengers in back. One wore a hat.
 
-Lucy paints scenery now in a big shed at the Brooklyn Navy Yard. On Sunday afternoons she comes over with her laundry and the two of them get down on the floor to work on the solar system under his desk.
+Lucy paints scenery now in a big shed at the Brooklyn Navy Yard. On Sunday afternoons she comes over with her laundry and the two of them clear the table for their brass gear train.
 
-It began with a tin of odd gears from the shop and a bet about how many separate speeds they could get out of a single motor. They’re up to seven. Lucy does the planets on the ends of toothpicks, wearing two pairs of drugstore glasses at once. Last week she brought home enough yellow paint on the cuff of her jeans to do the sun.
+It began with a tin of odd gears from the shop and a bet about how many separate speeds they could get out of a single motor. They’re up to seven. Lucy paints a dot on one tooth of each wheel, wearing two pairs of drugstore glasses at once. They put a nickel on the time it’ll take the dots to come round together.
 
 Today Sal came up halfway through the spin cycle. He had a proposition. A lady he’d picked up outside the Port Authority wanted six watches for her grandsons. She’d put down a deposit on the spot.
 

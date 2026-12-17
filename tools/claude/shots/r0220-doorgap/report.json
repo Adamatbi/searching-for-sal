@@ -1,0 +1,134 @@
+[
+ {
+  "name": "g01-door-full",
+  "file": "tools/claude/shots/r0220-doorgap/g01-door-full.jpg",
+  "ms": 973,
+  "xyz": [
+   -13,
+   5.715,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": -0.22,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 502,
+   "textures": 933,
+   "programs": 59,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 114.4
+  },
+  "errors": []
+ },
+ {
+  "name": "g02-door-7cm",
+  "file": "tools/claude/shots/r0220-doorgap/g02-door-7cm.jpg",
+  "ms": 967,
+  "xyz": [
+   -12.25,
+   4.165,
+   12.64
+  ],
+  "yaw": -1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 8.25
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 502,
+   "textures": 933,
+   "programs": 59,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 113.9
+  },
+  "errors": []
+ },
+ {
+  "name": "g03-door-8mm",
+  "file": "tools/claude/shots/r0220-doorgap/g03-door-8mm.jpg",
+  "ms": 984,
+  "xyz": [
+   -12.04,
+   4.107,
+   12.7
+  ],
+  "yaw": -1.571,
+  "pitch": 0.06,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6999999999999993,
+   "depth": 8.04
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 502,
+   "textures": 933,
+   "programs": 59,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 114.2
+  },
+  "errors": []
+ },
+ {
+  "name": "g04-door-inside-7cm",
+  "file": "tools/claude/shots/r0220-doorgap/g04-door-inside-7cm.jpg",
+  "ms": 991,
+  "xyz": [
+   -11.55,
+   4.165,
+   12.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.02,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": -0.6400000000000006,
+   "depth": 7.550000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 503,
+   "textures": 933,
+   "programs": 60,
+   "children": 2723,
+   "pixelRatio": 1,
+   "heapMB": 114.5
+  },
+  "errors": []
+ }
+]

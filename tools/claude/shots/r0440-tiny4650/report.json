@@ -1,0 +1,398 @@
+[
+ {
+  "name": "mouse46-7",
+  "file": "tools/claude/shots/r0440-tiny4650/mouse46-7.jpg",
+  "ms": 690,
+  "xyz": [
+   -11.6,
+   0.065,
+   4.59
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.59,
+   "depth": 7.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 652,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 123.6
+  },
+  "errors": []
+ },
+ {
+  "name": "mouse46-7w",
+  "file": "tools/claude/shots/r0440-tiny4650/mouse46-7w.jpg",
+  "ms": 680,
+  "xyz": [
+   -11.6,
+   0.065,
+   4.73
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.7300000000000004,
+   "depth": 7.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 652,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.8
+  },
+  "errors": []
+ },
+ {
+  "name": "mouse46-8",
+  "file": "tools/claude/shots/r0440-tiny4650/mouse46-8.jpg",
+  "ms": 683,
+  "xyz": [
+   -11.6,
+   0.007,
+   4.475
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.4749999999999996,
+   "depth": 7.6
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 652,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.6
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-7",
+  "file": "tools/claude/shots/r0440-tiny4650/found50-7.jpg",
+  "ms": 686,
+  "xyz": [
+   -7.836,
+   0.065,
+   -19.718
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.718,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 652,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.9
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-7w",
+  "file": "tools/claude/shots/r0440-tiny4650/found50-7w.jpg",
+  "ms": 689,
+  "xyz": [
+   -7.576,
+   0.065,
+   -19.728
+  ],
+  "yaw": 1.048,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.7280000000000015,
+   "depth": 3.5759999999999996
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 652,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.6
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-8",
+  "file": "tools/claude/shots/r0440-tiny4650/found50-8.jpg",
+  "ms": 673,
+  "xyz": [
+   -7.836,
+   0.007,
+   -19.833
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.8329999999999984,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 652,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 125.6
+  },
+  "errors": []
+ },
+ {
+  "name": "flour47-7",
+  "file": "tools/claude/shots/r0440-tiny4650/flour47-7.jpg",
+  "ms": 683,
+  "xyz": [
+   21.304,
+   0.065,
+   -1.95
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.95,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.3
+  },
+  "errors": []
+ },
+ {
+  "name": "flour47-7w",
+  "file": "tools/claude/shots/r0440-tiny4650/flour47-7w.jpg",
+  "ms": 683,
+  "xyz": [
+   21.304,
+   0.065,
+   -1.81
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -3.81,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.9
+  },
+  "errors": []
+ },
+ {
+  "name": "flour47-8",
+  "file": "tools/claude/shots/r0440-tiny4650/flour47-8.jpg",
+  "ms": 682,
+  "xyz": [
+   21.304,
+   0.007,
+   -2.065
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.0649999999999995,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.7
+  },
+  "errors": []
+ },
+ {
+  "name": "piano49-7",
+  "file": "tools/claude/shots/r0440-tiny4650/piano49-7.jpg",
+  "ms": 685,
+  "xyz": [
+   20.516,
+   0.065,
+   -11.794
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.7940000000000005,
+   "depth": 5.165999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 125.8
+  },
+  "errors": []
+ },
+ {
+  "name": "piano49-7w",
+  "file": "tools/claude/shots/r0440-tiny4650/piano49-7w.jpg",
+  "ms": 683,
+  "xyz": [
+   20.516,
+   0.065,
+   -11.654
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.654,
+   "depth": 5.165999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.7
+  },
+  "errors": []
+ },
+ {
+  "name": "piano49-8",
+  "file": "tools/claude/shots/r0440-tiny4650/piano49-8.jpg",
+  "ms": 684,
+  "xyz": [
+   20.516,
+   0.007,
+   -11.909
+  ],
+  "yaw": 0,
+  "pitch": 0.15,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -3.9090000000000007,
+   "depth": 5.165999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 125.6
+  },
+  "errors": []
+ }
+]

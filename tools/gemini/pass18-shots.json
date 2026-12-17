@@ -1,0 +1,146 @@
+[
+  {
+    "name": "01-street-spawn-fps-check",
+    "x": -0.474,
+    "z": 9.43,
+    "yaw": 0.239,
+    "pitch": 0.024,
+    "size": 0,
+    "floor": 0
+  },
+  {
+    "name": "02-ruth-bijou-living-44-2f-175m",
+    "x": -5.2,
+    "z": 11.8,
+    "yaw": 1.35,
+    "pitch": -0.1,
+    "size": 0,
+    "floor": 4.1
+  },
+  {
+    "name": "03-ruth-projector-cart-175m",
+    "x": -6.2,
+    "z": 13.6,
+    "yaw": 1.75,
+    "pitch": -0.25,
+    "size": 0,
+    "floor": 4.1
+  },
+  {
+    "name": "04-ruth-film-cans-7cm",
+    "x": -5.34,
+    "z": 14.85,
+    "yaw": 3.14,
+    "pitch": 0.08,
+    "size": 2,
+    "floor": 4.1
+  },
+  {
+    "name": "05-ken-flat-44-4f-175m",
+    "x": -5.5,
+    "z": 11.2,
+    "yaw": 1.65,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 10.4
+  },
+  {
+    "name": "06-ken-mystery-desk-44-4f-175m",
+    "x": -6.8,
+    "z": 9.2,
+    "yaw": 2.35,
+    "pitch": -0.35,
+    "size": 0,
+    "floor": 10.4
+  },
+  {
+    "name": "07-lou-schooner-45-2f-175m",
+    "x": 18.38,
+    "z": 9.0,
+    "yaw": 0.0,
+    "pitch": -0.35,
+    "size": 0,
+    "floor": 4.1
+  },
+  {
+    "name": "08-lou-schooner-34cm",
+    "x": 17.3,
+    "z": 8.2,
+    "yaw": -1.25,
+    "pitch": 0.25,
+    "size": 1,
+    "floor": 4.1
+  },
+  {
+    "name": "09-twins-room-45-3f-7cm",
+    "x": 18.14,
+    "z": 15.8,
+    "yaw": 3.14,
+    "pitch": -0.15,
+    "size": 2,
+    "floor": 7.25
+  },
+  {
+    "name": "10-vera-chest-keyhole-47-4f-7cm",
+    "x": 16.95,
+    "z": 1.98,
+    "yaw": 1.57,
+    "pitch": 0.02,
+    "size": 2,
+    "floor": 10.4
+  },
+  {
+    "name": "11-vera-chest-interior-8mm",
+    "x": 16.3,
+    "z": 1.98,
+    "yaw": 1.57,
+    "pitch": -0.05,
+    "size": 3,
+    "floor": 10.4
+  },
+  {
+    "name": "12-sol-clock-weights-47-2f-175m",
+    "x": 16.8,
+    "z": 1.8,
+    "yaw": -1.35,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 4.1
+  },
+  {
+    "name": "13-june-piano-pedals-49-2f-7cm",
+    "x": 18.34,
+    "z": -11.35,
+    "yaw": 0.0,
+    "pitch": 0.05,
+    "size": 2,
+    "floor": 4.1
+  },
+  {
+    "name": "14-dee-darkroom-50-4f-175m",
+    "x": -6.2,
+    "z": -20.5,
+    "yaw": 0.95,
+    "pitch": -0.08,
+    "size": 0,
+    "floor": 10.4
+  },
+  {
+    "name": "15-dancers-mirror-51-3f-175m",
+    "x": 16.6,
+    "z": -18.0,
+    "yaw": -1.57,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 7.25
+  },
+  {
+    "name": "16-chess-flat-50-3f-175m",
+    "x": -5.2,
+    "z": -18.0,
+    "yaw": 1.57,
+    "pitch": -0.06,
+    "size": 0,
+    "floor": 7.25
+  }
+]

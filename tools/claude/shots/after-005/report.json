@@ -1,0 +1,418 @@
+[
+ {
+  "name": "By the snail garden at the tree past the bicycle",
+  "file": "tools/claude/shots/after-005/a-snail-7cm.jpg",
+  "ms": 982,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   0.669,
+   0.135,
+   -0.46
+  ],
+  "yaw": 1.571,
+  "pitch": -0.361,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.07,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2.46,
+   "depth": -4.6695
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 334,
+   "textures": 883,
+   "programs": 45,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 77.6
+  },
+  "errors": []
+ },
+ {
+  "name": "By the snail garden at the tree past the bicycle",
+  "file": "tools/claude/shots/after-005/a-snail-8mm.jpg",
+  "ms": 983,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   0.502,
+   0.007,
+   -0.46
+  ],
+  "yaw": 1.571,
+  "pitch": 1.392,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": 2.46,
+   "depth": -4.5018
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 334,
+   "textures": 883,
+   "programs": 45,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 90.7
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 4 • beneath Ken’s type case above Side B Records",
+  "file": "tools/claude/shots/after-005/a-hellbox-wood-7cm.jpg",
+  "ms": 1097,
+  "ok": true,
+  "k": 1,
+  "xyz": [
+   -5.41,
+   10.465,
+   10.874
+  ],
+  "yaw": -0.829,
+  "pitch": 0.014,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 10.4,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 1.1258072940982569,
+   "depth": 1.4095685539710558
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 342,
+   "textures": 884,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 89.4
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Painter’s workbench above Hudson Market",
+  "file": "tools/claude/shots/after-005/a-palette-wood-7cm.jpg",
+  "ms": 972,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.645,
+   4.165,
+   4.64
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -2.6400000000000006,
+   "depth": 1.6445000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 342,
+   "textures": 884,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 97.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Tailor’s workbench above Village Coffee Co.",
+  "file": "tools/claude/shots/after-005/a-treadle-7cm.jpg",
+  "ms": 978,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.206,
+   4.165,
+   -10.62
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": 2.620000000000001,
+   "depth": 1.2055000000000007
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 342,
+   "textures": 884,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 72.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Writer’s workbench above Lenox Books",
+  "file": "tools/claude/shots/after-005/a-typewriter-7cm.jpg",
+  "ms": 970,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.712,
+   4.165,
+   -21.834
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 3.8339999999999996,
+   "depth": 1.711500000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 342,
+   "textures": 884,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 77.5
+  },
+  "errors": []
+ },
+ {
+  "name": "Floor 2 • The Projectionist’s workbench above Side B Records",
+  "file": "tools/claude/shots/after-005/a-filmtrims-7cm.jpg",
+  "ms": 985,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   -5.492,
+   4.165,
+   8.04
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 4.1,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 3.960000000000001,
+   "depth": 1.4915000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 342,
+   "textures": 884,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 82.3
+  },
+  "errors": []
+ },
+ {
+  "name": "Under the first taxi, near the engine",
+  "file": "tools/claude/shots/after-005/a-cab-8mm.jpg",
+  "ms": 978,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   2.761,
+   -0.113,
+   -3.58
+  ],
+  "yaw": 1.571,
+  "pitch": 1.392,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.12,
+  "here": {
+   "left": true,
+   "i": 1,
+   "center": -8,
+   "u": -4.42,
+   "depth": -6.7608
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 342,
+   "textures": 884,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 89.4
+  },
+  "errors": []
+ },
+ {
+  "name": "In the sewing supplies under the tree by the newsstand",
+  "file": "tools/claude/shots/after-005/a-straps-8mm.jpg",
+  "ms": 990,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   10.501,
+   0.024,
+   2.581
+  ],
+  "yaw": 1.571,
+  "pitch": 1.392,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": 0.581,
+   "depth": -4.8492
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 342,
+   "textures": 884,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 97
+  },
+  "errors": []
+ },
+ {
+  "name": "Near the miniature skiff across from the record shop",
+  "file": "tools/claude/shots/after-005/a-paperboat-7cm.jpg",
+  "ms": 979,
+  "ok": true,
+  "k": 0,
+  "xyz": [
+   10.945,
+   0.081,
+   9.547
+  ],
+  "yaw": 1.571,
+  "pitch": 0.015,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0.017,
+  "here": {
+   "left": false,
+   "i": -1,
+   "center": 12,
+   "u": -2.4529999999999994,
+   "depth": -4.4045000000000005
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 363,
+   "textures": 885,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 87.4
+  },
+  "errors": []
+ },
+ {
+  "name": "a-tube-lanterns-8mm",
+  "file": "tools/claude/shots/after-005/a-tube-lanterns-8mm.jpg",
+  "ms": 983,
+  "xyz": [
+   -11.547,
+   -0.148,
+   7.6
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 3,
+  "stature": 0.008,
+  "feet": -0.155,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 4.4,
+   "depth": 7.547000000000001
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 363,
+   "textures": 885,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 93.6
+  },
+  "errors": []
+ },
+ {
+  "name": "a-street-full-size",
+  "file": "tools/claude/shots/after-005/a-street-full-size.jpg",
+  "ms": 984,
+  "xyz": [
+   -0.474,
+   1.615,
+   9.43
+  ],
+  "yaw": 0,
+  "pitch": 0,
+  "size": 0,
+  "stature": 1.75,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": -1,
+   "center": 12,
+   "u": 2.5700000000000003,
+   "depth": -3.526
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 363,
+   "textures": 885,
+   "programs": 48,
+   "children": 2418,
+   "pixelRatio": 1,
+   "heapMB": 85.6
+  },
+  "errors": []
+ }
+]

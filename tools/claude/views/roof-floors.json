@@ -1,0 +1,8 @@
+[
+ {"name":"k1-51-skylight-standing-175-down","x":18.15,"z":-19.8,"yaw":0,"pitch":-1.35,"n":0,"level":13.55},
+ {"name":"k2-48-front-slope-175-down","x":-4.4,"z":-8.3,"yaw":-1.5708,"pitch":-1.2,"n":0,"level":13.55},
+ {"name":"k3-49-mansard-edge-175-down","x":15.4,"z":-5.8,"yaw":1.5708,"pitch":-1.2,"n":0,"level":13.55},
+ {"name":"k4-48-mid-34cm-in-slate","x":-7.65,"z":-6.05,"yaw":-1.5708,"pitch":0.0,"n":1,"level":13.55},
+ {"name":"k5-48-mid-7cm-in-slate","x":-7.4,"z":-9.05,"yaw":-1.5708,"pitch":0.05,"n":2,"level":13.55},
+ {"name":"k6-48-front-34cm-street","x":-4.4,"z":-8.3,"yaw":-1.5708,"pitch":-0.6,"n":1,"level":13.55}
+]

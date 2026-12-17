@@ -1,0 +1,398 @@
+[
+ {
+  "name": "found50-7-0",
+  "file": "tools/claude/shots/r0445-box-oak/found50-7-0.jpg",
+  "ms": 690,
+  "xyz": [
+   -7.836,
+   0.065,
+   -19.878
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.8780000000000001,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 122.4
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-7-1",
+  "file": "tools/claude/shots/r0445-box-oak/found50-7-1.jpg",
+  "ms": 683,
+  "xyz": [
+   -7.836,
+   0.065,
+   -19.878
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.8780000000000001,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 654,
+   "textures": 1251,
+   "programs": 75,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 122.3
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-7-2",
+  "file": "tools/claude/shots/r0445-box-oak/found50-7-2.jpg",
+  "ms": 705,
+  "xyz": [
+   -7.836,
+   0.065,
+   -19.878
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.8780000000000001,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 713,
+   "textures": 1252,
+   "programs": 77,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 123.3
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-7-3",
+  "file": "tools/claude/shots/r0445-box-oak/found50-7-3.jpg",
+  "ms": 700,
+  "xyz": [
+   -7.836,
+   0.065,
+   -19.878
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.8780000000000001,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 742,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 122.6
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-8-0",
+  "file": "tools/claude/shots/r0445-box-oak/found50-8-0.jpg",
+  "ms": 674,
+  "xyz": [
+   -7.836,
+   0.007,
+   -19.878
+  ],
+  "yaw": 0,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.8780000000000001,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 742,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 123.3
+  },
+  "errors": []
+ },
+ {
+  "name": "found50-8-1",
+  "file": "tools/claude/shots/r0445-box-oak/found50-8-1.jpg",
+  "ms": 676,
+  "xyz": [
+   -7.836,
+   0.007,
+   -19.878
+  ],
+  "yaw": 3.142,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": true,
+   "i": 2,
+   "center": -18,
+   "u": 1.8780000000000001,
+   "depth": 3.8360000000000003
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 742,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 123
+  },
+  "errors": []
+ },
+ {
+  "name": "oak47-7-0",
+  "file": "tools/claude/shots/r0445-box-oak/oak47-7-0.jpg",
+  "ms": 684,
+  "xyz": [
+   21.304,
+   0.065,
+   -2.11
+  ],
+  "yaw": 0,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.109999999999999,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 742,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 122.9
+  },
+  "errors": []
+ },
+ {
+  "name": "oak47-7-1",
+  "file": "tools/claude/shots/r0445-box-oak/oak47-7-1.jpg",
+  "ms": 716,
+  "xyz": [
+   21.304,
+   0.065,
+   -2.11
+  ],
+  "yaw": 1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.109999999999999,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 756,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 122.5
+  },
+  "errors": []
+ },
+ {
+  "name": "oak47-7-2",
+  "file": "tools/claude/shots/r0445-box-oak/oak47-7-2.jpg",
+  "ms": 669,
+  "xyz": [
+   21.304,
+   0.065,
+   -2.11
+  ],
+  "yaw": 3.142,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.109999999999999,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 756,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 123.4
+  },
+  "errors": []
+ },
+ {
+  "name": "oak47-7-3",
+  "file": "tools/claude/shots/r0445-box-oak/oak47-7-3.jpg",
+  "ms": 672,
+  "xyz": [
+   21.304,
+   0.065,
+   -2.11
+  ],
+  "yaw": -1.571,
+  "pitch": 0.05,
+  "size": 2,
+  "stature": 0.07,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.109999999999999,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 756,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 122.8
+  },
+  "errors": []
+ },
+ {
+  "name": "oak47-8-0",
+  "file": "tools/claude/shots/r0445-box-oak/oak47-8-0.jpg",
+  "ms": 677,
+  "xyz": [
+   21.304,
+   0.007,
+   -2.11
+  ],
+  "yaw": 0,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.109999999999999,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 756,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.1
+  },
+  "errors": []
+ },
+ {
+  "name": "oak47-8-1",
+  "file": "tools/claude/shots/r0445-box-oak/oak47-8-1.jpg",
+  "ms": 667,
+  "xyz": [
+   21.304,
+   0.007,
+   -2.11
+  ],
+  "yaw": 3.142,
+  "pitch": 0.12,
+  "size": 3,
+  "stature": 0.008,
+  "feet": 0,
+  "here": {
+   "left": false,
+   "i": 0,
+   "center": 2,
+   "u": -4.109999999999999,
+   "depth": 5.953999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 756,
+   "textures": 1253,
+   "programs": 78,
+   "children": 3547,
+   "pixelRatio": 1,
+   "heapMB": 124.8
+  },
+  "errors": []
+ }
+]

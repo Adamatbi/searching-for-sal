@@ -1,0 +1,8 @@
+[
+ {"name":"q01-facade-y5","mode":"fly","x":1.2,"y":5.6,"z":-8,"yaw":1.5708,"pitch":0},
+ {"name":"q02-facade-y8","mode":"fly","x":1.2,"y":8.7,"z":-8,"yaw":1.5708,"pitch":0},
+ {"name":"q03-facade-y12","mode":"fly","x":1.2,"y":11.9,"z":-8,"yaw":1.5708,"pitch":0},
+ {"name":"q04-facade-y14","mode":"fly","x":1.2,"y":14.6,"z":-8,"yaw":1.5708,"pitch":0},
+ {"name":"q05-north-corner-from-perry","mode":"fly","x":-0.5,"y":1.7,"z":-27.5,"yaw":2.5,"pitch":0.2},
+ {"name":"q06-south-corner-from-charles","mode":"fly","x":-0.5,"y":1.7,"z":21.5,"yaw":0.62,"pitch":0.2}
+]
