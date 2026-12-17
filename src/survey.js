@@ -28,7 +28,7 @@ export const inLocal = (y) => y < -3.55;
 export function platformName(x, z, y) {
   if (y < platform - 0.337) return 'Hudson – Perry, signal shelf';
   if (y > platform + 0.19) return 'Lost Property, the Slate';
-  return x < 4.64 ? 'Hudson Street storm drain' : 'Hudson – Perry, closed platform';
+  return x < 4.64 ? 'Under Hudson Street' : 'Hudson – Perry, closed platform';
 }
 export function stationFloor(x, z, from, h) {
   if (!inLocal(from)) return;

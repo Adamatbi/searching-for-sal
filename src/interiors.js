@@ -103,7 +103,7 @@ include(2, [
   ],
   ['By the front window seat at Village Coffee', 2.916, -1.103],
   [
-    'Through the torn panel behind the last café seat',
+    'Through the torn panel behind the last bench seat at Village Coffee',
     4.289,
     -6.154,
     [
@@ -116,7 +116,7 @@ include(3, [
   ['In the reading corner at Lenox Books', 2.76, -4.56],
   ['Beside the library ladder', -2.035, -5.47],
   [
-    'In the box of things readers left in books at Lenox',
+    'In the shoebox of things found in books at Lenox',
     1.878,
     -3.836,
     [
@@ -129,7 +129,7 @@ include(4, [
   ['Among the toys at Tiny Town', -2.793, -5.017],
   ['By the Ferris wheel at Tiny Town', 2.09, -4.67],
   [
-    'Through the awning at the little copy of 45 in Tiny Town',
+    'Under the awning of the model of 45 at Tiny Town',
     -1.658,
     -5.867,
     [
