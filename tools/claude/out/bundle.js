@@ -47996,7 +47996,12 @@ void main(){
     }
     let ctx = draw2(!exact);
     const [goal, most, room] = ink21 ? [12, 3.5, 13e5] : name.startsWith("note-") ? [12, 2.6, 15e4] : [8, 1.6, 9e4];
-    const grow = globalThis.location?.search.includes("nogrow") ? 1 : Math.min(most, goal / finest, Math.sqrt(room / (c.width * c.height)), 2048 / Math.max(c.width, c.height));
+    const grow = Math.min(
+      most,
+      goal / finest,
+      Math.sqrt(room / (c.width * c.height)),
+      2048 / Math.max(c.width, c.height)
+    );
     if (grow > 1.08) {
       scale *= grow;
       seed = initialSeed;

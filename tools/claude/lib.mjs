@@ -25,8 +25,18 @@ const CHROME =
     '/usr/bin/google-chrome-stable',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
+    // A Claude cloud session keeps its Chromium here.
+    '/opt/pw-browsers/chromium',
   ].find((file) => existsSync(file));
 const mac = process.platform === 'darwin';
+// A cloud session has no GPU. Of the software renderers its Chromium offers,
+// Mesa's lavapipe builds the world fastest (about 50 s once its shaders are
+// cached, against 80 s) and draws a 960 by 540 frame in about 3 s, the same
+// as the others. Set CLAUDE_WEBGL_RENDERER to choose another.
+if (!mac && existsSync('/opt/lavapipe/use-lavapipe.sh'))
+  process.env.CHROMIUM_WEBGL_RENDERER = process.env.CLAUDE_WEBGL_RENDERER || 'lavapipe-patched';
+// How long to wait for the world to be built. Seconds on a Mac, minutes here.
+export const patience = mac ? 180000 : 900000;
 const PORT = Number(process.env.CLAUDE_CDP_PORT || 9333);
 // The browser's own profile: caches and local history, never project
 // content. It is ignored by git (see .gitignore) and rebuilt on demand.
@@ -83,6 +93,8 @@ export async function connect() {
   const browser = await puppeteer.connect({
     browserURL: `http://127.0.0.1:${PORT}`,
     defaultViewport: null,
+    // One call into the page can take minutes on a software renderer.
+    protocolTimeout: mac ? 180000 : 1800000,
   });
   return browser;
 }
@@ -103,9 +115,9 @@ export async function gamePage(browser, { reload = false, width = 1600, height =
   }
   if (fresh || reload) {
     const t0 = Date.now();
-    await page.goto(url, { waitUntil: 'load', timeout: 120000 });
+    await page.goto(url, { waitUntil: 'load', timeout: patience });
     await page.waitForFunction(() => window.claude && window.claude.ready() && !document.querySelector('#loading'), {
-      timeout: 180000,
+      timeout: patience,
       polling: 250,
     });
     console.error('[claude] world built in', ((Date.now() - t0) / 1000).toFixed(1), 's');
