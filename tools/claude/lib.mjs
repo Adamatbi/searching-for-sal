@@ -111,9 +111,13 @@ const mine = () => {
   for (let k = 0; k < slotCount; k++) if (readSlot(k)?.owner === root) return k;
   return -1;
 };
+// A record marked keep is a slot reserved for its owner: it is never idle
+// and outlives its browser. (The lead of a group of agents holds one so
+// that merging and checking never wait.)
 function touchSlot(more) {
   const s = slot >= 0 && readSlot(slot);
-  if (s && s.owner === root) writeFileSync(slotFile(slot), JSON.stringify({ ...s, ...more, used: Date.now() }));
+  if (s && s.owner === root)
+    writeFileSync(slotFile(slot), JSON.stringify({ ...s, ...more, used: s.keep ? s.used : Date.now() }));
 }
 async function claimSlot() {
   if (!slotted) return;
@@ -234,7 +238,10 @@ export async function stopChrome({ keep = false } = {}) {
   const pidFile = path.join(outDir, 'chrome.pid');
   const pid = held || (existsSync(pidFile) ? Number(readFileSync(pidFile, 'utf8')) : 0);
   const release = () => {
-    if (slotted && !keep) rmSync(slotFile(slot), { force: true }), (slot = -1);
+    if (!slotted || keep) return;
+    if (readSlot(slot)?.keep) touchSlot({ pid: 0 });
+    else rmSync(slotFile(slot), { force: true });
+    slot = -1;
   };
   if (!running(pid)) return release(), false;
   try {

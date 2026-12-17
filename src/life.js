@@ -256,7 +256,11 @@ export function animateStreet() {
   dust.setAttribute(
     'position',
     new T.Float32BufferAttribute(
-      Array.from({ length: 1050 }, () => [rand(-11, 15), rand(0.1, 5), rand(-18, 13)]).flat(),
+      // The cloud sways half a metre, so a point drawn for a place behind
+      // either building line is put out of sight: this is street dust.
+      Array.from({ length: 1050 }, () => [rand(-11, 15), rand(0.1, 5), rand(-18, 13)])
+        .map(([x, y, z]) => [x, x < -3.4 || x > 14.8 ? -60 : y, z])
+        .flat(),
       3,
     ),
   );

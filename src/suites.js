@@ -41,31 +41,33 @@ const paper = 0xffefb6,
   flat = 'flat',
   studios = 'studios';
 const homes = [
-  // A tenant or a pair of tenants, their wall colour, their current projects.
-  [shared, 'Greenwich House', 0x346777, 'Clara', 'Canal Street model', 'Theo', 'Tide pool'],
-  [studios, 'Grad Row', 0x955041, 'Zoe', 'String recital', 'Ken', 'Type specimens'],
-  [twins, 'The Parks', 0x984729, 'Sun & Joe', 'Our house', 'Little Lou & Robin', 'Block castle'],
-  [flat, 'The Sewing Room', 0x477260, 'Mrs Park', 'Patchwork'],
-  [studios, 'The Corner Flats', 0x466569, 'Jules', 'Night shift', 'Imani', 'Birthday cake'],
-  [loft, 'The Winter Garden', 0x3c6b47, 'Fern', 'Herbarium'],
-  [twins, 'Pier Nine', 0x285d70, 'Otis', 'Schooner', 'Bea', 'Signal flags'],
-  [loft, 'The Chart Room', 0x234567, 'Vera', 'North Atlantic'],
-  [flat, 'The Duet', 0x7b3342, 'Ari & Luis', 'Opening night'],
-  [loft, 'The Costume Shop', 0x89364d, 'Celeste', 'Swan costume'],
-  [shared, 'The Union Flat', 0x38665d, 'Kay', 'Letterpress', 'Rosie', 'Picket signs'],
-  [studios, 'The Newsroom', 0x534771, 'Hal', 'Press pass', 'Mel', 'Late edition'],
-  [flat, 'The Gambit', 0x485736, 'Gia & Gita', 'Endgame'],
-  [loft, 'Gallery West', 0x453b39, 'Dee', 'Contact sheet'],
-  [shared, 'Barre House', 0x8e4b42, 'Nina', 'Little stage', 'Dario', 'Spotlights'],
-  [loft, 'Asha’s place', 0x2a645f, 'Asha', 'Night sky'],
+  // The plan, the name on the bell as the heading gives it, the wall colour,
+  // then each tenant and their current project. A studio pair has two bells
+  // and no name in common. The tenant's name is the one on their door plate.
+  [shared, 'Clara and Theo', 0x346777, 'Clara', 'Canal Street model', 'Theo', 'Tide pool'],
+  [studios, '', 0x955041, 'Zoe', 'String recital', 'Ken', 'Type specimens'],
+  [twins, 'Park', 0x984729, 'Sun and Joe', 'Our house', 'the twins', 'Block castle'],
+  [flat, 'Mrs. Park', 0x477260, 'Mrs Park', 'Patchwork'],
+  [studios, '', 0x466569, 'Jules', 'Night shift', 'Imani', 'Birthday cake'],
+  [loft, 'Dalton', 0x3c6b47, 'Fern', 'Herbarium'],
+  [twins, 'West', 0x285d70, 'Otis', 'Schooner', 'Bea', 'Signal flags'],
+  [loft, 'Low', 0x234567, 'Vera', 'North Atlantic'],
+  [flat, 'Ari and Luis', 0x7b3342, 'Ari & Luis', 'Opening night'],
+  [loft, 'Lewis', 0x89364d, 'Celeste', 'Swan costume'],
+  [shared, 'Kay and Rosie', 0x38665d, 'Kay', 'Letterpress', 'Rosie', 'Picket signs'],
+  [studios, '', 0x534771, 'Hal', 'Press pass', 'Mel', 'Late edition'],
+  [flat, 'Gia and Gita', 0x485736, 'Gia & Gita', 'Endgame'],
+  [loft, 'Ruiz', 0x453b39, 'Dee', 'Contact sheet'],
+  [shared, 'Evans and Cole', 0x8e4b42, 'Evans', 'Little stage', 'Cole', 'Spotlights'],
+  [loft, 'Rao', 0x2a645f, 'Asha', 'Night sky'],
 ];
 const get = (id, level) => homes[2 * id + level - 1];
+// The last part of the heading in a flat above the second floor: the name
+// on the bell, or the one tenant whose room this is.
 export function suiteName(id, level, u, depth) {
   const [plan, name, , left, , right] = get(id, level);
-  if (plan === studios)
-    return id === 5 && Math.abs(u) < studioLobby && depth > 6.4 ? name : (u < 0 ? left : right) + '’s studio';
-  if ((plan === shared || plan === twins) && depth < frontDepth(id))
-    return (u < 0 ? left : right) + '’s room';
+  if (plan === studios) return id === 5 && Math.abs(u) < studioLobby && depth > 6.4 ? name : u < 0 ? left : right;
+  if ((plan === shared || plan === twins) && depth < frontDepth(id)) return u < 0 ? left : right;
   return name;
 }
 const frontDepth = (id) => [3.88, 3.48, 3.74, 3.81, 4, 3.61, 3.97, 3.72][id];

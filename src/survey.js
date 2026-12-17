@@ -23,10 +23,12 @@ export const railStep = [9.816, drainZ, platform + 0.0048];
 export const recess = [9.904, drainZ, platform - 1.013];
 export const scuppers = [-11.14, -7.514, -3.894, drainZ, 5.753];
 export const inLocal = (y) => y < -3.55;
+// Headings under the street. The shelf of lost property is the Slate to
+// the people who keep it, after what it is made of.
 export function platformName(x, z, y) {
-  if (y < platform - 0.337) return 'Hudson – Perry · Signal recess';
-  if (y > platform + 0.19) return 'The order of lost things';
-  return x < 4.64 ? 'Hudson · Rain gallery' : 'Hudson – Perry · Closed platform';
+  if (y < platform - 0.337) return 'Hudson – Perry, signal shelf';
+  if (y > platform + 0.19) return 'Lost Property, the Slate';
+  return x < 4.64 ? 'Hudson Street storm drain' : 'Hudson – Perry, closed platform';
 }
 export function stationFloor(x, z, from, h) {
   if (!inLocal(from)) return;
@@ -76,7 +78,7 @@ function wayUp(p, y, h) {
         upper: [x, z, grateLevel],
         lower: [x, z, platform],
         up: true,
-        name: 'Shrink and climb to Hudson',
+        name: 'Shrink and climb to the street',
         fit: 0.07,
       };
 }
@@ -90,7 +92,7 @@ export function service(p, y, h) {
       exchange,
       [hatchX, crossing, platform],
       'Down to the local',
-      'Pneumatic post',
+      'Up to the Pneumatic',
       0.039,
       0.056,
     );
@@ -102,8 +104,8 @@ export function service(p, y, h) {
       y,
       [x, z, grateLevel],
       [x, z, platform],
-      'Descend the grate',
-      'Climb to Hudson',
+      'Down through the grate',
+      'Climb to the street',
       0.219,
       0.236,
     );

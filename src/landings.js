@@ -311,7 +311,7 @@ function flatDoor(id, j, e, number, names) {
         bolted = false;
         return false;
       }
-      return 'Bolted on the inside. A line of light shows under the door.';
+      return 'Locked, maybe there’s another way in…';
     },
   });
   // Keep doormats flush so even the smallest camera can read the fibres.

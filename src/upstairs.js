@@ -27,20 +27,27 @@ import { section } from './render.js';
 import { suites, suiteName } from './suites.js';
 const oak = 0xe2af79,
   dark = 0x372c27;
+// The first entry is the name on the second-floor bell at 44 to 51.
 const homes = [
-  ['The Projectionist', 0x78292e, 0xbcaa87, 'LAST SHOW', 'BIJOU'],
-  ['The Navigator', 0x23485a, 0xcdc6b2, 'NORTH RIVER', 'PIER 46'],
-  ['The Painter', 0x30675d, 0xb9aa8b, 'SOHO', 'ART CLUB'],
-  ['The Watchmaker', 0x304048, 0xc1a785, 'STARS', '23:15'],
-  ['The Tailor', 0x8f4351, 0xeac9aa, 'GARMENT', 'DISTRICT'],
-  ['The Pianist', 0x503e58, 0xba926c, 'BLUE HOUR', 'LIVE'],
-  ['The Writer', 0x9c613b, 0xd9cbaf, 'LETTERS', 'NEW YORK'],
-  ['The Conductor', 0x395040, 0xc9b694, 'GRAND', 'CENTRAL'],
+  ['Ellison', 0x78292e, 0xbcaa87, 'LAST SHOW', 'BIJOU'],
+  ['Byrne', 0x23485a, 0xcdc6b2, 'NORTH RIVER', 'PIER 46'],
+  ['Mora', 0x30675d, 0xb9aa8b, 'SOHO', 'ART CLUB'],
+  ['Bell', 0x304048, 0xc1a785, 'STARS', '23:15'],
+  ['Adler', 0x8f4351, 0xeac9aa, 'GARMENT', 'DISTRICT'],
+  ['Lee', 0x503e58, 0xba926c, 'BLUE HOUR', 'LIVE'],
+  ['North', 0x9c613b, 0xd9cbaf, 'LETTERS', 'NEW YORK'],
+  ['Vega', 0x395040, 0xc9b694, 'GRAND', 'CENTRAL'],
 ];
+// What the heading and the hints call each level, counted the way the
+// door plates count: the shop is the first floor.
+export const storeys = ['1st floor', '2nd floor', '3rd floor', '4th floor', 'roof'];
+// '44 Hudson, 2nd floor, Ellison': the house, the floor, the name on the
+// bell. In a shared flat the name is given only inside a tenant's own room.
 export function apartmentName(i, left, u, depth, y) {
   const id = index(i, left),
-    level = floorIndex(y) - 1;
-  return level > 0 ? suiteName(id, level, u, depth) : homes[id][0];
+    level = Math.min(2, floorIndex(y) - 1);
+  const who = level > 0 ? suiteName(id, level, u, depth) : homes[id][0];
+  return 44 + id + ' Hudson, ' + storeys[level + 1] + (who ? ', ' + who : '');
 }
 export const upstairsHides = [];
 // At medium scale the third-floor rooms are accessible without shrinking
@@ -238,7 +245,7 @@ export function apartment(i, left) {
     const way = [ground.outside, ground.inside];
     for (let l = 0; l < j; l++) way.push(...stairsPath({ i, left }, l));
     const spot = [
-      'Floor ' + (j + 1) + ' • ' + description,
+      description[0].toUpperCase() + description.slice(1),
       ...world(i, left, u, d),
       ...way,
       door.outside,
@@ -248,7 +255,7 @@ export function apartment(i, left) {
     upstairsHides.push(spot);
     if (j === 2 && visits.has(id)) {
       const [note, x, z] = visits.get(id);
-      const visit = [note + ' on floor 3', ...world(i, left, x, z), ...spot.slice(3)];
+      const visit = [note, ...world(i, left, x, z), ...spot.slice(3)];
       visit.floor = spot.floor;
       visit.difficulty = 1;
       upstairsHides.push(visit);

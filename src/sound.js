@@ -345,6 +345,8 @@ export function soundscape() {
     const quiet = vault || pipe,
       up = p.y > 3.94 && !roof;
     for (let i = beds.length - 1; i >= 0; i--) if (start(...beds[i])) beds.splice(i, 1);
+    tend();
+    const air = airing(p);
     if (animate) events(p, pipe, vault, yaw);
     else previous = null;
     ease(verb.gain, quiet ? 0.48 : 0.049 + room * 0.112 + 0.074 * level, 0.39);
@@ -373,6 +375,8 @@ export function soundscape() {
         gain *=
           m * (quiet ? 0.041 : roof ? 0.698 : (1 - 0.741 * room) * (up ? 0.74 : 1)) * (1 - 0.113 * level);
         lp = quiet ? 263 : 15350 / (1 + room * (up ? 17 : 11) + level * 0.32);
+        gain *= 1 + 2.6 * air;
+        lp *= 1 + 5 * air;
         if (!point)
           side = key === 'motors' ? -0.263 + 0.16 * Math.cos(0.127 * t) : 0.229 * Math.sin(0.19 * t);
       } else if (space === 'radio') {
@@ -426,6 +430,126 @@ export function soundscape() {
       ease(filter.frequency, lp, 0.189);
       ease(pan.pan, clamp(side, -0.934, 0.934), 0.065);
     }
+  }
+  // ---- Fixtures in the flats ------------------------------------------
+  // A tap left running, a fridge standing open, a kettle, a radio: each is
+  // one looped voice where the thing stands, kept by name so that it stops
+  // on the second use and comes back if the sound is switched on later.
+  // An open sash is a place where the street comes in louder.
+  const kept = new Map(),
+    later = [],
+    airs = new Map();
+  const beds3 = {
+    tap: ['water', 'room', 0.2, 1.5, 1],
+    bath: ['water', 'room', 0.3, 2.2, 0.62],
+    refill: ['water', 'room', 0.09, 1.6, 1.45],
+    gas: ['water', 'room', 0.03, 0.9, 1.9],
+    hum: ['hum', 'room', 0.1, 1.1, 1],
+    kettle: ['wand', 'room', 0.12, 1.6, 0.8],
+    radio: ['trio', 'telly', 0.34, 2.4, 1],
+    record: ['trio', 'heirloom', 0.42, 2.6, 0.94],
+    talk: ['mumble', 'telly', 0.3, 2.2, 1],
+  };
+  // A seamless bed of noise: 'body' keeps the low end, 'gurgle' lets it surge.
+  function wash(length, body, gurgle) {
+    const n = Math.round(length * 22050),
+      fade = 1800,
+      raw = new Float32Array(n + fade);
+    let low = 0,
+      slow = 0;
+    for (let j = 0; j < raw.length; j++) {
+      const white = rand(-1, 1);
+      low += 0.2 * (white - low);
+      slow += 0.004 * (rand(-1, 1) - slow);
+      raw[j] = ((1 - body) * (white - low) * 0.5 + body * low) * (1 + gurgle * slow);
+    }
+    const sample = ac.createBuffer(1, n, 22050),
+      d = sample.getChannelData(0);
+    for (let j = 0; j < n; j++) d[j] = j < fade ? (raw[j] * j + raw[n + j] * (fade - j)) / fade : raw[j];
+    return sample;
+  }
+  function make(key) {
+    if (samples[key] || !ac) return;
+    if (key === 'water') samples.water = wash(1.6, 0.35, 40);
+    else if (key === 'hum') {
+      // Twenty-four turns of a sixty-cycle motor, so the loop has no seam.
+      const sample = (samples.hum = ac.createBuffer(1, 8820, 22050)),
+        d = sample.getChannelData(0);
+      for (let j = 0; j < 8820; j++) {
+        const a = (6.283185 * 60 * j) / 22050;
+        d[j] = 0.4 * Math.sin(a) + 0.3 * Math.sin(2 * a + 1) + 0.14 * Math.sin(3 * a) + 0.06 * Math.sin(7 * a + 2);
+      }
+    } else if (key === 'cistern') {
+      // The rush opens at once, narrows as the bowl empties, and the trap gulps.
+      const n = Math.round(3.3 * 22050),
+        sample = (samples.cistern = ac.createBuffer(1, n, 22050)),
+        d = sample.getChannelData(0);
+      let low = 0;
+      for (let j = 0; j < n; j++) {
+        const t = j / 22050,
+          g = t - 2.25;
+        low += (0.5 * Math.exp(-0.8 * t) + 0.03) * (rand(-1, 1) - low);
+        const gulp = g > 0 ? Math.sin(6.283185 * (150 - 40 * g) * g) * Math.exp(-3.4 * g) * Math.min(1, g * 30) : 0;
+        d[j] =
+          Math.min(1, t * 12, (3.3 - t) * 5) *
+          (low * (0.9 * Math.exp(-0.9 * t) + 0.12) * (1 + 0.45 * Math.min(1, t) * Math.sin(69 * t)) + 0.2 * gulp);
+      }
+    } else if (key === 'mumble') {
+      // A voice on a small loudspeaker in the next room: thirteen syllables
+      // of a buzz passed through two moving resonances, and no words.
+      const n = Math.round(2.8 * 22050),
+        sample = (samples.mumble = ac.createBuffer(1, n, 22050)),
+        d = sample.getChannelData(0);
+      let phase = 0,
+        a1 = 0,
+        a2 = 0,
+        b1 = 0,
+        b2 = 0;
+      for (let j = 0; j < n; j++) {
+        const u = j / n,
+          at = u * 13,
+          k = Math.floor(at);
+        const stress = [1, 0.6, 0.9, 0, 0.8, 1, 0.5, 0.7, 0, 1, 0.6, 0.9, 0.4][k];
+        const env = stress * Math.sin(Math.PI * Math.min(1, (at - k) * 1.25)) ** 2;
+        phase += (118 + 22 * Math.sin(12.566 * u) + 9 * Math.sin(31.416 * u)) / 22050;
+        const buzz = (2 * (phase % 1) - 1) * env;
+        const f1 = [620, 380, 720, 500, 300, 660, 450][k % 7],
+          f2 = [1250, 2100, 1150, 1700, 2300, 1000, 1500][k % 7];
+        const y = 1.92 * Math.cos((6.283185 * f1) / 22050) * a1 - 0.9216 * a2 + 0.05 * buzz;
+        a2 = a1;
+        a1 = y;
+        const w = 1.9 * Math.cos((6.283185 * f2) / 22050) * b1 - 0.9025 * b2 + 0.04 * buzz;
+        b2 = b1;
+        b1 = w;
+        d[j] = 0.5 * y + 0.35 * w;
+      }
+    }
+  }
+  // Start whatever should be sounding and is not, and keep appointments.
+  function tend() {
+    for (const f of kept.values())
+      if (!f.voice || !voices.has(f.voice)) {
+        make(f.bed[0]);
+        f.voice = start(f.bed[0], f.bed[1], f.bed[2], f.at, f.bed[3], f.bed[4] * f.pitch, true, rand(0, 9));
+      }
+    for (let i = later.length - 1; i >= 0; i--)
+      if (ac.currentTime >= later[i][0]) later.splice(i, 1)[0][1]();
+  }
+  function keep(name, kind, on, at, pitch = 1) {
+    const f = kept.get(name);
+    if (f?.voice) {
+      f.voice.volume = 0;
+      f.voice.src.stop(ac.currentTime + 0.4);
+    }
+    kept.delete(name);
+    if (on) kept.set(name, { bed: beds3[kind], at, pitch, voice: null });
+  }
+  // How much of the street an open window lets in where the listener is.
+  function airing(p) {
+    let most = 0;
+    for (const a of airs.values())
+      most = Math.max(most, 1 / (1 + (Math.hypot(a[0] - p.x, a[1] - p.y, a[2] - p.z) / 2.4) ** 2));
+    return most;
   }
   function sync() {
     if (ac) (playing && !paused ? ac.resume() : ac.suspend()).catch(() => {});
@@ -486,6 +610,55 @@ export function soundscape() {
       weight.gain.value = 0.116 + 0.169 * force;
       sound.connect(weight).connect(master);
       sound.start();
+    },
+    // Fixtures in the flats. 'at' is the place in the world, [x, y, z], and
+    // also the thing's name: the same kind at the same place is one voice.
+    //   tap, bath, gas, hum, kettle, radio, record, talk   run while 'on'
+    //   flush      the cistern empties, refills for some seconds and shuts
+    //   air        a sash stands open here: the street comes in louder
+    //   cord, sash, rings, toaster, pop, strike   one short sound each
+    fixture(kind, on = true, at = null, pitch = 1) {
+      const name = kind + (at ? at.map((v) => v.toFixed(2)).join() : '');
+      if (kind === 'air') {
+        if (on) airs.set(name, at);
+        else airs.delete(name);
+        lastMix = -1;
+        return;
+      }
+      if (!ac) return;
+      if (beds3[kind]) return keep(name, kind, on, at, pitch);
+      if (!playing) return;
+      if (kind === 'flush') {
+        make('cistern');
+        start('cistern', 'room', 0.5, at, 2.3, rand(0.95, 1.05));
+        later.push([ac.currentTime + 2.7, () => keep(name, 'refill', true, at)]);
+        later.push([
+          ac.currentTime + 10.5,
+          () => {
+            keep(name, 'refill', false);
+            knock('latch', 0.05, 0.7);
+          },
+        ]);
+      } else if (kind === 'cord') {
+        knock('snap', 0.1, on ? 0.8 : 0.7);
+        knock('tick', 0.05, 1.3, 0.07);
+      } else if (kind === 'sash') {
+        knock('runners', 0.3, on ? 0.55 : 0.5);
+        knock('wood', 0.12, on ? 0.8 : 0.6, 0.3);
+        chime(1730, 0.31, 0.2, 0.004);
+      } else if (kind === 'rings') {
+        for (let j = 0; j < 7; j++) knock('tick', 0.05, rand(1.5, 2.2), 0.05 * j + rand(0, 0.03));
+        knock('runners', 0.12, 0.7);
+      } else if (kind === 'toaster') {
+        knock('latch', 0.12, 1.4);
+        for (let j = 1; j < 9; j++) knock('tick', 0.03, 0.9, j * 0.5);
+      } else if (kind === 'pop') {
+        knock('latch', 0.16, 1.8);
+        chime(330, 0.01, 0.4, 0.008, 'triangle');
+      } else if (kind === 'strike') {
+        for (let j = 0; j < 3; j++) knock('tick', 0.07, 1.6, j * 0.11);
+        knock('leaf', 0.12, 0.5, 0.36);
+      }
     },
     // The small sounds of hands on things. 'opening' is false on the way
     // back: a door meets its frame, a drawer its stop.

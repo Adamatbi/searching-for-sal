@@ -15,7 +15,7 @@ export const places = [
   ['by Otis’s spare sailcloth', -4.434, 2.711],
   ['by Vera’s sea chest', 0.747, 0.702],
   ['by Mina’s remnants of silk', -3.412, 0.721],
-  ['beside the instrument case in The Duet', 3.958, 4.42],
+  ['beside the cello case at Ari and Luis’s', 3.958, 4.42],
   ['near Celeste’s dress forms', 0.531, 2.607],
   ['beside June’s piano pedals', -3.948, 2.987],
   ['behind Kay’s poster boards', -0.518, 2.886],

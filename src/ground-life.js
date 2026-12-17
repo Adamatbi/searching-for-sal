@@ -4,6 +4,7 @@
 import * as T from 'three';
 import { elevation, floorIndex, floors } from './geography.js';
 import { markHeight } from './asphalt.js';
+import { station, slot, end, lip } from './conduit.js';
 
 const { sin, cos, abs, min, max, floor, hypot, imul, PI } = Math,
   tau = PI * 2;
@@ -71,6 +72,13 @@ function layer(x, z, y) {
     }
   return best;
 }
+// The floor shader cuts lip(d) + 0.002 either side of a stop. The reach
+// is the jitter of a piece about its cell point plus its longest hair.
+export const overSlot = (x, z, reach = 0.011) => {
+  if (x >= -4 && x <= 15.35) return false;
+  const { d, offset } = station(x, z);
+  return d > slot - reach && d < end + reach && offset < lip(d) + 0.002 + reach;
+};
 function ground(x, z, feet) {
   if (x > 1.66 && x < 9.64) return -0.12 + markHeight(x, z);
   if (x >= -4 && x <= 15.35) return elevation(x, z, 0);
@@ -79,6 +87,8 @@ function ground(x, z, feet) {
     if (!ledge) return NaN;
     return ledge.y;
   }
+  // Nothing lies on the air over a letter box in a shop floor.
+  if (feet < 1 && overSlot(x, z)) return NaN;
   return elevation(x, z, feet);
 }
 // No dependence on the order in which cells were visited. Keep the long
@@ -421,7 +431,12 @@ export function groundLife(scene, shapes, material, textures) {
           let y = ground(u, v, worldY);
           const o = layer(u, v, y);
           const m = o?.what ?? (u < -4 || u > 15.35 ? oak : slate);
-          if (Number.isFinite(y) && Math.abs(y - feet) < 0.028 && hypot(u - X, v - Z) < 0.332)
+          if (
+            Number.isFinite(y) &&
+            Math.abs(y - feet) < 0.028 &&
+            hypot(u - X, v - Z) < 0.332 &&
+            !(level === 0 && kind < 0.075 && overSlot(u, v, 0.13))
+          )
             found(u, max(y, o?.y ?? y) + 0.00003, v, m, kind / 0.51);
         }
       }
