@@ -67,6 +67,63 @@ export function soundscape() {
     samples.tock = impact(0.098, 1097, 88, 0.36);
     samples.landing = impact(0.122, 104, 38, 0.26);
     samples.catch = impact(0.266, 187, 21, 0.76);
+    samples.snap = impact(0.034, 2650, 190, 0.5);
+    samples.latch = impact(0.095, 610, 56, 0.6);
+    samples.wood = impact(0.21, 142, 27, 0.5);
+    samples.runners = rush(0.34, 0.5);
+    samples.leaf = rush(0.16, 0.2);
+  }
+  // A breath of noise that swells and dies away: runners, paper, cloth.
+  function rush(length, peak) {
+    const sample = ac.createBuffer(1, Math.round(length * 22050), 22050);
+    const d = sample.getChannelData(0);
+    let low = 0;
+    for (let j = 0; j < d.length; j++) {
+      const u = j / d.length;
+      low += 0.16 * (rand(-1, 1) - low);
+      d[j] = 0.5 * low * Math.sin(Math.PI * Math.min(1, u / peak, (1 - u) / (1 - peak)) * 0.5) ** 2;
+    }
+    return sample;
+  }
+  // A short dry sample straight to the room, for something under the hand.
+  function knock(key, volume, rate = 1, delay = 0) {
+    if (!playing || !samples[key]) return;
+    const sound = ac.createBufferSource(),
+      weight = ac.createGain();
+    sound.buffer = samples[key];
+    sound.playbackRate.value = rate * rand(0.96, 1.04);
+    weight.gain.value = volume;
+    sound.connect(weight).connect(master);
+    weight.connect(verb);
+    sound.start(ac.currentTime + delay);
+    sound.onended = () => {
+      sound.disconnect();
+      weight.disconnect();
+    };
+  }
+  // A dry hinge: a narrow band that climbs as the leaf swings.
+  function creak(length, from, to, volume, delay = 0) {
+    if (!playing) return;
+    const o = ac.createOscillator(),
+      band = ac.createBiquadFilter(),
+      g = ac.createGain();
+    const at = ac.currentTime + delay;
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(from, at);
+    o.frequency.linearRampToValueAtTime(to, at + length);
+    band.type = 'bandpass';
+    band.frequency.value = 1150;
+    band.Q.value = 5;
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(volume, at + length * 0.3);
+    g.gain.linearRampToValueAtTime(0, at + length);
+    o.connect(band).connect(g).connect(master);
+    g.connect(verb);
+    o.start(at);
+    o.stop(at + length);
+    o.onended = () => {
+      for (const v of [o, band, g]) v.disconnect();
+    };
   }
   function impact(length, hz, decay, noise) {
     const sample = ac.createBuffer(1, Math.round(length * 22050), 22050);
@@ -429,6 +486,48 @@ export function soundscape() {
       weight.gain.value = 0.116 + 0.169 * force;
       sound.connect(weight).connect(master);
       sound.start();
+    },
+    // The small sounds of hands on things. 'opening' is false on the way
+    // back: a door meets its frame, a drawer its stop.
+    hand(kind = 'door', opening = true) {
+      if (!playing) return;
+      if (kind === 'switch') knock('snap', 0.11, opening ? 1.08 : 0.9);
+      else if (kind === 'locked') {
+        knock('latch', 0.13, 1.22);
+        knock('latch', 0.1, 1.3, 0.12);
+        knock('wood', 0.06, 1.2, 0.02);
+      } else if (kind === 'door') {
+        if (opening) {
+          knock('latch', 0.1, 1);
+          if (Math.random() < 0.45) creak(0.42, rand(150, 190), rand(215, 260), 0.007, 0.06);
+        } else {
+          knock('wood', 0.17, 0.95, 0.4);
+          knock('latch', 0.09, 0.84, 0.43);
+        }
+      } else if (kind === 'cupboard') {
+        if (opening) knock('tock', 0.07, 0.62);
+        else knock('wood', 0.09, 1.7, 0.33);
+      } else if (kind === 'drawer') {
+        knock('runners', 0.2, opening ? 1 : 1.12);
+        knock('wood', 0.07, opening ? 1.5 : 1.25, opening ? 0.3 : 0.27);
+      } else if (kind === 'fridge') {
+        if (opening) {
+          knock('landing', 0.1, 1.9);
+          knock('leaf', 0.1, 0.7, 0.02);
+        } else knock('landing', 0.16, 1.5, 0.36);
+      } else if (kind === 'lid') knock('wood', 0.07, opening ? 2 : 1.6, opening ? 0 : 0.3);
+      else if (kind === 'paper') knock('leaf', 0.16, 1.5);
+      else if (kind === 'cloth') knock('runners', 0.12, 0.6);
+      else if (kind === 'glass') {
+        chime(2093, 0, 0.5, 0.011);
+        chime(3144, 0.004, 0.28, 0.006);
+      } else if (kind === 'metal') {
+        knock('latch', 0.1, 1.6);
+        chime(880, 0, 0.22, 0.006, 'triangle');
+      } else if (kind === 'ding') ring(1568, 0, 0.03);
+      else if (kind === 'thud') knock('landing', 0.2, 0.9);
+      else if (kind === 'key') knock('tick', 0.09, 0.8);
+      else knock('tock', 0.08, 1);
     },
     travel(up) {
       // A brushed resonance follows the change of scale.

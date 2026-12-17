@@ -214,6 +214,28 @@ function wear(hinge, n) {
     );
   }
 }
+// The underside of a leaf and the coats of paint along its edge. They hang
+// on the leaf, and swing with it when the door is opened.
+export function leafEdge(id, j, number, hinge, gap, tint) {
+  const n = 13 * id + 4 * j + number;
+  plane(0, gap - 0.000136, 0, 0.968, 0.065, 0xffffff, 'bareRail', n % 2 ? pi : 0, pi / 2);
+  for (let i = 0; i < 11; i++) {
+    const c = [0xe8ddca, 0xb18054, 0x745833, 0xd1c19c, 0x274855, tint][i % 6];
+    const x = -hinge * 0.405,
+      h = 0.000209;
+    box(
+      x,
+      gap - 0.00017 - (11 - i) * h,
+      -0.029 - 0.00032 * i,
+      0.062 - 0.004 * i,
+      h,
+      0.0091 - 0.000551 * i,
+      c,
+      'white',
+      0.078 * sin(i),
+    );
+  }
+}
 export function saddle(id, j, number, hinge, gap, closed, tint) {
   if (!shapes.wornMarble) undercoat();
   const n = 13 * id + 4 * j + number;
@@ -266,23 +288,6 @@ export function saddle(id, j, number, hinge, gap, closed, tint) {
   );
   if (!closed) return;
   if (!j || n % 3 !== 1) wear(hinge, n);
-  plane(0, gap - 0.000136, 0, 0.968, 0.065, 0xffffff, 'bareRail', n % 2 ? pi : 0, pi / 2);
-  for (let i = 0; i < 11; i++) {
-    const c = [0xe8ddca, 0xb18054, 0x745833, 0xd1c19c, 0x274855, tint][i % 6];
-    const x = -hinge * 0.405,
-      h = 0.000209;
-    box(
-      x,
-      gap - 0.00017 - (11 - i) * h,
-      -0.029 - 0.00032 * i,
-      0.062 - 0.004 * i,
-      h,
-      0.0091 - 0.000551 * i,
-      c,
-      'white',
-      0.078 * sin(i),
-    );
-  }
   const x = hinge * 0.411,
     v = -0.092;
   group(x, 0, v, n * 0.21, () => {

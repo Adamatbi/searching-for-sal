@@ -42,7 +42,7 @@ import { pigeons } from './pigeons.js';
 import { streetScale } from './grains.js';
 import * as T from 'three';
 import { scene, eye, renderer, preload, finish, warm, draw, solids, reflections } from './render.js';
-import { block } from './block.js';
+import { block, lights } from './block.js';
 import { shops } from './shops.js';
 import { street, streetHides } from './street.js';
 import { route, clear } from './route.js';
@@ -50,7 +50,8 @@ import { address, elevation, world, floors, floorIndex, inHall, onSlate } from '
 import { apartmentName, upstairsHides } from './upstairs.js';
 import { storeInfo, shopHides } from './interiors.js';
 import { atmosphere } from './skyline.js';
-import { animateStreet, person, litter } from './life.js';
+import { animateStreet, person, litter, setGlint } from './life.js';
+import { wire } from './works.js';
 import { soundscape } from './sound.js';
 import { cityRate } from './time.js';
 import { icon } from './icons.js';
@@ -1073,6 +1074,7 @@ async function init() {
         atmosphere();
         reflections();
         updateStreet = animateStreet();
+        wire(lights, setGlint);
         markRoute = lastSteps();
         updateDetails = streetScale();
         updateDetails(0);

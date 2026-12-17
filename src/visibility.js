@@ -77,11 +77,20 @@ function sort(g, p, pixels) {
     side = facade < 0 ? -1 : 1,
     street = side * (facade - p.x),
     cull = sill != null && street > 0.8;
+  const tags = mesh.userData.tags;
   function flip(i, j) {
     if (i === j) return;
     swap(a.array, i, j, 16);
     swap(b.array, i, j, 3);
     swap(limits, i, j, 4);
+    // A lamp's glass or a switch's rocker keeps a handle on its instance.
+    if (tags) {
+      const t = tags[i];
+      tags[i] = tags[j];
+      tags[j] = t;
+      if (tags[i]) tags[i].i = i;
+      if (tags[j]) tags[j].i = j;
+    }
     changed = true;
   }
   // Dutch flag partition. Only instances that cross a distance boundary

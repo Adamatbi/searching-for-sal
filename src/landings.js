@@ -1,6 +1,7 @@
 import { touch } from './touch.js';
-import { saddle } from './saddles.js';
-import { canvas, box, wall, ball, plane, line, group, pi, add, pole } from './render.js';
+import { saddle, leafEdge } from './saddles.js';
+import { canvas, box, wall, ball, plane, line, group, pi, add, pole, capture, tintPart, point, eye } from './render.js';
+import { swing, lightSwitch } from './works.js';
 import { iron, brass, cream, label, glow } from './block.js';
 import {
   floors,
@@ -153,7 +154,10 @@ export function shopBack(id, accent, h = 3.96) {
   );
   // Remains of a now-removed "Side B Rentals" sign. Its cleaner
   // paint and pair of anchors read at arm's length.
-  toggle(id === 0 ? -0.697 : entry > 1 ? entry - 0.779 : entry + 0.779, 1.405, -7.867, paint[id]);
+  lightSwitch(id === 0 ? -0.697 : entry > 1 ? entry - 0.779 : entry + 0.779, 1.405, -7.875, 0, {
+    plate: paint[id],
+    hall: true,
+  });
   if (id === 0) {
     canvas(
       'oldScrews',
@@ -191,16 +195,6 @@ export function shopBack(id, accent, h = 3.96) {
 }
 
 const half = 0.526;
-function toggle(x, y, z, colour) {
-  box(x, y, z, 0.084, 0.13, 0.016, colour);
-  box(x, y, z + 0.009, 0.069, 0.111, 0.008, 0xfff1cd);
-  box(x, y, z + 0.014, 0.019, 0.04, 0.006, 0x553d2a);
-  box(x, y + 0.004, z + 0.023, 0.013, 0.024, 0.024, cream, 'white', 0, 0.419);
-  for (let s of [-1, 1]) {
-    add('pole', x, y + 0.039 * s, z + 0.014, 0.005, 0.004, 0.005, brass, 'white', pi / 2);
-    box(x, y + 0.039 * s, z + 0.016, 0.004, 0.00098, 0.001, iron, 'white', 0, 0, s * 0.542);
-  }
-}
 function flatDoor(id, j, e, number, names) {
   const trim = paint[id],
     timber = wood[id % 4];
@@ -247,31 +241,79 @@ function flatDoor(id, j, e, number, names) {
     box(0.533, 1.127, 0.11, 0.069, 0.706, 0.001, 0xe1c99a);
     plane(0.533, 1.127, 0.1115, 0.077, 0.689, 0xffffff, 'growth', 0, 0, 0, 'sign');
   }
-  group(closed ? 0 : hinge * 0.488, 0, closed ? 0 : 0.49, closed ? 0 : (hinge * pi) / 2, () => {
-    wall(0, (2.34 + gap) / 2, 0, 0.969, 2.34 - gap, 0.065, trim);
-    for (const f of [-1, 1]) {
-      for (const [y, h] of [
-        [0.586, 0.691],
-        [1.654, 1.046],
-      ]) {
-        for (const s of [-1, 1]) {
-          box(s * 0.214, y, f * 0.042, 0.371, h, 0.021, timber, 'wood');
-          box(s * 0.214, y, f * 0.056, 0.317, h - 0.063, 0.015, trim);
+  // The leaf hangs on its pins and swings back flat against the return.
+  // A door found shut is on the latch, or bolted on the inside. A bolted
+  // one opens for whoever has come in under it, and then stays unbolted.
+  const leafY = (2.34 + gap) / 2,
+    leafH = 2.34 - gap;
+  const origin = point(0, 0, 0),
+    inward = point(0, 0, 1).sub(origin);
+  let bolted = closed && (id * 3 + j + number) % 3 === 0;
+  const spill = closed
+    ? capture(() => {
+        const gapTint = (id + j) % 3 ? 0xffb353 : 0xffdb98;
+        plane(0, 0.00092, -0.149, 1.126, 1.186, gapTint, 'white', 0, -pi / 2, 0, 'lightgap');
+        plane(0, 0.043, -0.049, 1.036, 0.094, gapTint, 'white', 0, 0, 0, 'lightgap');
+      })
+    : [];
+  const leaf = swing(
+    hinge * 0.488,
+    0,
+    0,
+    (hinge * pi) / 2,
+    {
+      open: !closed,
+      title: ['Open door', 'Close door', 'Try door'],
+      shut: [0, leafY, 0, 0.969, leafH, 0.065],
+      ajar: [hinge * 0.488, leafY, 0.488, 0.065, leafH, 0.969],
+      time: 0.62,
+      then(open) {
+        e.closed = !open;
+        // The line of light under a shut door goes when it stands open.
+        for (const part of spill) tintPart(part, open ? 0 : 1);
+      },
+    },
+    () => {
+      // Drawn as it hangs shut, about the middle of the opening.
+      {
+        box(0, leafY, 0, 0.969, leafH, 0.065, trim, 'limewash');
+        for (const f of [-1, 1]) {
+          for (const [y, h] of [
+            [0.586, 0.691],
+            [1.654, 1.046],
+          ]) {
+            for (const s of [-1, 1]) {
+              box(s * 0.214, y, f * 0.042, 0.371, h, 0.021, timber, 'wood');
+              box(s * 0.214, y, f * 0.056, 0.317, h - 0.063, 0.015, trim);
+            }
+          }
+          box(-hinge * 0.396, 1.006, f * 0.044, 0.088, 0.221, 0.028, brass);
+          ball(-hinge * 0.396, 1.041, f * 0.099, 0.084, 0.084, 0.095, brass);
+        }
+        // The viewer, at the height of an eye.
+        add('pole', 0, 1.6, -0.019, 0.022, 0.044, 0.022, brass, 'white', pi / 2);
+        add('pole', 0, 1.6, -0.0415, 0.012, 0.002, 0.012, 0x1b1d22, 'white', pi / 2);
+        add('pole', 0, 1.6, 0.0335, 0.03, 0.004, 0.03, brass, 'white', pi / 2);
+        add('pole', 0, 1.6, 0.036, 0.013, 0.002, 0.013, 0x1b1d22, 'white', pi / 2);
+        for (const y of [0.355, 1.82]) pole(hinge * 0.484, y, 0.018, 0.022, 0.117, brass);
+        if (closed) {
+          // Weatherstrip along the door bottom, polished at foot height.
+          for (let s of [-1, 1]) box(0, gap + 0.008, 0.0331 * s, 0.961, 0.014, 0.0024, id % 3 ? 0x836141 : iron);
+          leafEdge(id, j, number, hinge, gap, trim);
         }
       }
-      box(-hinge * 0.396, 1.006, f * 0.044, 0.088, 0.221, 0.028, brass);
-      ball(-hinge * 0.396, 1.041, f * 0.099, 0.084, 0.084, 0.095, brass);
-    }
-    add('pole', 0, 1.538, -0.034, 0.022, 0.084, 0.022, brass, 'white', pi / 2);
-    for (const y of [0.355, 1.82]) pole(hinge * 0.484, y, 0.018, 0.022, 0.117, brass);
+    },
+  );
+  Object.defineProperty(leaf, 'locked', {
+    get() {
+      if (!bolted) return false;
+      if (eye.position.clone().sub(origin).dot(inward) > 0) {
+        bolted = false;
+        return false;
+      }
+      return 'Bolted on the inside. A line of light shows under the door.';
+    },
   });
-  if (closed) {
-    const gapTint = (id + j) % 3 ? 0xffb353 : 0xffdb98;
-    plane(0, 0.00092, -0.149, 1.126, 1.186, gapTint, 'white', 0, -pi / 2, 0, 'lightgap');
-    plane(0, 0.043, -0.049, 1.036, 0.094, gapTint, 'white', 0, 0, 0, 'lightgap');
-    // Weatherstrip along the door bottom, polished at foot height.
-    for (let s of [-1, 1]) box(0, gap + 0.008, 0.0331 * s, 0.961, 0.014, 0.0024, id % 3 ? 0x836141 : iron);
-  }
   // Keep doormats flush so even the smallest camera can read the fibres.
   plane(0, 0.0006, -0.329, 0.937, 0.493, 0xc09c78, 'woven' + ((id + j + number) % 8), 0, -pi / 2);
 }

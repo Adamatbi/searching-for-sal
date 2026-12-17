@@ -159,6 +159,14 @@ export function litter() {
     );
   }
 }
+// A lamp that is switched off loses its halo: the sprite is given no size.
+let glintSizes = null;
+export function setGlint(k, on) {
+  if (!glintSizes) return;
+  const [, w, h] = lights[k];
+  glintSizes.setXY(k, on ? w : 0, on ? h || w : 0);
+  glintSizes.needsUpdate = true;
+}
 // The glow around every lamp and all steam are two batched draws. Motion
 // is evaluated in the vertex shader from the fixed emission points.
 function particleLayer(haze) {
@@ -174,7 +182,9 @@ function particleLayer(haze) {
     }
   g.instanceCount = data.length / 4;
   g.setAttribute('source', new T.InstancedBufferAttribute(new Float32Array(data), 4));
-  g.setAttribute('extent', new T.InstancedBufferAttribute(new Float32Array(sizes), 2));
+  const extent = new T.InstancedBufferAttribute(new Float32Array(sizes), 2);
+  g.setAttribute('extent', extent);
+  if (!haze) glintSizes = extent;
   const mat = new T.ShaderMaterial({
     transparent: true,
     depthWrite: false,

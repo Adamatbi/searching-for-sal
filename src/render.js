@@ -291,23 +291,66 @@ export function animateParts(x, y, z, pose, build, radius = 22) {
     origin: point(x, y, z),
   };
   mechanisms.push(motion);
+  const made = motion;
   build();
   motion = prior;
+  return made;
 }
 const change = new T.Matrix4(),
   transform = new T.Matrix4();
+// A mechanism worked by hand rests between uses. Its pose returns true once
+// it has settled, and whoever works it next clears 'asleep'.
 function windClocks(time) {
-  for (const { train, pivot, inverse, parts, pose, origin, radius } of mechanisms) {
+  for (const m of mechanisms) {
+    if (m.asleep) continue;
+    const { train, pivot, inverse, parts, pose, origin, radius } = m;
     if (train && (eye.position.y > -0.25 || Math.abs(origin.z + express(time) - eye.position.z) > 24))
       continue;
     if (origin.distanceToSquared(eye.position) > radius * radius) continue;
-    pose(change.identity(), time);
+    const settled = pose(change.identity(), time);
     change.premultiply(pivot).multiply(inverse);
     for (const [mesh, i, base] of parts) {
       mesh.setMatrixAt(i, transform.multiplyMatrices(change, base));
       mesh.instanceMatrix.needsUpdate = true;
     }
+    if (settled === true) m.asleep = true;
   }
+}
+// Pieces that change after the block is built keep a handle. A static
+// piece moves about inside its mesh as the distance groups are sorted, so
+// the handle is told its new index every time (see visibility.js).
+let held = null;
+const handles = [];
+export function capture(build) {
+  const prior = held,
+    list = (held = []);
+  build();
+  held = prior;
+  return list;
+}
+export function tintPart(part, gain) {
+  const { mesh, i, rgb } = part;
+  if (!mesh) return;
+  mesh.instanceColor.setXYZ(i, rgb[0] * gain, rgb[1] * gain, rgb[2] * gain);
+  mesh.instanceColor.needsUpdate = true;
+}
+const corner = V(),
+  partMatrix = new T.Matrix4();
+// The box around some pieces as they stand now, moved parts included.
+export function boundsOf(parts, box = new T.Box3()) {
+  box.makeEmpty();
+  for (const { mesh, i } of parts) {
+    if (!mesh) continue;
+    mesh.getMatrixAt(i, partMatrix);
+    const g = mesh.userData.source ?? mesh.geometry;
+    if (!g.boundingBox) g.computeBoundingBox();
+    const { min, max } = g.boundingBox;
+    for (let k = 0; k < 8; k++)
+      box.expandByPoint(
+        corner.set(k & 1 ? max.x : min.x, k & 2 ? max.y : min.y, k & 4 ? max.z : min.z).applyMatrix4(partMatrix),
+      );
+  }
+  return box;
 }
 const frame = new T.Matrix4(),
   q = new T.Quaternion(),
@@ -343,13 +386,14 @@ export function solid(x, y, z, w, h, d) {
     frame,
   );
   solids.push(b);
+  return b;
 }
 export function add(kind, x, y, z, w, h, d, col, map = 'white', rx = 0, ry = 0, rz = 0, mode = 'lit') {
   const m = local.multiplyMatrices(frame, matrix(x, y, z, rx, ry, rz, w, h, d));
   // Cap wall heads and door lintels inside the slab above. A flush head otherwise
   // competes with the parquet for exactly the same depth on the GPU.
   const e = m.elements;
-  if (mode === 'glow') fixture(e);
+  const lamp = mode === 'glow' ? fixture(e) : null;
   if (kind === 'clod' || (kind === 'ball' && mode === 'dew')) looseSoil(e, mode === 'dew');
   if (
     kind === 'box' &&
@@ -387,6 +431,12 @@ export function add(kind, x, y, z, w, h, d, col, map = 'white', rx = 0, ry = 0, 
     .convertLinearToSRGB()
     .toArray(page, slot * 19 + 16);
   if (motion) batch.drivers.push(motion);
+  if (lamp || held) {
+    const part = { id, n: batch.count - 1 };
+    handles.push(part);
+    lamp?.glows.push(part);
+    held?.push(part);
+  }
 }
 export const box = (x, y, z, w, h, d, c, map, ry = 0, rx = 0, rz = 0, mode) =>
   add('box', x, y, z, w, h, d, c, map, rx, ry, rz, mode);
@@ -1405,8 +1455,9 @@ export function finish() {
   common.thirdAO.value = floorShadows(floors[2], 1024);
   common.fourthAO.value = floorShadows(floors[3], 1024);
   common.rooftopAO.value = floorShadows(roof, 1024);
-  const mats = new Map();
-  for (const { kind, map, mode, count, pages, drivers, room } of batches.values()) {
+  const mats = new Map(),
+    built = new Map();
+  for (const [id, { kind, map, mode, count, pages, drivers, room }] of batches) {
     const service = room?.level === 'local' || room?.level === 'train' ? room.level : null;
     const key = map + mode + (service ?? '');
     if (!mats.has(key)) mats.set(key, material(map, mode, service));
@@ -1431,8 +1482,17 @@ export function finish() {
     if(!drivers && service!=='train' && !['grain','pool','white','shellStripe','menu'].includes(map))
       shelve(textures[map],m,redraw.get(map));
     if (service !== 'train') distanceGroups(m, kind, mode, !!drivers, room);
+    m.userData.source = shapes[kind];
+    built.set(id, m);
     scene.add(m);
   }
+  for (const part of handles) {
+    const m = (part.mesh = built.get(part.id));
+    part.i = part.n;
+    part.rgb = [m.instanceColor.getX(part.n), m.instanceColor.getY(part.n), m.instanceColor.getZ(part.n)];
+    (m.userData.tags ??= [])[part.n] = part;
+  }
+  handles.length = 0;
   batches.clear();
   trimDistant();
   scene.background = new T.Color(0x95b7ce);

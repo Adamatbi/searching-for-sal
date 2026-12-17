@@ -25,7 +25,11 @@ const cuts = {
 };
 // A last filter for a cut that is too sharp as recorded. The fire's pops
 // stood 24 dB over its roar, four a second. A lower ceiling on the highs and
-// a look-ahead limiter at -19 dBFS leave them 12 dB over it.
+// a look-ahead limiter at -19 dBFS left them 12 dB over it, which was still
+// a crackle and not a hearth. The checked-in cut has had a second pass over
+// three copies end to end, keeping the middle one and its level:
+// volume=3,lowpass=f=1400:p=2,alimiter=limit=0.1:attack=1:release=60:level=0
+// That leaves the loudest 5 ms of a pop under 5 dB over the roar.
 const finish = { oven: 'lowpass=f=3600:p=2,alimiter=limit=0.11:attack=1:release=40:level=0' };
 for (const [name, [id, at, t, hp, lp, overlap, ch = 1, bitrate = 32]] of Object.entries(cuts)) {
   const source = execFileSync(

@@ -4,7 +4,15 @@ import { beamRow } from './daylight.js';
 
 // Index the actual fixtures by street number and storey. Opaque rooms
 // separate the lists, so each fragment reads at most eight sources.
-const rows = Array.from({ length: 32 }, () => []);
+// A fixture can be switched off. Its row is then written again with the
+// lamps still burning packed to the front, because the shader stops at the
+// first empty place. Column 8 of the shop rows is the stair hall's lamp.
+const rows = Array.from({ length: 32 }, () => []),
+  halls = Array.from({ length: 8 }, (_, b) => ({ hall: b, on: true, glows: [] })),
+  strays = [];
+const close = (lamp, x, y, z) => Math.hypot(x - lamp.at[0], y - lamp.at[1], z - lamp.at[2]) < 0.42;
+// Each emissive piece comes through here. The answer is the lamp it
+// belongs to, so its glass can go dark with the lamp, or nothing.
 export function fixture(e) {
   const [x, y, z] = e.slice(12, 15),
     // A ceiling fixture lights the floor *below* it. Nearest-floor
@@ -12,32 +20,50 @@ export function fixture(e) {
     level = floors.findLastIndex((base) => base <= y),
     h = y - floors[level],
     room = address(x, z);
-  if (
-    level < 0 ||
-    level > 3 ||
-    room.depth < 0.28 ||
-    room.depth > 8 ||
-    h < 0.51 ||
-    h > (level ? 3.01 : 3.73) ||
-    Math.max(Math.abs(e[5]), Math.abs(e[0]), Math.abs(e[2])) < 0.06
-  )
-    return;
+  if (level < 0 || level > 3) return;
+  const b = building(room.i, room.left);
+  if (room.depth > 8 && room.depth < 11.02 && h > 1.2) return halls[b];
+  if (room.depth < 0.28 || room.depth > 8 || h < 0.51 || h > (level ? 3.01 : 3.73)) return;
+  const row = rows[b + 8 * level];
+  const near = row.find((lamp) => close(lamp, x, y, z));
+  if (near) return near;
+  if (Math.max(Math.abs(e[5]), Math.abs(e[0]), Math.abs(e[2])) < 0.06) {
+    // Too small to light a room. It may be the filament of a lamp whose
+    // shade has not been built yet, so the question is put off.
+    const stray = { x, y, z, row: b + 8 * level, glows: [] };
+    strays.push(stray);
+    return stray;
+  }
   const power = h > 1.9 ? (level ? 2.58 : 3.47) : h > 1.5 ? 0.68 : 0.56;
-  const row = rows[building(room.i, room.left) + 8 * level];
-  if (row.some((r) => Math.hypot(x - r[0], y - r[1], z - r[2]) < 0.42)) return;
-  row.push([x, y - 0.07, z, power]);
+  const lamp = { at: [x, y - 0.07, z], power, on: true, glows: [], row: b + 8 * level };
+  row.push(lamp);
+  return lamp;
+}
+const wide = 9;
+let data, table;
+function writeRow(i) {
+  data.fill(0, 4 * wide * i, 4 * wide * i + 32);
+  rows[i]
+    .filter((lamp) => lamp.on)
+    .slice(0, 8)
+    .forEach((lamp, j) => data.set([...lamp.at, lamp.power], 4 * (wide * i + j)));
+  if (i < 8) data[4 * (wide * i + 8)] = halls[i].on ? 1 : 0.05;
+  table.needsUpdate = true;
 }
 export function lampTable() {
-  const data = new Float32Array(32 * 8 * 4);
-  rows.forEach((row, i) =>
-    row
-      .sort((a, b) => b[3] - a[3])
-      .slice(0, 8)
-      .forEach((lamp, j) => data.set(lamp, 4 * (8 * i + j))),
-  );
-  const texture = new T.DataTexture(data, 8, 32, T.RGBAFormat, T.FloatType);
-  texture.needsUpdate = true;
-  return texture;
+  for (const { x, y, z, row, glows } of strays) rows[row].find((lamp) => close(lamp, x, y, z))?.glows.push(...glows);
+  strays.length = 0;
+  data = new Float32Array(32 * wide * 4);
+  for (const row of rows) row.sort((a, b) => b.power - a.power);
+  table = new T.DataTexture(data, wide, 32, T.RGBAFormat, T.FloatType);
+  rows.forEach((_, i) => writeRow(i));
+  return table;
+}
+export const lamps = () => [...rows.flat(), ...halls];
+export function switchLamp(lamp, on = !lamp.on) {
+  lamp.on = on;
+  writeRow(lamp.hall ?? lamp.row);
+  return on;
 }
 
 let last = 0,
@@ -95,7 +121,7 @@ export const interiorLight = `
   float lampY=height-2.39;
   if(upstairs>.5&&abs(n.y)<.5)lampY=min(abs(lampY),height+(P.y<7.2?1.71:.76));
   vec3 stairs=vec3(depth-8.85,lampY,mod(localZ+1.5,3.)-1.5);
-  lamp=mix(lamp,1.32/(1.1+dot(stairs,stairs)),hall)*inside;
+  lamp=mix(lamp,1.32*texelFetch(lamps,ivec2(8,shop),0).x/(1.1+dot(stairs,stairs)),hall)*inside;
   vec3 tungsten=upstairs>.5?vec3(1.,.708,.452):
     shop==7||shop==1?vec3(.971,.869,.685):shop==5?vec3(.976,.485,.259):
     shop==3?vec3(1.,.573,.321):vec3(1.,.705,.425);

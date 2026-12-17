@@ -19,6 +19,8 @@ The Night Owl plays an original sixteen-bar piece, *Two Seats at the Back*. [The
 
 The oven cut has one more step. As recorded, its pops stood 24 dB over the roar of the fire, about four a second, and it read as harsh. A 3.6 kHz ceiling and a look-ahead limiter at −19 dBFS leave the pops 12 dB over the roar. The filter is `finish.oven` in `scripts/sound.mjs`. The checked-in cut was made by running that filter over the previous cut.
 
+That was still a crackle. A second pass took the ceiling down to 1.4 kHz and limited harder: `volume=3,lowpass=f=1400:p=2,alimiter=limit=0.1:attack=1:release=60:level=0`, run over three copies of the cut end to end, keeping the middle copy so the loop point carries no filter transient, and set back to the level it had. Measured in 5 ms windows, the loudest pops stood 8.9 dB over the median before the pass and 4.8 dB after it. The fire now reads as a low roar with soft ticks.
+
 ## How to reproduce the edits
 
 The cuts are in [art/sound](../art/sound) and ship inside the HTML. The normal build reads these MP3s directly. To remaster from source, put the eight HQ MP3 previews in one directory, naming each with the Freesound ID, for example `714343.mp3`. With FFmpeg and Node installed, run `node scripts/sound.mjs /path/to/that/directory`. The [edit list](../scripts/sound.mjs) gives the in points, lengths, filters, crossfades, gain and compression. Run `npm run build` to include the new cuts.
