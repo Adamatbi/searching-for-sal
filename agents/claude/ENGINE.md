@@ -112,9 +112,12 @@ handholds, shop aisles, the walkers).
    existing shapes, maps and modes. The batch key is
    `kind:map:mode:section:moving`; each new key is a draw call, each new mode
    a shader program. `'white'` plus a tint is free.
-2. **Memory is nearly spent.** About 35 MB is left of a 500 MB target. A new
-   512 by 512 canvas costs 1.4 MB, a 1024 one 5.6 MB. Put many small texts on
-   one sheet, reuse existing sheets, and say in your report what you added.
+2. **Memory is spent.** The target is 500 MB of tracked resources and the
+   last figures on paper add up to about 510 MB. Nothing has measured it
+   since. A new 512 by 512 canvas costs 1.4 MB, a 1024 one 5.6 MB. Put many
+   small texts on one sheet, reuse existing sheets, size each drawing to how
+   closely it can be seen, and say in your report exactly what you added.
+   The lead measures the total when work is merged.
 3. **Never call `rand()`** in new content. It is one global generator and a
    new call moves every random thing built after it. Carry your own
    (`hash()` in `ground-life.js`, `generator(s)` in `masonry.js`).
@@ -123,9 +126,11 @@ handholds, shop aisles, the walkers).
 5. **Build inside the room's `section()`**, as static `add()` instances, one
    instance for each small thing, so the engine can cull them by size.
 6. **Collision.** `solid()` or `wall()` for full size. For the small sizes a
-   static piece in mode `lit`, `metal` or `label` near a floor is an obstacle
-   or a step whether you meant it or not. Leave 0.70 m on every way through a
-   shop and keep off hiding places, handhold feet and landings.
+   static piece in mode `lit`, `metal`, `label` or `velvet` near a floor is an
+   obstacle or a step whether you meant it or not. Leave 0.70 m on every way
+   through a shop and keep off hiding places, handhold feet and landings. A
+   touch target in reach beside a handhold hides the pull-up prompt there,
+   and no check tests for that: try the pull-up yourself.
 7. **Things baked at start do not follow a part that moves later**: sun
    shadows, window light, floor shading, reflections.
 8. **A moving thing** is built with `animateParts`, or with the helpers below.
@@ -168,10 +173,19 @@ content built behind the leaf: that is the reward for opening it, so there
 must always be something there, and it must be worth the look.
 
 Other ways to make a thing answer: `touch()`/`touchBox()` in `touch.js` (a
-target with a title and a function), `chime()`, `ring()`, `impact()` and
-`hand(kind)` in `sound.js`. Existing examples: the payphone (`payphone.js`),
-the counter bell and the cuckoo (`timepieces.js`), the piano (`ivories.js`),
-the parking meter, the flat doors (`landings.js`).
+target with a title and a function). Its function is handed the `audio`
+object of `src/sound.js`, whose methods are all a handler can reach:
+`hand(kind, opening)`, `piano(midi)`, `buzzer(i)`, `bicycle()`, `keypad()`,
+`receipt()`, `counter(twice)`, `land(force)`, `travel(up)`, `win()`. The
+synthesis helpers `impact()`, `chime()` and `ring()` are private inside
+`soundscape()`: a new sound is a new method added there, in one small
+section of your own, built from those helpers. There is no positional
+one-shot. Existing examples: the payphone (`payphone.js`), the counter bell
+and the cuckoo (`timepieces.js`), the piano (`ivories.js`), the parking
+meter, the flat doors (`landings.js`).
+
+People: `tests/cast.js` fails unless the actors and neighbours number
+exactly eight. Do not add a figure built on those rigs without reading it.
 
 `worked.listen` receives `(kind, detail)` whenever a mover is used. The
 achievements read it.

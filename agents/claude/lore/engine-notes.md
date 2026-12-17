@@ -1,64 +1,78 @@
 # Engine notes: the parts outside render / main / touch / illumination / weather / photography / lens / geography
 
-Read from the working tree on 17 Dec 2026, 17:25 UTC: HEAD `04e3f9b` plus uncommitted edits to `src/render.js` (1622 lines), `main.js` (1116), `sound.js` (581), `life.js`, `landings.js` (691), `saddles.js`, `illumination.js`, `touch.js`, `visibility.js` and the new `src/works.js`. Line numbers in those files drift while they are being edited, so every citation also names the symbol. All other files cited were unmodified. Nothing here was verified by running the game; where a conclusion is an inference it says so.
+Read at commit `ba8ed4b` (17 Dec 2026). Line numbers are those of that commit; every citation also names the symbol, because the files keep moving. Paths are relative to `src/` unless they start with `tests/`, `notes/`, `docs/`, `scripts/`, `art/`, `agents/`, or are `build.mjs` / `README.md`. No cited file changed between that commit and `7e11442` (only `handwriting.js` was added). Nothing here was checked by running the game: it is all from reading the code and its history, plus, where a number is called "emulated", repeating a shader's arithmetic in 32-bit floats outside the game. Inferences are marked. "Not found" means looked for and absent.
 
-Paths are relative to `src/` unless they start with `tests/`, `notes/` or `docs/`.
+Sections: 0 facts that cut across everything · 1 visibility and culling · 2 collision, footing, climbs, ways underground · 3 surface detail and scatter · 4 modes, maps, shape names · 5 animation, people, the ants · 6 sound · 7 window daylight, the glitchy floor, flicker at small sizes · 8 dust · 9 budgets and `?check` · 10 seen in passing.
 
 ## 0. Facts that cut across everything
 
-- **Build order** (`main.js` `init` stages, :1045–1086): `preload` → `block` → `shops` → street (`street`, `litter`, `pigeons`, `furnishSidewalk`) → `underways`, `stationWorks`, **`indexBlock()`** → `finish()` → `warm()` (shader compile, then `sunlight()`) → `atmosphere`, `reflections`, `animateStreet`, `wire`, `lastSteps`, `streetScale`. Everything that must collide, be instanced or cast baked light has to exist before `indexBlock()`/`finish()`.
-- **Baked once, at start** (and again only on `webglcontextrestored`, `render.js:1546`): sun shadow map 2560² (`render.js:464`, `sunlight()` :1522), window light map (`daylight.js:54`), five floor AO canvases drawn from `solids` and one `detailAO` drawn from `contact()` calls (`finish()` :1409–1458), the 384² street cube map taken from (5.6, 1.81, −0.2) (`reflections()` :1532), the `solids` cell index (`main.js:156`), fine-contact buckets, perch cells, the remembered floor surfaces. A part that moves later does not move its shadow, its window shadow, its AO blob or its reflection.
-- **`rand()` is one global LCG** (`render.js:27–31`, seed 355). Any new `rand()` call in a build path shifts every random placement built after it (litter, leaves, pebbles, anything `rand`-placed). New content should carry its own generator (examples: `hash()` in `ground-life.js:88`, `rng` seeded per tile in `grains.js:42`, `generator(s)` in `masonry.js:15`). `canvas()` paint functions also draw from `rand()`; `draw()` saves and restores the seed around `readNearby` (:1563–1565).
-- **Two flat global name spaces**: `shapes[kind]` and `textures[name]`. A second `canvas(name…)` or `shapes.x =` with an existing name silently replaces the first, for every instance, because `finish()` resolves both at the end (`render.js:1463–1464`).
-- **Clocks.** `draw(clock)` (`main.js:759`) feeds `animateParts` poses and the shader `time` uniform with the *city clock*: it advances by `dt * cityRate(stature)` (`time.js:5`: 1 at 1.75 m, 0.72 at 0.34, 0.45 at 0.07, 0.28 at 8 mm) and stops when the menu's "Street motion" is Off (`main.js:743`, :863). Mechanisms that answer a touch in real time read `performance.now()` instead (`payphone.js:198`, `timepieces.js:45`, `curios.js:190`, `pier-match.js:221`).
-- **What `add()` does behind your back** (`render.js:391–440`):
-  - a static `box` taller than 0.5 m, unrotated about x/z, whose top is within 2 mm of a storey line (`floors = [0, 4.1, 7.25, 10.4, 13.55]`) is shortened by 24 mm (:397–406). `solid()` is not adjusted;
-  - a `plane`/`box` within 6 cm of y = 0, wider than 7.8 m, at x < −7 or x > 19, with map `wood` or `floor-*`, has its mode forced to `'slab'` (:407–414), which cuts the eight letter-box holes;
-  - `mode === 'glow'` passes through `fixture(e)` (`illumination.js:16`): inside a room (depth 0.28–8 m, 0.51 m to 3.73/3.01 m above the storey floor, larger than 6 cm) it becomes a real lamp in that room's row; a row lights with its eight strongest lamps only (`writeRow`, :44–51);
-  - kind `clod`, and `ball` in mode `dew`, register loose soil for the dig (`dig.js:24`);
-  - static pieces register fine contacts (section 2) and flat floors (section 3). Pieces built inside `animateParts`, or in a `'stairs'` section, do not register contacts (:415); pieces inside `animateParts` do not register floors (:416).
-- `wall(x,y,z,w,h,d,c,map)` (`render.js:443`) = `box` + `solid`, and switches a plain map to `limewash` when `h > 1.94` or both `w, d > 2.33`.
+- **Build order** (`main.js` `stages`, :1045–1089): `preload` → `block` (also every shop interior, `block.js:373 interior(i, left)`) → `shops` → `street`, `litter`, `pigeons`, `furnishSidewalk` → `underways`, `stationWorks`, **`indexBlock()`** (:1065) → **`finish`** (:1068) → **`warm`** (:1069: compile, then `sunlight()`) → last stage (:1070–1088): `atmosphere`, `reflections`, `animateStreet`, `wire`, `lastSteps`, `streetScale` (:1079), then Sal. A `solid()` made after `indexBlock()` never collides. An `add()` made after `finish()` is never drawn (`finish` empties the batch table, `render.js:1496`). Nothing built after `warm()` casts baked light or shade: Sal and the neighbours do not.
+- **Baked once at start**, and again only on `webglcontextrestored` (`render.js:1545`): sun shadow map 2560², 16-bit (:464, `sunEye` :468, `sunlight()` :1522); window light map (`daylight.js:54`); five floor-AO canvases drawn from `solids` (every solid with `min.y ≤ floor + 0.85` and `max.y ≥ floor + 0.004`, `render.js:1428–1457`); one `detailAO` canvas from `contact()` calls (:1410–1427); the 384² street cube from (5.6, 1.81, −0.2) (`reflections()` :1532); the `solids` cell index (`main.js:156`); fine-contact bins; perch cells; remembered floor surfaces. A part that moves later leaves its shadow, its window shadow, its AO and its reflection where it stood.
+- `contact(x, z, w, d)` (`render.js:379`) darkens the floor only inside two 2 × 2 m patches of the ground storey, within 6.4 cm of the floor (shader :769–775): x −12.1…−10.1, z 3.46…5.46 and x −4…−2.2, z −7.5…−5.5. Users: `kiosk.js:517`, `shops.js:515, :567, :761, :803, :829`. Anywhere else it does nothing.
+- Station sections and the skyline cast nothing in either bake: `if(baking)discard;` (`transit-light.js:30`, `horizon.js:19`).
+- **Random numbers.** `rand()` is one global LCG (`render.js:28`, seed 355), imported by `block.js, flowers.js, life.js, shops.js, skyline.js, street.js` and used by `render.js` itself. A new `rand()` call in one of those build paths shifts everything they place afterwards. The other generators are private: `drains.js, homes/editions.js, interiors.js` (:187, reseeded for each shop at :449), `perry.js, soil.js, street-gardens.js, street-trees.js, yards.js`; `post-houses.js` takes one as an argument; `sound.js` uses `Math.random`. Reusable: `variation(seed)` (`street-trees.js:7`). New content should bring its own.
+- **Canvas paint functions run more than once.** `canvas()` (`render.js:45`) paints once to measure the smallest print, again if it grows the sheet (:97–112), again on every `readNearby` repaint (when a print comes near *and* when it leaves, `prints.js:68–70`) and on context restore. Each repaint rewinds only the global seed (`seed = initialSeed`). So a paint function must depend only on its arguments and the global `rand()`. One that draws from a module-private generator comes out different on each repaint (`interiors.js:430–432` does). `draw()` saves and restores the global seed around `readNearby` (`render.js:1563–1565`). A non-live canvas gives up its backing store after upload (`t.onUpdate`).
+- **Two flat name spaces**: `shapes[kind]` and `textures[name]`, both resolved in `finish()` (`render.js:1463–1464`). A second `shapes.x =` or `canvas(name, …)` with an existing name silently replaces the first for every instance. Section 4.4 lists the shape names in use.
+- **Clocks.**
+  - City clock: `if (streetMotion) clock += dt * rate` (`main.js:743`), `rate = cityRate(stature)` (`time.js:5`: 1 at 1.75 m, 0.72 at 0.34, 0.45 at 0.07, 0.28 at 8 mm, interpolated). It feeds `draw(clock)` (:759), so every `animateParts` pose and the shader `time` uniform, `audio.listen` (:745) and the seven neighbours. It stands still when the menu's "Street motion" is Off (:805, :863).
+  - `characterTime += dt * (won ? 1 : rate)` (:744) never stops. Only Sal's pose uses it.
+  - `performance.now()`: mechanisms that answer a hand: `payphone.js:198`, `timepieces.js:45` and `:75`, `curios.js:190`, `pier-match.js:221`, `ivories.js:133`, `works.js:86`.
+  - `hands(m, t, period)` `time.js:22`, `trainTime` :25 (a train a minute), `mailTime` :26 (a capsule every 25 s).
+- **What `add()` does behind your back** (`render.js:391–440`; signature `add(kind, x, y, z, w, h, d, col, map = 'white', rx = 0, ry = 0, rz = 0, mode = 'lit')`):
+  - `mode === 'glow'` goes through `fixture(e)` (`illumination.js:16`): on storeys 0–3, a piece at depth 0.28–8 m and 0.51–3.73 m (shops) or 0.51–3.01 m (flats) above its storey floor joins the lamp within 0.42 m of it if there is one; otherwise, if 6 cm or larger, it becomes a new real lamp of that building storey; smaller, it waits for a lamp to be built round it. At depth 8–11.02 m and more than 1.2 m up it joins the building's stair-hall lamp. A building storey lights with its first eight lamps that are on, strongest first (`writeRow` :43–51).
+  - kind `clod`, and `ball` in mode `dew`, register loose soil for the dig (`dig.js:24`).
+  - a `box` taller than 0.5 m, not tilted about x or z, whose top is within 2 mm of a storey line (`floors = [0, 4.1, 7.25, 10.4, 13.55]`, zero included) is shortened by 24 mm (:398–406). `wall()`'s solid is not.
+  - a `plane` or `box` within 6 cm of y = 0, wider than 7.8 m, centred at x < −7 or x > 19, with map `wood` or `floor-*`, has its mode forced to `'slab'` (:407–414): the floor with the eight letter-box holes.
+  - a static piece registers fine contacts (section 2.2), except in a `'stairs'` section (:415), and its flat top is remembered as a floor surface (section 3) (:416). Pieces built inside `animateParts` do neither.
+  - batch key `kind:map:mode:section:moving` (:417).
+- Primitives: `box` :441, `wall` :443 (= `box` + `solid`; a plain map becomes `limewash` when `h > 1.94` or both `w, d > 2.33`), `pole(x, y, z, r, h, …)` :448, `ball` :450, `plane` :451, `line(x, y, z, X, Y, Z, r, col, kind, map, mode)` :453, `ring(x, y, z, r, t, c, rx, ry, mode)` :459. Note the argument order: `box(…, c, map, ry, rx, rz, mode)` but `add(…, col, map, rx, ry, rz, mode)`.
 
 ## 1. Visibility and detail culling
 
-Three independent mechanisms. All three only apply to pieces made with `add()`.
+Three mechanisms. All of them apply only to pieces made with `add()`.
 
-### 1.1 Rooms (`section()` `render.js:237`, `draw()` :1578–1615)
+### 1.1 Rooms (`section(i, left, level, build)` `render.js:237`; `draw()` :1578–1615)
 
-A batch belongs to the section that was open when it was added. Per frame a whole section's meshes are shown or hidden:
+A batch belongs to the section that was open when it was added. Each frame a section's meshes are all shown or all hidden. `inside` = camera within 5.1 m in z of the section's centre and behind its facade (x < −3.8 west, x > 15.15 east). `roomX` = depth of the camera inside either row. `sameSide` = camera on the section's side of x = 5.6.
 
 | section level | shown when |
 |---|---|
-| `'local'`, `'train'` | camera underground: `y < −0.222`, or `y < 1.96` within 2.16 m of a grate; the train also needs `−49 < express(t) < 128` |
+| `'local'`, `'train'` | camera underground: `y < −0.222`, or `y < 1.96` within 2.16 m of a grate. The train also needs `−49 < express(t) < 128`; its meshes get `position.z = express(t)` (:1584) |
 | `'below'` | `camera.y < 0.25` |
-| `'post'` | `camera.y < 0.13` and (more than 5 m inside a building, or `camera.y < −0.131`) |
+| `'post'` | `camera.y < 0.13` and (`roomX > 5` or `camera.y < −0.131`) |
 | `'deck'` | `camera.y > 11.12` and within 35.1 m in z |
-| `'yard'` | same side of the street, and (inside by 0.12 m or above 11.1 m), and (within 16.2 m in z or above 11.1 m) |
-| `'stairs'` | camera in that building; or above 11.6 m on that side within 17.1 m; or the facade box test below |
-| `'shop'`, `'home'`, 1–3 | camera in that building and within that storey's height ±0.1 m; **or** (camera on the other side of the street, or less than 0.2 m inside its own facade) and the section's facade box (`front`: ±0.2 m × ±5 m × storey height) is in the view frustum |
+| `'yard'` | `sameSide`, and (`roomX > 0.12` or `camera.y > 11.1`), and (within 16.2 m in z or `camera.y > 11.1`) |
+| `'stairs'` | `inside`; or `camera.y > 11.6`, `sameSide`, within 17.1 m in z; or the facade test below |
+| `'shop'` (0), `'home'` (1), 1, 2, 3 | `inside` and camera height within the storey (`floors[n] − 0.12 … floors[n+1]`, ±0.1); **or** (camera on the other side of the street, or less than 0.2 m inside its own row) and the section's facade box `front` (x ±0.2, z ±5, the storey's height; :259–262) is in the view frustum |
 
-So from inside a room, every other room on the same side of the street is not drawn at all. A piece added outside any section (`current == null`) is always drawn and also gets layer 1 (:1465–1466: no room, or `'deck'`, or mode `frontage`; never kind `pebble` or mode `vitrine`), which puts it into the street mirror cameras (`mirrors.js:131`).
+There is one hand-written exception (level 3 at z = −18, east, seen from the roof; :1603–1608).
 
-Each batch is also frustum-culled by three.js on the bounding sphere of all its instances (`computeBoundingSphere`, :1481), except moving batches and modes `crown`, `tenement`, `curtainwall` (`frustumCulled = false`, :1474, :1480).
+So from inside a room, no other room on the same side of the street is drawn, nor any other storey of the same building. Rooms across the street are drawn whenever their facade is in view.
+
+A piece added outside any section is always drawn. It, every `'deck'` piece and every `frontage` pane also get layer 1 (:1465–1466; never kind `pebble` or mode `vitrine`), and layer 1 is all that the outdoor mirror cameras draw (`mirrors.js:131`). Nothing inside a room appears in the wet road or in a shop window seen from the street.
+
+Each batch is also frustum-culled as one sphere round all its instances (`computeBoundingSphere`, :1481), except moving batches (:1474) and modes `crown`, `tenement`, `curtainwall` (:1480).
+
+Mirrors (`mirrors.js` `refresh` :138): up to two shop-window views 716 × 416 (eye above −0.015 m, x between −11.5 and 22.85; from inside a shop the view draws layer 0), one horizontal view 584 × 336 (wet road, tree bed, roof), one `silvered` view 604 × 344 for the nearest `lookingGlass(center, normal, w, h, range = 6)` (:10) on the same storey. At rest the outdoor views take turns, one a frame.
 
 ### 1.2 Size against distance (`visibility.js`)
 
-`distanceGroups(mesh, kind, mode, moving, room)` (:25), called for every batch outside the train (`render.js:1484`):
+`distanceGroups(mesh, kind, mode, animated, room)` (:25), called for every batch outside the train (`render.js:1484`):
 
-- returns without doing anything for modes `crown, tenement, curtainwall, ledge, slab, ground` (:26). Those batches are always drawn whole.
-- **moving batches get no distance cull** (`limits = null`, :31). They only swap to a coarse shape when one exists.
-- for a static batch it stores per instance the world centre and an *extent* `r = 0.691·w + 0.309·b`, `w` the largest and `b` the middle of the three world dimensions (:44–48). Mode `glow` uses `2.5·w + 0.309·b`, so lamps survive about 3.6 times farther.
-- coarse shapes (`alternate`, :14): `ball` → 6×4 sphere, `pole` and `hub` → 8-sided, `seed` → icosahedron, `twig` → 4-sided, `ring0.xxx` → 4×12 torus. No other kind has one.
+- does nothing for modes `crown, tenement, curtainwall, ledge, slab, ground` (:26): those batches are always drawn whole;
+- a **moving batch is never culled by distance** (`limits = null`, :31). If its kind has a coarse shape, the mirrors use it; otherwise the batch is not registered at all (:33);
+- for a static batch it stores, per instance, the world centre and an extent `r = 0.691·w + 0.309·b` (:44–48), `w` the largest and `b` the middle of the three world dimensions of the shape's bounding box. Mode `glow` uses `2.5·w + 0.309·b`, which keeps lamps about 3.6 times farther;
+- coarse shapes (`alternate`, :14): `ball` → 6 × 4 sphere, `pole` and `hub` → 8 sides, `seed` → icosahedron, `twig` → 4 sides, `ring0.xxx` → 4 × 12 torus. No other kind has one.
 
-`sort(g, p, pixels)` (:66) is a three-way partition of the instance buffer in place (matrix, colour, limits and any `userData.tags` handle swap together):
+`sort(g, p, pixels)` (:66) partitions the instance buffer in place into three runs (matrix, colour, limits and any `userData.tags` handle travel together, :86–93):
 
 ```js
 if (d > (0.61 + pixels * r) ** 2) { flip(i, --end); continue; }          // :118  not drawn by the eye
-if (d < (0.58 + r * pixels * 0.081) ** 2) coarseEnough = false;          // :124  keep the fine shape
+if (d < (0.58 + r * pixels * 0.081) ** 2) coarseEnough = false;          // :124  someone is close: keep the fine shape
 if (d < (0.23 + 41 * r) ** 2) flip(i++, front++);                        // :125  also drawn in mirrors
 ```
 
-`pixels = max(246, H / (2·tan(fov/2)) · 0.58)` (:134), `H` the drawing-buffer height. At 1080 px and the 66° lens `pixels` = 482: a piece is dropped when its extent projects under about 1.7 px.
+`pixels = max(246, H / (2·tan(fov/2)) · 0.58)` (:134), `H` the drawing-buffer height. At 1080 px and the 66° lens `pixels` = 482: an instance is dropped when its extent projects under about 1.7 px.
 
 | extent `r` | eye stops drawing beyond | mirrors stop beyond |
 |---|---|---|
@@ -68,215 +82,233 @@ if (d < (0.23 + 41 * r) ** 2) flip(i++, front++);                        // :125
 | 1 cm | 5.4 m | 0.64 m |
 | 5 cm | 24.7 m | 2.3 m |
 | 10 cm | 48.8 m | 4.3 m |
-| 1 m | always (far plane 460) | 41 m |
+| 1 m | never (far plane 460 m) | 41 m |
 
-Zooming narrows `fov`, raises `pixels` and so keeps small pieces farther. A long thin piece counts by its length: a 30 cm hair-thin wire has `r` ≈ 0.21 m and is kept to 100 m.
+The distances do not depend on the visitor's size, only on resolution and field of view. A long thin piece counts by its length: a 30 cm hair-thin wire has `r` ≈ 0.21 m and is kept to 100 m. Zooming narrows `fov`, raises `pixels` and keeps small pieces farther.
 
-Upper-storey rooms (`sill = floors[layer]`, set for levels ≥ 1; `null` for shops and service levels, `render.js:252`) get one more test when the camera is more than 0.8 m out in the street (:79, :107–116): an instance more than 0.34 m behind the facade is dropped unless the sight line to it crosses the facade between `sill + 0.43` and `sill + 2.56`, with a margin of `0.417 + 1.26·r`.
+Upper-storey rooms (`sill = floors[n]` for levels 1–3, `null` for shops and service levels, `render.js:252`) get one more test while the camera is more than 0.8 m out from their facade (:79, :109–117): an instance more than 0.34 m behind the facade is dropped unless the sight line to it crosses the facade plane between `sill + 0.43` and `sill + 2.56`, with a margin of `0.417 + 1.26·r`. The rule assumes an upper room is seen from outside only through that band; a taller opening there would show missing contents.
 
-The partition is redone for *all* groups only after the camera has moved more than √0.106 = 0.33 m, or `pixels` changed (:135). Each frame then runs `reflectedDetail` (count = mirror prefix, coarse shape) → `mirrors.refresh` → `eyeDetail` (count = eye prefix, coarse shape if no visible instance is close) → camera pass → `allDetail` (full count and true shape, so ray casts and the checks see everything) (`render.js:1617–1621`).
+When the partition runs (:135): for **every** group, shown or hidden, each time the eye has moved 0.33 m (√0.106) from where it last ran, or `pixels` changed (every frame while a zoom is easing). A batch in which any instance changed run re-uploads its whole matrix and colour buffers (:128). Each frame then: `reflectedDetail` (count = mirror run, coarse shape) → `mirrors.refresh` → `eyeDetail` (count = eye run; coarse shape only if no kept instance is close) → camera pass → `allDetail` (full count, true shape, so ray casts and the checks see everything) (`render.js:1617–1621`). A batch whose run is empty issues no draw.
 
 ### 1.3 Prints (`prints.js`)
 
-- `shelve(texture, mesh, redraw)` (:7), called from `finish()` for every static batch whose map is not `grain, pool, white, shellStripe, menu` (`render.js:1482–1483`). Ignores canvases under 11 800 px² and live ones (no `redraw`). A batch sphere wider than 3.4 m pins the sheet at full size for good (`wide = hold = true`, :26).
-- `trimDistant()` (:42) at the end of `finish()` shrinks every other sheet to 0.36× (0.247× when over 68 000 px²).
-- `readNearby(eye, reading)` (:48), first thing in `draw()`: a sheet is repainted at full size when the eye, or the point a zoomed view looks at, is within `min(2.3·R, 2.9) + (0.89 | 1.3 if over 520 000 px²)` of a batch that uses it, and shrunk again 0.84 m farther out. At most 7 repaints a frame.
+- `shelve(texture, mesh, redraw)` (:7), from `finish()` for every static batch whose map is not `grain, pool, white, shellStripe, menu` (`render.js:1482–1483`). Skips live canvases (no `redraw`), batches that are not frustum-culled, and sheets under 11 800 px². **A batch whose sphere is wider than 3.4 m pins its sheet at full size for good** (`wide = hold = true`, :26): one print used at both ends of a room is never shrunk.
+- `trimDistant()` (:42), end of `finish()`: every other sheet is shrunk to 0.36× a side (0.247× when over 68 000 px²).
+- `readNearby(eye, reading)` (:48), first thing in `draw()`: a sheet is repainted at full size when the eye, or the point a zoomed view looks at, comes within `min(2.3·R, 2.9) + 0.89` m (`+ 1.3` when over 520 000 px²) of the centre of a batch sphere that uses it, and repainted then shrunk again once 0.84 m farther out. At most 7 repaints a frame.
 
-### 1.4 What an author must do so thousands of mm-scale pieces cost nothing from far away
+### 1.4 What an author must do so thousands of millimetre-scale pieces cost nothing from far away
 
-1. Make them static `add()` instances (not inside `animateParts`), inside the room's `section()`.
-2. One instance per small thing. Do not weld a scatter into one custom shape, and do not stretch one instance across the scatter: the cull is per instance by its own extent.
-3. Stay off modes `ground`, `slab`, `ledge`, `crown`, `tenement`, `curtainwall` (never culled).
-4. Reuse an existing (kind, map, mode) in that section. The batch key is `kind:map:mode:section:moving` (`render.js:417`); each new key is one more draw call in every pass that sees the room. `'white'` plus a tint costs nothing extra. A new *mode* is a new shader program compiled in `warm()`.
+1. Make each a static `add()` instance (not inside `animateParts`), inside the room's `section()`.
+2. One instance for each small thing. Do not weld a scatter into one custom shape and do not stretch one instance over it: the cull is per instance, by its own extent.
+3. Stay off modes `ground`, `slab`, `ledge`, `crown`, `tenement`, `curtainwall`: never culled.
+4. Reuse an existing (kind, map, mode) of that section. Each new key is one more batch, drawn in every pass that sees the room. `'white'` and a tint costs no texture. A new *mode* is a new shader program compiled in `warm()` ("Compiling a hundred shader programs is the longest single wait of the build", `render.js:1500`).
 5. Prefer `ball`, `pole`, `twig`, `seed`, `hub`, `ring()` where the shape allows: they have coarse versions.
-6. Decide whether the piece should collide (section 2). A static `box`/`ball`/`pole`/… in mode `lit`, `metal` or `label` near a floor becomes an obstacle or a step for the three small sizes whether you meant it or not.
+6. Decide whether it should collide (section 2.2). A static `box`, `ball`, `pole`… in mode `lit`, `metal`, `label` (or `velvet`) near a floor is an obstacle or a step for the three small sizes whether meant or not.
+7. A printed map on small things: keep all uses in one section within a 3.4 m sphere (1.3).
 
-What remains when culled: 92 bytes an instance (16-float matrix, 3-float colour, 4-float limits) and its share of the O(n) partition every 0.33 m of travel. No vertex work.
+What an instance costs when culled: 92 bytes in memory (16-float matrix, 3-float colour, 4-float limits) plus the same matrix and colour on the GPU, and its turn in the partition every 0.33 m of travel. No vertex work and, when the whole batch is culled or its room hidden, no draw.
 
 ## 2. Fine collision and footing
 
-Sizes: `heights = [1.75, 0.34, 0.07, 0.008]` (`main.js:68`). Body radius `0.157·h`. Eye at `0.923·h`.
+Sizes `heights = [1.75, 0.34, 0.07, 0.008]` (`main.js:68`). Body radius `0.157·h` (27.5 cm, 5.3 cm, 1.1 cm, 1.3 mm). Eye at `0.923·h`.
 
-### 2.1 The chain (`main.js:289–327`)
+### 2.1 The chain (`main.js:289–328`)
 
 ```js
-floorAt = excavation(x,z,from,h) ?? basementFloor(x,z,from,h) ?? underfoot(x,z,from,h)
-          ?? surfaceAt(x, z, from, h, elevation(x, z, from));      // + markHeight on the road when h < 0.11
-footing = fineFooting(x, z, floorAt, h);
-fits(x, z, h, from):  y = footing;  finite(y) && |y − from| ≤ 0.161 && attic/roof rules
+floorAt(x, z, from, h) = excavation(…) ?? basementFloor(…) ?? underfoot(…)          // :289
+                         ?? surfaceAt(x, z, from, h, elevation(x, z, from));        // + markHeight on the road when h < 0.11
+footing = fineFooting(x, z, floorAt, h);                                            // :297
+fits(x, z, h, from):  y = footing; finite(y) && |y − from| ≤ 0.161 && roof/attic rules   // :301
                       && fineFits(x, z, y, h, base)
-                      && no solid with  x±r, z±r overlap  and  max.y > y + 0.002  and  min.y < y + h
+                      && no solid with x, z within r of it and  max.y > y + 0.002  and  min.y < y + h
 ```
 
-- `solids` are world-space `Box3` (`solid()` `render.js:384`; a rotated box becomes its fat bounding box), indexed once into 1 m cells with a 0.31 m margin by `indexBlock()` (`main.js:156`). A solid whose underside is at or above `y + h` is overhead and does not block: a table carcass modelled as a raised solid is automatically a crawl space. A solid is never a floor.
-- Nobody steps up or down more than 16.1 cm in one move. Stairs are `elevation()`.
-- Changing `box.min.y` of an indexed solid at run time works (the cells hold the same object); `works.js` hides a rest that way (`hidden = 1e9`, :21). A solid created after `indexBlock()` is never tested.
+- Each floor function answers `undefined` (not mine), `NaN` (nobody can be here) or a height.
+- `solids` are world-space boxes (`solid()` `render.js:384`; a turned solid becomes its fat bounding box), indexed once into 1 m cells with a 0.31 m margin (`indexBlock()` `main.js:156`). A solid whose underside is at or above `y + h` is overhead: a carcass modelled as a raised solid is a crawl space for free. **A solid is never a floor**: to stand on one, a floor function must return its top.
+- Nobody moves up or down more than 16.1 cm in one step. `stepMotion` (`footstep.js:4`) plays a rise or drop between `max(0.35·h, 5.2 mm)` and 16.1 cm as a timed step (a drop falls under real gravity), adds the landing dip and calls `audio.land`.
+- A solid's `min`/`max` may be changed at run time, within the cells it was indexed in: `works.js` parks a rest out of the way with `hidden = 1e9` (:21). `pier-match.js:216` moves a solid with its piece. A solid created after `indexBlock()` is never tested by `fits`, but it does hide touch targets (`withinReach` scans `solids` itself, `touch.js:71`).
 
 ### 2.2 Fine contacts (`contact.js`)
 
-`registerContact(kind, mode, e)` (:20), called by `add()` with the world matrix:
+`registerContact(kind, mode, e)` (:20), called by `add()` with the world matrix. A piece is kept when all of these hold:
 
-- nothing inside `profiledSurface(draw)` (:13);
-- kind `sack` is replaced by four stacked cylinders (:22–41);
-- mode must be `lit`, `metal`, `velvet` or `label` (:42). (`velvet` is not used as a mode anywhere; it is a map name.)
-- kind must be box-like (`box, upholstery, cushion, quilt, round:*`), ellipsoid (`ball, jewel, bead, pebble`) or cylinder (`cap, round, slim, tenon, pole, twig`) (:43–56). Custom shapes never collide.
-- centre inside y −0.123…14.54, x −22.6…33.9, z −23.8…17.5 (:60); bounding half-sizes: `min(ex, ez) ≥ 1.32 mm`, `max(ex, ez) ≤ 1.266 m`, `0.82 mm ≤ ey ≤ 1.28 m` (:64); smallest scale ≥ 1.1 mm (:77);
-- `ground = stockHeight(x, z, y, floor)` (:67): the storey floor (−0.12 on the road), or the top of a registered perch under the piece when the piece sits on it. Kept only if its underside is no more than 37.5 cm above that ground, no more than 9.2 cm below it, and its top at least 1.16 mm above it (:72). Things on a table that has no registered top are therefore not contacts at all.
-- stored with its true shape (box, ellipsoid, cylinder; taper for `cap`/`twig`; tilt) in 25 cm bins, padded 5.4 cm, per storey (:97–105).
+- not built inside `profiledSurface(draw)` (:13);
+- mode `lit`, `metal`, `velvet` or `label` (:42);
+- kind box-like (`box, upholstery, cushion, quilt, round:*`), ellipsoid (`ball, jewel, bead, pebble`) or cylinder (`cap, round, slim, tenon, pole, twig`) (:43–57). Kind `sack` is replaced by four stacked cylinders (:22–41). **No other custom shape ever collides**;
+- centre inside y −0.123…14.54, x −22.6…33.9, z −23.8…17.5 (:61);
+- bounding half-sizes: the smaller of x, z at least 1.32 mm, the larger at most 1.266 m, y between 0.82 mm and 1.28 m (:65); smallest scale at least 1.1 mm (:78);
+- with `ground = stockHeight(x, z, y, storey floor)` (:68; the road is −0.12; the top of a `handhold` or `workshop` perch when the piece stands on one): underside no more than 37.5 cm above `ground` and no more than 9.2 cm below it, top at least 1.16 mm above it (:73). Indoors on the ground storey, nothing reaching below −3.3 cm (:74).
+
+So a thing on a table whose top is not a registered perch is not a contact at all. Kept pieces are stored with their true shape (box, ellipsoid, cylinder, the taper of `cap` and `twig`, tilt) in 25 cm bins padded 5.4 cm, one set a storey (:81–108).
 
 `limit(h) = min(0.048, 0.0048 + 0.232·h)` (:175): 4.8 cm at 0.34 m, 2.1 cm at 7 cm, 6.7 mm at 8 mm.
 
-- `fineFooting(x, z, y, h)` (:176), `h ≤ 0.34` only: raises `y` to the top of any contact under the point whose top is within `limit(h)` of it. The 8 mm visitor gets a 3.95 mm toe patch on pieces thinner than 8 mm (:187).
-- `fineFits(x, z, y, h, base)` (:194), `h ≤ 0.34` only: false when a contact overlaps the body cylinder anywhere between `base + limit(h)` and `y + h`.
+- `fineFooting(x, z, y, h)` (:176), for `h ≤ 0.34` and `y ≥ −0.121`: raises the footing onto a contact under the point **if its top is within `limit(h)` of the floor beneath** (`y`, the base floor, not the previous tread). The 8 mm visitor gets a 3.95 mm toe patch on pieces thinner than 8 mm (:188).
+- `fineFits(x, z, y, h, base)` (:194), same range: false when a contact reaching above `base + limit(h)` overlaps the body cylinder between `y` and `y + h`.
 
-At 1.75 m contacts are ignored altogether.
+So each contact is either a step (top within `limit(h)` of the floor) or an obstacle (taller), and a visitor walks under one whose underside clears their head. **Contacts do not stack into stairs**: a second tread is measured from the floor, not from the first. At 1.75 m contacts do not exist.
 
 ### 2.3 Perches (`perches.js`)
 
-`surfaceAt(x, z, from, h, base)` (:97) runs every perch registered in that 1 m cell; each has a `sample(u, v, base, from, h)` in the prop's own axes, returning `undefined` (no opinion), `NaN` (cannot be here) or a floor height. Not consulted when `base < −0.122`. All take `o` = a world point (`point(x, y, z)`) and `axis` = the world point one local unit along the prop's width (`point(x + 1, y, z)`); rotation and scale come from the pair (`local`, :7).
+`surfaceAt(x, z, from, h, base)` (:97) runs every perch registered in that 1 m cell, in order of registration; each has `sample(u, v, base, from, h)` in the prop's own axes and may replace the running `base`. Not consulted when `base < −0.122`. All take `o`, a world point (`point(x, y, z)`), and `axis`, the world point one local unit along the prop's width (`point(x + 1, y, z)`): position, turn and scale come from the pair (`local`, :7). Widths, depths and offsets are in the prop's units; heights are added to `o.y` in metres.
 
-| call | who can stand on it | notes |
+| call | who stands on it | notes |
 |---|---|---|
-| `handhold(name, o, axis, width, depth, height, round=false, side=0, overhang=0)` :138 | `h ≤ 0.071`; others get `NaN` once level with the top | a flat top at `o.y + height`; `o.y` must be within 2.3 cm of the floor under it. Registers a pull-up: foot at `(side, depth/2 + 0.054 + overhang)`, landing at `(side, depth/2 − 0.054)`. Also gives `stockHeight` a top, so things lying on it become contacts. |
-| `ledge(o, axis, width, depth, rise, circular=false)` :52 | `h ≤ 0.071` | a raised part on a support whose top is within 3.4 mm of `o.y`; a wall (`NaN`) when the step exceeds `max(1.45·h, 8.4 mm)` |
-| `terrain(o, axis, w, d, height)` :185 | every size | `height(u, v, from − o.y, h)` returns the height above `o.y`; applies where the floor is within 7.7 cm of `o.y` |
-| `workshop(o, axis, width, depth, height, side, span, length, via)` :67 | `h ≤ 0.071` | a bench top with a ramp of `length` leading up one side |
+| `handhold(name, o, axis, width, depth, height, round = false, side = 0, overhang = 0)` :138 | `h ≤ 0.071` | A flat top at `o.y + height`; `o.y` must be within 2.3 cm of the floor under it. The top exists only for someone already within 10.8 cm below it, so a visitor on the floor walks underneath; a handhold lower than 10.8 cm is a direct step for the two small sizes and a wall (`NaN`) for the two big ones. Registers a pull-up: foot at `(side, depth/2 + 0.054 + overhang)`, landing at `(side, depth/2 − 0.054)`. Gives `stockHeight` a top, so things lying on it become contacts. |
+| `ledge(o, axis, width, depth, rise, circular = false)` :52 | `h ≤ 0.071` | A raised part on a support whose top is within 3.4 mm of `o.y`. A wall when the step exceeds `max(1.45·h, 8.4 mm)`. |
+| `terrain(o, axis, w, d, height)` :185 | every size | `height(u, v, from − o.y, h)` returns metres above `o.y`; applies where the floor is within 7.7 cm of `o.y`. The only perch that carries a full-size visitor. |
+| `workshop(o, axis, width, depth, height, side, span, length, via)` :67 | `h ≤ 0.071` | A bench top with a ramp of `length` up to it. Also a `stockHeight` top. |
 | `liftedSheet(o, axis, width, depth, rise)` :39 | `h ≤ 0.071`; the 8 mm visitor walks under the curl | curled paper |
-| `filmPath(o, axis)` :195, `band(o, axis, r, i)` :209 | `h ≤ 0.071` | a film strip, a rubber band |
+| `filmPath(o, axis)` :197, `band(o, axis, r, i)` :209 | `h ≤ 0.071` | one film strip, one rubber band |
 
-`pullUp(pos, feet, yaw, h, fits)` (:154) offers "Climb *name*" / "Climb down" to `h ≤ 0.071` within 18.4 cm of the foot (12.8 cm sideways), facing it, with both ends and the walk to the foot clear.
+`pullUp(pos, feet, yaw, h, fits)` (:154) offers "Climb *name*" or "Climb down" to `h ≤ 0.071` within 18.4 cm of the foot (12.8 cm sideways), facing it, with both ends and the walk to the foot passing `fits`. A top higher than 16.1 cm cannot be walked off: the pull-up is the only way down.
 
-Users of `handhold` (pattern to copy): `dwelling.js:288`, `kiosk.js:532`, `lenox.js:318`, `luca.js:429`, `owl.js:350`, `pavement-cafe.js:349`, `payphone.js:230`, `pier-match.js:93`, `paper.js:23`, `homes/bijou.js:290`. Users of `terrain`: `number45.js:31` (toy stairs), `saddles.js` (door saddles). Users of `profiledSurface`: `underways.js:391`, `bakeshop.js:30`, `number45.js:390`, `station.js:404`, `workbench.js:65`.
+Users, as patterns to copy:
+
+- `handhold`: `dwelling.js:288`, `espresso.js:236, :355`, `kiosk.js:532`, `lenox.js:318, :562`, `luca.js:429`, `owl.js:350`, `pavement-cafe.js:349`, `payphone.js:230`, `side-b.js:430, :651`, `suites.js:811, :1127, :1448, :1501`, `homes/afterwork.js:135, :300`, `homes/bijou.js:290, :391`, `homes/family.js:124`, `homes/fortyeight.js:373`, `homes/friday.js:169`, `homes/prints.js:189, :415, :429`. For instance `handhold('phone shelf', point(0, 0, 0), point(1, 0, 0), 0.518, 0.484, table, false, 0.079);` (`payphone.js:230`).
+- `terrain`: `number45.js:31` (toy stairs), `saddles.js:154, :255` (door saddles), `homes/family.js:183`.
+- `ledge`: `espresso.js:199`, `lenox.js:547`, `pier-match.js:93`, `workbench.js:54, :64`. `workshop`: `workbench.js:252` only. `liftedSheet`: `paper.js:23`. `filmPath`: `street-secrets.js:132`. `band`: `october.js:352`.
+- `profiledSurface`: `archaeology.js:401`, `bakeshop.js:30`, `number45.js:390`, `pier-match.js:94`, `station.js:404, :406, :417`, `street-gardens.js:817`, `towers.js:325, :335`, `underways.js:391`, `workbench.js:65, :283`.
 
 ### 2.4 Climbs (`climb.js`)
 
-`ladderControl(button)` (:36) returns `{approach, engage, cancel, travel, crossing, mast, fit, active}`. `approach(p, feet, yaw, h, fits, other)` (:57) looks, in this order, for:
+`ladderControl(button)` (:36) returns `{approach, engage, cancel, travel, crossing, mast, fit, active}` (:132–150). `approach(p, feet, yaw, h, fits, other)` (:58) looks, in this order, for:
 
-1. a roof tank ladder: `ladders` (:8) is derived from `tanks` in `eaves.js:6`; only when standing on the roof;
-2. `serviceMast` (`curb.js:28`), `h < 0.071` at street level;
-3. `cellarLadder(p, feet, h)` (`subgrade.js:70`), which first asks `service(p, y, h)` (`survey.js:83`): post hatch (8 mm), the grates, the rail cable, the shrine; then the bakery pavement-light ladder and `bakerySteps`;
-4. `pullUp(...)`, **only if no touch target is in reach** (`other` is `withinReach(eye)?.title`, `main.js:490`; `climb.js:74`).
+1. a roof tank ladder: `ladders` (:8), derived from `tanks` (`eaves.js:6`); only standing on the roof;
+2. `serviceMast` (`curb.js:28`), `h < 0.071`, at street level;
+3. `cellarLadder(p, feet, h)` (`subgrade.js:70`), which first asks `service(p, y, h)` (`survey.js:83`: the post hatch at 8 mm, the three grates, the rail cable, the shrine), then the flour bin (`bakerySteps` :28) and the pavement-light ladder;
+4. `pullUp(…)`, **only when no touch target is in reach**: `if (!near && !other) near = pullUp(…)` (:74), `other` being `withinReach(eye)?.title` (`main.js:490`).
 
-There is no general "declare a ladder" call. A climb is a route object `{first, upper: [x, z, y], lower: [x, z, y], up, name, fit?}`; `scramble()` (:91) plays it in `0.43 + 1.16·rise` seconds. `passage(p, y, upper, lower, descend, ascend, range, rise)` (`survey.js:59`, private) builds one. `fit` is the height the way needs: when it is smaller than the visitor, the way is offered only if a visitor of that size could walk to its foot (`openWalk`, :19), and `use()` shrinks the visitor before the climb (`main.js:623–629`, `climb.fit`).
+There is no general "declare a ladder" call. Two kinds of route exist: the fixed ladders above, played by `travel` (:114), and a *scramble* object `{first, upper: [x, z, y], lower: [x, z, y], up, name, fit?}`, played by `scramble()` (:92) in `0.43 + 1.16·rise` seconds. `passage(p, y, upper, lower, descend, ascend, range, rise)` (`survey.js:59`, private) builds one; `pullUp` returns one. `fit` is the height the way needs: when the visitor is taller, the way is offered only if a visitor of that height could walk to its foot (`openWalk`, :19), and `use()` shrinks the visitor first (`main.js:623–629`, reading `climb.fit`).
 
-`use()` order (`main.js:619`): `climb.engage()` → `tag()` → `activate()` (touch targets).
+`use()` (`main.js:619`): `climb.engage()` (:622), else `tag(u, v) || activate(eye, u, v, audio, notify)` (:632).
 
 ### 2.5 Ways underground
 
 | way | floor function | entry |
 |---|---|---|
-| letter boxes, eight shops | `underfoot(x, z, from, h)` `conduit.js:31` | walk in at 8 mm only (`h ≤ 0.012`). Slot at depth `slot = 7.235 … end = 7.466` from the facade, at `stops[id]` along z, half-width `lip(d)` (:28); ramp to `invert = −0.155`; the tube at `track = 7.547`; branches at `crossing = −3.46` down to `feederY = −0.327`. The hole in the floor is a shader `discard` (`#ifdef SLAB`, `render.js:597–602`) on the auto-`slab` floor, 2 mm wider than `lip(d)`. Geometry: `underways.js` (`tube` :283, `exchange` :316, `underways` :385, sections of level `'post'`). |
-| street grates → station | `stationFloor` `survey.js:31` via `basementFloor` `subgrade.js:60` | `service()` passages at `grates` (`survey.js:9`), `platform = −5.52`; from below any size gets "Shrink and climb to Hudson" (`wayUp`, :70, `fit: 0.07`) |
-| bakery cellar | `bakeryFloor` `subgrade.js:42`, `cellarFloor = −2.68` | pavement-light ladder at `bakeryHole` (:5), 7 cm and smaller |
+| letter boxes, eight shops | `underfoot(x, z, from, h)` `conduit.js:31` | 8 mm only (`h ≤ 0.012`), walking in at the street-side end of the slot (the first 6 mm past `slot`, within `lip(d)` of the centre line; from any other side the slot is a wall). Slot from depth `slot = 7.235` to `end = 7.466` behind the facade, at `stops[id]` (:4) along z, half-width `lip(d)` (:28); ramp `invert·(d − slot)/(end − slot)` down to `invert = −0.155`; tube at `track = 7.547`; branches at `crossing = −3.46` down to `feederY = −0.327`; `station(x, z)` (:15) gives `{id, d, offset}`. **The hole in the floor is only a shader `discard`** on the auto-`slab` floor (`#ifdef SLAB`, `render.js:597–602`, half-width `lip(d) + 0.002`). Geometry: `underways.js` (`tube` :283, `exchange` :316, `underways` :385, sections of level `'post'`); helpers `steerPost` :52, `tunnelGuide` :63, `capsuleZ` :76, `relayLight` :82. |
+| street grates → station | `stationFloor` `survey.js:31` through `basementFloor` `subgrade.js:60` | `service()` passages at `grates` (`survey.js:9`), 7 cm and smaller. From below, any size gets "Shrink and climb to Hudson" (`wayUp` :70, `fit: 0.07`). `stationRoute` :118, `express(t)` :129, `surge(t)` :133. |
+| bakery cellar | `bakeryFloor` `subgrade.js:42`, `cellarFloor = −2.68` | pavement-light ladder at `bakeryHole` (:5), 7 cm and smaller; "Shrink and climb to the street" from below |
 | the dig | `excavation` `dig.js:42` | walk down the cut at 7 cm and smaller; `NaN` for bigger |
 | roofs | `roofProfile` `eaves.js:25`, `safeRoof` :58, `fitsAttic` :83 | stairs; tank ladders |
-| yards | `gardenHeight` `garden-height.js:29` | through `elevation()` |
+| yards, tree pits | `gardenHeight` `garden-height.js:29` | through `elevation()` |
 
-`footstep.js` `stepMotion(land, reduced)` (:4) is only the view bob and the footfall trigger (`audio.land`).
+`basementFloor` answers only for a visitor already below −0.404; `underfoot` only at or below 0.
 
 ### 2.6 What to do
 
-- **(a) Solid at full size.** `solid(x, y, z, w, h, d)` in the group's frame, or `wall()`. Before `indexBlock()`. Keep it axis-aligned or accept the fat box. On any tested route leave a 0.70 m gap (body 0.55 m plus the 0.15 m flood grid; section 9).
-- **(b) Solid for 7 cm or 8 mm.** Nothing to call: a static piece of a listed kind in mode `lit`, `metal` or `label`, with its underside within 37.5 cm of the floor (or of a `handhold` top), blocks any small visitor it rises above by more than `limit(h)`, and is a step below that. A custom shape needs a plain `box`/`pole` of the same colour inside it to collide. To keep a small ornament from colliding, give it a mode outside the three (for instance `porcelain`, `alloy`, `petal`, `dew`) or build it inside `profiledSurface`.
-- **(c) Walkable on top.** For 0.34 m and below, a run of contacts each no more than `limit(h)` higher than the last is already a staircase. A top higher than that: `handhold()` (two smallest sizes; adds the climb), `ledge()` for a raised part on it, `terrain()` for a shaped surface at any size. At 1.75 m only `elevation()` and `terrain()` make floors.
-- **(d) A ladder or a way into a small space.** Up onto furniture: `handhold()`; the rise may be large, but `?check` gives a climb 2.8 s, about 2.0 m (section 9). Under furniture: lift the solid so `min.y ≥` the visitor's height and keep legs as their own small solids or contacts. Under paper: `liftedSheet()`. Below the street, or a climb for the large sizes: a new branch returning a route object in `service()`/`cellarLadder()` and, if the floor is new, a floor function chained into `floorAt` (`main.js:289`); a hole in a rendered floor needs either modelled edges or a shader discard like `SLAB`.
-- A touch target placed at a table edge suppresses the pull-up prompt there while it is in reach.
+- **(a) Solid at full size.** `solid(x, y, z, w, h, d)` in the group's frame, or `wall()`, before `indexBlock()`. Axis-aligned, or accept the fat box. On any tested route leave 0.70 m (body 0.55 m and the 0.15 m flood grid; section 9).
+- **(b) Solid for a 7 cm or 8 mm visitor.** Nothing to call. A static piece of a listed kind in mode `lit`, `metal`, `label` or `velvet`, with its underside within 37.5 cm of the floor (or of a `handhold` top), blocks every small visitor it out-tops by more than `limit(h)` and is a step below that. A custom shape needs a plain `box` or `pole` inside it to collide. To keep an ornament from colliding, give it a mode outside the four (`porcelain`, `alloy`, `petal`, `dew`…) or build it inside `profiledSurface`.
+- **(c) Walkable on top.** Up to `limit(h)` high (4.8 cm, 2.1 cm, 6.7 mm) a contact is walked onto as it is. Higher: `handhold()` for the two smallest sizes (it adds the climb), `ledge()` for a raised part on that top, `terrain()` for a shaped surface at any size, or a new floor function chained into `floorAt`. At 1.75 m only `elevation()`, `terrain()` and the bespoke floors exist. Put a solid or contacts under the top if the big sizes must not walk through it.
+- **(d) A ladder, or a way into a small space.** Up onto furniture: `handhold()`. `?check` allows a climb 155 frames at 55 Hz, so a rise of about 2.0 m (section 9). Under furniture: lift the solid so its underside clears the visitor's height and keep the legs as their own solids or contacts. Under paper: `liftedSheet()`. Below the street, or a climb for the large sizes: a new branch returning a route object from `service()` or `cellarLadder()`, and, if the floor is new, a floor function in `floorAt` (`main.js:289`). A hole in a drawn floor needs modelled edges or a shader discard like `SLAB`, and the scatter of section 3 must be told about it (section 8).
+- A touch target at a table edge hides the pull-up prompt while it is in reach. `checkPull` does not test for this (section 9).
 
 ## 3. Surface detail systems
 
-Four layers, nearest last.
+Four layers, nearest last. Only the second is authored piece by piece.
 
-1. **Shader relief, no geometry.** `closeSurface` (`relief.js:117`) runs for modes `lit, ground, slab, tar, shingles` when `stock > 0 && dist < 1.54 && pass == 0`. `stock(map)` (:108): 6 rugs (`woven|carpet|cloth|tartan|persian|jazzrug|runner|irisFloor` prefixes), 1 `wood`/`floor-oak`, 2 `road`, 3 `humus`, 4 `stone` and every other `floor-*`, 5 `limewash`, else 0. It reads `reliefMap`, a 512² four-channel height texture built by `surfaces(renderer)` (:6). The main shader adds two more octaves of `grain` under 19 cm (`render.js:718–737`). `leavesOfPaper` (:194) is the `paper` mode: two-sided sheet, fibres, back light. A new floor material gets close relief by naming its map so `stock()` classes it, or by adding a line to `stock()`.
-2. **Authored static scatter**: ordinary `add()` instances at millimetre size, culled by section 1.2. Examples: `sweepings.js` (`bluestone`: a carved flag, `shapes.devonian` :24, 227 pebbles, walking ants), `october.js` (`shapes.basil` :31, `cotto` :86, `daffodil` :183, `fareScrap` :416, `paperBoat` :481, `runoff` :488, mode `rainpool`), `soil.js` (`shape(name, pos, uv, ix)` :11 → `sedge`, `mulch`, `sett0–2`), `moss.js` (`shapes.silverMoss` :9, mode `bryum`), `lint.js` (a nest on the roof: `ribbons(name, colour, draw)` :10 → `floss0–3`, `roost0–5`; `shapes.shaftFeather` :70), `striping.js` (road paint).
-3. **`grains.js` `streetScale()`** (:9), returned closure called each frame as `updateDetails(feet)` (`main.js:1079`, :754). Three dynamic batches made directly (not through `add()`, so no culling, no collision): `pebble` 5000, `chip` 1000, `reed` 1300 (`shapes.spear`, mode `petal`) (:34–36). Active when the eye is under 0.56 m above the feet and `feet > −0.15` (:95). Rebuilt when the eye changes metre cell or storey: 7 × 7 one-metre tiles, each seeded from `(i, j, level)` (:42), 16 pebbles a tile indoors and 85 outdoors, radius 0.5–6.2 mm, laid at `elevation(x, z, level)` (:50); skipped behind the back wall (`depth > 7.75`, :52) and outdoors on upper levels. Outdoors on the ground, clover and grass in the slab joints (:70–90).
-4. **`ground-life.js` `groundLife()`** (:111), called from the same closure. Only at 8 mm: `active = p.y − feet < 0.0125 && feet >= −0.127 && p.y − feet > 0` (:390). Rebuilt when the eye changes 2.5 cm cell or level (:399–405). Eight dynamic batches (:146–153): `flint` 6600, `chip` 4100, `disc` 431, `pearl` 643, `curl` 80 (mode `scatter`), `tuft` 7120 (`pile`), `ant` 176 and `leg` 505 (`forager`). Extra instances beyond a capacity are dropped silently (:137).
-   - `rememberSurface(kind, map, mode, e)` (:19), called by `add()` for static pieces: remembers flat `plane`/`box` tops at least 12.8 × 11.9 cm and 0.068 m², classed by name: rug prefixes → rug; `bathCatalogue`, `floor-azulejo`, `floor-check` → tile; `wood`, `floor-oak` → oak; mode `ground` → tar if map `road`, else slate; mode `tar` → roof; `stone`, `granite` → slate; `humus` → soil. `layer(x, z, y)` (:60) returns the topmost remembered surface within −7…+11 mm of `y`.
-   - `ground(x, z, feet)` (:76): road → `−0.12 + markHeight`; sidewalk → `elevation(x, z, 0)`; indoors → `elevation(x, z, feet)` when the feet are within 3.8 cm of the storey floor, otherwise the remembered surface at that height or `NaN` (so grit also grows on table tops and shelves that are remembered).
-   - *Finds*: one per 10 cm cell with probability 0.51, within 0.332 m, where `|y − feet| < 0.028` (:411–426), drawn by `found(x, y, z, class, t)` (:257). Oak, tile, rug: a hair (`t < 0.147`), an earring back (`bauble`, < 0.23), a broken crumb (< 0.58), else a lint cloud. Slate: an ant colony (`t < 0.205`, :316), a dark grit spiral (< 0.553), else a husked seed. Tar and roof: a tyre shaving with sand. Soil: nothing. Where no surface is remembered the class defaults to oak indoors and slate outdoors (:421), which is why ant colonies also turn up on tree-pit earth.
-   - *Grit*: every 1 cm cell within 0.218 m, where `|ground − feet| ≤ 0.039` (:428–436): 1 grain on rug, 2 on oak, 3 elsewhere, coloured from `rubble[class]` (:95); on oak, rug and tile 14 % are hairs (`bent`).
-   - Rug: `pile(rug, X, Z)` (:357) stands the rug's own tufts up round the camera.
-   - `atAnkle` (:484), spliced into the vertex shader: shrinks every instance to nothing between 13.6 and 19.6 cm from the camera (pile: 3.1–5.1 cm, and bends it away from the eye).
+1. **Shader relief, no geometry.**
+   - Every surface: grain from the 512² `grain` texture; with a non-zero `tiling`, bump relief within 9 m (`render.js:726`); under 19 cm, two more octaves (pits, tooth; brushed grooves on `metal, alloy, porcelain, sign, label`) (:736–756). `wood` (tiling 0.67) gets plank fibres (:702–706) and, on the upper storey floors, drawn board joints (:708–714). Untiled maps get flecks, and outdoors below 4 m a crust (:718–725).
+   - `closeSurface` (`relief.js:117`) for modes `lit, ground, slab, tar, shingles`, when `stock > 0 && dist < 1.54 && pass == 0` (:118–119). `stock(map)` (:108): 6 for rugs (map prefix `woven, carpet, cloth, tartan, persian, jazzrug, runner, irisFloor`), 1 `wood` and `floor-oak`, 2 `road`, 3 `humus`, 4 `stone` and every other `floor-*`, 5 `limewash`, else 0. It reads `reliefMap`, a 512² four-channel height texture built once by `surfaces(renderer)` (:6). A new floor material gets close relief by a map name `stock()` already classes, or by a line in `stock()`.
+   - `leavesOfPaper` (`relief.js:194`) is mode `paper`: a two-sided sheet with fibres and back light.
+2. **Authored static scatter**: ordinary `add()` instances at true millimetre size, culled by section 1.2 and colliding by 2.2. Existing sets, each a function called from a room or street builder: `sweepings.js` (`bluestone` :23: a carved flag `shapes.devonian` :24, 227 pebbles in mode `metal` :31, 31 walking ants :59; `link` :160; `curbFinds` :179), `october.js` (`pot` :69, `bulbs` :171, `straps` :275, `nest` :363, `puddle(x, y, z, w, d)` :486 in mode `rainpool`, `skiff` :498), `soil.js` (`soilAssets` :78, `bed(i)` :163 for the eight tree pits, `slate` :244), `moss.js` (`colonise(id)` :52, mode `bryum`), `lint.js` (`winterNest` :166, a nest on the roof), and `striping.js` (the road paint as a 222 × 222 displaced mesh, re-sampled round the eye; shown only on the road with the eye under 1.3 cm and less than 10.6 cm above the feet).
+3. **`grains.js` `streetScale()`** (:9). Its closure is `updateDetails(feet)`, called each frame (`main.js:754`). Three dynamic batches made directly, not through `add()` (no culling, no collision, no section): `pebble` 5000, `chip` 1000, `reed` 1300 (`shapes.spear`, mode `petal`) (:34–36). Active when the eye is less than 0.56 m above the feet and `feet > −0.15` (:97). Rebuilt when the eye changes metre cell or storey: 7 × 7 one-metre tiles, each `tile(i, j, level)` (:41) seeded from its own indices (:42); 16 pebbles a tile indoors, 85 outdoors (:46), radius 0.5–6.2 mm, laid at `elevation(x, z, level)` (:50); none deeper than 7.75 m into a building (:52), none outdoors above the ground (:53). Outdoors, clover and grass in the slab joints (:69–90).
+4. **`ground-life.js` `groundLife()`** (:111), called from the same closure (`grains.js:95`). Only at 8 mm: `active = p.y − feet < 0.0125 && feet >= −0.127 && p.y − feet > 0` (:390). Rebuilt whenever the eye changes 2.5 cm cell or level (:399–405). Eight dynamic batches (:146–153): `flint` 6600, `chip` 4100, `disc` 431, `pearl` 643, `curl` 80 (mode `scatter`), `tuft` 7120 (mode `pile`), `ant` 176 and `leg` 505 (mode `forager`). Instances past a capacity are dropped silently (:135).
+   - `rememberSurface(kind, map, mode, e)` (:19), called by `add()` for static pieces, remembers level `plane` and `box` tops of at least 12.8 × 11.9 cm and 0.068 m², classed by name: rug prefixes → rug; `bathCatalogue`, `floor-azulejo`, `floor-check` → tile; `wood`, `floor-oak` → oak; mode `ground` → tar if the map is `road`, else slate; mode `tar` → roof; `stone`, `granite` → slate; `humus` → soil. Anything else is not remembered. `layer(x, z, y)` (:60) returns the topmost remembered surface within −7…+11 mm of `y`.
+   - `ground(x, z, feet)` (:74–83): on the road `−0.12 + markHeight`; on the pavement `elevation(x, z, 0)`; indoors `elevation(x, z, feet)` while the feet are within 3.8 cm of the storey floor, otherwise the remembered surface at that height, or `NaN`. So grit also grows on remembered table tops and shelves.
+   - *Finds* (:411–427): one to each 10 cm cell with probability 0.51, within 0.332 m, where `|y − feet| < 0.028` (:424), drawn by `found(x, y, z, class, t)` (:257). Oak, tile, rug: a hair 4–13 cm long (`t < 0.147`), an earring back (`bauble` :247, `t < 0.23`), a broken crumb (`t < 0.58`), else a lint cloud. Slate: an ant colony (`t < 0.205`, :316), a dark grit spiral (`t < 0.553`), else a husked seed. Tar and roof: a tyre shaving with sand. Soil: nothing. With no remembered surface the class is oak indoors and slate outdoors (:423). Tree-pit earth is the custom shape `mulch` with map `humus` (`soil.js:165`), so it is not remembered and counts as slate: that is why colonies turn up "in the dirt".
+   - *Grit* (:428–469): every 1 cm cell within 0.218 m (:434), where `|ground − feet| ≤ 0.039` (:436): 1 grain on rug, 2 on oak, 3 elsewhere, coloured from `rubble[class]` (:92); on oak, rug and tile 14 % are hairs up to 7.3 mm (:452).
+   - Rug: `pile(rug, X, Z)` (:357) stands the rug's own tufts up round the eye.
+   - `atAnkle` (:484–504), spliced into the vertex shader: shrinks every instance to nothing between 13.6 and 19.6 cm from the camera (pile: 3.1–5.1 cm, and bends it away from the eye).
 
 **Adding a new kind of tiny thing.**
-- Somewhere particular: build it with `add()` at true size in the room's section. It is culled by size and collides if its kind and mode say so.
-- Everywhere on one kind of floor, at 8 mm: a new `t` range in the matching branch of `found()`, drawn with the put-functions `flint, chip, disc, pearl, curl, bent(x, y, z, len, yaw, turn, n, thick, colour, arch)`; random numbers only from `r()` (seeded per cell at :415), never `rand()`. A new floor class needs a line in `rememberSurface`, a `rubble[]` palette and a `found()` branch.
-- Visible from 7 cm and 34 cm as well: `tile()` in `grains.js`.
-- A new shape for either: a new dynamic batch through `make(geometry, capacity, mode)` (`ground-life.js:123`) or `batch(geo, capacity, map, style)` (`grains.js:18`).
+
+- In one particular place: `add()` it at true size in the room's section. It is culled by size and collides if its kind and mode say so. A `rand`-free generator of its own (`variation(seed)`).
+- Everywhere on one class of floor, at 8 mm: a new `t` range in the matching branch of `found()`, drawn with the put-functions `flint, chip, disc, pearl, curl` (`(x, y, z, w, h, d, colour, yaw, pitch, roll)`) and `bent(x, y, z, len, yaw, turn, n, thick, colour, arch)` (:155); random numbers only from `r()` (seeded for each cell at :415), never `rand()`. Mind the capacities above. A new floor class needs a line in `rememberSurface`, a `rubble[]` palette and a `found()` branch.
+- Visible from 7 cm and 34 cm too: `tile()` in `grains.js`.
+- A new shape for either: one more dynamic batch through `make(geometry, capacity, mode)` (`ground-life.js:123`) or `batch(geo, capacity, map, style)` (`grains.js:18`).
+- Both scatters lay things at `elevation()` or on a remembered top. Neither knows about holes, props or perches (section 8).
 
 ## 4. Material modes, maps, shapes
 
 ### 4.1 How a mode becomes a look
 
-`material(map, mode = 'lit', service = null)` (`render.js:1370`): one `ShaderMaterial` for each (map, mode, service) (:1462). `defines: { [mode.toUpperCase()]: 1, INK, TRAIN }` (:1400). `side: DoubleSide` always. Sections of level `'local'` and `'train'` use `passageFragment` (`transit-light.js:14`) instead of the main fragment shader. Transparent and without depth write: `glass, powder, bottleglass, prism, engineOil, gearOil, auto, scar, haze, lightgap, projected, wired, glaze, vitrine, frontage` (:1373–1386); additive: `haze, lightgap, projected`. An unknown mode string compiles as plain `lit` minus the `closeSurface` relief, at the price of a program of its own.
+`material(map, mode = 'lit', service = null)` (`render.js:1370`): one `ShaderMaterial` for each (map, mode, service) (key :1462). `defines: { [mode.toUpperCase()]: 1, INK, TRAIN }` (:1400). `side: DoubleSide` always. Sections of level `'local'` and `'train'` take `passageFragment` (`transit-light.js:14`) instead of the main fragment shader (:1402).
 
-`pass`: 0 the camera, 1 the wet-road mirror, 2 the upright mirrors (`mirrors.js:132`). `baking`: the two depth bakes.
+- Any mode string is accepted. One the shader does not know compiles as plain lighting without the `closeSurface` relief, at the price of a program of its own; it collides only if it is one of the four in 2.2.
+- Every mode discards texels with alpha under 0.47 (:653), except `powder` (:650).
+- Transparent, with no depth write (:1373–1386): `glass, powder, bottleglass, prism, engineOil, gearOil, auto, scar, haze, lightgap, projected, wired, glaze, vitrine, frontage`. Additive: `haze, lightgap, projected`. three.js orders transparent batches back to front by the centre of each batch's whole sphere and draws the instances of a batch in buffer order, which the distance partition shuffles. Two overlapping transparent things can therefore draw in the wrong order.
+- `pass`: 0 the camera, 1 the horizontal mirror, 2 the upright mirrors (`mirrors.js:132`). `baking`: the two depth bakes; they skip modes `city, ledge, vitrine, frontage, wired, glaze, auto, engineOil, gearOil` (:606), `scar, lightgap, projected, powder`, and everything beyond |z + 3| > 21.91 (:655).
 
 ### 4.2 Every mode
 
-Main shader (`render.js` unless noted). "Cube" = one `streetscape` lookup. "Mirror" = reads a planar reflection target.
+Main shader, `render.js` lines unless noted. "Cube" = a `streetscape` lookup. "Mirror" = reads a planar reflection target.
 
 | mode | look | cost and side effects |
 |---|---|---|
-| `lit` (default) | sun, sky, room light, AO, grain; close relief by `stock(map)` | baseline. Collides (small sizes). |
-| `metal` | fresnel, sun glint, synthetic room reflections indoors, cube above 0.25 m (:1273–1317) | cube. Collides. No grit layer. |
-| `label` | lit like a sign: `mix(.9, 1.17, shade)` whatever the room light (:964) | Collides. Both faces drawn. |
-| `sign` | same light; **back face discarded** (:603) | does not collide |
-| `alloy` | polished: sky bands, cube when outdoors (:1203) | cube |
-| `porcelain` | glaze: cube by fresnel, sun point (:1107) | cube |
-| `glow` | self-lit `(1.32, 1.15, .94)`, no AO, no film curve (:960) | becomes a lamp (section 0); kept 3.6× farther by the cull |
-| `neon` / `relay` | emissive × (1.71, 1.33, 1.17), front face only; `relay` drops out for 0.42 s every 9.17 s (:967) | early return |
-| `lantern` | street-lamp lens, filament by `lanternPower` (:953) | front face only |
-| `display` | emissive screen, scan lines, cube by fresnel (:687) | cube; early return |
-| `crosswalk` | signal head from a 4×4 atlas on a 49 s cycle (:677) | early return |
-| `cinema` | 24 fps film from a 4×4 atlas with weave and scratches (:989) | early return |
-| `fire` | procedural flame, discards outside the tongue (:1019) | opaque, early return |
-| `projected` | additive dust column of the Bijou beam, 12-step integral (:977) | additive; room-specific constants |
-| `haze`, `lightgap` | additive glow planes; `lightgap` is the line of light under a shut door (:581) | additive, pass 0 only |
-| `scar` | unlit transparent decal, texture as is (:576) | pass 0 only |
-| `glass` | grey-blue tint, sun streak, cube outdoors (:1267) | flagged transparent but alpha 1 |
-| `frontage` | shop-window glass with the real mirror image of the street (:1042) | mirror; on layer 1; skipped in bakes |
-| `vitrine` | display-case glass, glints only (:1067) | transparent; skipped in bakes and mirrors' layer 1 |
-| `glaze` / `wired` | skylight glass, plain / wired (:929) | transparent |
-| `bottleglass`, `prism` | coloured bottle; violet vault-light glass with cube (:1150, :1161) | transparent |
-| `powder` | alpha-textured dusting, front face only (:651, :1363) | transparent |
-| `silvered` | a mirror: real image within 2.63 m of the nearest `lookingGlass` (`mirrors.js:10`), else flat grey (:1029) | mirror |
-| `dew` | wet highlight + cube by rim (:1183) | cube; `ball` in this mode is loose soil |
-| `rainpool` | rippled puddle, cube + wet-road mirror (:1191) | cube + mirror |
-| `petal`, `leaf`, `sprig`, `linen` | translucent in back light; `leaf`, `sprig`, `linen` sway in the vertex shader (:519–531, :936–952) | — |
-| `fur` | rim light, pore mottling (:940) | — |
+| `lit` (default) | sun, sky, room lamps, window light, AO, grain; close relief by `stock(map)` | the baseline. Collides. |
+| `metal` | fresnel, sun glint, synthetic room reflections indoors, cube outdoors (:1272–1317) | cube. Collides. No grit layer (:697). |
+| `label` | lit like a sign, `mix(vec3(.9,.82,.73), vec3(1.17,1.04,.87), shade)`, whatever the room light (:953) | Collides. Both faces drawn. |
+| `sign` | the same light; back face discarded (:603) | does not collide |
+| `velvet` | no shader block: plain lighting | a program of its own; **collides**. One use, `groceries.js:527`. Elsewhere `'velvet'` is a map. |
+| `alloy` | polished: sky bands, cube outdoors (:1218) | cube |
+| `porcelain` | glaze: cube by fresnel, a sun point (:1109) | cube |
+| `glow` | self-lit, `irradiance = vec3(1.32, 1.15, .94)`, no AO, no film curve (:949, :1351) | becomes a lamp (section 0); kept 3.6 times farther by the cull |
+| `neon`, `relay` | emissive × (1.71, 1.33, 1.17), front face only; `relay` drops out for 0.42 s every 9.17 s (:956) | returns early |
+| `lantern` | street-lamp lens and filament, front face only (:942) | returns early |
+| `display` | emissive screen with scan lines, cube by fresnel (:681) | cube; returns early |
+| `crosswalk` | pedestrian signal from a 4 × 4 atlas on a 49 s cycle, LED dot grid; the two ends of the block are 9 s apart (:672) | unlit; returns early |
+| `cinema` | 24 frames a second from a 4 × 4 atlas, with gate weave, scratches and one drawn shot (:982) | unlit; returns early |
+| `fire` | procedural flame from the piece's UVs; discards outside the tongue (:1019) | opaque, unlit; returns early |
+| `projected` | additive dust column of the projector beam (:965) | additive; constants of one room |
+| `lightgap` | the line of light under a shut door (:581) | additive; camera pass only |
+| `haze` | glow planes round the station's lamps and candles (`transit-light.js:213`); all three uses are in station sections (`vigil.js:174`, `station.js:161`, `express.js:62`). **The main shader has no block for it**: above ground it would be an additive plain-lit plane | additive |
+| `scar` | unlit transparent decal, the texture as it is (:576) | camera pass only |
+| `glass` | grey-blue tint, sun streak, cube outdoors (:1266) | transparent |
+| `frontage` | shop-window glass carrying the real mirror image of the street (:1044, :1048) | mirror; layer 1; skipped in bakes |
+| `vitrine` | display-case glass, glints only (:1073) | transparent; not in outdoor mirrors; skipped in bakes |
+| `glaze`, `wired` | skylight glass, plain and wired (:896) | transparent; skipped in bakes |
+| `bottleglass`, `prism` | coloured bottle glass; violet vault-light glass with cube (:1162, :1173) | transparent |
+| `powder` | alpha-textured dusting, front face only (:650, :1363) | transparent; skipped in bakes |
+| `silvered` | a mirror: the real image within 2.63 m of the nearest `lookingGlass`, else flat `vec3(.146,.124,.096)` (:1030) | mirror; needs a `lookingGlass()` call |
+| `dew` | wet highlight, cube at the rim (:1194) | cube; a `ball` in this mode is loose soil for the dig |
+| `rainpool` | rippled puddle: cube and the horizontal mirror (:1202) | cube + mirror |
+| `petal`, `leaf`, `sprig`, `linen` | translucent against the light (:917–937); `leaf`, `sprig`, `linen` sway in the vertex shader (:521–531) | — |
+| `fur` | rim light, mottling (:923) | — |
 | `paper` | `leavesOfPaper` (`relief.js:194`) | — |
-| `edition`, `silverprint`, `teststrip` | one cell of an atlas (10×10, 4×4, 6 steps); **the cell number travels in the colour's blue channel** (:613–627) | front face only for the first two; tint is not applied |
-| `chalk` | chalk on the yard paving at 45, breaks at joints (:642) | world-specific constants |
-| `ground` | pavement and road: damp, puddles with the wet-road mirror, oil, road paint (`asphalt.js:48`) (:1113) | mirror; never culled; discarded in pass 1 |
-| `striping` | thermoplastic line with glass beads (:1235) | — |
-| `tar` | roof felt (`bitumen.js:19`) | discarded in pass 1 |
-| `shingles` | slate courses (:877) | — |
-| `slab` | set by `add()`; a floor with the letter-box holes (:597) | never culled |
-| `bryum`, `gossamer` | moss cushion; spider silk, discarded beyond 3.5 m (:1170, :1165) | — |
-| `enamel`, `auto`, `mirror` | car paint, car glass, car mirror, reflecting the street canyon (`clearcoat.js:3–64`) | cube; `auto` transparent |
-| `engineOil`, `gearOil` | iridescent drip slick with a ring every 5.8 / 4.73 s (`clearcoat.js:66`) | transparent decal |
-| `sidewall`, `vinyl` | tyre rubber; seat vinyl (:1228, :1260) | — |
-| `coal` | anthracite sheen, cellar only (`below-light.js:54`) | — |
-| `city`, `ledge`, `crown`, `tenement`, `curtainwall` | the skyline (`horizon.js:8`, :17); the last three are refitted into the back of the depth range | never culled; skipped in bakes (`city`, `ledge`) |
-| `scatter`, `forager`, `pile` | ground-life batches (`ground-life.js:484`) | — |
-| `tile`, `vault`, `stream`, `silk`, `glazed`, `flame` | station shader only (`transit-light.js:77–118`, :217) | meaningless above ground |
+| `edition`, `silverprint`, `teststrip` | one cell of an atlas: 10 × 10, 4 × 4, six steps. **The cell number rides in the colour's blue channel** (:612–628) | front face only for the first two; the tint is not a tint |
+| `chalk` | chalk on the yard paving of one address, broken at the joints (:642, :1159) | constants of one place |
+| `ground` | pavement and road: damp, puddles through the horizontal mirror, oil, road paint (`asphalt.js:48`) (:1117) | mirror; never culled; not drawn in pass 1 (:593) |
+| `striping` | thermoplastic line with glass beads (:1245) | the `striping.js` mesh |
+| `tar` | roof felt (`bitumen.js:19`, spliced at :1116) | not drawn in pass 1 |
+| `shingles` | slate courses (:878) | — |
+| `slab` | set by `add()`; the shop floor with the letter-box holes (:597–602) | never culled |
+| `bryum`, `gossamer` | moss cushion (:1188); spider silk, discarded beyond 3.5 m (:1183) | — |
+| `enamel`, `auto`, `mirror` | car paint, car glass, car mirror, reflecting the street canyon (`clearcoat.js:3`, :18, :46; spliced at :1265) | cube; `auto` transparent |
+| `engineOil`, `gearOil` | iridescent drip slick with a spreading ring (`clearcoat.js:66`) | transparent decal |
+| `sidewall`, `vinyl` | tyre rubber; seat vinyl (:1239, :1260) | — |
+| `coal` | anthracite sheen (`below-light.js:54`) | cellar only |
+| `city`, `ledge`, `crown`, `tenement`, `curtainwall` | the skyline (`horizon.js:8` `farPosition`, :17 `cityLight`); the last three are refitted into the back of the depth range | never culled or frustum-culled; skipped in bakes |
+| `scatter`, `forager`, `pile` | the ground-life batches (`ground-life.js:484`) | — |
+| `tile`, `vault`, `stream`, `silk`, `glazed`, `flame` | station shader only (`transit-light.js:34`, :77–109, :183, :196, :217) | mean nothing above ground |
 
-Not modes: `STEAM` (`life.js` particle material), `CABBIE` (`tailoring.js:14`, Sal's cloth), `INK`, `TRAIN`.
+Not modes: `STEAM` (the `life.js` particle material), `CABBIE` (`tailoring.js:14`, Sal's cloth), `INK`, `TRAIN`, `USE_INSTANCING`. `conduit.js` `relayLight` (:82) relights `metal`, `sign` and `label` inside the post tubes (:110, :114). `cellarLight` (`below-light.js:1`) relights the cellar.
 
-Light that is not a mode: several lamps are constants in the shader keyed to world coordinates (Tiny Town bulbs :1076, the oven ember at (21.307, 0.09, −2.293) :1087, the television :1092, three "micro" lamps :853). A prop moved away from those coordinates loses its light.
+**Light that is not a mode.** Several lamps are constants in the fragment shader, keyed to world coordinates. A prop moved away from them loses its light, and a new prop gets none: small lamps at (−11.31, 0.155, 4.46), (−2.93, 0.16, −6.5), (12.9, 0.13, −1) and two at (−11.71, 0.106, 4.46 ± 0.41) (:850–861); the roof nest (:864); the Tiny Town bulbs (:1085–1096); the oven ember at (21.307, 0.09, −2.293) (:1097–1100); the television's spill from (17.176, 11.356, 11.337) (:1101–1106); the darkroom lamp (:1320–1325); the projector on a loose slide (:1326–1332).
 
 ### 4.3 Maps and `tiling`
 
-- Default map `'white'` (2×2). `'limewash'` is the same texture under a name that gives stock 5. `'grain'` is the 512² noise every shader reads.
-- Art maps loaded by `preload()` (`render.js:179`): `brick, citizens, faces, flowers, leaves, market, neighbours, road, sal, salFace, sky, stone, wood` (`brick, stone, road, wood` repeat).
-- Everything else is a `canvas(name, w, h, paint, repeat, pixels, live, ink)` (:45) or `lettering(name, w, h, paper, print, paint, pixels)` (:144, one byte a texel, two ink colours, define `INK`). Area budget by name unless `pixels` is given (:53–68): `floor-*` 310 000, `edition*` 29 500, `note-*` 22 900, `binding*` 17 500, wider than 4:1 54 000, else 37 000 px²; small print is then grown (:95–110).
-- `tiling` uniform (:1396): `{brick: 0.38, wood: 0.67, granite: 5.7, road: 0.21, stone: 0.5}[map] || bondScale[map] || 0`, `bondScale` (`masonry.js:5`) = `saloonTin, oldTin` 1/0.61; `fieldRed, tapestry, flemish, lime, ashlar` 1/2.4; `fishScale` 1/1.92. When non-zero the texture is laid in **world space**, in repeats per metre, by the dominant axis (:611, :629): the instance's own UVs are ignored and the pattern runs unbroken across pieces. Zero means the shape's UVs, stretched over the instance. `wood` (0.67) also switches on plank fibres and, on storey floors, drawn board joints (:701–713); a non-zero tiling adds bump relief within 9 m (:724).
+- Default map `'white'` (2 × 2). `'limewash'` is the same white under a name that gives stock 5. `'grain'` is the 512² noise every shader reads.
+- Art maps embedded by `build.mjs:30–37` and loaded by `preload()` (`render.js:179`): `brick, faces, neighbours, road, sal, salFace, stone, wood` (`brick, stone, road, wood` repeat). `sky, citizens, flowers, leaves, market` are in `art/` but are left out of the build.
+- Everything else is `canvas(name, w, h, paint, repeat = false, pixels, live = false, ink = false)` (:45) or `lettering(name, w, h, paper, print, paint, pixels)` (:144: one byte a texel, two ink colours, define `INK`). `w, h` are design units, not pixels. Unless `pixels` is given the sheet is scaled to an area budget by name (:53–68): `floor-*` 310 000 px², wider than 4 : 1 54 000, `edition*` 29 500, `note-*` 22 900, `binding*` 17 500, else 37 000; exact size for `ao*`, `detailAO`, `grain`, `shellStripe`, `menu`. Then small print grows the sheet until a character has `goal` texels (:97–112): `[goal, most, room] = ink ? [12, 3.5, 1.3e6] : note- ? [12, 2.6, 1.5e5] : [8, 1.6, 9e4]` (most = largest growth, room = largest area), longest side 2048. A `live` canvas keeps its backing store and is never shelved.
+- `tiling` (:1396–1398): `{brick: 0.38, wood: 0.67, granite: 5.7, road: 0.21, stone: 0.5}[map] || bondScale[map] || 0`; `bondScale` (`masonry.js:5`): `saloonTin, oldTin` 1/0.61; `fieldRed, tapestry, flemish, lime, ashlar` 1/2.4; `fishScale` 1/1.92. Non-zero means the texture is laid in **world space**, in repeats a metre, on the dominant axis (:611, :629): the instance's own UVs are ignored and the pattern runs unbroken from piece to piece. Zero means the shape's UVs, stretched over the instance.
 
 ### 4.4 Every shape registration
 
-Base (`render.js:268`): `box, plane, ball (12×8), pebble (icosahedron), pole (14), twig (0.32/0.5 taper, 7), cap (same taper, 20)`.
+Base (`render.js:268`): `box, plane, ball` (12 × 8), `pebble` (icosahedron), `pole` (14 sides), `twig` (taper 0.32 : 0.5, 7 sides), `cap` (the same taper, 20 sides).
 
-Direct, `shapes.name =` (name:line):
+Direct, `shapes.name =` (117 sites; name:line):
 
 - `archaeology.js`: shard:316, clod:390, spoil:408
 - `bakeshop.js`: amethyst:36, ovenMouth:198
@@ -294,7 +326,7 @@ Direct, `shapes.name =` (name:line):
 - `homes/fortyeight.js`: unwound:323
 - `homes/interiors.js`: throwWool:281
 - `homes/plumbing.js`: shaveMirror:324, marbleSlab:404
-- `horizon.js`: tankCap:250 (`??=`; also `skyline.js:54`, `towers.js:192`, same shape)
+- `horizon.js`: tankCap:250 (`??=`; the same shape again at `skyline.js:54` and `towers.js:192`)
 - `interiors.js`: ovenDome:339, jewel:340, round:341, slim:342, handle:343, upholstery:344, **frond:1329**
 - `lint.js`: shaftFeather:70
 - `livery.js`: freshener:417
@@ -330,38 +362,40 @@ Direct, `shapes.name =` (name:line):
 - `upstairs.js`: cushion:57, drape:74
 - `vigil.js`: paperBird:246
 
-Through a helper, `shapes[name] =` (line of the assignment; names as passed):
+Through a helper, `shapes[name] =` (34 sites; the line of the assignment, then the names passed):
 
 - `render.js:461` `ring()`: `'ring' + (t / r).toFixed(3)`
-- `edges.js:27`: `'round:' + a + ':' + b + ':' + c + ':' + edge` (rounded boxes; collide as boxes)
+- `edges.js:27`: `'round:' + a + ':' + b + ':' + c + ':' + edge` (rounded boxes; they collide as boxes)
 - `archaeology.js:27` `vessel`: umbrellaInk, chemist, stoneware
 - `cinders.js:111` `carbon`: anthracite0–4
 - `coachwork.js:107` `bake`: `'shell-' + key + type`
 - `drying.js:108` `shape`: hungShirt, hungCloth
-- `homes/fortyeight.js:72` `loft`: celloCase; also keys `'bias' + n` (:122), `'sloper' + j` (:333)
-- `homes/plumbing.js:98` `profile`: `'closet' + which` and names held in variables (`foot, loop, cover, basin, under, name`)
-- `homes/river.js:40` `surface`: racingHull, yachtDeck, jib, pennant; `:46` `cable`: `'strake' + v`, `'coil' + k`, `'ropeEnd' + k`, whipping, whitespool, `'becket' + s`
+- `homes/fortyeight.js:72` `loft`: duckBust, celloCase, `'bias' + n`, `'sloper' + j`
+- `homes/plumbing.js:98` `profile`: `'closet' + which`, `'foot' + which`, `'seat' + which`, `'wcLid' + which`, `'washbowl' + (i % 3)`, `'undermount' + (i % 3)`, `'rolltop' + story` or `'enameledTub' + story`
+- `homes/river.js:40` `surface`: racingHull, yachtDeck, jib, pennant, sail46, sail146; `:46` `cable`: `'strake' + v`, `'coil' + k`, `'ropeEnd' + k`, whipping, whitespool, `'becket' + s`
 - `horizon.js:135` `form`: oneWorld, yards
 - `horology.js:148`: swanR, swanL
 - `kiosk.js:294`: `'bundling' + k`
 - `life.js:14`: cupped, rolled
-- `lint.js:30` `ribbons`: floss0–3, roost0–5
-- `livery.js:53` `film`: `'decal-' +` stamp*, violation, fares*
+- `lint.js:30` `ribbons`: `'floss' + k`, `'roost' + k`
+- `livery.js:53` `film`: `'decal-stamp' + type`, `decal-violation`, `'decal-fares' + s`
 - `luca.js:153`: `'slice' + variant`
 - `movement.js:81` `ratchet`: `'cog' + teeth`
-- `municipal.js:152` `arc`: LIBERTY, UNITED STATES OF AMERICA, ONE DIME, E PLURIBUS UNUM, ironFoot, ironThroat, ironRim
-- `pavement-cafe.js:28` `profile`: demi, saucer, ashBasin, spoon
+- `municipal.js:152` `arc`: ironFoot, ironThroat, ironRim
+- `pavement-cafe.js:28` `profile`: demi, saucer, ashBasin, spoon, sugarJar
 - `saddles.js:190`: dumplings99, dumplings26
 - `soil.js:11` `shape`: sedge, mulch, sett0–2
-- `street-cars.js:49` `surface`: bonnet, flank, lip, `'windows' | 'sideglass' | 'roof' + suffix`, wheelTub, belly; `:96`: `'cab-' + key + s`
+- `street-cars.js:49` `surface`: bonnet, flank, lip, `'windows' + suffix`, `'sideglass' + suffix`, `'roof' + suffix`, wheelTub, nose, tail, belly; `:96`: `'cab-' + key + s`
 - `street-furniture.js:326`: `'ramp' + side + k`
-- `tabby.js:162` `pelt`/`coat`: barnCoat, tomFace and others passed by name
+- `tabby.js:162` `pelt`: barnCoat, tomFace
 - `timepieces.js:316` `gear`: `'greatWheel' + n`
-- `vigil.js:29` `lathe`: swallowTea, oliveGreen, lostBell; `:251` `'paperBird' + j`
+- `vigil.js:29` `lathe`: swallowTea, oliveGreen, lostBell
 - `vines.js:66`: cordate, lanceolate, figLeaf
-- `wheels.js:9` `spun`: tyre, rimBead, boss; `:64`: `'forged' + style` (0–4)
+- `wheels.js:9` `spun`: tyre, rimBead, boss; `:64`: `'forged' + style`
 
-**Existing clash:** `shapes.frond` is assigned unconditionally twice, with different geometry: `interiors.js:1329` (shop palms, used at :1348) and `street-gardens.js:776` (used at :518). Whichever runs second draws both.
+The live list is `Object.keys(shapes)` in the test build.
+
+**Existing clash:** `shapes.frond` is assigned twice with different geometry. `interiors.js:1329` (`leafGeometry()`, run in the `block` stage for the shop palms drawn at :1348) and `street-gardens.js:776` (`gardenAssets()`, run in the later street stage). Shapes are resolved in `finish()`, so the garden frond is the one drawn for both.
 
 ## 5. Animation
 
@@ -371,79 +405,95 @@ Through a helper, `shapes[name] =` (line of the assignment; names as passed):
 export function animateParts(x, y, z, pose, build, radius = 22)      // render.js:281, returns the mechanism
 ```
 
-Every `add()` inside `build()` goes into a *moving* batch and is remembered with its rest matrix. Each frame `windClocks(time)` (:303) runs `pose(m, time)` with `m` reset to identity; the pose writes a transform **about the pivot (x, y, z) in the group's frame**, and every part gets `pivot · m · pivot⁻¹ · rest`. Rules read from the code:
+Every `add()` inside `build()` goes into a *moving* batch and is remembered with its rest matrix. Each frame `windClocks(time)` (:303) calls `pose(m, time)` with `m` reset to identity; the pose writes a transform **about the pivot (x, y, z) in the group's frame**, and every part gets `pivot · m · pivot⁻¹ · rest`. Read from the code:
 
-- skipped when the pivot is farther than `radius` from the eye (the parts stay where the last pose left them), and for a `'train'` section unless the eye is below −0.25 m and within 24 m of `express(time)`;
-- `pose` returning `true` puts the mechanism to sleep (`m.asleep`); whoever works it next must set `asleep = false`;
-- one mechanism, one rigid transform. An articulated thing is several mechanisms (the tabby is four);
-- moving parts: no fine contacts, no remembered floor, no distance cull, no frustum cull, and their baked shadow stays at the rest pose;
-- `time` is the city clock (section 0).
-- `capture(build)` (:324) returns handles `{mesh, i, rgb}` for pieces added inside it; `tintPart(part, gain)` (:331), `boundsOf(parts)` (:340). Handles stay valid through the distance partition (`visibility.js:84–92`).
+- skipped while the pivot is farther than `radius` from the eye (the parts stay where the last pose left them), and for a `'train'` section unless the eye is below −0.25 m and within 24 m of the train;
+- a `pose` that returns `true` puts the mechanism to sleep (`m.asleep`); whoever works it next must set `asleep = false`;
+- one mechanism is one rigid transform. An articulated thing is several mechanisms (the tabby is four). A call nested inside another's `build` makes an independent mechanism, not a child;
+- moving parts get no fine contacts, no remembered floor, no distance cull, no frustum cull, and their baked shadows stay at the rest pose. Each awake mechanism in range re-uploads the instance buffer of every batch it has parts in, every frame;
+- `time` is the city clock (section 0): slower for small visitors, stopped by "Street motion" Off. A mechanism that answers a hand should read `performance.now()` as `works.js:86` does;
+- `capture(build)` (:324) returns handles `{mesh, i, rgb}` for pieces added inside it, static or moving; `tintPart(part, gain)` (:331); `boundsOf(parts)` (:340). The handles follow their instances through the distance partition (`visibility.js:86–93`).
 
-### 5.2 Every use (file:line, enclosing function, what moves, radius; 22 when not given)
+### 5.2 Every use (76 call sites; file:line, enclosing function, what moves; radius when it is not 22)
 
-Clocks and instruments
-- `clockpost.js:99` `sidewalkClock`: three hands through `hands(m, t, period)` (`time.js:22`; period 43200, 3600, 60).
+Clocks and instruments (city clock)
+
+- `clockpost.js:99` `sidewalkClock`: three hands through `hands(m, t, period)` (`time.js:22`; periods 43 200, 3600, 60).
 - `facades.js:329` `cornice`: facade clock hands.
-- `interiors.js:1001`, `:1018` `clock`: wall clock hour/minute, second hand.
-- `homes/ruth.js:154` `alarm`; `homes/hall.js:117` `locket` (r 2); `homes/afterwork.js:697` hands (r 9), `:717` pendulum (r 11); `timepieces.js:115` `chronometer` hands (r 6), `:362` `skeleton` hands (r 13), `:277` `regulator` pendulum, `:174` `metronome` (r 11), `:323` `gear` wheels (r 15); `horology.js:250`, `:266` `weights`: chains stretch and weights fall (r 9, 22), `:306` `tallCase` gridiron pendulum; `homes/afterwork.js:495` `repair`: a train of gears (r 6).
-- `side-b.js:329` `hiFi`: meter needles (r 7). `post-houses.js:365` `cafe`: a gauge needle following `mailTime` (r 4). `livery.js:308` `taximeter`: the fare readout (r 16).
+- `interiors.js:1001`, `:1018` `clock`: wall clock, hour and minute hands, second hand.
+- `homes/ruth.js:154` `alarm`; `homes/hall.js:117` `locket` (r 2); `homes/afterwork.js:697` hands (r 9), `:717` pendulum (r 11); `timepieces.js:115` `chronometer` hands (r 6), `:362` `skeleton` hands (r 13), `:277` `regulator` pendulum, `:174` `metronome` (r 11), `:323` inside `gear()`: each wheel of a train (r 15); `horology.js:250`, `:266` `weights`: chains stretch and weights fall (r 9, 22), `:306` `tallCase`: gridiron pendulum; `homes/afterwork.js:495` `repair`: a train of gears (r 6).
+- `side-b.js:329` `hiFi`: meter needles (r 7). `post-houses.js:365` `cafe`: a gauge needle that follows `mailTime` (r 4). `livery.js:308` `taximeter`: nothing moves; the pose repaints the fare readout when it changes (r 16).
 
-Worked by touch (real time, `performance.now()`)
-- `payphone.js:194` `keys`: a key dips (r 1.55). `ivories.js:165`, `:200` `upright`: piano key and hammer (r 6, 4.45). `timepieces.js:40` `serviceBell`: plunger (r 6). `timepieces.js:70` `cuckoo`: the bird comes out. `curios.js:185` `onBicycle`: bell lever (r 3). `pier-match.js:216` `board`: a chess piece lifts and slides (r 6).
-- `works.js:79` `mover` (uncommitted): doors, drawers, switches; on the city clock.
+Worked by a hand (wall clock, `performance.now()`)
 
-Rotating things
-- `interiors.js:494` `records`: turntable at 3.49 rad/s. `post-houses.js:63` `shopDisc`: a disc at 1.57 rad/s (r 4). `shop-life.js:291` `toys`: a spinning top. `headhouse.js:233` `turbine`: roof ventilator. `homes/bijou.js:40` `reel`: projector reels (r 7). `homes/friday.js:36` `birthday`: six arms round a post, each at its own rate (r 5).
-- `interiors.js:787`, `:797` `toys` and `number45.js:229`, `:240` `wheel` (r 4): Ferris wheels; spokes rotate, each car is translated round the rim so it stays upright.
+- `payphone.js:194` `keys`: a key dips (r 1.55). `ivories.js:165`, `:200` `upright`: piano key and hammer (r 6, 4.45). `timepieces.js:40` `serviceBell`: plunger (r 6). `timepieces.js:70` `cuckoo`: the bird comes out. `curios.js:185` `onBicycle`: bell lever (r 3). `pier-match.js:216` `board`: a chess piece lifts and slides, and its solid goes with it (r 6).
+- `works.js:79` `mover`: doors, drawers, lids, switches; sleeps when settled.
+
+Things that turn
+
+- `interiors.js:494` `records`: turntable at 3.49 rad/s. `post-houses.js:63` `shopDisc`: a turntable at 1.57 rad/s (r 4). `shop-life.js:291` `toys`: a spinning top. `headhouse.js:233` `turbine`: roof ventilator. `homes/bijou.js:40` `reel`: projector reels (r 7). `homes/friday.js:36` `birthday`: six arms round a post, each at its own rate (r 5).
+- `interiors.js:787`, `:797` `toys` and `number45.js:229`, `:240` `wheel` (r 4): Ferris wheels. The spokes rotate; each car is translated round the rim so it stays upright.
 
 Things that sway, drip, flicker
-- `toyroom.js:280` `puppet` (r 8), `:426` `balloon`; `livery.js:419` `fir` air freshener (r 7); `post-houses.js:384` `night`: hanging strings shiver (r 4); `october.js:123` `pot`: basil stalks (r 5); `october.js:502` `skiff`: paper boat rocks (r 6); `saddles.js:294` `saddle`: dust ball rocks under a door (r 1.31); `street-gardens.js:201` `snail`: eye stalks.
+
+- `toyroom.js:280` `puppet` (r 8), `:426` `balloon`; `livery.js:419` `fir`: air freshener (r 7); `post-houses.js:384` `night`: bead strings shiver (r 4); `october.js:123` `pot`: basil stalks (r 5); `october.js:502` `skiff`: a paper boat rocks (r 6); `saddles.js:294` `saddle`: a dust ball rocks under a door (r 1.31); `street-gardens.js:201` `snail`: eye stalks.
 - `drivetrain.js:67` `leak`: an oil drop falls (r 4); `towers.js:81` `leak`: tank drip; `patio.js:320` `grotto`: fountain drops; `station.js:179` `descent`: drips (r 9).
-- `vigil.js:162` `votives`: candle flames (r 8); `:376` `toll` (r 15) and `:92` `porcelain` (r 5) tremble; `station.js:98` `catchBasin` (r 4) and `perry.js:632` `damp` (r 17) are stirred by `surge(t)` (`survey.js:133`) when the train passes.
-- `shopfronts.js:470` `owl`: the sign blinks. `homes/bijou.js:144`: 34 dust motes in the projector beam (r 5).
+- Stirred by the passing train through `surge(t)` (`survey.js:133`): `vigil.js:162` `votives`: candle flames lean (r 8); `vigil.js:376` `toll`: a bell trembles (r 15); `station.js:98` `catchBasin` (r 4); `perry.js:632` `damp`: nine fig leaves lift (r 17). `vigil.js:92` `porcelain`: three small sprays turn and bob (r 5).
+- `shopfronts.js:470` `owl`: the sign's eyes blink. `homes/bijou.js:144`: 34 dust specks in the projector beam (r 5).
 
 Animals
-- `pigeons.js:84` `bird`: head and neck peck (two dips and a glance); five birds; bodies never move.
-- `loft.js:273`, `:278`, `:292` `returnFlight`: one pigeon flies a spline circuit, hops and settles; body and two wings as three mechanisms sharing `move()` (r 86).
-- `tabby.js:242` head turns to a visitor within 2 m; `:369`, `:384` eyelids and pupils; `:400` tail (all r 12). `groceries.js:621` `biscuit`: a cat breathes (scale y, r 12), `:652` ears twitch (r 8). `homes/bijou.js:311` `cat` breathes (r 4).
-- `street-gardens.js:690`, `:719` `nectar`: a bee, body and wings, on the path `fly`. `market-day.js:212` `wasp`: wings (r 2). `homes/prints.js:301` `seedling`: one gnat (r 3). `ballooning.js:19` `crawl`: beetles shuttle along a seam and turn round at each end (r 3.8). `shellbank.js:201` `collembolan`: a springtail jumps (r 2.7). `riders.js:454` `person`: a rider waves (r 125).
-- **`sweepings.js:59` `bluestone`: 31 ants walk** (r 2.4), see 5.5.
+
+- `pigeons.js:84` `bird`: head and neck peck (two dips and a glance); five birds; the bodies never move.
+- `loft.js:273`: one call inside the wrapper `moving` (r 86), used three times: the body and the two wings of one pigeon that flies a spline circuit, hops and settles. The three mechanisms share `move()`.
+- `tabby.js:242`: the head turns to a visitor within 2 m; `:369`, `:384`: eyelids and pupils; `:400`: tail (all r 12). `groceries.js:621` `biscuit`: a cat breathes (scale y, r 12), `:652`: ears twitch (r 8). `homes/bijou.js:311` `cat`: breathes (r 4).
+- `street-gardens.js:690`, `:719` `nectar`: a bee, body and wings, along the path `fly`. `market-day.js:212` `wasp`: wings (r 2). `homes/prints.js:301` `seedling`: one gnat (r 3). `ballooning.js:19` `crawl`: beetles shuttle along a seam and turn round at each end (r 3.8). `shellbank.js:201` `collembolan`: a springtail jumps (r 2.7). `riders.js:454` `person`: a rider waves (r 125).
+- **`sweepings.js:59` `bluestone`: 31 ants that walk** (r 2.4); see 5.5.
 
 Transport
-- `toyroom.js:473` `train`: five cars round an ellipse, `a = t·0.533 − 0.361·j`, heading from the tangent (r 16). `underways.js:257` `express`: the pneumatic capsule, `capsuleZ(side, t)` (`conduit.js:112`) (r 21).
+
+- `toyroom.js:473` `train`: five cars round an ellipse, `a = t·0.533 − 0.361·j`, heading from the tangent (r 16).
+- `underways.js:257` `express`: the pneumatic capsule at `capsuleZ(side, t)` (`conduit.js:76`), one run every 25 s (r 21).
 
 ### 5.3 Animation that is not `animateParts`
 
-- Vertex shader: `linen`, `sprig`, `leaf` sway (`render.js:519–531`); `forager` wobble (5.5).
-- Fragment shader, from `time`: `fire`, `cinema`, `crosswalk`, `relay`, oil slicks, `rainpool`, puddle rings, the television's spill.
-- Whole sections: the train's meshes get `position.z = express(t)` (`render.js:1588`).
-- `T.Points`: street dust, window motes, close glints (section 8); `particleLayer` lamp halos and 22 steam particles moved in their own vertex shader (`life.js:172`).
-- Falling leaves: one `InstancedMesh` of 123 planes rewritten each frame (`life.js:240–297`; 38 under reduced motion).
-- Live canvases: the television (`homes/channel.js:215` `tv`, redrawn by `bulletin(t, p)` :208 at 18 fps when the viewer is near), the taximeter.
+- Vertex shader: `linen`, `sprig`, `leaf` sway (`render.js:521–531`); the `forager` wobble (5.5).
+- Fragment shader, from `time`: `fire`, `cinema`, `crosswalk`, `relay`, the oil slicks, `rainpool`, puddle rings, the television's spill.
+- A whole section: the train's meshes get `position.z = express(t)` (`render.js:1584`).
+- `T.Points`: street dust, window motes, close glints (section 8); `particleLayer` (`life.js:172`): lamp halos and steam, moved in their own vertex shader.
+- Falling leaves: one `InstancedMesh` of 123 planes rewritten each frame (`life.js:240–253`, :283–296; 38 under reduced motion; hidden when "Street motion" is Off).
+- Live canvases: the television (`homes/channel.js:215` `tv`, repainted by `bulletin(t, p)` :208), the taximeter.
 
 ### 5.4 People
 
-- `characters.js`: each person is a `T.Group` joint tree (root → body scaled 1/1750, modelled in millimetres → spine → torso → head; shoulder → elbow → hand; legs), one merged mesh a joint. They are **not** in the batch system: no sections, no distance groups. `person(map, h, x, y, z)` (:270). `updatePeople(t, crowdTime)` (:476) poses actors (`pose` :354) and neighbours (`animateNeighbor` :854). Two-link IK `reach` (:485). Activities: `write` :614, `breakTime` :656, `puzzle` :697, `read` :734, `walk` :762.
-- `spawnNeighbors()` (:943): Writer (0), Smoke break (1), Evening edition (2), Shopping (3), Commuter (4), Runner (5), Manny Ortiz (7); Sal is 6.
+- `characters.js`: each person is a `T.Group` joint tree (root → body scaled 1/1750 and modelled in millimetres → spine → torso → head; shoulder → elbow → hand; legs), one merged mesh a joint. They are **not** in the batch system: no section, no distance group, no baked shadow.
+- Sal is the only *actor*: `person('sal', 1.73, 0, 0, 0)` (`main.js:1081`; `person` `characters.js:270`, rig id 6), posed by `pose(r, t)` (:354) on `characterTime`, which never stops.
+- The seven *neighbours* (`spawnNeighbors()` :943): Writer (id 0), Smoke break (1), Evening edition (2), Shopping (3), Commuter (4), Runner (5), Manny Ortiz (7). `animateNeighbor` (:854) → `write` :614, `breakTime` :656, `read` :734, `puzzle` :697, `walk` :762. They run on the **city clock**: `updatePeople(peopleTime, t)` (`life.js:280`) → `updatePeople(t, crowdTime)` (`characters.js:476`).
+- Two-link IK: `reach(first, second, tip, pole, a, b)` (:485).
 - `errands.js`: `plans` (:5) for ids 3–5, stages `[x, z, yaw, pause, gesture, ...via]` joined by Catmull-Rom curves; speeds 0.96, 1.21, 2.14 m/s (:47); `errand(id, t)` (:59) → `{x, z, heading, drive, action, gesture, stop, meters}`. `walk()` takes the gait phase from `meters` and side-steps the visitor by up to 0.59 m unless `blocked()` (:846).
-- People run on `characterTime` (`main.js:744`), the city clock except after a win.
 - `life.js` `animateStreet()` (:234) returns `(t, peopleTime, animate)`: traffic (`crossings()`), rider faces, leaves, `updatePeople`, the dust cloud.
+- Pigeons: `pigeons.js` `bird` :7, `pigeons` :138. The cat: `tabby.js` `tabby` :173.
 
 ### 5.5 The ants
 
-**Bobbing ants** are the colonies of `ground-life.js`, slate-class find `t < 0.205` (:316). `ants(x, y, z, yaw)` (:218) lays a ring of 78 sand grains, a dark disc for the hole, and six ants in a rough line through the hole:
+The note (v5, 31): "the ants that can be found in the dirt are just bobbing in circles without even turning. this is not how ants move - they walk forward. they should walk forward and turn down into their little ant hole. there can be an endless stream of them coming maybe from above the tree from a point where their spawning into existence is not visible".
+
+**These are the colonies of `ground-life.js`**: the slate-class find with `t < 0.205` (:316), which also turns up on tree-pit earth (section 3). `ants(x, y, z, yaw)` (:218) lays a ring of 78 sand grains, a dark disc for the hole, and six ants in a rough line through the hole:
 
 ```js
-for (let i = 0; i < 6; i++) {
+for (let i = 0; i < 6; i++) {                                              // :235–245
   let along = (i - 2) * 0.0121 + r() * 0.003,
     side = 0.0059 * sin(i * 0.881);
-  trailingAnt(x + along * cos(yaw) + side * sin(yaw), y, z - along * sin(yaw) + side * cos(yaw),
-              yaw - 0.379 * cos(i * 0.881), i === 1 || i === 5);          // :234–244
+  trailingAnt(
+    x + along * cos(yaw) + side * sin(yaw),
+    y,
+    z - along * sin(yaw) + side * cos(yaw),
+    yaw - 0.379 * cos(i * 0.881),
+    i === 1 || i === 5,
+  );
 }
 ```
 
-`trailingAnt` (:179) builds each ant from 4–5 `ant` spheres and 18 `leg` boxes, all separate instances of mode `forager`. Their only motion is in the vertex shader (`atAnkle`, :495–502):
+`trailingAnt` (:179) builds each ant from four or five `ant` spheres and 18 `leg` boxes, all separate instances of mode `forager`, written once when the patch of ground is built. Their only motion is in the vertex shader (`atAnkle`, :495–502):
 
 ```glsl
 float radius=1.-smoothstep(.136,.196,distXZ);
@@ -455,7 +505,13 @@ float radius=1.-smoothstep(.136,.196,distXZ);
 P=m[3].xyz+(P-m[3].xyz)*radius;
 ```
 
-Why it reads as bobbing in circles: every vertex is pushed ±3.5 mm in x at 5.28 rad/s and ±4 mm in z at 4.26 rad/s. The phase terms (`P.z*15.`, `P.x*16.`) change by 0.05 rad over a 3.4 mm ant, so the whole ant slides as a rigid body round a Lissajous loop wider than its own length, centred on the point where it was built. Nothing moves it along its heading, the heading (`yaw − 0.379·cos(…)`) is fixed in the instance matrix, the legs are rigid, and the 0.07 mm term is only a shiver. The colony is also rebuilt, not advanced, each time the eye crosses a 2.5 cm cell, and the same `time` phase applies to all six. At 8 mm `time` runs at 0.28, so a loop takes about 4 s.
+Why it reads as bobbing in circles:
+
+- every vertex is pushed ±3.5 mm along world x at 5.28 rad/s and ±4 mm along world z at 4.26 rad/s. The phase terms `P.z*15.` and `P.x*16.` change by 0.05 rad over a 3.4 mm ant, so the whole ant slides as a rigid body round a closed Lissajous loop wider than the ant is long, centred on the spot where it was built;
+- nothing moves it along its heading. The heading (`yaw − 0.379·cos(…)`) is frozen in the instance matrix, so it never turns; the legs are rigid; the 0.07 mm term is a shiver;
+- the phases differ by at most 0.9 rad from one end of the 6 cm line to the other, so all six circle nearly in step;
+- at 8 mm `time` runs at 0.28: a loop takes 4.3 s in x and 5.3 s in z;
+- the colony is rebuilt, not advanced, every time the eye crosses a 2.5 cm cell.
 
 **Walking ants already exist** in `sweepings.js:55–100`: 31 `animateParts` rigs on the carved bluestone flag.
 
@@ -471,83 +527,96 @@ const at = (x, s) => [x, ridge(x, path(x, s)) + 0.00054, path(x, s)];
 }
 ```
 
-Position is a function of time along a curve, heading is the curve's tangent, the wrap at ±0.94 m is the "endless stream". Legs do not step there either.
+Position is a function of time along a curve, the heading is the curve's tangent, and the wrap at ±0.94 m is the endless stream. The legs do not step there either.
 
-**Fix for the colonies**, two workable routes:
+**Fixes for the colonies**, in order of preference:
 
-1. *On the CPU, inside `groundLife`'s closure.* While building, record for each ant the index ranges of its parts in the `ant` and `leg` batches, their rest matrices, the hole, and a distance `s0` along a trail. Each frame (the closure needs the clock passed in from `main.js:754` through `grains.js:93`) set `s = (s0 − v·t) mod L`, place the ant at `hole − s·dir` plus a small sideways meander, turn it to the tangent, and for the last 4 mm pitch it down, sink it and scale it to nothing. Wrapping at `L` ≥ 0.2 m makes the far end invisible for free, because `atAnkle` already shrinks everything beyond 19.6 cm. About 140 matrices a colony a frame. Delete the three `FORAGER` displacement lines, or keep only the shiver.
-2. *In the shader.* Give the `ant` and `leg` geometries one instanced attribute `vec4 march = (antCentre.xz, s0, trailYaw)`, declare it above `main()` under `#ifdef FORAGER`, and replace the three lines with a translation along the trail by `s0 − mod(s0 − v·time, L)`, a rotation about the ant's centre, and the dive near `s = 0`.
+1. *On the CPU, inside `groundLife`'s closure, with no state.* While building, record for each ant the index ranges of its parts in the `ant` and `leg` batches, their rest matrices, the hole and a starting distance `s0` along a trail. Each frame set `s = (s0 − v·clock) mod L`, place the ant at `hole − s·dir` with a small sideways meander, turn it to the tangent, and over the last 4 mm pitch it down, sink it and scale it to nothing. Because the place is a function of the clock and of a phase taken from the cell's own generator, a rebuild does not make the ants jump. The clock has to be passed in: `main.js:754` → `grains.js:93` → `grains.js:95`. With `L` ≥ 0.2 m the far end needs no hiding: `atAnkle` already shrinks everything beyond 13.6–19.6 cm from the camera. On tree-pit earth the trail can run to the trunk and up it, as the note asks. About 140 matrices a colony a frame. Delete the three displacement lines, or keep only the shiver.
+2. *In the shader.* Give the `ant` and `leg` geometries one instanced `vec4` attribute (ant centre x and z, `s0`, trail yaw), declared above `main()` under `#ifdef FORAGER` (a change to the vertex shader in `render.js`, not only to `atAnkle`), and replace the three lines with a translation along the trail, a rotation about the ant's centre and the dive near `s = 0`. The fade must then use the moved centre, not `m[3]`.
+3. *Authored.* Drop the procedural colony and build colonies at the eight tree pits with the `sweepings.js` pattern. Simplest, but ants then appear only where they are built.
 
-Capacity: `ant` 176 and `leg` 505 instances hold six and a half colonies of bodies but only four and a half of legs (26 and 108 a colony); more ants need bigger batches (:152–153).
+Capacity: the `ant` batch holds 176 instances and `leg` 505 (:152–153); a colony uses 26 and 108, so the legs run out during the fifth colony. On slate-class ground a find is a colony in one 10 cm cell in ten, about 3.6 colonies within the 0.33 m radius on average (derived from the constants, not counted on screen), so legless ants are already possible. More ants need bigger batches.
 
 ## 6. Sound (`sound.js`)
 
 ### 6.1 Public API
 
-`soundscape()` (:8) returns (:433):
+`soundscape()` (:8) returns (:433–580):
 
 | method | use |
 |---|---|
-| `listen(p, feet, speed, yaw, t, animate)` | once a frame (`main.js:745`); remixes at most every 37 ms; `speed` = city rate, repitches every voice |
-| `heard()` | what is audible now, loudest first, for a field note |
-| `piano(midi)` | `ivories.js:219` |
-| `bytes()` | decoded sample bytes, for `?budget` |
-| `toggle()`, `pause(state)` | sound on/off (creates the `AudioContext` on first use); suspend |
-| `depth(n)` | the size index, for the reverb and filter |
-| `land(force)` | footfall, from `stepMotion` |
-| `hand(kind = 'door', opening = true)` | **uncommitted.** Dry one-shots built from synthetic samples (`knock` :89, `creak` :105): kinds `switch, locked, door, cupboard, drawer, fridge, lid, paper, cloth, glass, metal, ding, thud, key`, anything else a small tock |
-| `travel(up)` | the brushed tone of a size change |
-| `buzzer(index)` | `landings.js` door buzzers |
-| `bicycle()` | `curios.js:202` |
-| `keypad(row, column, calling)` | `payphone.js:210` |
-| `receipt()` | `livery.js:334` |
-| `counter(twice)` | `timepieces.js:59` |
-| `win()` | |
+| `listen(p, feet, speed, yaw, t, animate)` :335 | once a frame (`main.js:745`). Remixes at most every 37 ms. `speed`, the city rate, repitches every voice. `animate` false ("Street motion" Off) stops `events()`, so every occasional one-shot; the looping beds go on. |
+| `heard()` :436 | what reaches the listener now, loudest first: `[key, space, gain, lowpass]` |
+| `piano(midi)` :441 | `ivories.js:161`, `:219` |
+| `bytes()` :458 | decoded sample bytes, for `?budget` |
+| `toggle()` :463, `pause(state)` :472 | sound on or off (the `AudioContext` is created on first use); suspend |
+| `depth(n)` :476 | the size index, for the reverb and the street filter |
+| `land(force)` :480 | footfall, from `stepMotion` |
+| `hand(kind = 'door', opening = true)` :492 | small dry cues: `switch, locked, door, cupboard, drawer, fridge, lid, paper, cloth, glass, metal, ding, thud, key`; anything else a small tock. `opening` false is the way back (a door meeting its frame). Users: `works.js:121, :131, :226`. |
+| `travel(up)` :532 | the brushed tone of a size change |
+| `buzzer(index)` :539 | `landings.js:666` |
+| `bicycle()` :543 | `curios.js:202` |
+| `keypad(row, column, calling)` :550 | `payphone.js:210` |
+| `receipt()` :557 | `livery.js:334` |
+| `counter(twice)` :566 | `timepieces.js:59` |
+| `win()` :577 | |
 
-A touch handler is called as `use(audio, notify)` (`touch.js:80` `activate`), `audio` being this object. **Not found:** any public way to play one of the *recordings*, or any sound at a position, from a handler. `start()` is private. Handlers have only the cues above, all non-positional. A positional one-shot needs a new method wrapping `start(key, space, volume, point, range, pitch)`.
+A touch handler is called as `use(audio, notify)` (`touch.js:85` `activate`), `audio` being this object. All of the cues above are non-positional, are not muffled by walls and are not repitched by the city rate.
+
+**Not found:** any public way to play one of the *recordings*, or any sound at a position, from a handler. `start()` is private. A positional one-shot needs a new method that wraps `start(key, space, volume, point, range, pitch)`; a room-space voice must be given a `point` (the room branch reads `point[0]`).
+
+Private building blocks: `rush(length, peak)` :77 (a breath of noise), `knock(key, volume, rate, delay)` :89 (a sample, dry, with a reverb send), `creak(length, from, to, volume, delay)` :105, `impact(length, hz, decay, noise)` :128, `chime(freq, offset, length, volume, type, pan)` :141, `ring(root, delay, vol, pan, scale)` :163.
 
 ### 6.2 Recordings and where each is used
 
-`art/sound/*.mp3` are embedded by `build.mjs:39–42` as `window.field` and decoded in `init()` (:55). Sources and licences: `docs/field-recordings.md`; recipes: `scripts/sound.mjs`.
+`art/sound/*.mp3` are embedded by `build.mjs:38–41` as `window.field` and decoded in `init()` (:55). Sources and licences: `docs/field-recordings.md`. Recipes: `scripts/sound.mjs` (22.05 kHz, mono except `traffic`).
 
 | file | used |
 |---|---|
 | `avenue` | bed, space `road`, 0.395 (:200) |
-| `motors` | bed `road` 0.287 (:201); bed `duct` at pitch 0.46, heard only in the tubes and vault (:207) |
-| `footsteps` | bed `cafe` at (−7.84, 1.4, −8.79) range 4.21 (:202); bed `telly` at (17.176, 11.356, 11.337) range 2.35 (:203) |
-| `oven` | bed `pizza` and pops, 6.4 |
+| `motors` | bed `road` 0.287 (:201); bed `duct` at pitch 0.46, heard only in the tubes and the vault (:207) |
+| `footsteps` | bed `cafe` at (−7.84, 1.4, −8.79), range 4.21 (:202); bed `telly` at (17.176, 11.356, 11.337), range 2.35 (:203) |
+| `oven` | bed `pizza` (:204) and pops (:227–229); see 6.4 |
 | `traffic` | a passing car every 26–44 s, `road` (:217) |
-| `turn` | a car turning at either end of the block every 16–37 s (:218) |
-| `wand` | milk steaming, `cafe`, every 26–57 s (:221) |
-| `cup` | cup on saucer, `cafe`, every 10–27 s (:224) |
-| `dove` | space `bird`, every 9–26 s, from the roof or either pavement (:230) |
-| `wings` | `bird`: roof (:238) and when the visitor comes close to the pigeons |
-| `drip` | `bird` at the tank (:240); space `water` underground (:243) |
+| `turn` | a car turning at one end of the block every 16–37 s (:219) |
+| `wand` | milk steaming, `cafe`, every 26–57 s (:222); and, at pitch 1.62, the post capsule passing in the tubes (:319, with the synthetic `catch` :318) |
+| `cup` | cup on saucer, `cafe`, every 10–27 s (:225) |
+| `dove` | space `bird`, every 9–26 s, from the roof or from either pavement (:232) |
+| `wings` | `bird`: on the roof (:238), and when the visitor comes within 1.3 m of the street pigeons (:328) |
+| `drip` | `bird`, at the roof tank (:240); space `water` underground (:243) |
 | `local` | the train, space `train`, timed by `trainTime` (:264) |
 
-Synthetic: `trio` (`trio.js`, rendered once) is the `radio` bed on the roof at (−6.578, 14.121, −16.743) and the `club` bed at (19.72, 1.16, −10.28); `tick`, `tock`, `landing`, `catch` and the new `snap`, `latch`, `wood`, `runners`, `leaf` (`impact` :128, `rush` :77); bells and chimes (`chime` :141, `ring` :163).
+Synthetic: `trio` (`trio.js`, rendered once when idle) is the `radio` bed on the roof at (−6.578, 14.121, −16.743) (:205) and the `club` bed at (19.72, 1.16, −10.28), range 5.74 (:206); `tick` and `tock` for the `heirloom` clock (:271) and the `watch` shop (:274); `landing`, `catch`, `snap`, `latch`, `wood`, `runners`, `leaf` (:66–74); the chimes.
 
 ### 6.3 Declaring a positional sound
 
-A loop is a row in `addBeds()` (:198), started by `listen()` as soon as its sample is decoded:
+A loop is a row in `addBeds()` (:198–209); `listen()` starts it as soon as its sample is decoded:
 
 ```js
 [key, space, volume, point | null, range, pitch, loop, offset]
-['oven', 'pizza', 0.463, [21.29, 1.41, -1.26], 3.44, 1, true],
 ```
 
-An occasional one-shot is a line in `events()` (:216): `occasional(key, early, late, first, fn)` (:210) fires `fn` at a random interval of `early…late` seconds of *street time*, first after `first`; `fn` calls `start(key, space, volume, point, range, pitch)` (:174). Each voice is `source → lowpass → gain → panner → master`, with a send to the reverb.
+An occasional one-shot is a line in `events()` (:216): `occasional(key, early, late, first, fn)` (:210) calls `fn` at a random interval of `early…late` seconds of city time, the first after `first`; `fn` calls `start(key, space, volume, point = null, range = 1, pitch = 1, loop = false, offset = 0)` (:174). Each voice is `source → lowpass → gain → stereo pan → master`, with a send to the reverb.
 
 ### 6.4 The oven fire, exactly
 
 ```js
 ['oven', 'pizza', 0.463, [21.29, 1.41, -1.26], 3.44, 1, true],                 // :204, the looping bed
-occasional('oven', 9.2, 14.1, 5.99, () =>
-  start('oven', 'pizza', 0.2, [21.31, 1.7, -1.38], 2.5, rand(0.66, 1.02)),     // :227
+occasional('oven', 9.2, 14.1, 5.99, () =>                                      // :227–229
+  start('oven', 'pizza', 0.2, [21.31, 1.7, -1.38], 2.5, rand(0.66, 1.02)),
 );
 ```
 
-One recording does both jobs: the bed loops it at 0.463 from the oven mouth with a 3.44 m range, and every 9.2–14.1 s a second copy of the *whole* cut is laid over it at 0.2, repitched 0.66–1.02, from a point 29 cm higher with a 2.5 m range. There is no separate crackle sample and no synthesis. The cut itself is `oven: [852107, 0.32, 7.97, 87, 7980, 0.681]` plus the `finish.oven` filter chain in `scripts/sound.mjs:22`, :33 (being reworked in the uncommitted edit).
+One recording does both jobs. The bed loops it at 0.463 from the oven mouth with a 3.44 m range. Every 9.2–14.1 s a second copy of the *whole* cut is laid over it at 0.2, repitched 0.66–1.02, from a point 29 cm higher with a 2.5 m range. There is no separate crackle sample and no synthesis. The pops stop when "Street motion" is Off; the bed does not.
+
+The cut (`scripts/sound.mjs`):
+
+```js
+oven: [852107, 0.32, 7.97, 87, 7980, 0.681],          // :22  source id, start s, length s, high-pass Hz, low-pass Hz, loop overlap s
+const finish = { oven: 'lowpass=f=3600:p=2,alimiter=limit=0.11:attack=1:release=40:level=0' };   // :33
+```
+
+and, by the comment at :26–32 and `docs/field-recordings.md:20`, the checked-in `art/sound/oven.mp3` has had a second pass over three copies end to end, keeping the middle one: `volume=3,lowpass=f=1400:p=2,alimiter=limit=0.1:attack=1:release=60:level=0`. The loop is 7.29 s long (7.97 less the 0.681 s cross-fade), 32 kbit/s. Softening it further is a matter of that filter chain, of the two volumes, or of dropping the overlaid copy.
 
 ### 6.5 How walls and floors muffle (`listen`, :335–428)
 
@@ -557,193 +626,204 @@ Distance: `gain /= 1 + (d / range)^2.88`, the vertical part of `d` weighted 1.21
 
 By `space`:
 
-- `road`, `bird`: gain × `(1 − 0.741·room)`, × 0.74 upstairs, 0.698 on the roof, 0.041 underground; low-pass `15350 / (1 + room·(11 | 17 upstairs) + …)`, 263 Hz underground.
-- `radio`: full on the roof, × 0.019 elsewhere. `train`, `duct`, `water`: by `vault`/`pipe`.
-- **Any other space name is a room** (`cafe, telly, pizza, club, heirloom, watch`, or a new one; :391–421). With `storey(y) = y < 3.94 ? 0 : 1 + min(3, floor((y − 3.94) / 3.15))`, `house(z) = round((2 − z) / 10)`, and side of the street by `x < 5.675`:
+- `road`, `bird`: gain × `(1 − 0.741·room)`, × 0.74 upstairs; 0.698 on the roof; 0.041 underground. Low-pass `15350 / (1 + room·11 + …)` (17 in place of 11 upstairs); 263 Hz underground.
+- `radio`: full on the roof, × 0.019 elsewhere. `train`, `duct`, `water`: by `vault` and `pipe`.
+- **Any other space name is a room** (`cafe, telly, pizza, club, heirloom, watch`, or a new one; :392–421). With `storey(y) = y < 3.94 ? 0 : 1 + min(3, floor((y − 3.94) / 3.15))`, `house(z) = round((2 − z) / 10)`, and the side of the street decided at x = 5.675:
 
 | listener | gain × | low-pass |
 |---|---|---|
-| same house, same storey, inside | 1 | 12 900 Hz (`telly` 2510, `heirloom` 1527) |
-| in the street, in front of that house (within 5.24 m in z) | 0.42 | 2060 |
-| same house, another storey | 0.063 | 650 |
+| same house, same storey, indoors | 1 | 12 900 Hz (`telly` 2510, `heirloom` 1527) |
+| in the street within 5.24 m in z of the source, source on the ground storey | 0.42 | 2060 |
+| same house on another storey; or in the street or on the roof within 5.24 m in z of an upstairs source | 0.063 | 650 |
 | next door, same side, same storey | 0.05 | 300 |
-| any other house, across the street indoors, the tubes, the vault | 0.015 | 507 |
+| anywhere else: two doors away, next door on another storey, indoors across the street, the tubes, the vault | 0.015 | 507 |
 
-The model knows houses and storeys only. It has no partitions within a flat and no doors: a new room sound is muffled by its coordinates alone, and a `mover` door changes nothing.
+The model knows houses and storeys only. It has no partitions within a flat and no doors: a new room sound is muffled by its coordinates alone, and a `mover` door changes nothing audible.
 
-`homes/channel.js` has no audio code. The television's sound is the `telly` bed above.
+`homes/channel.js` has no audio code. The television's sound is the `telly` bed.
 
 ## 7. Daylight through windows (`daylight.js`)
 
-### 7.1 Bake
+### 7.1 The bake
 
-- One target for both rows: 2304 × 1600, `RedFormat` colour plus `DepthTexture(…, UnsignedShortType)` (:22–23), nearest filtering (the `DepthTexture` default). Each row of buildings gets a 2304 × 800 viewport (:63).
-- The "camera" is a sheared orthographic matrix a row (:25–51). With `d` = distance in from the facade, a point maps to the place on the glass plane its light came through: `u = (z − dz·d + 23) / 40`, `v = (y + dy·d) / 14` plus the row offset, depth `(d + 2.4) / 12` (`projectWindow`, :84–88). So a row's map covers 40 m of street by 14 m of height, from 2.4 m outside the glass to 9.6 m inside.
-- `slope` (:14–18) is `[dz, dy]` a row. `roomSun = [0.806, 0.309, −0.504]` (`weather.js:12`) gives the west row (`sunward = 0`) `[0.6253, 0.3834]`: its glass takes the beam. The east row keeps `[0.18, 0.16]`, "a broad return from the lit fronts". `beamRow` (:20) is the GLSL test `P.x<0.`.
-- `bake()` (:54) renders the whole scene twice with `baking = true`: fragments are alpha-tested and then written white (`render.js:656`), modes `city, ledge, vitrine, frontage, wired, glaze, auto, engineOil, gearOil, scar, lightgap, projected, powder` discard, and so does anything beyond |z + 3| > 21.91. Shop glass does not block; sashes, awnings, furniture and people-less geometry do. Called once from `sunlight()`.
+- One depth texture holds both rows of houses: `width = 2304, height = 800` (:8–9), `new T.WebGLRenderTarget(width, 2 * height, { format: T.RedFormat })` with `new T.DepthTexture(width, 2 * height, T.UnsignedShortType)` (:22–23). So 2304 × 1600 texels of 16-bit depth, nearest-filtered (the `DepthTexture` default), no comparison sampler. The west row is drawn into rows 0–799, the east row into 800–1599 (`target.viewport.set(0, i * height, width, height)`, :67).
+- Each row is one `OrthographicCamera` whose projection is written out by hand as a shear (:26–51). With `d` the distance in from the façade plane (x = −4 west, 15.35 east): `u = (z − dz·d + 23) / 40`, `v = (y + dy·d) / 14`, `depth = (d + 2.4) / 12`. A texel is one line of light crossing the façade plane, and the map stores how far along that line the first surface is. It covers z −23…17, y 0…14, d −2.4…9.6 (awnings and sashes outside; the room and the stair hall inside).
+- `slope` holds `[dz, dy]` for each row (:14–18). `sunward = roomSun[0] > 0 ? 0 : 1` (:12). With `roomSun = [0.806, 0.309, −0.504]` (`weather.js:12`) the west row (index 0) takes the true sun direction, `[0.6253, 0.3834]`; the east row keeps `[0.18, 0.16]`, a stand-in for light returned by the lit fronts opposite. `beamRow` (:20) is the GLSL test for "this point is in the row with the beam", here `'P.x<0.'`.
+- `bake()` (:54–76) renders the scene twice into that target with the `baking` uniform set. It is called by `sunlight()` (`render.js:1522`), which then renders the sun shadow map. What shades and what does not (`render.js` fragment shader): the texture cut-out still applies (`tex.a<.47`, :653); every transparent mode writes no depth at all (`depthWrite: !glass`, `material()` :1372–1390: `glass, powder, bottleglass, prism, engineOil, gearOil, auto, scar, haze, lightgap, projected, wired, glaze, vitrine, frontage`); `city` and `ledge` are discarded (:606–607); nothing beyond |z + 3| > 21.91 (:655); station sections (`transit-light.js:30`) and the skyline (`horizon.js:19`) not at all. Everything else writes depth and returns (:656).
+- Baked at the end of `warm()` (`render.js:1520`) and again on `webglcontextrestored` (:1545–1554, which first makes every section visible). Only what was built before `warm()`, in the pose it had then, shades the window light: a `works.js` door or lid leaves the light as it was with the part at rest.
 
 ### 7.2 Sampling
 
-`openPane(p, normal, incidence, depth)` (:93–108), used by `interiorLight` (`illumination.js:135`):
+`openPane` (:93–108), complete, with the template values filled in (`sunward` is 0, the size is 2304 × 1600):
 
 ```glsl
-if(depth<.01||depth>7.94||p.y>13.48||p.y<-.002||incidence<.001)return 0.;
-vec3 uvw=projectWindow(p+normal*(.012+.013*(1.-incidence)));
-...
-float r=(p.x<0.)==true?1.21+.43*depth:6.+4.2*depth;            // beam row : other row, in texels
-float t=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583715))));
-for(int i=0;i<9;i++){
+float openPane(vec3 p,vec3 normal,float incidence,float depth){
+ if(depth<.01||depth>7.94||p.y>13.48||p.y<-.002 ||incidence<.001)return 0.;
+ vec3 uvw=projectWindow(p+normal*(.012+.013*(1.-incidence)));
+ vec2 edge=vec2(uvw.x,2.*uvw.y-step(0.,p.x));
+ if(min(edge.x,edge.y)<.002||max(edge.x,edge.y)>.998)return 0.;
+ float r=(p.x<0.)==true?1.21+.43*depth:6.+4.2*depth;      // the beam row : the other row, in texels
+ float t=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583715))));
+ vec2 disk=vec2(cos(t),sin(t));
+ float a=0.;
+ for(int i=0;i<9;i++){
   vec2 d=disk*(sqrt(float(i)+.38)*r*.333)/vec2(2304.,1600.);
   a+=step(uvw.z-.0013,texture(daylight,uvw.xy+d).r);
   disk=mat2(-.737,.675,-.675,-.737)*disk;
+ }
+ return a/9.;
 }
-return a/9.;
 ```
 
-- Nine hard depth comparisons on a spiral whose start angle is a hash of the **screen pixel**. Ten grey levels, dithered per pixel; no hardware comparison, no bilinear weights.
-- A texel is 17.4 mm along z and 17.5 mm up the glass. On a floor that is 17.4 mm by 17.5 / 0.3834 = **45.6 mm** in depth for the beam row, and 109 mm for the other row. The spiral reaches 0.96·r texels: 1.2 to 4.5 texels across a shop for the beam row.
-- Depth: 16 bits over 12 m is 0.18 mm; bias 0.0013 is 15.6 mm; the sample point is pushed 12–25 mm along the normal.
-- The result is used as `amb += day*aperture*strength*vec3(1.883,1.22,.551)*incidence` (`illumination.js:153`). In the beam row `strength` also takes the street shadow map at the point where the ray leaves the glass (:137–143), so roofs and trees opposite cut the beam.
-
-`windowMotes(scene, sampler)` (:113) and `closeAir(scene, sampler, common)` (:169) are in section 8.
+- Called once a fragment from `interiorLight` (`illumination.js:96`, the call at :135) for every surface inside a building. The result scales one term: `amb+=day*aperture*strength*vec3(1.883,1.22,.551)*incidence` (:153). In the beam row `strength` also asks the street shadow map whether the sun reaches that pane, at the point where the ray leaves the glass (:137–143).
+- Resolution. A texel is 17.4 mm along z by 17.5 mm up the façade. On a floor that is 17.4 mm × 45.6 mm (17.5 / 0.3834) in the beam row and 17.4 mm × 109 mm in the other; on a side wall 27.8 mm × 17.5 mm in the beam row. Depth: 16 bits over 12 m, 0.18 mm.
+- Filter. Nine nearest-texel lookups on a spiral, tap i at `sqrt(i + .38)·r/3` texels, the outermost at 0.96 r. `r` is 1.2 to 4.6 texels across a shop in the beam row and 6 to 39 in the other (a deliberate blur). Each tap is a hard comparison, so there are ten levels. The spiral's starting angle is a hash of the screen pixel, not of the world position. No hardware comparison, no bilinear weights.
+- Bias. The sample point is first pushed 12–25 mm off the surface along its normal (21 mm on a floor in the beam row, where `incidence` is 0.31), then the test allows 0.0013 × 12 m = 15.6 mm. So nothing lower than 2 cm casts a window shadow on the floor it stands on, every shadow on a floor ends 5.5 cm short, and an occluder must be 1.6 cm nearer the glass than what it shades.
+- The sun shadow map is filtered the same way (`shadowAt`, `render.js:558–571`): 12 taps, radius up to 2.2 texels of 2560 (a texel is 25 mm × 14 mm; `sunEye` :468), bias 0.00061 × 111 m = 6.8 cm, the same screen-pixel hash.
+- What a beam edge looks like, by construction: one-texel steps softened over 1–4 texels by nine dithered taps. The grain is fixed to the screen, so it crawls across a surface whenever the camera moves; on a floor in the beam row the filter is 4–15 cm across along z and 10–40 cm in depth, which at 8 mm fills the view. If that is to be cured: bilinear weights on the four texels round each tap (`textureGather`), or a comparison sampler with linear filtering (then `windowMotes` and `closeAir`, which read the same texture as plain depth, need their own copy of the test); and key the dither to `P` instead of `gl_FragCoord`.
 
 ### 7.3 The pale saw-tooth strip in `notes/image/glitchy-floor.jpeg`
 
-**It is not daylight.** It is two faces at exactly the same height fighting for depth: the head of the door lintel of the storey below, and the wood floor of the storey the camera is on.
+It is not daylight. It is two surfaces at exactly the same height competing for the depth buffer.
 
-Evidence, from history and code:
+- The picture arrived with the note "glitchy floor when moving" (`notes/ideas-and-issues-v3.md:13`) in commit `8bd282d`. In that tree the doorway in each flat's back partition had a plaster head `wall(0, level + 2.775, -7.94, 1.15, 0.75, 0.12, plaster)` (`landings.js:70` there), top at `level + 3.15`: the floor line of the storey above. That storey's floor was `box(0, -0.06, -4, 10, 0.12, 8, 0xe6c294, 'wood')` (`upstairs.js:339` there), top on the same line. So in every upstairs doorway a 1.15 m × 0.12 m rectangle of plaster lay in the plane of the boards, between the two door casings. Those are the teal posts in the picture, and the strip is that 1:10 rectangle seen at a slant.
+- Why teeth. Both faces give the same depth to within rounding, so the depth test is decided by the last bit. On a level surface, seen by a camera that is not rolled, depth is constant along a screen row: within one row the winner changes at one or two places, and from row to row those places jump. The result is horizontal runs of plaster of unrelated lengths, aligned with the rows of the screen and not with the boards or with any texel grid. One long side of the strip is straight because it is the real edge of the rectangle. The two pale tones are the 2× multisampling (`photography.js:115`): the test runs for each sample, so a pixel is boards, plaster, or half of each. It "glitches when moving" because any change of the camera changes the rounding.
+- Why it is not the window map. The strip is paler and greyer than the boards and of constant tone, where a beam multiplies by (1.883, 1.22, 0.551) and grades through ten levels; its teeth follow screen rows, where a beam's steps would follow 17 mm × 46 mm texels fixed in the room; it begins and ends at the door casings.
+- Already fixed, in commit `77334a3`. `add()` shortens a flush head (`render.js:398–406`):
 
-- The picture was added in `8bd282d` ("codex: v3", 16 Dec 20:45) with the note "glitchy floor when moving". In that tree every flat's back partition was built per storey at the same place (`git show 8bd282d:src/landings.js`):
+```js
+if (kind === 'box' && e[5] > 0.5 && Math.abs(e[1]) + Math.abs(e[9]) < 1e-5 &&
+    floors.some((y) => Math.abs(e[13] + e[5] * 0.5 - y) < 0.002)) { e[5] -= 0.024; e[13] -= 0.012; }
+```
 
-  ```js
-  for (const side of [-1, 1]) wall(side * 2.785, level + 1.575, -7.94, 4.43, 3.15, 0.12, plaster);   // :63
-  for (const x of [-0.627, 0.627]) { box(x, level + 1.26, -7.855, 0.12, 2.52, 0.084, trim); … }       // :64  jamb casings
-  wall(0, level + 2.775, -7.94, 1.15, 0.75, 0.12, plaster);                                           // :70  the lintel
-  ```
+  and `probe.thresholds()` (`tests/probe.js:246–271`) takes the midpoint of every door on every storey (street doors excepted), casts a ray down from 9 mm above the floor line of the storey over it, and fails with `['door head', x, z, j, n]` unless exactly one upward box face lies within 0.03 mm of that line. Today's head, `wall(0, 2.746, 0, 2 * half, 0.808, 0.12, plaster[id])` (`landings.js:205`), is still written flush and is lowered 24 mm into the 12 cm slab (`upstairs.js:182`) by that rule. By reading, the strip can no longer occur; this was not looked at on screen.
+- What the rule does not cover, so the same artefact can be built again: a box 0.5 m tall or less; a box tilted about x or z; any kind other than `box` (a `plane` laid at a floor height, a `pole` end, a custom shape); two faces in one plane at any height that is not a storey line (a landing, the road at −0.12, a roof deck, a table top with an inlay) or in any vertical plane. `thresholds()` looks only over door midpoints and only at `BoxGeometry`.
+- Fixes, smallest first. (1) A rule for authors: no visible face ends in the plane of another visible face. Stop 2 cm short or run through; a decal sits proud by an amount read from the table below. (2) In `material()` (`render.js:1370`) give the decal modes `polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2`. No polygon offset is used anywhere in `src/` now; it costs nothing and compiles no new program; the price is that at a grazing angle a decal can show through the last pixel row of a thing standing on it. A plain `lit` plane used as a decal (the doormat, for one) shares its material with boxes, so it needs a variant of the material for kind `plane`. (3) Widen the test: cast down on a 10 cm grid over every storey and fail on a second upward face within 1 mm of the first.
 
-  The lintel's top is `level + 3.15`: exactly the floor of the next storey, whose slab is `box(0, -0.06, -4, 10, 0.12, 8, 0xe6c294, 'wood')` (then `upstairs.js:339`, now `shell()` :182), top face at that same height and covering z = −8…0. On the storey above, the side partitions stand on the heads of the ones below, but the doorway is open: the lintel head below, 1.15 m × 0.12 m of pale plaster, lies in the opening flush with the wood.
-- The picture matches item for item: a pale strip about 1 : 10, running between two posts in the trim colour with cream edges (the casings at x = ±0.627), teal being `paint[2]`, 46 Hudson (`landings.js:19`), a doormat beside it.
-- The next commit, `77334a3` ("codex: v4", 22:16), added both the cure and the test that names the place:
-  - `add()`: "Cap wall heads and door lintels inside the slab above. A flush head otherwise competes with the parquet for exactly the same depth on the GPU." (`render.js:393–406`)
-  - `tests/probe.js:246` `thresholds()`: "At 46 Hudson the lintel projection used to intersect the floor exactly."
-- It cannot be the window map: the strip is paler and *less* saturated than the floor (a beam multiplies by `(1.883, 1.22, .551)`, which reddens); it has exactly three tones; its teeth are aligned to the screen, not to world texels of 17 × 46 mm.
+**"Especially at a small scale when moving slightly textures often glitch"** (`notes/ideas-and-issues-v5.md:17`). Cause not found: nothing in the code is wrong at one place. Three things get worse as the visitor shrinks. They are given likeliest first; the ranking is an inference from the constants, and none of them was observed.
 
-Why the edge is jagged: both faces produce the same depth up to rounding. The two are different triangles, so the interpolated depth of each differs by a few units in the last place, and the sign of that difference flips along lines that are straight in screen space. The camera pass is 2× multisampled (`photography.js:115`), and the test is made per sample: a pixel shows wood, plaster or the half-and-half mix, which are the three tones. One long edge of the strip is the true edge of the lintel (straight); inside it the winner alternates in screen-aligned triangles. It moves when the camera moves because the rounding does.
+1. *Depth precision.* `eye.near = Math.min(0.078, stature * 0.113)` (`main.js:487`), far plane 460 m, 24-bit depth (`photography.js:116`). One depth step at distance z is about `z² / (near × 2²⁴)`, so a layer δ proud of the surface behind it, seen square-on, starts to fight beyond `sqrt(δ × near × 2²⁴)`:
 
-State now: the lintel is still nominally flush (`landings.js:205` `wall(0, 2.746, 0, 2 * half, 0.808, 0.12, plaster[id])`, top 3.15), and `add()` lowers it 24 mm into the 12 cm slab. By reading, the strip in the picture can no longer occur. Not checked on screen.
+| visitor | near | step at 3 m | at 8 m | at 20 m | δ = 0.5 mm fights beyond | 1 mm | 2 mm | 4 mm |
+|---|---|---|---|---|---|---|---|---|
+| 1.75 m | 78 mm | 0.007 mm | 0.05 mm | 0.31 mm | 26 m | 36 m | 51 m | 72 m |
+| 34 cm | 38 mm | 0.014 mm | 0.10 mm | 0.62 mm | 18 m | 25 m | 36 m | 51 m |
+| 7 cm | 7.9 mm | 0.068 mm | 0.48 mm | 3.0 mm | 8.1 m | 11.5 m | 16 m | 23 m |
+| 8 mm | 0.90 mm | 0.59 mm | 4.2 mm | 26 mm | 2.8 m | 3.9 m | 5.5 m | 7.8 m |
 
-What the cap does not cover (each can make the same picture again):
+   The decals in the game are 0.19–0.46 mm (`powder` planes: `homes/bijou.js:271`, `homes/hall.js:452`, `luca.js:394`), 0.6 mm (doormats, `landings.js:318`), 0.92 mm (`lightgap`, :255), 2 mm (`scar`, :188) and 4 mm (the lobby strip, :94) proud. At 8 mm every one of them is inside its fighting distance across a room, when it is seen from above or face-on: a poster or a scar on the far wall, a floor decal seen from a shelf, a stair or a table. A decal on the floor the visitor stands on is safe (seen at a graze the gap along the ray grows: it fights only beyond `δ × near × 2²⁴ / eye height`, about δ × 2·10⁶). The zoom (`easeZoom`, `main.js:374`) magnifies exactly the unsafe cases. Cure: the polygon offset of fix (2) above. The structural cure is a float depth buffer with reversed depth (three 0.187 has `reversedDepthBuffer`, which needs `EXT_clip_control`), and then every depth read in `photography.js`, `lens.js`, the bakes and `farPosition` must be turned round.
+2. *Shadow grain fixed to the screen* (section 7.2). Both filters dither by `gl_FragCoord`. A penumbra that is a hand wide at full size is the whole field of view at 8 mm, and its grain reshuffles with every small move.
+3. *World coordinates in 32-bit floats.* The vertex shader computes `P=(m*vec4(position,1.)).xyz` in world metres and `gl_Position=projectionMatrix*viewMatrix*vec4(P,1.)` (`render.js:517`, :533). A float near x = 21 or z = −18 has steps of 1.9 µm (0.95 µm between 8 and 16 m, 0.48 µm between 4 and 8), and one pixel at 1080 rows covers 12 µm on a surface 1 cm away. Two effects, both emulated (the shader's arithmetic repeated in 32-bit floats outside the game): (a) the relief normal is built from screen derivatives of `P` (`vec3 a1=dFdx(P),a2=dFdy(P)`, `relief.js:181–185`; the same construction at `render.js:730–732` and `transit-light.js:121–123`). For an 8 mm visitor in the east shops the bump vector comes out at least 3–8 % wrong on average within 3 cm, and more than 0.1 off on 2–6 % of pixels within 1.5 cm, in a pattern that changes with every move of the eye; half that in the west shops, under 0.5 % near x = z = 0, under 1 % at 7 cm and above beyond 3 cm. (b) Vertices 3 mm from an 8 mm eye land 0.2 px off on average and up to 1 px (east shops), at most 0.3 px at 1 cm. Cure for (a): pass `P − cameraPosition` from the vertex shader as its own varying and take the derivatives of that (the subtraction is exact; the small numbers interpolate cleanly). Cure for (b): transform that same relative position with `mat3(viewMatrix)`.
 
-- boxes 0.5 m tall or less, boxes tilted about x or z, every kind that is not `box` (`pole`, custom shapes), planes laid at exactly a floor height;
-- any plane other than the five storey lines: landings, the road at −0.12, roof decks, table tops (an inlay flush with a top);
-- `thresholds()` looks only at door midpoints on upper storeys and only at `BoxGeometry`.
-
-Fix proposals, smallest first:
-
-1. Keep the rule for new content: nothing visible from above ends exactly on a floor line. Stop wall heads 2 cm short, or run them through the slab.
-2. Give the `slab` material a small negative polygon offset (`polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1` in `material()` for that mode) so a floor wins every exact tie; decals a fraction of a millimetre above still win.
-3. Widen `thresholds()`: for every storey, cast down on a 10 cm grid and fail on a second up-facing face within 1 mm of the floor.
-
-About the separate, still open note 17 ("at a small scale when moving slightly textures often glitch"), **not found** as a single cause by reading. What the code does say:
-
-- Decals just above a floor (doormat +0.6 mm `landings.js:318`, light gap +0.92 mm :255, lobby strip +4 mm :94) are safe for a visitor standing on that floor at any size, because `eye.near = min(0.078, 0.113·stature)` (`main.js:487`) shrinks with the eye height. With a 24-bit depth buffer (`photography.js:116`) a decal `δ` above a plane, seen from height `hc` above it, starts to fight beyond `z ≈ δ·near·2²⁴ / hc`. Standing: `z ≈ δ·2·10⁶`, never. An 8 mm visitor 1 m up (a counter, a sill): 9 m for the doormat. An 8 mm visitor at a roof edge looking at road paint 1.8 mm proud: 2 m. Small size plus height is the case that fights.
-- Both shadow filters (`shadowAt` `render.js:558`, 12 taps, and `openPane`, 9 taps) rotate by a hash of `gl_FragCoord`. The dither is fixed to the screen, so it crawls over surfaces at the slightest move, and their footprints are fixed in metres (shadow texel 25 mm; penumbra to 55 mm; window texel 17 × 46 mm). At 8 mm a penumbra is several body lengths wide: the visitor stands inside the noise. This is the likeliest reading of "textures glitch when moving slightly"; it is an inference.
-- Vertices are transformed in 32-bit floats at world coordinates up to 34 m (`P=(m*vec4(position,1.)).xyz`, then `viewMatrix*vec4(P,1.)`, `render.js:517`, :532). One unit in the last place at 16–32 m is 1.9 µm; a pixel at 1 cm from an 8 mm visitor's eye is about 12 µm. The subtraction can cost a few units, a quarter to a whole pixel of wobble at the closest distances. Also an inference.
-
-If beam edges do show steps at small sizes: sample the depth texture with hardware comparison and linear filtering (`compareFunction` on the `DepthTexture`, `sampler2DShadow`), or weight the nine taps bilinearly, and tie the dither to world position instead of `gl_FragCoord`.
+   To tell the three apart on screen: (1) flickers in patches on things metres away and stops when `eye.near` is raised; (2) is grain inside shadow edges only; (3) is confined to the nearest centimetres, is stronger east of the street and north of z = −16, and vanishes near the origin.
 
 ## 8. Dust and motes
 
-### 8.1 Everything that draws floating or lying dust
+### 8.1 Everything that draws dust
 
-| what | where | rules |
-|---|---|---|
-| street dust | `life.js:256–275`, `mote` | `T.Points`, 1050 points at `rand(−11, 15) × rand(0.1, 5) × rand(−18, 13)`, `PointsMaterial` size 0.016 (attenuated: about 8.6 px at 1 m, 86 px at 10 cm, at 1080 px), additive, warm; the whole cloud drifts ±0.53, ±0.15, ±0.6 m (:281). Never hidden: it fills the street and reaches 7.5 m into the west shops and their first storey. |
-| window motes | `daylight.js:113` | 412 additive points; shown when the eye is inside a building (−0.42 … 7.92 m deep, 0 < y < 13.41). Snapped to the eye's storey floor and address centre (`render.js:1616`); spread 0.2–4.8 m in from the glass, ±4.35 m along it, 0–2.85 m up. Lit only where one tap of the window map says so; 1–4 px; fade 4–7.9 m away. |
-| close glints | `daylight.js:169`, `closeAir` | 322 additive points in a box of 54 body heights wrapped round the eye; only when `lens.height < 0.137` (7 cm and 8 mm). Lit by the street shadow map outdoors and by the window map indoors (depth ≤ 7.91, y ≥ 0); from 0.5 to 26 body heights away, 1–6 px. |
-| projector beam | `homes/bijou.js:144` (34 moving specks), mode `projected` | one room |
-| dust ball | `saddles.js:294` | under each flat door |
-| flour, dustings | mode `powder` planes (`luca.js`, `homes/bijou.js`, `homes/hall.js`) | static |
-| guide glints | `last-steps.js` | the route hint |
-| **grit and finds on the ground** | `ground-life.js` (8 mm) | section 3 |
-| **pebbles and chips** | `grains.js` (34 cm and below) | section 3 |
+| what | where | when it is drawn | where it can be |
+|---|---|---|---|
+| street dust | `life.js:254–275`: `T.Points`, 1050 points, `PointsMaterial` size 0.016 in world units, additive, 0xffd98a at 0.61 | always (never hidden) | fixed box x −11…15, y 0.1…5, z −18…13, the whole cloud swaying ±0.53, ±0.15, ±0.6 m (:281). It is not clipped to the street: it reaches 7.5 m into the west shops and 1 m up their first storey. With size attenuation a point is about a centimetre across in the world, whatever the visitor's size |
+| window motes | `windowMotes` `daylight.js:113–165`: 412 additive points | eye inside a building, or within 0.42 m outside the façade, 0 < y < 13.41 (:161) | snapped to the visitor's storey floor and address centre (`render.js:1616`); 0.4–4.6 m in from the glass, ±4.35 m along z, 0.09–2.7 m above the floor; a point shows only where one tap of the window map says it is lit (:140), fading out between 4 and 7.9 m from the eye |
+| close glints | `closeAir` `daylight.js:169–234`: 322 points | `lens.height < 0.137` (the 7 cm and 8 mm sizes), set each frame at `render.js:1566` | a cube of 54 body heights round the eye that wraps as the eye moves, seen from 0.5 to 26 body heights away; outdoors lit by one tap of the sun shadow map; indoors by one tap of the window map, and only at y ≥ 0 and depth ≤ 7.91 (:208–211) |
+| projector specks | `homes/bijou.js:144` (an `animateParts`) and mode `projected` | with their section | the beam in the Bijou flat |
+| dust ball | `saddles.js:294` (an `animateParts`) | with its section | under a saddle stand |
+| `powder` planes | mode `powder` (section 4.2) | with their section | flat stains 0.2–0.5 mm above a surface |
+| grit and finds | `ground-life.js` (section 3) | 8 mm size only: `p.y - feet < 0.0125` (:390) | within 22 cm (grit) or 33 cm (finds) of the eye, laid on `ground()` |
+| pebbles and chips | `grains.js` `tile()` :41 (section 3) | eye less than 0.56 m above the feet (:97): 34 cm and below | 7 × 7 one-metre tiles round the eye, laid on `elevation()` |
+
+Also `particleLayer` (`life.js:172`: lamp halos and steam, two draws; `setGlint` :164 switches a halo off) and the guide's glints (`last-steps.js:15`). Neither is dust.
 
 ### 8.2 Why dust floats over the open letter boxes
 
-The note is "the dust on the ground persists, floating over open letter boxes". It is the two ground scatters, not the airborne points.
+The letter box in a shop floor is not a hole in any mesh. It exists in two places only: a `discard` in the floor's shader (`#ifdef SLAB`, `render.js:597–602`) and the walking surface `underfoot()` (`conduit.js:31`). The opening is 23 cm long (depth 7.235–7.466 from the façade) and 5.2–7.3 cm wide, at the eight `stops`.
 
-The letter box exists in two places only: the fragment shader throws away the floor there (`#ifdef SLAB`, `render.js:597–602`), and `underfoot()` (`conduit.js:31`) lets an 8 mm visitor down the ramp. Neither scatter asks either of them where the floor is:
+The ground-level scatter knows neither. `ground()` (`ground-life.js:74–83`) ends with `return elevation(x, z, feet)`, and `elevation()` indoors is `floors[floorIndex(from)]` (`geography.js:164`): 0 right across the opening. So at the 8 mm size the grit and hairs (two pieces for each square centimetre of an oak floor, :428–468) and the finds are laid at y = 0 over the hole exactly as on the boards beside it: some 280 pieces across one opening. They also persist on the way down: `worldY` stays the storey floor while the feet are within 3.1 cm of it (:402), grit is kept while `abs(g - feet) <= 0.039` (:436) and finds while `abs(y - feet) < 0.028` (:424), so the carpet hangs overhead for the first 3–4 cm of the descent, five body heights. `grains.js` does the same for the larger sizes: `y = elevation(x, z, level)` (:50), and its only indoor exception is `address(x, z).depth > 7.75` (:52), while the opening is at 7.24–7.47. At 16 pieces a square metre that is a pebble over about one opening in five, in the same place every time.
 
-- `ground-life.js` `ground(x, z, feet)` (:76–85) returns `elevation(x, z, feet)` indoors, which is the storey floor, 0. Grit is kept wherever `|0 − feet| ≤ 0.039` (:436) and finds where `|y − feet| < 0.028` (:424). So grains, hairs and crumbs are laid at y = 0 straight across the 23 cm × 5–7 cm opening, where there is no floor to lie on, and they are still generated at y = 0 while the visitor walks down the first 3.9 cm of the ramp (five body heights): the dust stays up in the mouth overhead.
-- `grains.js` `tile()` (:41–68) puts pebbles at `elevation(x, z, level)` (:50) and only skips `depth > 7.75` (:52). The slot is at depth 7.235–7.466. With 16 pebbles a square metre indoors about one slot in five has a pebble hanging in it, visible from 34 cm down.
-
-The street dust cloud and the close glints also pass over the openings, but they float everywhere by design.
+The airborne points are not the cause. The street dust holds 0.27 points a cubic metre, barely reaches the west openings (x −11.47…−11.24 against a cloud that ends near −11.5) and never the east ones. The motes and the close glints hang in the air over boards and opening alike, only where the window map says lit, and the glints are not drawn below y = 0 indoors.
 
 ### 8.3 Fix
 
-Ask the conduit. In `ground-life.js`:
+In `ground-life.js` (`conduit.js` imports only `time.js`, so there is no cycle):
 
 ```js
 import { station, slot, end, lip } from './conduit.js';
-// Nothing lies on a hole. The margin covers the longest find (a hair, 7 mm).
-const overSlot = (x, z, pad = 0.008) => {
+// The floor shader cuts lip(d) + 0.002 either side of the stop (render.js:601).
+export const overSlot = (x, z, reach = 0.011) => {
   if (x >= -4 && x <= 15.35) return false;
   const { d, offset } = station(x, z);
-  return d > slot - pad && d < end + pad && offset < lip(d) + 0.002 + pad;
+  return d > slot - reach && d < end + reach && offset < lip(d) + 0.002 + reach;
 };
-function ground(x, z, feet) {
-  if (x > 1.66 && x < 9.64) return -0.12 + markHeight(x, z);
-  if (x >= -4 && x <= 15.35) return elevation(x, z, 0);
-  if (overSlot(x, z)) return NaN;            // both callers already skip a non-finite ground
-  …
+// in ground(), in place of the last line:
+if (feet < 1 && overSlot(x, z)) return NaN;      // ground storey only
+return elevation(x, z, feet);
 ```
 
-and in `grains.js` `tile()`, beside the existing skips: `if (indoors && !level && overSlot(x, z, 0.004)) continue;` (export `overSlot`, or repeat the test). `lip(d) + 0.002` is the half-width the shader discards. Tiles and cells are seeded independently, so no other scatter moves. Laying the grit on the ramp instead (`invert·(d − slot)/(end − slot)`) is possible but the ramp is brass and swept by feet; bare is right.
+Both callers already drop a non-finite ground (:424, :436). The 11 mm margin is the jitter of a piece round its cell point (±2.55 mm on each axis, :448–449) plus the longest grit hair (7.3 mm, :457); it also covers the small finds. One find does not fit in it: the long hair of `found()` (:260–273, `0.039 + r() * 0.09` m long, the branch `t < 0.147`, that is `kind < 0.075` in the loop at :416). Add `&& !(level === 0 && kind < 0.075 && overSlot(u, v, 0.13))` to the test at :424. Every cell is seeded on its own (`hash(i, j, …)`, :415 and :430), so nothing else moves.
 
-If the airborne points are also wanted out of the shops: hide `mote` when the eye is more than 0.3 m inside a building (`mote.visible = depth < 0.3` in the closure at `life.js:276`), or give it the window-map test the other two clouds use.
+In `grains.js` `tile()` the test must not `continue` before the remaining random draws of that piece, or every later piece in the tile changes. Compute `const over = indoors && !level && overSlot(x, z, 0.01);` after line 53 (`level` there is a height, 0 for the ground storey; 1 cm is half the longest chip) and call `(over ? skip : chip)(…)` and `(over ? skip : pebble)(…)` with `const skip = () => {};`, so the arguments are still evaluated.
+
+Optional, a separate matter: the street dust is drawn inside the west shops at a size that ignores the visitor's size. Hide `mote` when the eye is more than 0.3 m inside a building (`address(x, z).depth > 0.3`), or clip its box to x −3.5…14.9.
 
 ## 9. Budgets and checks
 
-### 9.1 Builds
+### 9.1 Builds and entry points
 
-`node build.mjs` → `index.html`. `node build.mjs --test` → `.local/test.html` with `tests/probe.js` appended to `main.js` (same module scope, so it sees `fits`, `heights`, `hides`). `?check` and `?budget` are query strings of the test build (`tests/probe.js:828`, :846).
+- `node build.mjs --test` appends `tests/probe.js` to `main.js` before bundling (`build.mjs:15`), so the probe runs in the game's own scope and reads `fits`, `footing`, `heights`, `hides`, `eye`, `scene` directly. Output `.local/test.html`. `tests/budget.js` is pasted ahead of the bundle in the test build only, and runs only for `?budget` (`build.mjs:54`).
+- `?check` (`tests/probe.js:848–872`) waits for `gameReady`, runs `check()` and nine more lists, and shows the failures as JSON or "N hiding spots passed collision, route and tag checks…".
+- `?budget` (:831–847) shows a live table: `buffers`, `textures`, `targets`, `heap` from `tests/budget.js`, `audio` (`audio.bytes()`), `images` (`probe.stats().backingBytes`, :132), and their sum as "Tracked".
+- Also on `window.probe`: `whatBlocks(x, z, h, from)` :32, `canStand(x, z, h, y)` :45 (`{fits, feet}`), `at(x, z, yaw, pitch, n, level, aerial, seconds)` :326 (place the eye), `passes()` :352, `state()` :272, `track()` :367, `aim(d, i, offset)` :374, `clearance()` :29.
+- `tests/clearance.js` `clearance(scene, fit, ground)` returns `{ at, audit }`; `audit(xa, xb, za, zb, h, y, step = 0.3, n = 5)` counts samples that `float` or are `buried`. It is not part of `?check`.
 
 ### 9.2 Budgets
 
-- **Memory: 500 MB of tracked resources** (`README.md:81`). `tests/budget.js` hooks WebGL2 allocation calls and exposes `window.budget()` → `{buffers, textures, targets, heap}`; the `?budget` overlay adds decoded audio and canvas backing bytes. No threshold is enforced in code. Last recorded: 463 MB at 1080p after collection, 548 MB transient (`docs/overnight-checks.md:25`); textures went from 303 to 350 MB with the small-print change (`agents/claude/HANDOFF.md:27`). Head-room is about 35 MB. A canvas costs its area × 4 bytes × 4/3 (lettering × 1); section 4.3 gives the default areas.
-- **Draw calls, triangles: not found.** No number anywhere. `probe.passes()` (`tests/probe.js:352`) reports `[calls, thousand triangles]` for each scene render of a frame; that is the only instrument. The frame-time guard in `main.js:761–768` lowers resolution after sustained frames over 39 ms.
-- Shader programs: one for each distinct mode (× `INK`, × station shader), compiled in `warm()`.
+- **Memory: a 500 MB target for tracked resources** (`README.md:81`). No code enforces it. `tests/budget.js` hooks `bufferData`, `texStorage2D` and the two `renderbufferStorage` calls. A texture counts `w × h × bytes × (1 − 4^−levels) × 4/3`: 5.33 bytes a texel for a colour canvas with its mipmaps (512² = 1.4 MB, 1024² = 5.6 MB, 2048² = 22 MB), 1.33 for lettering (one byte a texel, `t.format = T.RedFormat`, `render.js:165`), 1 for an AO mask (:121). `images` adds 4 bytes a texel for every canvas that still holds its backing store (live canvases). An instance is 64 bytes of matrix and 12 of colour.
+- **There is no measured head-room.** The last recorded total is 463 MB after a forced collection and 548 MB transient, at 1920 × 1080 (`docs/overnight-checks.md:25`). That was before the lettering change that took textures from 303 MB to 347–350 MB (`agents/claude/done/034-a-real-sink-and-signs-you-can-read.md:41`, `agents/claude/HANDOFF.md:27`), and before everything built since. On paper the total is already about 510 MB. Treat the budget as spent: measure with `?budget` before and after, and pay for a new sheet by shrinking or sharing another.
+- **Draw calls and triangles: not found.** There is no numeric budget anywhere in the repository. `probe.passes()` (:352) returns `[calls, thousand triangles]` for each render of the scene inside one `draw` (the camera pass and any mirror or reflection pass that is live). Each new batch key `kind:map:mode:section:moving` is one more draw in every pass that sees its section. The only run-time guard is the resolution governor (`main.js:761–768`): a counter gains 1 for a frame over 39 ms and loses 2 otherwise; past 85, `quality *= 0.84`, while `quality > 0.64`.
+- **Shader programs:** one for each combination in use of mode, `INK` and station shader (section 4.1). All are compiled in `warm()` before play, which is the longest wait of the build (`render.js:1500`). A new mode lengthens it; a new map or shape does not.
+- **Fixed capacities** that fail silently when exceeded: the pebble, chip and reed batches of `grains.js` (5000, 1000, 1300, :34–36; a full batch drops the piece, :27); the eight batches of `ground-life.js` (`flint` 6600, `chip` 4100, `disc` 431, `pearl` 643, `curl` 80, `tuft` 7120, `ant` 176, `leg` 505, :146–153; same rule, :135); eight lamps for each building storey (section 0).
 
-### 9.3 What `?check` runs (`tests/probe.js:846–872`) and what new solid objects break
+### 9.3 What `?check` runs
 
-Fails if any of these returns a failure:
+| function (`tests/probe.js`) | asserts | new content that fails it |
+|---|---|---|
+| `check()` :763–829 | for the three hide lists (1.75 m, 34 cm, 7 cm): a flood from (−0.474, 9.43) over a 15 / 8.4 / 3.8 cm grid using `fits` and `elevation` (steps up to 0.161); throws `Escaped block at` if it reaches x < −22.09, x > 33.421, z < −23.2, z > 17.2, or upstairs x outside −15.5…26.75 (:791). Then for every hide: one of 48 spiral points at radius `h(1.24 + 0.035 i)` is flooded, fits, and tags Sal from there (`reachable`); the hide itself fits (`free`); `route()` reaches it with every leg `clear` at that size (`route`) | a solid on a hide (`street.js:33 streetHides`, `interiors.js:70 shopHides`, `upstairs.js:45 upstairsHides`, `beyond.js:4 additionalHides`) or filling the ring round it; anything between that ring and Sal; narrowing the only way to a hide below body width plus one grid step (0.70 m, 0.19 m, 0.06 m); a gap in a boundary wall |
+| `thresholds()` :246 | exactly one upward box face on the floor line over every door midpoint (section 7.3) | a box whose top lies in the plane of a floor in a doorway; a missing floor there |
+| `tubes()` :140 | an 8 mm visitor walks, millimetre by millimetre, down each of the eight letter-box ramps, along the run, up the next, and across the east–west crossing, ending at the exact levels `invert`, 0 and `feederY`; 7 cm fits nowhere in it | a solid or a contact-mode piece (section 2.2) on the line through a stop, from 10 cm in front of its slot to the back of it, or in a run |
+| `station()` :175 | grate ladders, the exchange, rail step, scupper, rail shelf, vigil ledge, the arches at all four sizes, the platform steps to 0.1 mm, train continuity | anything on the platform edge, in an arch, or on those steps |
+| `rooms()` :413 | for all eight houses: stair arrows; a full-size route from the street start to the stairs with every leg clear (`main aisle`, :436–441); every stair leg at all four sizes both ways (:442–452); every door both ways, where a shut door passes only 7 cm and 8 mm (:453–462); roof passages, landings, railings and edges (:468–497); yard doors, links, pickets, posts (:498–518); a pull-up and return at 7 cm and 8 mm on every `handhold` whose base is above 3 m and at thirteen fixed ground-floor points (:542–557: landing within 0.2 mm, `missing handhold`, `bad landing`); the service mast; the tank ladders at four sizes; the flour bin, the bakery ladder, the ash slot; `covered opening` (:666: no instance other than mode `petal` over the dig cut at (−19.099, 15.636) or the bakery hole); the yard cut; the garden bridge | furniture across a shop's door-to-stairs line (leave 0.70 m); anything on a stair, in a door swing or on a roof passage; a contact-mode piece on a handhold's foot or landing (it changes `footing` by more than 0.2 mm); a prop over the two openings |
+| `roofWalk()` :110 | two sloping roof walks at 7 cm and 8 mm, and that 34 cm and 1.75 m cannot follow | solids on those two strips |
+| `workshopChecks()` :48 | named crossings at 7 cm and 8 mm that must end within 2.4 mm of a stated height: the toy house stairs at No. 45, the payphone, the watch bench, the long-case clock, a roost, a lock, a sofa, a folded page; and three places where 7 cm or 34 cm must not fit | any new piece in those miniatures |
+| `hallViews()` :390 | from the pavement at each shop door, at 7 cm, the stair hall behind the shop is still being drawn | changes to `section()` culling; moving a stair hall's boxes |
+| `street()` :708–762 | road paint is a 1.8–3.4 mm step; `Check meter` is reachable and not through a car; all 88 piano keys answer by name; the three walkers (`Commuter`, `Runner`, `Shopping`, exactly three) never fail `fits(x, z, 1.4, 0)` over 920 samples at 0.1 s (:742–753); both street closures shut to 7 cm and 8 mm | a solid on a walker's curve (`errands.js:5`); a touch target between the eye and the meter or the keys; renaming those titles |
+| `cast()` :705 → `tests/cast.js` | exactly eight people (`Missing member of cast`; the arrays are sized 8), finite vertices, wrists within 7 mm, `Cup missed lip` within 1 mm at t = 15 s, feet above ground; 225 samples at 0.1 s | a ninth person in `actors` or `neighbors`; a rig id above 7 |
 
-1. `check()` (:763). For each difficulty `d` = 0, 1, 2 (`h` = 1.75, 0.34, 0.07):
-   - flood fill with `fits` from (−0.474, 9.43, 0) on a grid of 0.15 / 0.084 / 0.038 m, heights from `elevation()`, steps ≤ 0.161. Throws `Escaped block at …` if it reaches x < −22.09, x > 33.421, z < −23.2, z > 17.2, or upstairs x outside −15.5…26.75.
-   - for each hide of that difficulty: one of 48 points on a spiral of radius `h·(1.24 + 0.035·i)` must be flooded, `fits`, and tag Sal from there (`reachable`); the hide's own spot must `fits` (`free`); `route(fits, …)` from the start must exist and every leg be `clear` (`route`).
-   - Breaks when: a new solid stands on a hide (lists: `street.js:33` `streetHides`, `interiors.js:70` `shopHides`, `upstairs.js:45` `upstairsHides`, `beyond.js:4` `additionalHides`), fills every spiral point round it, hides Sal from all of them, or narrows the only way to it below the flood (safe widths: 0.70 m at 1.75, 0.19 m at 0.34, 0.06 m at 0.07). Removing a wall or adding a floor outside the block trips `Escaped`.
-2. `thresholds()` (:246): section 7.3.
-3. `tubes()` (:140): 8 mm routes through every letter box, junction and hatch levels; 7 cm must not fit.
-4. `station()` (:175): grate ladders, scupper, rail shelf, arches at all four sizes, steps, the train.
-5. `rooms()` (:413), per building:
-   - stair arrows; **`main aisle`**: a full-size route from the street to the stairs through each shop, every leg `clear` (:436–440). A new fixture in a shop's through-way fails here first;
-   - stairs at every size both ways; flat doors (a shut one passes 7 cm and 8 mm only); `entrance landing`; `outbound` routes from each flat door; roof doors, passages, railings, edges; yard doors, links, pickets, fence posts;
-   - `checkPull` (:520) for **every `handhold` whose base is above y = 3** and for twelve named ground-floor tables (:546–557): at 7 cm and at 8 mm, approach at the foot, climb within 155 frames at 55 Hz, arrive within 0.2 mm of the top with `fits` true and `footing` equal to the top. A contact lying on the landing spot of a table top, or a solid at the foot, gives `missing handhold` or `bad landing`. New upstairs handholds are tested automatically;
-   - lamp mast, tank ladders, flour bin and bakery ladder, ash slot; `covered opening`: only `petal`-mode instances may lie over the dig and the bakery pavement light; the yard cut, the excavation, the garden bridge.
-6. `roofWalk()` (:110), `workshopChecks()` (:48: Tiny Town stairs, entrance and lintel, payphone, strap, latch, long-case clock, "992 B", the roost, Vera's lock, Lou's sofa crawl, the folded page), `hallViews()` (:390).
-7. `street()` (:708): road paint step 1.8–3.4 mm; the parking meter's touch target in reach and unoccluded; all 88 piano keys; **the walkers `Commuter`, `Runner`, `Shopping` sampled 920 times at 0.1 s must satisfy `fits(x, z, 1.4, 0)`**: a solid on a path from `errands.js:5` fails with "… intersects a street prop near"; both street closures shut to 7 cm and 8 mm.
-8. `cast()` (:705 → `tests/cast.js`): eight rigs, finite vertices, wrists within 7 mm, cup to lip, feet above ground.
+### 9.4 What `?check` does not see
 
-Other tools: `tests/clearance.js` `clearance(scene, fit, ground)` → `{at, audit}` finds floating or buried pieces by ray cast; `probe.whatBlocks(x, z, h, from)` (:32) names what stops a visitor; `probe.canStand` (:45); `probe.at(…)` (:326) places the camera.
+- Fine contacts count in `fits`, so floor clutter in a contact mode (`lit`, `metal`, `velvet`, `label`; `contact.js:42`) can break the 34 cm and 7 cm floods and any stair or door line without a single `solid()`. The tests see that; the author often does not expect it.
+- `checkPull` calls `ride.approach(p, from, yaw, h, fits)` with no sixth argument (:525). The game passes the title of any touch target in reach (`main.js:490`), and `climb.js:74` then offers no pull-up. A new touch target beside a handhold hides its prompt, and no test notices.
+- Nothing checks that a prop rests on something, that two things do not overlap, or that a mover has room to swing; `clearance().audit` is the tool for the first, by hand.
+- Nothing looks at the picture: depth fights away from door midpoints, a missing texture, a mode with no shader block.
+- Nothing measures memory or frame time; `?budget` and `passes()` report and never fail.
 
-Rules of thumb for new solids: keep clear of the three walkers' curves and of each shop's line from door to stairs; leave 0.70 m; do not put anything on a hide or on a handhold's foot and landing; run `?check` after every batch of furniture.
+### 9.5 Rules that keep it green
+
+Keep clear of the three walkers' curves and of each shop's line from door to stairs. Leave 0.70 m on any way that must stay open at full size, 0.19 m at 34 cm, 0.06 m at 7 cm: the body plus one step of the flood's grid. Put nothing on a hide, in the ring round it, or on a handhold's foot or landing. Keep solids and fine contacts 10 cm away from the letter boxes and off the stairs. Run `?check` after each batch of solids, not at the end.
 
 ## 10. Seen in passing
 
-- `shapes.frond` is defined twice (section 4.4).
-- `works.js` `mover` (uncommitted) integrates the city clock (`dt` from `t − state.last`, :84). With "Street motion" Off the clock stands still: a door that is used never finishes, its old solid is already lifted and its new one never set. At 8 mm it takes 3.6 times as long. `performance.now()` would cure both.
-- `add()`'s flush-head rule also shortens any new box over 0.5 m tall that happens to end on a storey line, such as a full-height fixture meeting the ceiling plane of a 3.15 m flat.
-- Street dust (`life.js:263`) is drawn inside the west shops and is sized in world units; a speck a few centimetres from an 8 mm visitor is a disc tens of pixels wide.
-- A touch target in reach hides the pull-up prompt (`climb.js:74`).
-- The sound model has no doors; opening one changes nothing audible.
-- Every `glow` piece of 6 cm or more inside a room is a lamp, and a room lights with eight.
+- `shapes.frond` is registered twice with different geometry (section 4.4); the later one wins for every instance.
+- Mode `velvet` is used once (`groceries.js:527`) and has no shader block: it draws as `lit`, compiles a program of its own, and registers fine contacts (`contact.js:42`). Everywhere else `'velvet'` is a map.
+- The flush-head rule in `add()` shortens any untilted box taller than 0.5 m whose top is on a storey line, y = 0 included: a 60 cm plinth sunk to end at the pavement loses 24 mm.
+- Every `glow` piece of 6 cm or more in range becomes a real lamp, and a building storey lights with eight of them. A new glowing ornament can take a lamp's place.
+- `contact()` darkens the floor only in two patches of the ground storey (section 0).
+- The sound model has no doors and no partitions (section 6.5). There is no positional one-shot: `audio.hand` and the chimes are not placed in the room.
+- The seven neighbours run on the city clock and stop with "Street motion"; only Sal runs on `characterTime` (section 5.4).
+- Fine contacts do not stack into stairs: footing is measured from the floor the visitor stands on (section 2.6).
+- Transparent batches are sorted by the centre of the whole batch, not by instance: two transparent things in one batch can draw in the wrong order.
+- Station sections and the skyline cast no baked shadow and no window shade.
+- A paint function that draws from a module-private generator comes out different on each repaint (`interiors.js:430–432`).
+- `homes/hall.js:19` and `homes/river.js:25` import `handhold` and never call it.
+- The `ant` and `leg` batches of `ground-life.js` hold 176 and 505 instances (section 5.5); a walking colony must fit in them or bring its own batch.
+- The street dust is drawn inside the west shops and is sized in world units (section 8.3).
+- `tests/budget.js` has no thresholds, and the recorded memory figures predate two rounds of additions (section 9.2).
