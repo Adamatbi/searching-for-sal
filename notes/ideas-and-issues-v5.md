@@ -32,6 +32,7 @@
 - [ ] did the mouse hole disappear? I thought the rats of nihm reference was great. If not, then all good, I just haven't found it. If so, it would be added back somewhere, like in a wall behind a shelf.
 - [ ] it should be possible to zoom in by double pressing left mouse or two finger trackpad click, then easy to make out text left on notes scattered around
 - [ ] notes should not have printed, but handwritten text
+- [ ] there's a horizontal opening in the wall of the staircase spanning the width of the staircase that makes the outside visible. this would be structurally unsound to say the least! [](./image/crack-in-staircase-wall.jpeg)
 
 ### [ ] from the roof it's possible to see a grey void drop out, and additionally all the adjacent blocks are way simpler
 
