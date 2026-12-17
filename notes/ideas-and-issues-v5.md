@@ -68,7 +68,7 @@ Again, every environment should have this level of world building, detail, and b
 
 ## ideas/requests
 
-- [ ] now that building the scene tags longer, there should be a loading bar on the build screen when first opening the document
+- [ ] now that building the scene takes longer, there should be a loading bar on the build screen when first opening the document
 - [ ] there should be a usable cargo elevator to get to each floor in each building - [ ] cargo elevator aesthetics is much cooler than normal elevator aesthetics
 - [ ] there need to be way more easter eggs. not encountering them enough
 - [ ] an achievement system might be a good thing to do to. probably would have to be session based to avoid storing stuff in local storage, unless we can request local browser storage permissions. examples could include but not limited to:
