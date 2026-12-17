@@ -600,3 +600,16 @@ Write-ups: `agents/claude/done/032-…` section 5 and `033-rooms-keep-their-soun
 - **Room sounds:** same house and same storey, or they are muffled. `audio.heard()` returns what reaches the listener, and every field note prints it.
 - **The review build has no recordings** (`window.field` is only in real builds). Check recorded sounds on `.local/test.html`.
 - **Light shafts by walking the shadow map did not work** as a look. Details in 033 §5.
+
+---
+
+## 10:55 · A real sink, signs you can read, and a rewritten `main`
+
+Write-up: `agents/claude/done/034-a-real-sink-and-signs-you-can-read.md`. In the 10:33 build. Where things stand for whoever carries on: `agents/claude/HANDOFF.md`.
+
+- **`shapes` is one global table.** `src/wheels.js` had a car rim under the name `bead`, which is also the flats' small sphere, so every fruit and bulb upstairs drew as a ring. The rim is `rimBead` now. Name new shapes so that nobody else could pick the same word.
+- **`canvas()` repaints small print larger.** Lettering grows to 12 texels a character, hand-held notes to 12, other colour drawings to 8. Texture memory went from 303 MB to 347 MB. If you add a big drawing with tiny print, expect it to grow.
+- **Sign lettering stays sharp close to** (the `INK` branch of the shader). The cafe's board and Luca's slate are full menus in letters three to four centimetres tall.
+- **`main` was rewritten today.** The headless browser's profile (`tools/claude/.chrome-profile`, 202 MB) had been committed. It is ignored now and gone from every commit. 13 commits have new ids and the tags `v5` and `v5.9` moved. Nothing else changed in any commit.
+- **The project is on GitHub.** Treat anything written into this repository as published: no personal details, no machine-specific files, and never a browser profile.
+

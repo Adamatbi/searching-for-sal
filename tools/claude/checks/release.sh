@@ -4,7 +4,7 @@
 # Rebuilds my private review page from src (unless --no-reload), then runs the
 # hide ghost checks, door gaps and the area surveys for open P0 tickets.
 # Writes tools/claude/out/release-HHMM.txt and prints it.
-cd /Users/hart/user/project/waldo || exit 1
+cd "$(dirname "$0")/../../.." || exit 1
 T=$(date '+%H%M')
 O=tools/claude/out/release-$T.txt
 : > $O

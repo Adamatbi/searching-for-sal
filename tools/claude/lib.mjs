@@ -14,9 +14,23 @@ export const shotsDir = path.join(here, 'shots');
 mkdirSync(outDir, { recursive: true });
 mkdirSync(shotsDir, { recursive: true });
 
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+// The browser to drive. Set CLAUDE_CHROME to a Chrome or Chromium binary on
+// a machine that keeps it elsewhere, for example one fetched with
+// `npx puppeteer browsers install chrome`.
+const CHROME =
+  process.env.CLAUDE_CHROME ||
+  [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+  ].find((file) => existsSync(file));
+const mac = process.platform === 'darwin';
 const PORT = Number(process.env.CLAUDE_CDP_PORT || 9333);
-const PROFILE = path.join(here, '.chrome-profile');
+// The browser's own profile: caches and local history, never project
+// content. It is ignored by git (see .gitignore) and rebuilt on demand.
+const PROFILE = process.env.CLAUDE_CHROME_PROFILE || path.join(here, '.chrome-profile');
 export const reviewURL = (file = path.join(outDir, 'review.html')) => pathToFileURL(file).href;
 
 async function alive() {
@@ -35,7 +49,10 @@ export async function startChrome({ width = 1600, height = 900 } = {}) {
     `--remote-debugging-port=${PORT}`,
     `--user-data-dir=${PROFILE}`,
     `--window-size=${width},${height}`,
-    '--use-angle=metal',
+    // Metal on a Mac. Elsewhere there is usually no GPU, and the software
+    // renderer draws the same picture many times more slowly.
+    mac ? '--use-angle=metal' : '--use-angle=swiftshader',
+    ...(mac ? [] : ['--no-sandbox', '--disable-dev-shm-usage']),
     '--enable-gpu',
     '--ignore-gpu-blocklist',
     '--enable-unsafe-swiftshader',
@@ -50,6 +67,7 @@ export async function startChrome({ width = 1600, height = 900 } = {}) {
     '--disable-backgrounding-occluded-windows',
     'about:blank',
   ];
+  if (!CHROME) throw Error('No Chrome found. Install one and set CLAUDE_CHROME to its path.');
   const child = spawn(CHROME, args, { detached: true, stdio: 'ignore' });
   child.unref();
   writeFileSync(path.join(outDir, 'chrome.pid'), String(child.pid));

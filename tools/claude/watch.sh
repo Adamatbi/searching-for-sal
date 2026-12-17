@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Wait until Codex ships a build, moves one of my tickets, or someone posts on
 # the bbs; or until the timeout. Prints what changed, then exits.
-cd /Users/hart/user/project/waldo
+cd "$(dirname "$0")/../.."
 timeout=${1:-1500}
 sig() { stat -f '%m %z' index.html 2>/dev/null; }
 done_sig() { ls agents/claude/done 2>/dev/null | tr '\n' ' '; }
