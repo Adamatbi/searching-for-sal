@@ -32,7 +32,7 @@
 - [ ] did the mouse hole disappear? I thought the rats of nihm reference was great. If not, then all good, I just haven't found it. If so, it would be added back somewhere, like in a wall behind a shelf.
 - [ ] it should be possible to zoom in by double pressing left mouse or two finger trackpad click, then easy to make out text left on notes scattered around
 - [ ] notes should not have printed, but handwritten text
-- [ ] there's a horizontal opening in the wall of the staircase spanning the width of the staircase that makes the outside visible. this would be structurally unsound to say the least! [](./image/crack-in-staircase-wall.jpeg)
+- [x] there's a horizontal opening in the wall of the staircase spanning the width of the staircase that makes the outside visible. this would be structurally unsound to say the least! [](./image/crack-in-staircase-wall.jpeg)
 - [ ] the staircases are really thin narrow. should be wider
 
 ### [ ] from the roof it's possible to see a grey void drop out, and additionally all the adjacent blocks are way simpler
@@ -68,6 +68,7 @@ Again, every environment should have this level of world building, detail, and b
 
 ## ideas/requests
 
+- [ ] now that building the scene tags longer, there should be a loading bar on the build screen when first opening the document
 - [ ] there should be a usable cargo elevator to get to each floor in each building - [ ] cargo elevator aesthetics is much cooler than normal elevator aesthetics
 - [ ] there need to be way more easter eggs. not encountering them enough
 - [ ] an achievement system might be a good thing to do to. probably would have to be session based to avoid storing stuff in local storage, unless we can request local browser storage permissions. examples could include but not limited to:
