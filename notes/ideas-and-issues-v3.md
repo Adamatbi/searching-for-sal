@@ -26,4 +26,5 @@
 - the reflection in the ground are running at a lower framerate than the actual environment
 - the bee is cool but too simple and bees don't fly in circles
 - the pizza furnace should have moving fire
-- there should always be detail when you think "could there be detail there". for instance my friend asked me "can you go around the side of the oven" and we shrunk and it's just empty. what if there was a little entrance into the walls and something like a "the borrowers" where there's signs of tiny people living in the walls, and a network of ways to move around the walls between buildings in pipes
+- there should always be detail when you think "could there be detail there". for instance my friend asked me "can you go around the side of the oven" and we shrunk and it's just empty. what if there was a little entrance into the walls and something like a "the borrowers" where there's signs of tiny people living in the walls, and a network of ways to move around the walls between buildings in pipes. the point is not just to fix this, but that this example is a single item in a class of things, and the development process should search for ALL opportunities for something like this and then implement them.
+- it doesn't seem like architectural floor plans were pulled for real apartments because all the buildings have the exact same floor plan.
