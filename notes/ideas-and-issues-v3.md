@@ -2,7 +2,7 @@
 
 - time slows down when you shrink
 - audio changes and slows when you shrink (add audio)
-- you should be able to get even smaller. ideally there would be a generative 
+- you should be able to get even smaller. ideally there would be procedurally generated textures that increase in fidelity when you get smaller so that they don't lose detail.
 
 ## issues
 
