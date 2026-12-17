@@ -157,7 +157,7 @@ async function claimSlot() {
       return;
     }
     if (round % 6 === 0) console.error('[claude] all', slotCount, 'browser slots are in use; waiting for one');
-    if (round > 360) throw Error('No browser slot came free in an hour');
+    if (round > 48) throw Error('All browser slots have been busy for eight minutes. Do other work and run this again.');
     await pause(10000);
   }
 }
