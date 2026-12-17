@@ -3,7 +3,7 @@
 // Starts its own catcher on a spare port with a scratch folder, files a
 // note, a wordless view and a cancelled note, then tries to plant notes the
 // ways another site might.
-import { connect, root, arg } from '../lib.mjs';
+import { connect, root, arg, until } from '../lib.mjs';
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import http from 'node:http';
@@ -52,7 +52,7 @@ try {
   await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
   await page.goto(base + '/', { waitUntil: 'load' });
   await page.bringToFront();
-  await page.waitForFunction(() => !document.querySelector('#loading') && window.probe, { timeout: 120000 });
+  await until(page, () => !document.querySelector('#loading') && !!window.probe);
   const token = await page.evaluate(() => window.salNotes.token);
   const state = () =>
     page.evaluate(() => ({

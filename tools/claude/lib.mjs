@@ -98,15 +98,52 @@ export async function connect() {
   });
   return browser;
 }
+// Wait until a test run in the page is true, asking from this side every
+// half second. Puppeteer's own waitForFunction polls from inside the page,
+// and under a software renderer, where the page is busy drawing, it was
+// seen to answer seven minutes late.
+export async function until(page, test, timeout = patience) {
+  for (const end = Date.now() + timeout; ; ) {
+    if (await page.evaluate(test).catch(() => false)) return;
+    if (Date.now() > end) throw Error('Waited ' + Math.round(timeout / 1000) + ' s for the page');
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
+// Stop the browser this tool started and wait for its port to close.
+export async function stopChrome() {
+  const pidFile = path.join(outDir, 'chrome.pid');
+  if (!existsSync(pidFile)) return false;
+  const pid = Number(readFileSync(pidFile, 'utf8'));
+  try {
+    process.kill(pid);
+  } catch {
+    return false;
+  }
+  for (let k = 0; k < 80 && (await alive()); k++) {
+    if (k === 40)
+      try {
+        process.kill(pid, 'SIGKILL');
+      } catch {}
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  return true;
+}
 
 // Find (or open) the game tab. reload=true navigates fresh (after a rebuild).
 export async function gamePage(browser, { reload = false, width = 1600, height = 900, file } = {}) {
   const url = reviewURL(file);
   let page = (await browser.pages()).find((p) => p.url().startsWith('file://') && p.url().includes('review'));
-  // Loading a new build over the old one waits for the old world to be torn
-  // down first, which a software renderer can take minutes over. A new tab
-  // starts at once and the old one is closed without waiting.
-  if (page && reload) {
+  // Off a Mac a reload starts a new browser on the same profile, which
+  // keeps the compiled shaders. The old world is then never torn down
+  // beside the new one on a renderer with one thread to do both. The
+  // caller keeps its handle, which is pointed at the new browser.
+  if (page && reload && !mac) {
+    await browser.disconnect().catch(() => {});
+    await stopChrome();
+    const next = await connect();
+    for (const method of ['disconnect', 'pages', 'newPage', 'close']) browser[method] = (...a) => next[method](...a);
+    page = null;
+  } else if (page && reload) {
     page.close({ runBeforeUnload: false }).catch(() => {});
     page = null;
   }
@@ -123,10 +160,7 @@ export async function gamePage(browser, { reload = false, width = 1600, height =
   if (fresh || reload) {
     const t0 = Date.now();
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: patience });
-    await page.waitForFunction(() => window.claude && window.claude.ready() && !document.querySelector('#loading'), {
-      timeout: patience,
-      polling: 250,
-    });
+    await until(page, () => !!(window.claude && window.claude.ready() && !document.querySelector('#loading')));
     console.error('[claude] world built in', ((Date.now() - t0) / 1000).toFixed(1), 's');
     await page.evaluate(() => {
       window.claude.hold(true);

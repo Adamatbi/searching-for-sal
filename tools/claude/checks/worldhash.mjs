@@ -3,15 +3,15 @@
 //   node tools/claude/cam.mjs build && node tools/claude/checks/worldhash.mjs ""
 // Run it before and after a change. The same hash means every still object
 // in the scene is where it was. "drawn" and "MB" give the texture memory.
-import { connect, reviewURL } from '../lib.mjs';
+import { connect, reviewURL, until, patience } from '../lib.mjs';
 const browser = await connect();
 for (const q of process.argv.slice(2)) {
   const page = await browser.newPage();
   await page.setViewport({ width: 800, height: 450, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
-  await page.goto(reviewURL() + q, { waitUntil: 'load', timeout: 120000 });
-  await page.waitForFunction(() => window.claude && window.claude.ready() && !document.querySelector('#loading'), { timeout: 180000, polling: 500 });
+  await page.goto(reviewURL() + q, { waitUntil: 'domcontentloaded', timeout: patience });
+  await until(page, () => !!(window.claude && window.claude.ready() && !document.querySelector('#loading')));
   await new Promise((r) => setTimeout(r, 1500));
   // Hash each array twice, two seconds apart, and keep those that stood still.
   const sample = () => page.evaluate(() => {

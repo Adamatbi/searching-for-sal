@@ -12,7 +12,7 @@
 //
 // Yaw 0 looks toward -Z (north, toward Perry St), +yaw turns left (pi/2 looks west).
 // n is the size index: 0 = 1.75 m, 1 = 34 cm, 2 = 7 cm, 3 = 8 mm.
-import { connect, gamePage, shoot, readViews, arg, here, shotsDir, outDir } from './lib.mjs';
+import { connect, gamePage, shoot, readViews, arg, here, shotsDir, outDir, stopChrome } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -34,15 +34,7 @@ function build() {
 async function main() {
   if (cmd === 'build') return build();
   if (cmd === 'stop') {
-    const pidFile = path.join(outDir, 'chrome.pid');
-    if (existsSync(pidFile)) {
-      try {
-        process.kill(Number(readFileSync(pidFile, 'utf8')));
-        console.log('stopped chrome');
-      } catch (e) {
-        console.log('chrome was not running');
-      }
-    }
+    console.log((await stopChrome()) ? 'stopped chrome' : 'chrome was not running');
     return;
   }
   const reload = cmd === 'reload' || !!arg('reload');
