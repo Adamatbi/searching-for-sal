@@ -14,3 +14,6 @@ tools/claude/out/review.html
 tools/claude/out/chrome.pid
 # Working pictures. A picture a ticket cites goes in tools/claude/shots/<name>/.
 tools/claude/shots/tmp/
+
+# Worktrees of agents at work in a cloud session.
+.claude/worktrees/
