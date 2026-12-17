@@ -1,3 +1,9 @@
 .local
 .DS_Store
 node_modules/
+
+# The headless test browser keeps its profile here: caches, local history
+# and machine identifiers. It is rebuilt on demand and must never be committed.
+tools/claude/.chrome-profile/
+tools/*/.chrome-profile/
+**/.chrome-profile/
