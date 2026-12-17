@@ -5,6 +5,6 @@
   "description": "Claude's review harness for Searching for Sal. Builds a private probe-enabled copy of the game into tools/claude/out and drives it headlessly with Chrome.",
   "dependencies": {
     "puppeteer-core": "25.19.0",
-    "sharp": "0.33.5"
+    "sharp": "0.35.5"
   }
 }
