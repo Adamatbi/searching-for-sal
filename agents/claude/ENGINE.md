@@ -43,23 +43,32 @@ shaders. Then:
 
 - Edit under `src/`. Never edit `index.html` by hand and do not rebuild it
   (`node build.mjs` without `--test`); the lead does that after merging.
-- Commit often, on your branch, **with explicit paths**
+- Commit on your branch **after every working step** (a build that loads
+  with `claude.errors()` empty is a working step), **with explicit paths**
   (`git add src/a.js src/b.js && git commit -m "…"`). Never `git add -A`.
+  An agent can be stopped without warning, and what it has not committed is
+  lost: a whole wave of agents lost hours of work that way.
   Do not push, do not touch `main`, do not open a pull request.
+- The lead merges finished jobs into the branch `main-3s1yg3` while you
+  work. Before your final checks run `git merge main-3s1yg3`, keep both
+  sides of any conflict, rebuild and look again: you know your change best.
 - Everything committed is published. No personal details, no machine paths,
   no pictures (working pictures go in `tools/claude/shots/tmp/`, which git
   ignores), no model names.
 - Commit messages are a plain sentence saying what changed, ending with the
-  two trailer lines given in your brief.
+  trailer lines your brief names.
 - Stop only programs you started.
 
 ## Seeing the game
 
-The machine has no GPU. A software renderer builds the world in about 45 s
-and draws a 1600 by 900 frame in several seconds; 480 by 270 is many times
-faster. Four browser slots are shared by all agents. A slot unused for five
-minutes is taken by whoever is waiting, so finish a look in one sitting, and
-write code between sittings rather than holding a browser.
+The machine has four processor cores and no GPU. A software renderer builds
+the world in about 45 s when the machine is quiet (several times that when
+other agents are drawing) and draws a 1600 by 900 frame in many seconds;
+480 by 270 is many times faster. Three browser slots are shared by all the
+agents (a fourth is the lead's). A slot unused for five minutes is taken by
+whoever is waiting, and a tool waits up to eight minutes for one, so finish
+a look in one sitting, write code between sittings rather than holding a
+browser, and take large pictures only to judge beauty.
 
 ```
 node tools/claude/cam.mjs reload --w 480 --h 270     build src + probes, restart the browser, load
@@ -88,6 +97,13 @@ node tools/claude/cam.mjs stop                                       give the sl
   `claude.peek('expression')` (anything in `main.js` scope, for example
   `claude.peek('fits(-11.9, 12.6, 1.75, 4.1)')`).
 - After a change always check `claude.errors()` is empty.
+
+Without a browser: `node tools/claude/sheets.mjs --list [regexp]` lists
+every painted sheet (sign, note, label, newspaper) with its size and its
+smallest print, and `node tools/claude/sheets.mjs name…` writes them as
+PNGs to read. It takes seconds and needs no slot: use it for words.
+`node tools/claude/random-views.mjs --n 16 --seed 5 --where flats` picks
+places a visitor can stand, for a look at what you did not build.
 
 Checks that take minutes (run them when your brief says, not after every
 edit): `node build.mjs --test && node tools/claude/checks/suite.mjs` runs the
@@ -171,6 +187,12 @@ Every lamp in a room (a `glow` piece of 6 cm or more) already switches when
 it is used directly. What is inside a cupboard or a drawer is ordinary static
 content built behind the leaf: that is the reward for opening it, so there
 must always be something there, and it must be worth the look.
+
+Handwriting: `src/handwriting.js` gives `hand(who, px, style)` (a font
+string for that writer: a resident's file name in `docs/people`, or any
+words naming one writer), `typed(px)` for a typewriter, and
+`write(ctx, text, x, y, options)` for a block that looks written. Anything
+a person wrote by hand uses them. Printed matter keeps its printing type.
 
 Other ways to make a thing answer: `touch()`/`touchBox()` in `touch.js` (a
 target with a title and a function). Its function is handed the `audio`
