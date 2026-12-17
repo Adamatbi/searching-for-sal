@@ -1,3 +1,4 @@
+import { workroom, studios } from './flats.js';
 // The tenants know one another. Each has received a different handwritten
 // postcard from Sal and left work in progress along the old party wall.
 import { box, wall, pole, plane, group, add, line, canvas, solid, pi } from './render.js';
@@ -181,7 +182,7 @@ function portrait() {
 function entry(id, accent) {
   const side = id % 2 ? -1 : 1;
   // In the recess opposite the bed are the things to take tomorrow.
-  group(2.774 * side, 0, -7.77, 0, () => {
+  group(-4.73 * side, 0, -6.284, (side * pi) / 2, () => {
     const titles = [
       'BIJOU CINEMA',
       'WHARF 46',
@@ -452,17 +453,30 @@ function studio(id, accent, plaster) {
 export function dress(id, accent, plaster) {
   letter(id);
   entry(id, accent);
-  group(-4.396, 0, -3.52, pi / 2, () => studio(id, accent, plaster));
-  pot(1.17, 0.001, -0.892, 0.95 + id * 0.068, id);
-  stack(-3.49, 0.874, -1.92, id, 4 + (id % 4));
-  group(-2.243, 0.875, -1.978, 0.32, () => {
-    pole(0, 0.071, 0, 0.059, 0.142, accent);
-    pole(0, 0.143, 0, 0.053, 0.003, ink);
-    for (let j = 0; j < 7; j++) {
-      const a = Math.sin(j * 13) * 0.065,
-        b = Math.cos(j * 13) * 0.065;
-      line(a * 0.43, 0.112, b * 0.43, a, 0.239 + 0.032 * Math.sin(j), b, 0.006, paint[(j + id) % 8], 'twig');
-    }
+  const [, , , x, z, yaw] = studios[id];
+  group(x, 0, z, yaw, () => studio(id, accent, plaster));
+  const plantX = [0.28, 0.27, 0.31, 1.76, -0.49, 0.48, 0.62, 1.8][id];
+  pot(plantX, 0.001, -0.66, 0.87 + id * 0.068, id);
+  workroom(id, () => {
+    stack(-3.49, 0.874, -1.92, id, 4 + (id % 4));
+    group(-2.243, 0.875, -1.978, 0.32, () => {
+      pole(0, 0.071, 0, 0.059, 0.142, accent);
+      pole(0, 0.143, 0, 0.053, 0.003, ink);
+      for (let j = 0; j < 7; j++) {
+        const a = Math.sin(j * 13) * 0.065,
+          b = Math.cos(j * 13) * 0.065;
+        line(
+          a * 0.43,
+          0.112,
+          b * 0.43,
+          a,
+          0.239 + 0.032 * Math.sin(j),
+          b,
+          0.006,
+          paint[(j + id) % 8],
+          'twig',
+        );
+      }
+    });
   });
-  pot(id % 2 ? -3.09 : 3.93, 1.023, -5.45, 0.471, id);
 }

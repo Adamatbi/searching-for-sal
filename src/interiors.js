@@ -1,3 +1,5 @@
+import { shopLife } from './shop-life.js';
+import { volume } from './reading.js';
 // Each ground floor is built in metres, facing the street (+Z). Keep an aisle
 // from the storefront to the door at the back, even at full player scale.
 import * as T from 'three';
@@ -16,7 +18,7 @@ import {
   shapes,
   pi,
 } from './render.js';
-import { steam, glow } from './block.js';
+import { steam, glow, cream, label } from './block.js';
 import { world } from './geography.js';
 
 const walnut = 0x956349,
@@ -338,6 +340,7 @@ export function interior(i, left) {
   shell(n);
   specs[n][3]();
   finishRoom(n);
+  shopLife(i, left);
 }
 
 // Listening room. The elevated train at the base of the DJ desk has
@@ -659,6 +662,19 @@ function books() {
         if (k === 7) break;
         for (let j = 0; j < n; j++) {
           const end = (j + 1) * 1.091 - w / 2 - 0.043;
+          if ((k === 2 || k === 3) && j === 0 && n === 6) {
+            for (let t = 0; t < 11; t++)
+              volume(
+                (k - 2) * 11 + t,
+                end - 0.956 + t * 0.09,
+                h + 0.032,
+                0.245,
+                0.087,
+                0.303 + 0.032 * Math.sin(t * 1.21),
+                0.264,
+              );
+            continue;
+          }
           let a = end - 1.005;
           while (a < end - 0.066) {
             const b = rand(0.041, 0.13),
@@ -689,6 +705,45 @@ function books() {
     print(1.825 + i * 0.463, 0.855, -1.862, 0.307, 0.381, 'press' + (i + 4), 0, -pi / 2, 0.09);
   }
   lamp(3.417, 0.852, -2.427, pine);
+  // The bookseller knows the market's after-hours borrower.
+  group(2.966, 0.854, -2.06, -0.237, () => {
+    box(0, 0.043, 0, 0.317, 0.083, 0.208, 0xa0693a);
+    box(0, 0.043, 0.105, 0.237, 0.054, 0.009, 0xffebc3);
+    plane(
+      0,
+      0.043,
+      0.11,
+      0.23,
+      0.051,
+      cream,
+      label(
+        'pickup',
+        'MIN    /    HUDSON MARKET|Slide under pantry after six.',
+        '#ffebc3',
+        '#362322',
+        'Georgia',
+        4.5,
+      ),
+      0,
+      0,
+      0,
+      'sign',
+    );
+    for (const x of [-0.107, 0.107]) box(x, 0.086, 0, 0.009, 0.002, 0.211, 0x82412f);
+    plane(
+      0,
+      0.086,
+      0,
+      0.191,
+      0.15,
+      cream,
+      label('borrow', 'Mrs. Frisby and|the Rats of NIMH|Robert C. O’Brien', '#2e4943', cream, 'Georgia', 1.4),
+      0,
+      -pi / 2,
+      0,
+      'sign',
+    );
+  });
   for (const s of [-1, 1])
     box(-3.919, 1.42, -3.792 + s * 0.335, 0.079, 2.99, 0.065, oak, 'wood', 0, 0, 0.269);
   for (let k = 0; k < 9; k++)
@@ -1713,11 +1768,7 @@ function finishingTouches(n) {
       palm(1.345, -7.077, 0.741, milk, 1);
       palm(-3.881, -0.754, 0.646, 0xae6040);
       newspaper(3.798, 0.492, -2.599, 1.367, 0.402);
-      for (let i = 0; i < 8; i++) {
-        const x = -3.493 + i * 0.247;
-        rod(x, 0.385, -7.489, 0.078, 0.761, walnut);
-        cylinder(x, 0.783, -7.489, 0.119, 0.088, oak);
-      }
+
       break;
     case 6:
       palm(-1.392, -7.123, 0.828, 0x643829, 1);

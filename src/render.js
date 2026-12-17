@@ -1,3 +1,4 @@
+import { floors, roof } from './geography.js';
 import { cameraPass } from './photography.js';
 import * as T from 'three';
 export const V = (...a) => new T.Vector3(...a),
@@ -93,15 +94,18 @@ export function section(i, left, level, build) {
   const previous = current;
   const x = left ? -4 : 15.35,
     z = 2 - i * 10;
+  const layer = level === 'home' ? 1 : level === 'shop' ? 0 : level;
   current = {
     index: sections.length,
     meshes: [],
     x,
     z,
     level,
+    // The stairwell and landings connect every story. They can be seen
+    // through the shop's back passage even with no upper windows in view.
     front: new T.Box3(
-      V(x - 0.2, level === 'home' ? 4 : 0, z - 5),
-      V(x + 0.2, level === 'home' ? 7 : 4, z + 5),
+      V(x - 0.2, level === 'stairs' ? -0.12 : floors[layer] - 0.12, z - 5),
+      V(x + 0.2, level === 'stairs' ? roof : (floors[layer + 1] ?? roof), z + 5),
     ),
   };
   sections.push(current);
@@ -222,6 +226,8 @@ const common = {
   grain: { value: null },
   aoTex: { value: null },
   upperAO: { value: null },
+  thirdAO: { value: null },
+  fourthAO: { value: null },
   detailAO: { value: null },
   baking: { value: false },
   time: { value: 0 },
@@ -253,7 +259,7 @@ varying vec3 P,N,C;
 varying vec2 U;
 uniform vec3 sun;
 uniform mat4 sunMatrix;
-uniform sampler2D diffuseTex,shadowMapTex,grain,aoTex,upperAO,detailAO;
+uniform sampler2D diffuseTex,shadowMapTex,grain,aoTex,upperAO,thirdAO,fourthAO,detailAO;
 uniform float tiling,time;
 uniform bool baking;
 uniform bool mirror;
@@ -325,6 +331,13 @@ void main(){
    uv.y+=texture2D(grain,xy*.9).r*.42;
    float fiber=texture2D(grain,uv*1.75).r;
    albedo*=.74+fiber*.54;
+   if(a.y>.88 && P.y>4.069 && abs(mod(P.y-4.10+.001,3.15)-.001)<.002 && (P.x< -4.||P.x>15.35)){
+     vec2 st=vec2(xy.x/1.81,xy.y/.152);
+     st.x+=.319*floor(st.y);
+     float joint=max(abs(fract(st.y)-.5),abs(fract(st.x)-.5)*.968);
+     float fade=1.-smoothstep(.5,7.,dist);
+     albedo*=(1.+.083*sin(floor(st.x)*25.+floor(st.y)*36.123))*(1.-.304*smoothstep(.474,.50,joint)*fade);
+   }
  }else{
    albedo*=1.+macro*((pore.b-.5)*.27+detail*.17+fine*.22);
  }
@@ -349,12 +362,13 @@ void main(){
  float direct=max(0.,dot(n,sun));
  float groundY=(P.x>1.65&&P.x<9.65)?-.12:0.;
  bool elevated=P.y>4.07&&(P.x< -4.||P.x>15.35);
- float rise=P.y-(elevated?4.1:groundY);
+ float deck=4.1+3.15*clamp(floor((P.y-4.065)/3.15),0.,2.);
+ float rise=P.y-(elevated?deck:groundY);
  vec2 floorUV=(P.xz+vec2(16.,24.))/vec2(44.,42.);
- float ao=elevated?texture2D(upperAO,floorUV).r:texture2D(aoTex,floorUV).r;
+ float ao=!elevated?texture2D(aoTex,floorUV).r:deck<7.?texture2D(upperAO,floorUV).r:deck<10.?texture2D(thirdAO,floorUV).r:texture2D(fourthAO,floorUV).r;
  ao=mix(ao,1.,smoothstep(.0,.66,rise));
  if(!elevated&&rise<.064&&P.x< -2.2){
-   vec2 offset=P.x< -6.? vec2(9.6,-2.4):vec2(4.,7.5);
+   vec2 offset=P.x< -6.? vec2(12.1,-3.46):vec2(4.,7.5);
    vec2 p=(P.xz+offset)/2.;
    if(min(p.x,p.y)>=0.&&max(p.x,p.y)<=1.){
      p.x=.5*p.x+step(-6.,P.x)*.5;
@@ -366,8 +380,8 @@ void main(){
  float depth=max(-P.x-4.,P.x-15.35);
  float localZ=mod(P.z+3.,10.)-5.;
  float upstairs=step(4.08,P.y);
- float height=P.y-4.1*upstairs;
- float inside=smoothstep(-.54,.91,depth)*(1.-smoothstep(7.,7.45,P.y));
+ float height=P.y-deck*upstairs;
+ float inside=smoothstep(-.54,.91,depth)*(1.-smoothstep(13.42,13.58,P.y));
  vec3 amb=mix(vec3(.35,.25,.22),vec3(.685,.735,.83),up);
  amb*=1.-.19*nearFloor*(1.-up);
  amb=mix(amb,vec3(.41,.315,.275)+vec3(.134,.129,.125)*up,inside);
@@ -386,16 +400,28 @@ void main(){
   lamp+=.35*exp(-max(0.,depth)*.665);
   lamp*=inside;
   if(depth>9.54)lamp+=.23;
+  // Light spilling through the sash windows cools off in the plaster
+  // reveals. Leave room for the warm lamp pools further back.
+  if(height>=0. && depth<8. && upstairs>.5){
+    float toWindow=abs(mod(localZ+2.5,2.5)-1.25);
+    float lit=exp(-depth*.42)*(.52+.48*exp(-3.*toWindow*toWindow));
+    vec3 bounce=vec3(.44,.454,.506)*lit*(.53+.47*max(0.,face.x*-1.));
+    amb+=inside*bounce;
+    float edge=min(4.91-abs(localZ),min(7.91-depth,depth));
+    float vertical=1.-a.y;
+    ao*=1.-inside*(.22*exp(-max(.0,edge)*5.)*(1.-vertical)+.195*vertical*exp(-min(height,abs(height-3.))*3.));
+    lamp*=.82+.15*smoothstep(.5,1.3,height);
+  }
  }
  float micro=0.;
- vec3 m=P-vec3(-8.72,.155,3.4);
+ vec3 m=P-vec3(-11.31,.155,4.46);
  micro+=.044/(.011+dot(m,m));
  m=P-vec3(-2.93,.16,-6.5);
  micro+=.045/(.012+dot(m,m));
  m=P-vec3(12.9,.13,-1.);
  micro+=.033/(.012+dot(m,m));
  for(int i=0;i<2;i++){
-  m=P-vec3(-9.12,.106,3.4+(float(i)-.5)*.82);
+  m=P-vec3(-11.71,.106,4.46+(float(i)-.5)*.82);
   micro+=.014*(.4+.6*max(0.,dot(n,-normalize(m))))/(.004+dot(m,m));
  }
  amb+=warm*(lamp+micro*1.3);
@@ -457,7 +483,7 @@ void main(){
   float windowLight=smoothstep(.34,.66,g.r);
   col=mix(col,vec3(.49,.53,.59),.16+.22*windowLight);
   col+=pow(max(0.,dot(reflect(dir,n),sun)),4.)*warm*.24;
-  if(captured)col=mix(col,textureLod(streetscape,reflect(dir,n),.89).rgb,.52);
+  if(captured&&depth<0.)col=mix(col,textureLod(streetscape,reflect(dir,n),1.42).rgb,.29);
  #endif
  #ifdef METAL
   float fresnel=pow(1.-abs(dot(n,dir)),3.);
@@ -500,7 +526,7 @@ export function finish() {
     c.scale(512, -512);
     for (const [x, z, a, b] of contacts) {
       c.save();
-      c.translate(x + (x < -6 ? 9.6 : 6), z + (x < -6 ? -2.4 : 7.5));
+      c.translate(x + (x < -6 ? 12.1 : 6), z + (x < -6 ? -3.46 : 7.5));
       c.scale(a, b);
       const g = c.createRadialGradient(0, 0, 0, 0, 0, 1);
       g.addColorStop(0, '#000e');
@@ -536,7 +562,9 @@ export function finish() {
       }
     });
   common.aoTex.value = floorShadows(0, 2048);
-  common.upperAO.value = floorShadows(4.1, 1024);
+  common.upperAO.value = floorShadows(floors[1], 1024);
+  common.thirdAO.value = floorShadows(floors[2], 1024);
+  common.fourthAO.value = floorShadows(floors[3], 1024);
   const mats = new Map();
   for (const { kind, map, mode, items, room } of batches.values()) {
     const key = map + mode;
@@ -596,7 +624,10 @@ export function draw(t) {
       Math.abs(camera.z - s.z) <= 5.1 && ((s.x < 0 && camera.x < -3.8) || (s.x > 0 && camera.x > 15.15));
     const roomX = Math.max(-4 - camera.x, camera.x - 15.35);
     const sameSide = Math.sign(camera.x - 5.6) === Math.sign(s.x);
-    const visible = inside || ((!sameSide || roomX < 0.2) && frustum.intersectsBox(s.front));
+    const visible =
+      (inside &&
+        (s.level === 'stairs' || (camera.y >= s.front.min.y - 0.1 && camera.y <= s.front.max.y + 0.1))) ||
+      ((!sameSide || roomX < 0.2) && frustum.intersectsBox(s.front));
     for (const m of s.meshes) m.visible = visible;
   }
   if (

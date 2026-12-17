@@ -2,7 +2,7 @@
 // its own random stream, so objects never change when a cell is revisited.
 import * as T from 'three';
 import { shapes, scene, eye, material, canvas, pi } from './render.js';
-import { address, elevation, top } from './geography.js';
+import { address, elevation, floors, floorIndex } from './geography.js';
 
 export function streetScale() {
   const layers = [],
@@ -117,8 +117,8 @@ export function streetScale() {
     if (!active) return;
     const i = Math.floor(p.x),
       j = Math.floor(p.z),
-      level = feet > 2 ? top : 0;
-    const hash = i + 64 * j + (level ? 4096 : 0);
+      level = floors[floorIndex(feet)];
+    const hash = i + 64 * j + floorIndex(level) * 4096;
     if (last === hash) return;
     last = hash;
     for (const mesh of layers) mesh.count = 0;

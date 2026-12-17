@@ -1,8 +1,8 @@
 import { crossings } from './crossings.js';
 import * as T from 'three';
 import { scene, pi, rand, canvas, textures, plane, pick, add } from './render.js';
-import { steam, lights, citizens } from './block.js';
-import { person, updatePeople } from './characters.js';
+import { steam, lights } from './block.js';
+import { person, updatePeople, spawnNeighbors } from './characters.js';
 export { person };
 
 function leafArt() {
@@ -132,7 +132,7 @@ function particleLayer(haze) {
 export function animateStreet() {
   const glints = particleLayer(false),
     haze = particleLayer(true);
-  for (const [i, x, z, h] of citizens) person('person' + i, h, x, 0, z);
+  spawnNeighbors();
   const traffic = crossings();
   const leaf = new T.InstancedMesh(
     new T.PlaneGeometry(),
@@ -172,7 +172,7 @@ export function animateStreet() {
   return (t, peopleTime = t, animate = true) => {
     traffic(t);
     leaf.visible = animate;
-    updatePeople(peopleTime);
+    updatePeople(peopleTime, t);
     mote.position.set(Math.sin(t * 0.31) * 0.53, Math.cos(t * 0.64) * 0.15, Math.cos(t * 0.31) * 0.6);
     haze.value = glints.value = t;
     origins.forEach(([x, z, v, w], j) => {

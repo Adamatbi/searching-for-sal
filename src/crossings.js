@@ -1,3 +1,4 @@
+import { crossingsAt, center, dip } from './ends.js';
 import * as T from 'three';
 import { scene, material, shapes, pi } from './render.js';
 
@@ -7,17 +8,19 @@ export function crossings() {
   const batches = new Map(),
     cars = [];
   const layouts = [
-    [-27.6, -7.75, [-48, -31, -22, 1, 13, 35, 49]],
-    [21.7, 9.25, [-56, -28, -9, 20, 35, 44]],
+    [crossingsAt[0], -7.75, [-48, -31, -22, 1, 13, 35, 49]],
+    [crossingsAt[1], 9.25, [-56, -28, -9, 20, 35, 44]],
   ];
   const paint = [0x522b24, 0xf9b218, 0x88949c, 0x275065, 0xb9b6a9, 0x272933, 0xf8ac1d];
   const dark = 0x191a1d,
     silver = 0xb9b2a3;
   for (const [lane, speed, offsets] of layouts) {
     offsets.forEach((offset, i) => {
-      const car = { speed, offset, x: 0 };
+      const car = { speed, offset, x: 0, y: 0, sin: 0, cos: 1 };
       cars.push(car);
-      const root = new T.Matrix4().makeRotationY((Math.sign(speed) * pi) / 2).setPosition(5.5, -0.14, lane);
+      const root = new T.Matrix4()
+        .makeRotationY((Math.sign(speed) * pi) / 2)
+        .setPosition(center, -0.139, lane);
       function part(kind, c, x = 0, y = 0, z = 0, w = 1, h = 1, d = 1, rx = 0, rz = 0, mode = 'ledge') {
         const key = kind + mode;
         if (!batches.has(key)) batches.set(key, { kind, mode, parts: [] });
@@ -26,13 +29,19 @@ export function crossings() {
           .scale(new T.Vector3(w, h, d))
           .setPosition(x, y, z);
         const pose = root.clone().multiply(local);
-        batches.get(key).parts.push({ car, pose, base: pose.elements[12], c });
+        const instance = { car, pose, base: pose.clone(), c };
+        batches.get(key).parts.push(instance);
+        return instance;
       }
       const k = (i + (lane > 0 ? 3 : 0)) % paint.length,
         cab = k === 1 || k === 6,
         color = paint[k];
       const box = (...p) => part('box', ...p);
-      for (const panel of ['bonnet', 'flank', 'roof', 'nose', 'tail']) part(panel, color);
+      for (const panel of ['bonnet', 'flank', 'roof', 'nose', 'tail'])
+        part(panel, color, 0, 0, 0, 1, 1, 1, 0, 0, 'metal');
+      box(0x2f2c2a, 0, 0.33, 2.437, 1.764, 0.053, 0.022);
+      for (let row = 0; row < 5; row++) box(silver, 0, 0.434 + row * 0.037, 2.451, 0.739, 0.011, 0.013);
+      box(0xdca55b, 0, 0.487, -2.457, 0.373, 0.17, 0.028);
       for (const panel of ['windows', 'sideglass']) part(panel, 0x292e3b, 0, 0, 0, 1, 1, 1, 0, 0, 'glass');
       // Dark chassis, sunken grille, side pillars and illuminated lamps.
       box(dark, 0, 0.25, 0, 1.63, 0.12, 4.49);
@@ -40,6 +49,8 @@ export function crossings() {
       box(0xffd374, 0, 0.39, 2.453, 0.348, 0.144, 0.026);
       box(silver, 0, 0.314, -2.454, 1.57, 0.044, 0.053);
       for (const side of [-1, 1]) {
+        box(0x332e27, 0.951 * side, 0.317, 0.026, 0.035, 0.061, 2.309);
+        for (const q of [-0.91, 0.088]) box(silver, side * 0.956, 0.8, q, 0.027, 0.042, 0.191);
         box(color, 0.883 * side, 0.966, 0.785, 0.225, 0.129, 0.168);
         box(0x19191c, 0.805 * side, 1.173, -0.21, 0.074, 0.598, 0.095, 0, side * 0.264);
         box(silver, 0.925 * side, 0.893, 0, 0.025, 0.021, 2.745, 0.029);
@@ -59,7 +70,14 @@ export function crossings() {
           const z = 1.454 * end;
           part('pole', dark, 0.842 * side, 0.335, z, 0.674, 0.239, 0.674, 0, pi / 2);
           part('pole', silver, 0.967 * side, 0.335, z, 0.397, 0.014, 0.397, 0, pi / 2);
-          part('pole', 0x615c54, 0.98 * side, 0.335, z, 0.209, 0.018, 0.209, 0, pi / 2);
+          part('pole', dark, 0.98 * side, 0.335, z, 0.353, 0.018, 0.353, 0, pi / 2);
+          part('pole', silver, 0.992 * side, 0.335, z, 0.117, 0.023, 0.117, 0, pi / 2);
+          // A pair of wheel diameters and a third spoke. Rotate about the
+          // hub in the road plane before tipping the car onto the slope.
+          for (let t = 0; t < 3; t++) {
+            const angle = (t * pi) / 3;
+            box(silver, 0.997 * side, 0.335, z, 0.017, 0.381, 0.039, angle).spoke = true;
+          }
         }
         if (cab) {
           box(dark, side * 0.947, 0.685, 0, 0.016, 0.043, 2.092);
@@ -90,14 +108,30 @@ export function crossings() {
   function update(t) {
     birds(t);
     for (const car of cars) {
-      // Both wraps are beyond the solid corner buildings.
+      // Inside each underpass the carriageway drops away from the viewer.
       const p = car.offset + t * car.speed;
       car.x = p - 124 * Math.floor((p + 62) / 124);
+      car.y = -dip(car.x);
+      const grade = Math.atan((dip(car.x - 1.454) - dip(car.x + 1.454)) / 2.908);
+      car.sin = Math.sin(grade);
+      car.cos = Math.cos(grade);
+      car.angle = grade - p / 0.337;
+      car.spin = Math.sin(car.angle);
+      car.roll = Math.cos(car.angle);
     }
     for (const { mesh, parts } of groups) {
       for (let j = 0; j < parts.length; j++) {
-        const { pose, base, car } = parts[j];
-        pose.elements[12] = base + car.x;
+        const { pose, base, car, spoke } = parts[j];
+        const a = base.elements,
+          b = pose.elements;
+        const cos = spoke ? car.roll : car.cos,
+          sin = spoke ? car.spin : car.sin;
+        for (let k = 0; k < 12; k += 4) {
+          b[k] = a[k] * cos - a[k + 1] * sin;
+          b[k + 1] = a[k] * sin + a[k + 1] * cos;
+        }
+        b[12] = center + car.x + (a[12] - center) * car.cos - a[13] * car.sin;
+        b[13] = car.y + (a[12] - center) * car.sin + a[13] * car.cos;
         mesh.setMatrixAt(j, pose);
       }
       mesh.instanceMatrix.needsUpdate = true;

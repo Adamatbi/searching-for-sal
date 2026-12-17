@@ -1,12 +1,13 @@
+import { furnishSidewalk } from './characters.js';
 import { pigeons } from './pigeons.js';
 import { streetScale } from './grains.js';
 import * as T from 'three';
-import { scene, eye, renderer, preload, finish, draw, solids, solid, reflections } from './render.js';
-import { block, citizens } from './block.js';
+import { scene, eye, renderer, preload, finish, draw, solids, reflections } from './render.js';
+import { block } from './block.js';
 import { shops } from './shops.js';
 import { street, streetHides } from './street.js';
 import { route, clear } from './route.js';
-import { address, elevation, world, top } from './geography.js';
+import { address, elevation, world, floors, floorIndex, stairDirection } from './geography.js';
 import { apartmentName, upstairsHides } from './upstairs.js';
 import { storeInfo, shopHides } from './interiors.js';
 import { atmosphere } from './skyline.js';
@@ -23,14 +24,14 @@ const modes = ['Easy', 'Medium', 'Hard'],
   sizes = [1.73, 0.316, 0.064];
 const rules = [
   'Sal is life-size. Explore the street and all eight shops.',
-  'Sal is 32 cm tall. Check around furniture and street corners.',
+  'Sal is 32 cm tall. Look around furniture, street corners and open apartments.',
   'Sal is only 6 cm tall. Shrink to slip inside small spaces.',
 ];
 // Each route ends at Sal. Intermediate waypoints lead around doors and obstacles.
 const door = [-3.2, 4.45],
   inside = [-6.17, 4.45],
-  hole = [-8.17, 3.4],
-  enter = [-8.58, 3.4];
+  hole = [-10.64, 4.46],
+  enter = [-11.14, 4.46];
 const hides = [
   [
     ['Behind the deli counter', -9.77, 3.39, door, inside, [-7.52, 1.12], [-9.8, 1.1]],
@@ -46,14 +47,24 @@ const hides = [
     ['Under a café table', -2.21, -4.65, [-1.02, -4.66]],
     ['Inside the market, by the pears', -5.75, 1.39, door, inside],
     ['Between the back shelves and the counter', -9.86, 4.04, door, inside, [-7.18, 5.73], [-9.86, 5.73]],
-    ['Behind the chalkboard', -2.74, 2.57, [-2.36, 3.57]],
+    ['Behind the chalkboard', -2.82, 2.86, [-2.36, 3.57]],
     ['Beside a bicycle wheel', 0.275, 3.79],
     ['By the rear wheel of the yellow cab', 2.15, -5.48],
     ['Near the newsstand', 12.4, -0.28],
     ['Beside the fire hydrant across the road', 10.13, -7.85],
   ],
   [
-    ['Inside the mouse hole under the deli counter', -9.01, 3.37, door, inside, hole, enter],
+    [
+      'In the skirting behind the market’s deli case',
+      -11.6,
+      4.43,
+      door,
+      inside,
+      [-7.33, 5.56],
+      [-10.4, 5.56],
+      hole,
+      enter,
+    ],
     ['In the café planter, among mushrooms', -3.045, -6.57, [-2.25, -6.5]],
     ['Under the newspaper rack across the street', 13.26, -0.91, [12.33, -1]],
     ['Under the first taxi, near the engine', 3.45, -3.35, [2.02, -3.43]],
@@ -111,7 +122,8 @@ function indexBlock() {
     spot[0] = spot[0] + ' above ' + name;
   }
   hides.forEach((a, d) => a.push(...shopHides[d]));
-  hides[2].push(...streetHides, ...upstairsHides);
+  hides[2].push(...streetHides);
+  for (const target of upstairsHides) hides[target.difficulty ?? 2].push(target);
 }
 function notify(text, ms = 4000) {
   clearTimeout(notification);
@@ -153,7 +165,7 @@ function newRound(d, forced) {
   $('#note').hidden = true;
   const [, x, z] = spot,
     h = sizes[d];
-  sal.place(x, elevation(x, z, spot.upper ? top : 0), z, h);
+  sal.place(x, elevation(x, z, spot.floor ?? 0), z, h);
   reset();
   resume();
   if (d) notify(rules[d]);
@@ -163,8 +175,7 @@ function newRound(d, forced) {
 function fits(x, z, h, from = 0) {
   const r = 0.157 * h,
     y = elevation(x, z, from);
-  if (Math.abs(y - from) > 0.161 || z < -22.99 + r || z > 16.99 - r || x > 26.27 - r || x < -14.92 + r)
-    return false;
+  if (Math.abs(y - from) > 0.161) return false;
   const nearby = cells.get(Math.floor(x) * 128 + Math.floor(z));
   if (!nearby) return true;
   for (const { min, max } of nearby) {
@@ -248,13 +259,13 @@ function move(dt) {
   p.y = feet + stature * (0.923 + bob);
   eye.near = Math.min(0.029, stature * 0.039);
   eye.updateProjectionMatrix();
-  const { depth, i, left } = address(p.x, p.z);
+  const { depth, i, left, u } = address(p.x, p.z);
   const name =
     depth > 7.96
       ? 'Back stairs'
       : depth > 0
         ? feet > 3
-          ? apartmentName(i, left)
+          ? apartmentName(i, left, u, depth, feet)
           : storeInfo(i, left).name
         : p.x > 12 && Math.abs(p.z + 1) < 2
           ? 'Newsstand'
@@ -290,7 +301,7 @@ function updateGuide() {
     here = [p.x, p.z, feet],
     h = heights[size],
     now = performance.now();
-  const goal = [spot[1], spot[2], elevation(spot[1], spot[2], spot.upper ? top : 0)];
+  const goal = [spot[1], spot[2], elevation(spot[1], spot[2], spot.floor ?? 0)];
   const stale = directions && now - lastRouteCheck > 560;
   if (stale) lastRouteCheck = now;
   if (!directions || (stale && !clear(fits, here, directions[0], heights[2]))) {
@@ -326,7 +337,7 @@ function tag(u = 0, v = 0) {
   sal.updateMatrixWorld();
   ray.setFromCamera(new T.Vector2(u, v), eye);
   const impact = ray.intersectObject(sal, false)[0];
-  if (!impact || !sal.visible || Math.abs(feet - (spot.upper ? top : 0)) > 0.5) return false;
+  if (!impact || !sal.visible || Math.abs(feet - (spot.floor ?? 0)) > 0.5) return false;
   // The same physical walls that block the player block a tag, even if
   // the aim ray happens to intersect Sal behind them.
   for (const b of solids)
@@ -595,7 +606,7 @@ async function init() {
   street();
   litter();
   pigeons();
-  for (const [, x, z, h] of citizens) solid(x, h / 2, z, 0.388, h, 0.328);
+  furnishSidewalk();
   indexBlock();
   finish();
   atmosphere();

@@ -1,4 +1,4 @@
-import { address, world, top, elevation } from './geography.js';
+import { address, world, floors, floorIndex, stairDirection, flightIndex, elevation } from './geography.js';
 
 const small = 0.07;
 
@@ -143,9 +143,9 @@ function smooth(fits, path, h) {
   return out;
 }
 
-// The two landings have the same footprint. A single 2D grid would cut
-// through the ceiling here. Traverse via the real staircase in either direction.
-function stairs(room) {
+// Route by floor and by address. Only change floors along a real flight.
+export function stairsPath(room, level) {
+  const dir = stairDirection(room.i, room.left);
   return [
     [0, 8.68],
     [-4.15, 8.68],
@@ -153,21 +153,28 @@ function stairs(room) {
     [4.15, 10.26],
     [4.15, 8.68],
     [0, 8.68],
-  ].map(([u, d], j) => [...world(room.i, room.left, u, d), j < 3 ? 0 : top]);
+  ].map(([u, d], j) => [...world(room.i, room.left, dir * u, d), floors[level + Number(j >= 3)]]);
 }
 export function route(fits, x, z, feet, h, spot) {
-  const goal = [spot[1], spot[2], elevation(spot[1], spot[2], spot.upper ? top : 0)];
+  const goal = [spot[1], spot[2], elevation(spot[1], spot[2], spot.floor ?? 0)];
   const start = [x, z, feet],
     a = address(x, z),
     b = address(goal[0], goal[1]);
   if (!fits(x, z, small, feet) || !fits(goal[0], goal[1], small, goal[2])) return null;
   const same = a.i === b.i && a.left === b.left;
   const ends = [];
+  let level = floorIndex(feet);
+  const target = floorIndex(goal[2]),
+    to = same ? target : 0;
   if (a.depth > 9.54) {
-    const flight = stairs(a);
-    ends.push(...(same && spot.upper ? flight.slice(3) : flight.slice(0, 3).reverse()));
-  } else if (feet > top / 2 && (!spot.upper || !same)) ends.push(...stairs(a).reverse());
-  if (spot.upper && (!same || (a.depth <= 9.54 && feet < top / 2))) ends.push(...stairs(b));
+    const flight = flightIndex(a, feet),
+      goingUp = to > flight;
+    const path = stairsPath(a, flight);
+    ends.push(...(goingUp ? path.slice(3) : path.slice(0, 3).reverse()));
+    level = flight + Number(goingUp);
+  }
+  while (level > to) ends.push(...stairsPath(a, --level).reverse());
+  while (level < target) ends.push(...stairsPath(b, level++));
   ends.push(goal);
   let p = start;
   const way = [];

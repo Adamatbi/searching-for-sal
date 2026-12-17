@@ -1,3 +1,4 @@
+import { volume } from './reading.js';
 import { bouquet } from './flowers.js';
 import { section } from './render.js';
 import {
@@ -33,9 +34,29 @@ function fruit(x, y, z, k) {
       ball(x + 0.063 * Math.cos(j * 0.698), y, z + 0.063 * Math.sin(j * 0.698), 0.09, 0.163, 0.091, c);
     line(x, y + 0.08, z, x - 0.023, y + 0.134, z, 0.018, 0x595227);
   } else {
-    ball(x, y, z, 0.086, 0.083, 0.085, c);
-    line(x, y + 0.033, z, x + 0.006, y + 0.057, z, 0.003, iron, 'twig');
-    if (rand() < 0.29) ball(x + 0.02, y + 0.04, z, 0.036, 0.009, 0.015, 0x385826);
+    const theta = rand(-0.72, 0.81),
+      dx = 0.053 * Math.sin(theta),
+      dy = 0.053 * Math.cos(theta);
+    const size = rand(0.077, 0.094);
+    ball(x, y, z, size, size * 0.933, size * 0.983, c);
+    if (k === 1) ball(x + dx * 0.57, y + dy * 0.57, z, 0.067, 0.082, 0.065, c);
+    const f = k === 1 ? 1.49 : 1;
+    line(x + dx * 0.47, y + dy * 0.47, z, x + dx * f, y + dy * f, z + 0.012, 0.003, iron, 'twig');
+    if (rand() < 0.19)
+      add(
+        'ball',
+        x + dx * f + 0.009,
+        y + dy * f - 0.013,
+        z,
+        0.048,
+        0.006,
+        0.019,
+        0x385826,
+        'white',
+        0,
+        0.412,
+        theta,
+      );
   }
 }
 function crate(x, y, z, k) {
@@ -55,7 +76,12 @@ function crate(x, y, z, k) {
       m = k === 2 ? 4 : 9;
     for (let a = 0; a < n; a++)
       for (let b = 0; b < m; b++) {
-        fruit(((a + 0.5) / n - 0.5) * 0.576, 0.252 + rand(0, 0.039), ((b + 0.5) / m - 0.5) * 0.875, k);
+        fruit(
+          ((a + 0.5) / n - 0.5) * 0.576 + rand(-0.011, 0.011),
+          (k === 2 ? 0.297 : 0.261) + rand(0, 0.012),
+          ((b + 0.5) / m - 0.5) * 0.875 + rand(-0.01, 0.01),
+          k,
+        );
       }
     plane(
       0.338,
@@ -64,7 +90,7 @@ function crate(x, y, z, k) {
       0.32,
       0.142,
       0xffefd3,
-      label('cost' + k, ['APPLES  99¢', 'PEARS  $1', 'PUMPKINS'][k], '#dec398', '#281d10', 'Georgia', 2.4),
+      label('cost' + k, ['MACOUN $2', 'PEARS  $1', 'PUMPKINS'][k], '#dec398', '#281d10', 'Georgia', 2.4),
       pi / 2,
       0,
       -0.04,
@@ -91,13 +117,29 @@ function produce() {
     });
   }
   group(-2.25, 0, 2.43, 1.08, () => {
-    for (const s of [-1, 1]) {
-      for (const dx of [-0.33, 0.33])
-        box(dx, 0.535, s * 0.166, 0.057, 1.12, 0.066, 0xfec594, 'wood', 0, -s * 0.269);
-      box(0, 0.587, s * 0.157, 0.64, 0.9, 0.032, iron, 'white', 0, -s * 0.269);
-      plane(0, 0.592, s * 0.178, 0.619, 0.88, 0xffffff, 'menu', s === 1 ? 0 : pi, -s * 0.269);
+    // A complete panel, including its ink, shares a single local coordinate system.
+    for (const yaw of [0, pi])
+      group(0, 0, 0, yaw, () => {
+        const lean = -0.269;
+        for (const dx of [-0.33, 0.33]) {
+          box(dx, 0.542, 0.163, 0.058, 1.132, 0.066, 0xfec594, 'wood', 0, lean);
+          ball(dx, 1.046, 0.061, 0.021, 0.021, 0.015, brass);
+          for (const h of [0.201, 0.986]) ball(dx, h, 0.35 - h * 0.276, 0.009, 0.009, 0.008, iron);
+        }
+        box(0, 0.587, 0.151, 0.636, 0.903, 0.033, iron, 'white', 0, lean);
+        plane(0, 0.592, 0.169, 0.606, 0.871, 0xffffff, 'menu', 0, lean, 0, 'sign');
+        for (const h of [0.147, 1.026])
+          box(0, h, 0.151 - (h - 0.587) * 0.276, 0.61, 0.036, 0.062, 0xe4ac73, 'wood', 0, lean);
+        const a = 0.36;
+        for (let i = 0; i < 9; i++)
+          ring(a, 0.386 + 0.039 * (i / 9) ** 2, i * 0.022, 0.0123, 0.0026, brass, 0, i % 2 ? pi / 2 : 0);
+      });
+    line(-0.37, 1.057, 0, 0.37, 1.057, 0, 0.022, brass);
+    for (const t of [-1, 1]) {
+      ball(0.37 * t, 1.057, 0, 0.018, 0.052, 0.052, brass);
+      for (const d of [-1, 1]) solid(0.327 * t, 0.08, 0.295 * d, 0.058, 0.161, 0.089);
     }
-    solid(0, 0.562, 0, 0.65, 0.936, 0.45);
+    solid(0, 0.605, 0, 0.67, 0.936, 0.43);
   });
 }
 const aisles = [
@@ -203,7 +245,8 @@ function market() {
   box(-8, 3.962, 2, 8, 0.222, 10, 0x836855, 'wood');
   for (const z of [-2.94, 6.94]) wall(-8, 2, z, 8, 4, 0.19, 0xb77553, 'brick');
   for (let i = 0; i < 3; i++) {
-    if (i !== 1) shelf(-11.615, 5.25 - i * 3.23, pi / 2);
+    if (i === 0) group(0, 0.24, 0, 0, () => shelf(-11.294, 4.46, pi / 2));
+    if (i === 2) shelf(-11.615, -1.21, pi / 2);
     for (const x of [-5.74, -9.39]) pendant(x, 2.69, 5.31 - i * 2.94);
   }
   for (const x of [-5.74, -8.57]) {
@@ -211,28 +254,80 @@ function market() {
     shelf(x, 6.6, pi);
   }
   shelf(-4.56, -1.08, -pi / 2);
-  // An accessible hollow base under the deli case. Keep the front opening
-  // clear at the floor, then follow its curved arch with short box segments.
+  // Restocking in progress. Chipped dolly, two orchard crates and a
+  // crumpled paper bag. The tiny fruit stickers carry a packing date.
+  group(-7.33, 0, -0.968, 0.31, () => {
+    for (const a of [-1, 1]) {
+      add('pole', a * 0.389, 0.115, -0.431, 0.235, 0.079, 0.235, iron, 'white', 0, 0, pi / 2);
+      add('pole', a * 0.389, 0.115, -0.431, 0.121, 0.084, 0.121, silver, 'white', 0, 0, pi / 2);
+      pole(a * 0.26, 0.679, -0.513, 0.026, 1.242, 0x9f3823);
+      box(0, a * 0.307 + 0.492, -0.513, 0.492, 0.084, 0.031, red);
+      pole(a * 0.262, 1.26, -0.514, 0.031, 0.237, iron);
+    }
+    line(-0.26, 1.371, -0.513, 0.26, 1.371, -0.513, 0.023, red);
+    box(0, 0.028, 0, 0.744, 0.051, 0.986, iron);
+    solid(0, 0.682, -0.514, 0.587, 1.376, 0.078);
+    crate(0, 0.057, 0, -1);
+    crate(0.011, 0.349, 0, 0);
+    for (let k = 0; k < 3; k++) {
+      const x = 0.414 + k * 0.073,
+        z = 0.677 + 0.112 * Math.sin(5 * k);
+      fruit(x, 0.043, z, 0);
+      plane(
+        x,
+        0.083,
+        z,
+        0.021,
+        0.012,
+        cream,
+        label('farm', '4045', '#ffdd9a', '#48260f', 'Arial', 2),
+        k,
+        -pi / 2,
+      );
+    }
+    plane(
+      -0.143,
+      0.002,
+      0.831,
+      0.228,
+      0.394,
+      cream,
+      label(
+        'shipment',
+        'DELIVERY   0046|BARD FARM|Red Hook, NY|2   Macoun|3   Seckel|5   Fresh cider|Paid   •   Benny',
+        '#f5ebd2',
+        '#513222',
+        'Georgia',
+        0.58,
+      ),
+      0.163,
+      -pi / 2,
+      0,
+      'sign',
+    );
+  });
+  // The food case is sealed. Its cooling vents are below the drawers.
   group(-8.42, 0, 3.4, pi / 2, () => {
-    wall(0, 0.486, -0.416, 3.24, 0.513, 0.87, 0xffe8cc, 'wood');
-    wall(0, 0.118, -0.837, 3.23, 0.236, 0.046, 0x96572f, 'wood');
+    wall(0, 0.371, -0.416, 3.24, 0.742, 0.87, 0xbb8a61, 'wood');
     for (const s of [-1, 1]) {
-      wall(s * 0.886, 0.117, -0.037, 1.48, 0.234, 0.082, 0xffd8ae, 'wood');
-      wall(s * 1.56, 0.116, -0.43, 0.083, 0.232, 0.85, 0xdfbc8d, 'wood');
-      for (const y of [0.06, 0.7]) box(s * 0.89, y, 0.011, 1.46, 0.025, 0.033, brass);
-      for (let i = 0; i < 9; i++) {
-        const x = 0.008 + i * 0.0162,
-          h = 0.128 - Math.sqrt(0.146 ** 2 - x * x) * 0.73;
-        wall(x * s, 0.234 - h / 2, -0.037, 0.0165, h, 0.082, 0xffd8ae, 'wood');
+      box(s * 0.825, 0.414, 0.024, 1.487, 0.534, 0.04, green);
+      for (let k = 0; k < 12; k++) box(s * 0.825, 0.218 + k * 0.033, 0.046, 1.36, 0.018, 0.02, iron);
+      for (const x of [-0.689, 0.689])
+        for (const y of [0.184, 0.655]) ball(s * 0.825 + x, y, 0.047, 0.014, 0.014, 0.012, brass);
+      for (let a = 0; a < 3; a++) {
+        const x = s * (a * 0.525 + 0.267);
+        box(x, 0.386, -0.862, 0.503, 0.66, 0.034, 0xd4a26f, 'wood');
+        box(x, 0.613, -0.888, 0.195, 0.027, 0.036, brass);
       }
     }
+    box(0, 0.045, 0.023, 3.25, 0.067, 0.06, iron);
     box(0, 0.775, -0.41, 3.32, 0.083, 0.94, 0xdaa365);
     solid(0, 1.11, -0.47, 3.18, 0.662, 0.757);
     box(0, 1.11, -0.812, 3.18, 0.662, 0.073, 0x423327);
     for (let s of [-1, 1]) {
       box(s * 1.585, 1.114, -0.451, 0.04, 0.662, 0.78, brass);
       for (let k = 0; k < 3; k++) box(s * (0.524 + k * 0.52), 1.11, -0.076, 0.015, 0.657, 0.028, silver);
-      box(s * 0.71, 1.578, -0.808, 0.02, 0.25, 0.03, brass);
+      box(s * 0.71, 1.704, -0.808, 0.024, 0.46, 0.03, brass);
     }
     for (let layer of [0, 1]) {
       const y = 0.818 + layer * 0.312;
@@ -327,28 +422,120 @@ function market() {
     }
     plane(0, 1.108, -0.052, 3.128, 0.641, cream, 'white', 0, 0, 0, 'vitrine');
     box(0, 1.46, -0.46, 3.29, 0.04, 0.86, brass);
-    box(0, 1.76, -0.831, 1.584, 0.334, 0.039, brass);
-    plane(0, 1.76, -0.81, 1.56, 0.31, 0xffffff, label('deli', 'DELICATESSEN', '#381812'), 0, 0, 0, 'sign');
+    box(0, 1.955, -0.831, 1.584, 0.334, 0.039, brass);
+    plane(0, 1.955, -0.81, 1.56, 0.31, 0xffffff, label('deli', 'DELICATESSEN', '#381812'), 0, 0, 0, 'sign');
+    plane(
+      0,
+      1.955,
+      -0.852,
+      1.54,
+      0.298,
+      cream,
+      label(
+        'callin',
+        'ORDERS   •   Ring twice for Benny|46 HUDSON    /    WE DELIVER',
+        '#19332b',
+        cream,
+        'Georgia',
+        5.16,
+      ),
+      pi,
+      0,
+      0,
+      'sign',
+    );
+    // Display cabinet access on the clerk's side. Receipts clip to the rail.
+    for (const side of [-1, 1]) {
+      box(side * 0.783, 1.11, -0.861, 1.478, 0.59, 0.024, 0x847567);
+      box(side * 0.783, 1.11, -0.876, 1.394, 0.518, 0.014, 0x483a33);
+      box(side * 1.37, 1.137, -0.893, 0.026, 0.309, 0.038, silver);
+    }
+    box(0, 1.395, -0.891, 2.527, 0.033, 0.026, silver);
+    const tickets = [
+      'A. North   /   50|Pastrami on rye|No pickle this time',
+      'Unit truck   /   south end|12 egg sandwiches|3 extra coffees',
+      'Ellison   /   44|2 turkey on rolls|Mustard on the side',
+      'Sal   /   cab stand|Half a pound of Swiss|Save the crumbs',
+    ];
+    for (const [j, name] of tickets.entries()) {
+      const x = 0.938 - j * 0.53,
+        y = 1.237 + 0.006 * Math.cos(j * 2);
+      plane(
+        x,
+        y,
+        -0.913,
+        0.346,
+        0.306,
+        cream,
+        label('call' + j, name, '#fff0cb', '#261711', 'Georgia', 0.935),
+        pi,
+        0,
+        (j - 1) * 0.04,
+        'sign',
+      );
+      box(x, 1.395, -0.921, 0.042, 0.044, 0.023, iron);
+    }
+    // A vintage scale complete with a shallow pan, needle and counterweight.
+    group(1.219, 1.483, -0.421, 0, () => {
+      box(0, 0.043, 0, 0.422, 0.084, 0.368, green);
+      add('pole', 0, 0.246, 0, 0.316, 0.252, 0.316, green, 'white', pi / 2);
+      add('pole', 0, 0.246, 0.131, 0.289, 0.027, 0.289, cream, 'white', pi / 2);
+      for (let n = 0; n < 46; n++) {
+        const a = 0.923 + n * 0.098;
+        box(
+          0.123 * Math.sin(a),
+          0.246 - 0.123 * Math.cos(a),
+          0.149,
+          0.003,
+          n % 5 ? 0.014 : 0.039,
+          0.005,
+          iron,
+          'white',
+          0,
+          0,
+          a,
+        );
+      }
+      line(0, 0.246, 0.152, 0.057, 0.351, 0.153, 0.005, red);
+      ball(0, 0.246, 0.154, 0.018, 0.018, 0.016, brass);
+      pole(0, 0.409, 0, 0.035, 0.093, brass);
+      add('cap', 0, 0.48, 0, 0.441, 0.069, 0.441, silver, 'white', pi);
+      ring(0, 0.515, 0, 0.22, 0.008, brass, pi / 2);
+    });
     for (let i = 0; i < 9; i++) {
       const x = i * 0.121 - 0.51;
       pole(x, 1.566, -0.38, 0.041, 0.19, pick([0xc18d33, 0x5e7c43, red]));
       pole(x, 1.57, -0.38, 0.042, 0.086, cream);
       pole(x, 1.67, -0.38, 0.043, 0.026, brass);
     }
+  });
+  // A gnawed notch in the baseboard under the pantry at the rear party wall.
+  group(-11.01, 0, 4.46, pi / 2, () => {
+    wall(0, 1.49, -0.665, 3.23, 2.52, 0.407, 0xb59770, 'wood');
+    wall(0, 0.252, -0.416, 3.24, 0.044, 0.87, 0x997556, 'wood');
+    for (const s of [-1, 1]) wall(s * 1.486, 1.46, -0.226, 0.267, 2.43, 0.459, 0xa07249, 'wood');
+    wall(0, 0.118, -0.837, 3.23, 0.236, 0.046, 0x96572f, 'wood');
+    for (const s of [-1, 1]) {
+      wall(s * 0.886, 0.117, -0.037, 1.48, 0.234, 0.082, 0xffd8ae, 'wood');
+      wall(s * 1.56, 0.116, -0.43, 0.083, 0.232, 0.85, 0xdfbc8d, 'wood');
+      for (const y of [0.059, 0.218]) box(s * 0.89, y, 0.011, 1.46, 0.025, 0.033, brass);
+      for (let i = 0; i < 9; i++) {
+        const x = 0.008 + i * 0.0162,
+          h = 0.163 - Math.sqrt(0.146 ** 2 - x * x) * 0.58 + rand(-0.009, 0.009);
+        wall(x * s, 0.234 - h / 2, -0.037, 0.0165, h, 0.082, 0xffd8ae, 'wood');
+      }
+    }
+
+    for (const x of [-1.44, 1.44])
+      for (let k = 0; k < 6; k++) {
+        box(x, 0.48 + k * 0.385, 0.018, 0.24, 0.342, 0.055, 0xb58250, 'wood');
+        ball(x, 0.48 + k * 0.385, 0.062, 0.045, 0.046, 0.058, brass);
+      }
     burrow();
     cozy();
   });
-  for (let k = 0; k < 37; k++)
-    add(
-      'pebble',
-      -8.36 + rand(0, 0.68),
-      0.003,
-      3.4 + rand(-0.13, 0.13),
-      0.014,
-      0.009,
-      0.013,
-      pick([cream, brass, 0xe2a847]),
-    );
+  for (let k = 0; k < 11; k++)
+    add('pebble', -11.01 + rand(0, 0.142), 0.002, 4.46 + rand(-0.159, 0.115), 0.008, 0.004, 0.006, 0xb79861);
   for (let i = 0; i < 3; i++) crate(-5.11, 0, 2.34 - i * 0.974, i);
 }
 function button(x, z, r, col) {
@@ -366,12 +553,37 @@ function burrow() {
     ball(x, y - 0.011, -0.66, 0.014, 0.022, 0.014, 0xffc663, 'white', 'glow');
     glow(x, y - 0.012, -0.655, 0.067);
   }
+  // The mouse reads about rooms inside rooms. Two novels are marked mid-page.
   for (let i = 0; i < 14; i++) {
-    let x = -0.82 + i * 0.032,
-      h = rand(0.13, 0.211);
-    box(x, h * 0.5, -0.704, 0.031, h, 0.17, pick([red, green, 0x513946, 0x214256, 0x993e2a]));
-    for (const y of [0.012, 0.023, h - 0.03, h - 0.021]) box(x, y, -0.617, 0.032, 0.002, 0.002, brass);
+    const x = -0.82 + i * 0.032,
+      h = 0.14 + 0.057 * (0.5 + 0.5 * Math.cos(i * 1.2));
+    volume(i, x, 0, -0.618, 0.0315, h, 0.14 + 0.01 * Math.cos(i * 3));
   }
+  // A bookshop hold slip on the wall beside the two teacups.
+  group(-1.503, 0.105, -0.44, pi / 2, () => {
+    box(0, 0, 0, 0.355, 0.177, 0.015, 0x734623, 'wood');
+    plane(
+      0,
+      0,
+      0.008,
+      0.321,
+      0.149,
+      cream,
+      label(
+        'hold',
+        'LENOX BOOKS   •   ON HOLD|Mrs. Frisby and the Rats of NIMH|For Min   /   collect after closing',
+        '#ffe8b7',
+        '#312017',
+        'Georgia',
+        2.12,
+      ),
+      0,
+      0,
+      0,
+      'sign',
+    );
+    for (const s of [-1, 1]) ball(s * 0.152, 0.069, 0.011, 0.006, 0.006, 0.005, brass);
+  });
   solid(-0.616, 0.098, -0.702, 0.473, 0.196, 0.171);
   plane(-0.08, 0.133, -0.808, 0.251, 0.126, 0xffdfb5, 'print1', 0, 0, 0, 'label');
   for (const x of [-0.21, 0.05]) box(x, 0.133, -0.8, 0.012, 0.15, 0.012, brass);
@@ -422,6 +634,7 @@ function table(x, z) {
     pole(0, 0.36, 0, 0.052, 0.75, iron);
     pole(0, 0.017, 0, 0.286, 0.034, iron);
     solid(0, 0.37, 0, 0.11, 0.74, 0.11);
+    if (z === -8.97) return; // Laptop and occupied chair are part of the seated character’s setup.
     for (const s of [-1, 1]) {
       group(0, 0, 0.671 * s, s === 1 ? 0 : pi, () => {
         for (const a of [-1, 1])
@@ -535,29 +748,6 @@ function cozy() {
   ring(x, 0.143, -0.77, 0.051, 0.007, brass);
   plane(x, 0.143, -0.767, 0.1, 0.1, 0xffffff, 'timepiece', 0, 0, 0, 'label');
   ring(x, 0.207, -0.77, 0.008, 0.0028, brass);
-  for (let i = 0; i < 7; i++) {
-    const x = -0.828 + i * 0.063;
-    plane(
-      x,
-      0.067,
-      -0.609,
-      0.042,
-      0.106,
-      0xffffff,
-      label(
-        'title' + i,
-        ['B|R|O|N|X', '1|9|8|5', 'N|Y|C', 'Q|U|E|E|N|S', 'A|R|T', 'P|O|E', 'M|T|A'][i],
-        null,
-        cream,
-        'Georgia',
-        0.46,
-      ),
-      0,
-      0,
-      0,
-      'label',
-    );
-  }
   const tx = -0.217,
     tz = -0.59;
   pole(tx, 0.039, tz, 0.014, 0.072, 0xe3a165, 'wood');

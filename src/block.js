@@ -1,3 +1,4 @@
+import { ends } from './ends.js';
 import { trim } from './trim.js';
 import { apartmentArt, apartment } from './upstairs.js';
 import { interior, storeInfo } from './interiors.js';
@@ -28,8 +29,7 @@ export const iron = 0x302e2a,
   cream = 0xffedc4,
   red = 0xb92f22;
 export const lights = [],
-  steam = [],
-  citizens = [];
+  steam = [];
 export function glow(x, y, z, w, h = w) {
   lights.push([point(x, y, z), w, h]);
 }
@@ -87,11 +87,11 @@ export function prepare() {
       'MARKET',
       '—  ✦  —',
       'FALL PRODUCE',
-      'Local Apples',
-      'Pumpkins',
-      'Fresh Cider',
-      'Flowers',
-      '~ Open Daily ~',
+      'Macouns   $2 / lb',
+      'Sugar pumpkins',
+      'Cider • hot or cold',
+      'Mums   2 for $9',
+      '~ From Red Hook ~',
     ].forEach((s, i) => {
       c.fillStyle = i === 3 || i === 8 ? '#efb667' : '#f9edda';
       c.font = (i < 2 ? 'bold 72px' : 'italic 51px') + ' Georgia';
@@ -112,10 +112,7 @@ export function prepare() {
 function windowBay(x, y, i) {
   const w = 1.29,
     h = 2.08;
-  if (y > 7) {
-    box(x, y, 0.025, w + 0.25, h + 0.28, 0.16, 0x51352a);
-    plane(x, y, 0.125, w, h, 0xe3cbb4, 'pane' + i);
-  }
+
   for (const dx of [-0.66, 0, 0.66]) box(x + dx, y, 0.15, dx === 0 ? 0.048 : 0.095, h + 0.13, 0.095, iron);
   for (const dy of [-1.04, 0, 1.04]) box(x, y + dy, 0.153, w + 0.12, 0.079, 0.103, iron);
   box(x, y - 1.136, 0.162, 1.73, 0.16, 0.33, 0xb2987a);
@@ -146,7 +143,7 @@ function escape(y, side) {
 }
 function facade(i, tint, n, close) {
   let h = 4.1 + 3.15 * n;
-  box(0, (7.18 + h) / 2, -5.02, 9.96, h - 7.18, 10, tint, 'brick');
+  box(0, h - 0.033, -5.48, 9.994, 0.18, 10.98, tint, 'brick');
   for (let f = 0; f < n; f++) {
     let y = 5.58 + f * 3.15;
     for (const x of [-3.72, -1.25, 1.25, 3.72]) windowBay(x, y, Math.floor(rand(0, 8)));
@@ -256,18 +253,39 @@ function retail(i, left) {
       plane(x, 1.967, 0, w, 2.35, 0xffffff, 'white', 0, 0, 0, 'vitrine');
       box(x, 2.47, 0.014, w, 0.046, 0.125, c);
     }
+    box(-0.845, 1.72, 0.068, 1.08, 0.752, 0.049, brass);
     plane(
-      -0.857,
-      1.634,
-      0.05,
-      1.02,
-      1.2,
+      -0.845,
+      1.72,
+      0.094,
+      1.057,
+      0.729,
       0xffffff,
-      label('window', 'GROCERIES|PRODUCE|DAIRY|BEER & WINE|DELI|NYC', null, '#f6cd81', 'Arial', 0.85),
+      label(
+        'window',
+        'HUDSON  •  46|Provisions since 1958|Daily   7 am – 10 pm',
+        '#16302d',
+        '#f6cd81',
+        'Georgia',
+        1.45,
+      ),
       0,
       0,
       0,
-      'label',
+      'sign',
+    );
+    plane(
+      -0.845,
+      1.72,
+      0.042,
+      1.057,
+      0.729,
+      cream,
+      label('insideWindow', 'For neighborhood delivery|ask for Benny', '#16302d', '#f6cd81', 'Georgia', 1.45),
+      pi,
+      0,
+      0,
+      'sign',
     );
     for (const x of [-3.61, -1.54, -0.15, 1.41, 2.96]) wall(x, 1.68, 0, 0.14, 3.36, 0.23, c);
     for (const x of [-3.36, -1.12, 1.12, 3.36]) pendant(x, 2.51, -0.48);
@@ -321,15 +339,25 @@ function retail(i, left) {
   awning(main ? 'H U D S O N   M A R K E T' : name, c, main || (!left && (i === 0 || i === 2)));
 }
 function paving() {
-  box(5.65, -0.25, 0, 8.06, 0.26, 100, 0xc0c1c3, 'road', 0, 0, 0, 'ground');
-  for (const x of [5.53, 5.77]) box(x, -0.118, 0, 0.096, 0.004, 80, 0xd0a250);
-  for (let k = -9; k < 10; k++)
+  for (const [lo, hi] of [
+    [-91, -31.21],
+    [-23.99, 18.09],
+    [25.31, 91],
+  ]) {
+    const z = (hi + lo) / 2,
+      d = hi - lo;
+    box(5.65, -0.25, z, 8.06, 0.26, d, 0xc0c1c3, 'road', 0, 0, 0, 'ground');
+    for (const x of [5.53, 5.77]) box(x, -0.118, z, 0.096, 0.004, d, 0xd0a250);
+  }
+  for (let k = -4; k < 4; k++)
     for (const x of [2.1, 9.2]) box(x, -0.118, k * 5, 0.105, 0.004, 2.65, 0xdbd6b8);
   for (let j = 0; j < 7; j++) box(2.4 + j * 1.1, -0.115, -16, 0.56, 0.007, 2.55, 0xe7dbc7);
   for (const side of [0, 1]) {
     const base = side ? 9.65 : -4.06;
-    box(base + 2.86, -0.111, 0, 5.71, 0.19, 100, 0x736d68, 'stone');
-    for (let k = -19; k <= 14; k++) {
+    box(base + 2.86, -0.111, -2.865, 5.71, 0.19, 42.02, 0x736d68, 'stone');
+    for (const end of [-1, 1])
+      box(base + 2.86, -0.082, (end < 0 ? -31.2 : 25.3) + end * 27, 5.71, 0.166, 54, 0xb3a698, 'stone');
+    for (let k = -12; k <= 9; k++) {
       for (let j = 0; j < 3; j++)
         box(
           base + 0.95 + 1.91 * j,
@@ -354,10 +382,11 @@ export function block() {
   apartmentArt();
   paving();
   skyline();
+  ends();
   for (let i = -1; i <= 2; i++)
     for (const left of [true, false]) {
       group(left ? -4 : 15.35, 0, 2 - i * 10, left ? pi / 2 : -pi / 2, () => {
-        facade(i, pick([0xfff3df, 0xe2d4cb, 0xa9a0a1, 0xd0a58d]), Math.floor(rand(4, 7)), Math.abs(i) < 3);
+        facade(i, pick([0xfff3df, 0xe2d4cb, 0xa9a0a1, 0xd0a58d]), 3, true);
         retail(i, left);
         section(i, left, 'home', () => apartment(i, left));
       });

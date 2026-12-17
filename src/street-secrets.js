@@ -45,86 +45,6 @@ function bulb(x, y, z) {
   ball(x, y, z, 0.005, 0.006, 0.005, 0xffd484, 'white', 'glow');
   glow(x, y, z, 0.029);
 }
-function snailGarden() {
-  // A spiral shell assembled from a curving, tapering tube.
-  const path = [];
-  for (let j = 0; j < 80; j++) {
-    const t = j / 79,
-      r = 0.001 + 0.019 * t * t,
-      a = t * 14.48;
-    path.push(new T.Vector3(r * Math.cos(a), r * Math.sin(a), 0.007 * t));
-  }
-  shapes.shellRidge = new T.TubeGeometry(new T.CatmullRomCurve3(path), 58, 0.001, 5, false);
-  function snail(x, z, rot, k) {
-    group(
-      x,
-      0.017,
-      z,
-      rot,
-      () => {
-        ball(0, 0.011, 0, 0.103, 0.019, 0.017, 0x996231);
-        ball(0, 0.031, 0, 0.053, 0.054, 0.028, 0xa35b25);
-        add('shellRidge', 0, 0.031, 0.0125, 1, 1, 1, cream);
-        add('shellRidge', 0, 0.031, -0.0125, 1, 1, 1, cream, 'white', 0, pi);
-        line(0.032, 0.01, 0, 0.052, 0.03, 0, 0.008, 0x855224, 'twig');
-        ball(0.052, 0.029, 0, 0.016, 0.012, 0.017, 0xba7941);
-        for (const s of [-1, 1]) {
-          wire([0.052, 0.032, 0.004 * s], [0.064, 0.048, s * 0.012], 0.0008, 0x855224);
-          dot(0.064, 0.048, 0.012 * s, 0.004, 0.004, 0.004, iron);
-        }
-      },
-      k,
-    );
-  }
-  snail(0.826, -0.412, 1.211, 1.65);
-  snail(0.646, -0.638, 0.72, 0.74);
-  snail(0.582, -0.785, 1.21, 0.46);
-  // A cotton-reel footbridge supported by two halves of a walnut shell.
-  for (let k = 0; k < 21; k++) {
-    const t = k / 20,
-      a = t * pi;
-    box(
-      0.711,
-      0.026 + 0.046 * Math.sin(a),
-      -0.584 + 0.204 * t,
-      0.09,
-      0.006,
-      0.0095,
-      k % 2 ? oak : bronze,
-      'white',
-      0,
-      -0.58 * Math.cos(a),
-    );
-    if (k % 5 === 0)
-      for (const s of [-1, 1]) {
-        peg(0.711 + s * 0.039, 0.043 + 0.046 * Math.sin(a), -0.584 + 0.204 * t, 0.0026, 0.043, oak);
-        if (k < 20)
-          wire(
-            [0.711 + s * 0.039, 0.062 + 0.046 * Math.sin(a), -0.584 + 0.204 * t],
-            [0.711 + s * 0.039, 0.062 + 0.046 * Math.sin(a + pi / 4), -0.584 + 0.204 * (t + 0.25)],
-            0.0013,
-            cream,
-          );
-      }
-  }
-  for (let i = 0; i < 28; i++) {
-    let x = rand(0.606, 0.968),
-      z = rand(-0.3, -0.208),
-      h = rand(0.048, 0.112);
-    wire([x, 0.018, z], [x, h, z], 0.0018, green);
-    for (let j = 0; j < 5; j++)
-      dot(
-        x + 0.008 * Math.cos((tau * j) / 5),
-        h,
-        z + 0.008 * Math.sin((tau * j) / 5),
-        0.011,
-        0.006,
-        0.01,
-        cream,
-      );
-    dot(x, h + 0.003, z, 0.007, 0.005, 0.007, brass);
-  }
-}
 function chessClub() {
   solid(0, 0.031, -0.015, 0.21, 0.062, 0.237);
   const w = 0.022;
@@ -350,7 +270,6 @@ function diner() {
 }
 export function secrets() {
   shapes.seed = new T.SphereGeometry(0.5, 7, 5);
-  snailGarden();
   group(0.612, 0, 11.32, 0, chessClub);
   group(10.26, 0, 6.443, 0, station);
   group(7.674, -0.118, 5.27, pi, jewels);

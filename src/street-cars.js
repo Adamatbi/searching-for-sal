@@ -114,6 +114,23 @@ function makeBody() {
   surface('bonnet', top);
   surface('flank', flank, true);
   surface('lip', lip, true);
+  // A continuous pressed pan follows both wheel openings. At every station
+  // its outermost edge shares the exact vertices of the coloured panel.
+  // Keep this single skin behind the individual rails and engine parts.
+  const pan = flank.map((row) => {
+    const [x, y, z] = row[0];
+    const arch = y > 0.27;
+    const inside = arch ? 0.678 : Math.min(0.687, x - 0.103);
+    return [
+      [-x, y, z],
+      [-inside, y + 0.006, z],
+      [-0.67, 0.25, z],
+      [0, 0.26, z],
+      [0.67, 0.25, z],
+      [inside, y + 0.006, z],
+      [x, y, z],
+    ];
+  });
   // Sedan, wagon and two-door coupe share the same stamped lower body.
   // The glass tapers independently as the pillars sweep toward the roof.
   function glasshouse(suffix, roof, left, right) {
@@ -232,7 +249,11 @@ function makeBody() {
     });
     rows.push(top[end]);
     surface(s === 1 ? 'nose' : 'tail', rows);
+    // The curved corners of both bumpers continue below the car, too.
+    if (s === 1) pan.push(rows[0]);
+    else pan.unshift(rows[0]);
   }
+  surface('belly', pan);
 }
 export function chassis() {
   shapes.rod = new T.CylinderGeometry(0.5, 0.5, 1, 6, 1, true);
@@ -278,10 +299,29 @@ export function chassis() {
       c.lineWidth = 2;
       c.stroke();
     }
-    c.fillStyle = '#4a4641';
-    c.font = 'bold 16px Arial';
+  });
+  // Embossing follows the outer annulus, independent of the curved tread UVs.
+  canvas('sidewall', 512, 512, (c) => {
+    c.translate(256, 256);
+    c.fillStyle = '#544e47';
+    c.font = 'bold 21px Arial';
     c.textAlign = 'center';
-    c.fillText('H U D S O N    ·    225 / 55    R17    ·    ALL SEASON', 256, 19);
+    const words = ['HUDSON', '225 / 55 R17', 'ALL SEASON', 'RADIAL'];
+    words.forEach((word, i) => {
+      [...word].forEach((ch, k) => {
+        c.save();
+        c.rotate((i * pi) / 2 + (k - (word.length - 1) / 2) * 0.102);
+        c.fillText(ch, 0, -196);
+        c.restore();
+      });
+    });
+    for (const r of [185, 221]) {
+      c.strokeStyle = '#3e3631';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.arc(0, 0, r, 0, tau);
+      c.stroke();
+    }
   });
   canvas('checker', 512, 32, (c, w, h) => {
     c.fillStyle = '#ffbd28';
@@ -313,6 +353,17 @@ export function chassis() {
     c.textAlign = 'center';
     c.fillText('T', 112, 179);
   });
+  // Fluted glass follows two separate convex reflector cups.
+  const lens = (shapes.headlamp = new T.PlaneGeometry(1, 1, 19, 6));
+  const vertex = lens.attributes.position;
+  for (let i = 0; i < vertex.count; i++) {
+    const x = vertex.getX(i),
+      y = vertex.getY(i),
+      dx = Math.min(Math.abs(x + 0.276), Math.abs(x + 0.047));
+    const d = Math.max(0, 1 - 19.3 * dx * dx - 4 * y * y);
+    vertex.setZ(i, 0.002 + 0.021 * d);
+  }
+  lens.computeVertexNormals();
   canvas('lowbeam', 192, 64, (c, w, h) => {
     c.fillStyle = '#353436';
     c.fillRect(0, 0, w, h);
@@ -339,7 +390,8 @@ export function chassis() {
 }
 function wheel(s, z, style) {
   const x = s * 0.837;
-  add('tire', x, 0.336, z, 1, 1, 1, 0xffffff, 'rubber', 0, 0, pi / 2);
+  add('tire', x, 0.336, z, 1, 1, 1, 0xffffff, 'rubber', 0, 0, (s * pi) / 2);
+  plane(x + s * 0.118, 0.336, z, 0.668, 0.668, 0xffffff, 'sidewall', (s * pi) / 2);
   axle(x, 0.336, z, 0.45, 0.209, 0x3e3933);
   axle(x + s * 0.107, 0.336, z, 0.421, 0.008, chrome);
   axle(x + s * 0.113, 0.336, z, 0.393, 0.005, 0x201e1d);
@@ -351,11 +403,11 @@ function wheel(s, z, style) {
     const a = (tau * j) / spokes;
     bits(
       x + s * 0.129,
-      0.336 + 0.13 * Math.cos(a),
-      z + 0.13 * Math.sin(a),
+      0.336 + 0.132 * Math.cos(a),
+      z + 0.132 * Math.sin(a),
       0.027,
-      0.157,
-      0.041,
+      0.13,
+      0.038,
       chrome,
       'metal',
       a,
@@ -382,6 +434,34 @@ function underbody(taxi) {
     alloy = 0x9d998d,
     soot = 0x413a31,
     copper = 0xb96c44;
+  add('belly', 0, 0, 0, 1, 1, 1, 0x403932);
+  // Radiator support, return hoses, cooling pipes and front splash guard.
+  bits(0, 0.219, 2.258, 1.492, 0.047, 0.194, 0x403a32);
+  bits(0, 0.203, 2.345, 1.473, 0.053, 0.051, 0x2d2824);
+  bits(0, 0.218, 2.005, 0.947, 0.059, 0.302, 0x2c2b28);
+  for (let i = -14; i <= 14; i++) bits(0.031 * i, 0.183, 2.001, 0.008, 0.016, 0.255, i % 3 ? steel : alloy);
+  for (let s of [-1, 1]) {
+    bits(s * 0.504, 0.196, 2.005, 0.072, 0.093, 0.326, soot);
+    bits(s * 0.602, 0.18, 2.013, 0.089, 0.073, 0.471, steel, 'metal', 0, s * 0.164);
+    for (const z of [1.854, 2.192]) axle(s * 0.603, 0.137, z, 0.036, 0.02, alloy, 0, 'white', 'nut');
+    pipe(
+      [
+        [s * 0.494, 0.198, 2.04],
+        [s * 0.469, 0.134, 1.971],
+        [s * 0.435, 0.134, 1.813],
+        [s * 0.276, 0.164, 1.699],
+      ],
+      0.024,
+      rubber,
+    );
+    add('pole', s * 0.45, 0.134, 1.889, 0.059, 0.018, 0.059, alloy, 'white', pi / 2, s * 0.216, 0, 'metal');
+  }
+  for (let i = -4; i <= 4; i++) axle(0.163 * i, 0.185, 2.273, 0.025, 0.022, alloy, 0, 'white', 'nut');
+  axle(0.266, 0.151, 1.485, 0.152, 0.103, 0x835432, 0);
+  axle(0.266, 0.117, 1.485, 0.157, 0.017, 0xafa497, 0);
+  axle(0.266, 0.098, 1.485, 0.115, 0.02, 0x3a3532, 0);
+  for (const z of [1.778, 2.145]) bits(0, 0.171, z, 0.941, 0.027, 0.024, 0x776c5e, 'metal');
+  for (const z of [-2.274, -2.343]) bits(0, 0.229, z, 1.495, 0.037, 0.046, soot);
   // Tunnel, pressed longitudinal ribs and pinch welds along the rocker panels.
   for (let s of [-1, 1]) {
     bits(s * 0.405, 0.252, 0, 0.6, 0.054, 4.43, steel);
@@ -548,11 +628,14 @@ export function car(x, z, c, turn, taxi, index) {
                 [1.095, 0.871, 0.365, 1.399, 0.038, c],
               ];
         for (const [Z, Y, h, end, rad, col] of posts) {
+          const topX = (wagon && Z < 0 ? 0.758 : 0.733) * s;
+          ball(topX, end, h, rad * 2, rad * 2, rad * 2, col);
+          ball(0.827 * s, (Y + end) * 0.5, (Z + h) * 0.5, rad * 2, rad * 2, rad * 2, col);
           pipe(
             [
               [0.892 * s, Y, Z],
               [0.827 * s, (Y + end) * 0.5, (Z + h) * 0.5],
-              [(wagon && Z < 0 ? 0.758 : 0.733) * s, end, h],
+              [topX, end, h],
             ],
             rad,
             col,
@@ -631,16 +714,18 @@ export function car(x, z, c, turn, taxi, index) {
         }
         // Sealed headlamp housing, individual mirrored bulbs, amber marker and fog lamps.
         bits(0.58 * s, 0.564, 2.379, 0.431, 0.177, 0.073, iron, 'metal', 0, 0.168 * s);
-        plane(
-          0.584 * s,
+        add(
+          'headlamp',
+          0.583 * s,
           0.566,
-          2.432,
+          2.425,
           0.416,
           0.144,
+          1,
           0xffffff,
           'lowbeam',
-          s * 0.168,
           0,
+          s * 0.168,
           s < 0 ? pi : 0,
           'glow',
         );

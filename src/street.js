@@ -1,3 +1,5 @@
+import { gardens } from './street-gardens.js';
+import { trees } from './street-trees.js';
 import { secrets } from './street-secrets.js';
 import { chassis, car } from './street-cars.js';
 import * as T from 'three';
@@ -19,8 +21,14 @@ import {
   point,
   shapes,
 } from './render.js';
-import { brass, iron, cream, red, glow, steam, label, citizens } from './block.js';
+import { brass, iron, cream, red, glow, steam, label } from './block.js';
 export const streetHides = [
+  ['With the little basil pot in the tree bed near the café', 1.168, -10.518],
+  ['At tea with two acorn stools by the record shop', 1.081, 13.122],
+  ['In the sewing supplies under the tree by the newsstand', 10.49, 2.581],
+  ['Beside a nest of speckled eggs on the clock shop side', 10.711, -16.477],
+  ['Beside the tiny pumpkins across from the coffee shop', 10.484, -6.765],
+  ['Near the miniature skiff across from the record shop', 10.767, 9.547],
   ['By the snail garden at the tree past the bicycle', 0.491, -0.46],
   ['At the chessboard past the pumpkin crates', 0.49, 11.46],
   ['By the tiny subway entrance across the street from the hydrant', 10.024, 6.453],
@@ -99,9 +107,9 @@ function patina() {
   );
   shapes.trunk = new T.LatheGeometry(
     [
-      [0.49, 0.0],
-      [0.35, 0.045],
-      [0.31, 0.093],
+      [0.334, 0.0],
+      [0.303, 0.045],
+      [0.293, 0.093],
       [0.29, 0.183],
       [0.232, 0.403],
       [0.203, 0.932],
@@ -109,6 +117,7 @@ function patina() {
       [0.215, 1.97],
       [0.161, 2.41],
       [0.15, 2.73],
+      [0, 2.81],
     ].map((v) => new T.Vector2(...v)),
     19,
   );
@@ -141,11 +150,6 @@ function patina() {
   shapes.sedge.setAttribute('position', new T.Float32BufferAttribute(stems, 3));
   shapes.sedge.setAttribute('uv', new T.Float32BufferAttribute(tex, 2));
   shapes.sedge.computeVertexNormals();
-  shapes.crown = new T.PlaneGeometry(1, 1, 5, 4);
-  const crown = shapes.crown.attributes.position;
-  for (let i = 0; i < crown.count; i++)
-    crown.setZ(i, 0.062 - 0.29 * crown.getX(i) ** 2 - 0.174 * crown.getY(i) ** 2);
-  shapes.crown.computeVertexNormals();
   shapes.chain = new T.TorusGeometry(1, 0.188, 5, 14);
   shapes.cast = new T.LatheGeometry(
     [
@@ -167,109 +171,6 @@ function patina() {
       [0, 1.021],
     ].map((p) => new T.Vector2(...p)),
     28,
-  );
-}
-function tree(x, z, r) {
-  // Clear a sightline down Hudson under the west-side branches.
-  const west = x < 5 && z < 0,
-    lift = west ? (z === -0.84 ? 1.1 : 1.48) : 0;
-  const angle = rand(0, pi * 2),
-    height = rand(0.951, 1.097) + lift * 0.2,
-    hue = pick([0xf7e2be, 0xd3c1b8, 0xf4d099, 0xe2dbbc]);
-  group(
-    x,
-    0,
-    z,
-    0,
-    () => {
-      box(0, 0.008, 0, 1.11, 0.021, 1.63, 0x493420, 'stone');
-      solid(0, 1.37, 0, 0.469, 2.75, 0.469);
-      add('trunk', 0, 0.0, 0, 1, height, 1, hue, 'bark', 0, angle);
-      function branch(a, b, c, yaw, span, rise, rad, depth) {
-        const spread = Math.sin(yaw) * span,
-          A = a + spread * (west && spread < 0 ? (z === -0.84 ? 0.65 : 0.26) : 1),
-          B = b + rise + (depth === 2 ? lift * (1 - (0.2 * b) / height) : 0),
-          C = c + Math.cos(yaw) * span,
-          m = a + (A - a) * 0.48 + rand(-0.137, 0.137),
-          n = b + (B - b) * 0.58,
-          o = c + (C - c) * 0.48 + rand(-0.135, 0.135);
-        line(a, b, c, m, n, o, rad, hue, 'twig', 'bark');
-        line(m, n - 0.018, o, A, B, C, rad * 0.74, hue, 'twig', 'bark');
-        if (depth === 0) {
-          for (let i = 0; i < 2; i++) {
-            const w = rand(2.21, 3.21) * (west && A < 0 ? (z === -0.84 ? 0.81 : 0.58) : 1);
-            add(
-              'crown',
-              A,
-              B,
-              C,
-              w,
-              w * 0.67,
-              w,
-              pick([0xffdeb5, 0xd7a675, 0xffce88, 0xffeeaa]),
-              'leaves',
-              rand(-0.76, 0.66),
-              yaw + i * 1.54,
-              rand(-0.59, 0.59),
-              'leaf',
-            );
-          }
-          return;
-        }
-        branch(A, B, C, yaw + rand(0.24, 1.01), span * 0.91, rand(0.472, 1.158), rad * 0.55, depth - 1);
-        branch(
-          A,
-          B,
-          C,
-          yaw - rand(0.39, 1.073),
-          span * rand(0.54, 0.95),
-          rand(0.23, 1.104),
-          rad * 0.48,
-          depth - 1,
-        );
-      }
-      for (let i = 0; i < 5; i++) {
-        const a = angle + i * 2.4;
-        branch(
-          0,
-          (2.009 + i * 0.113) * height,
-          0,
-          a,
-          rand(0.58, 1.26),
-          rand(1.09, 1.694),
-          rand(0.093, 0.163),
-          2,
-        );
-      }
-      for (let i = 0; i < 11; i++) {
-        const dx = 0.489 * Math.sin(2.4 * i),
-          dz = 0.673 * Math.cos(2.4 * i);
-        if (z === -0.84 && dx < 0.01 && dz > -0.02) continue;
-        line(0, 0.352, 0, dx, 0.014, dz, 0.064, hue, 'twig', 'bark');
-      }
-      for (let i = 0; i < 117; i++) {
-        const u = rand(-0.545, 0.545),
-          v = rand(-0.799, 0.799),
-          s = rand(0.009, 0.051);
-        if (z === -0.84 && u < -0.06 && v > 0.06) continue;
-        add('pebble', u, 0.021, v, s, s * 0.73, s * 0.92, pick([0x835237, 0x48301a, 0x716032, 0x463a24]));
-        if (i % 3 === 0)
-          add(
-            'sedge',
-            u,
-            0.019,
-            v,
-            1,
-            rand(0.7, 1.4),
-            1,
-            pick([0x748822, 0x556c17, 0x836a2b]),
-            'white',
-            0,
-            rand(0, pi * 2),
-          );
-      }
-    },
-    r,
   );
 }
 function hydrant(x, z) {
@@ -863,11 +764,12 @@ export function street() {
   patina();
   press();
   secrets();
-  for (const z of [-0.84, -11.2, -20.6, 12.35]) tree(1.06, z, 1);
-  for (const z of [10.2, 1.9, -6.12, -17.1]) tree(10.6, z, 0.93);
+  trees();
+  gardens();
   for (let i = 0; i < 4; i++) {
-    lamp(1.11, 3.15 - i * 8.96, i === 1);
-    lamp(10.26, 6 - i * 9.31, false);
+    // Leave the last tree, construction barriers and crossing signals clear.
+    lamp(1.11, [3.15, -5.81, -14.77, -18.27][i], i === 1);
+    lamp(10.26, [6, -3.31, -12.62, -20.49][i], false);
   }
   bicycle(0.596, 3.14);
   hydrant(1.07, 5.84);
@@ -879,16 +781,5 @@ export function street() {
   car(3.44, 13.3, 0x5e7783, 0, false, 4);
   car(8.22, 13.1, 0xe2ddd1, pi, false, 5);
   manhole();
-  for (let i = 0; i < 6; i++) {
-    const [x, z] = [
-      [-0.25, -2.76],
-      [-2.2, -12.98],
-      [0.16, -11.8],
-      [11.34, 1.2],
-      [12.64, -8.12],
-      [-5.522, 1.71],
-    ][i];
-    citizens.push([i, x, z, rand(1.63, 1.85)]);
-  }
   newsstand();
 }

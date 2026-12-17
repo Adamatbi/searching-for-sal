@@ -3,7 +3,10 @@
 import * as T from 'three';
 import { scene, eye, material, textures } from './render.js';
 
-const actors = [];
+import { writer, phone, reader, typePage, paperMesh, writingTime } from './sidewalk.js';
+export { furnishSidewalk } from './sidewalk.js';
+const actors = [],
+  neighbors = [];
 const { sin, cos, PI, abs, max, min, sqrt } = Math;
 const V = (x, y, z) => new T.Vector3(x, y, z);
 const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
@@ -171,7 +174,12 @@ function cloth(isSal) {
     float nap=style.x>2.5?.18:.085;
     col*=1.+(thread.r-.5)*nap+(thread.g-.5)*nap+(tooth-.5)*.086;
     vec3 lightSpace=(sunMatrix*vec4(world,1.)).xyz*.5+.5;
-    float sky=step(lightSpace.z-.001,texture2D(shadowMapTex,lightSpace.xy).r);
+    float sky=0.;
+    for(int i=0;i<9;i++){
+      float a=float(i)*2.39996;
+      vec2 d=vec2(cos(a),sin(a))*sqrt(float(i)+.1)*.00046;
+      sky+=step(lightSpace.z-.00089,texture2D(shadowMapTex,lightSpace.xy+d).r)/9.;
+    }
     float lit=dot(n,sun);
     vec3 amb=mix(vec3(.48,.39,.32),vec3(.88,.9,.94),n.y*.5+.5);
     float inside=1.-smoothstep(-5.,-3.8,world.x);
@@ -533,7 +541,7 @@ function coffee(b, sign) {
   for (let i = first; i < b.p.length; i += 3) {
     const [x, y, z] = b.p.slice(i, i + 3);
     b.p[i] = -x - sign * 47;
-    b.p[i + 1] = -303 + z;
+    b.p[i + 1] = -54 + z;
     b.p[i + 2] = y;
   }
 }
@@ -576,32 +584,6 @@ function groceries(b) {
       h = 55 + 26 * sin(j);
     b.ell(x, 1226, z, 21, h, 14, j % 2 ? 0x567b44 : 0x354d28, a, 10);
     b.ell(x, 1226, z + 14, 1.6, h * 0.88, 2, 0x829259, a, 8);
-  }
-}
-// A folded Metro section, built into the left hand. The column lengths
-// vary slightly and taper in the last line of each paragraph.
-function newspaper(b) {
-  const page = 0xdbd4c1;
-  for (const edge of [-1, 1]) {
-    const leaf = (u, v) => [edge * 11 - 36 + u * 0.07, v - 386, u + v * 0.12 - 12];
-    const rect = (u, v, w, h, c, d = 0) => {
-      let p = (j, k) => {
-        let q = leaf(j, k);
-        q[0] += d * edge;
-        return q;
-      };
-      b.flap(c, p(u, v), p(u + w, v), p(u + w, v + h), p(u, v + h));
-    };
-    rect(-140, -108, 260, 203, page);
-    b.tube(leaf(-140, -108), leaf(120, -108), 3, page);
-    b.tube(leaf(-140, -108), leaf(-140, 95), 3, page);
-    rect(-130, 80, 240, 7, ink, 1.8);
-    rect(-130, 61, 190, 11, ink, 1.8);
-    rect(-130, -3, 111, 53, 0x715d4d, 1.8);
-    for (let k = 0; k < 4; k++) {
-      const n = k > 1 ? 24 : 14;
-      for (let j = 0; j < n; j++) rect(-130 + k * 62, -94 + j * 6, 46 + 8 * cos(j + k), 2.6, 0x58524b, 1.8);
-    }
   }
 }
 function sleeve(upper, lower, id, sign, skin, shirt) {
@@ -688,10 +670,8 @@ function sleeve(upper, lower, id, sign, skin, shirt) {
       3,
     );
   }
-  hands(lower, sign, skin, -279);
-  if (id === 1 && sign === -1) coffee(lower, sign);
-  if (id === 0 && sign === 1) newspaper(lower);
-  if ((id === 1 || sal) && sign === 1) {
+  if (sal || id > 2) hands(lower, sign, skin, -279);
+  if (sal && sign === 1) {
     lower.loft(
       [
         [-248, 37, 43],
@@ -734,7 +714,7 @@ function jacket(b, id, skin, shirt) {
     [1508, 64, 65],
   ];
   if (!sal) {
-    const hem = [636, 859, 816, 790, 865, 933][id];
+    const hem = [927, 894, 894, 874, 907, 933][id];
     cut.splice(0, 4, [hem, 223, 160], [hem + 17, 223, 159], [max(978, hem + 47), 201, 142]);
   }
   b.loft(
@@ -825,7 +805,7 @@ function jacket(b, id, skin, shirt) {
         z = y < 960 ? 164 : y < 1140 ? 140 : 134;
       b.ell(2, y, z, 8, 8, 6, ink);
     }
-    if (id === 2 || id === 1) {
+    if (id === 4) {
       for (let s of [-1, 1]) {
         b.tube([s * 130, 1485, 58], [s * 125, 1401, 123], 19, leather);
         b.tube([s * 125, 1401, 123], [s * 136, 1224, 99], 17, leather);
@@ -1034,6 +1014,421 @@ function pose(r, t) {
     }
   }
 }
-export function updatePeople(t) {
+export function updatePeople(t, crowdTime = t) {
   for (const rig of actors) pose(rig, t);
+  for (const rig of neighbors) animateNeighbor(rig, crowdTime);
+}
+
+// Feet, wrists and props have concrete destinations. A two-link chain
+// bends each limb toward its preferred elbow or knee while reaching them.
+const down = V(0, -1, 0),
+  orientation = new T.Quaternion();
+function reach(first, second, tip, pole, a, b) {
+  const direction = tip.clone().sub(first.position);
+  const distance = clamp(direction.length(), Math.abs(a - b) + 0.01, a + b - 0.01);
+  direction.normalize();
+  const axis = pole.addScaledVector(direction, -pole.dot(direction)).normalize();
+  const along = (a * a - b * b + distance * distance) / (2 * distance);
+  const across = sqrt(max(0, a * a - along * along));
+  const fore = direction.clone().multiplyScalar(along).addScaledVector(axis, across);
+  const lower = direction.multiplyScalar(distance).sub(fore);
+  first.quaternion.setFromUnitVectors(down, fore.normalize());
+  second.quaternion
+    .copy(first.quaternion)
+    .invert()
+    .multiply(orientation.setFromUnitVectors(down, lower.normalize()));
+}
+function legs(body, mat, id, pants) {
+  const leg = [];
+  const radius = [0.86, 0.99, 1.02, 0.88, 1, 0.85][id],
+    suede = [leather, 0xcfbe9a, 0x513128, ink, 0xb8956f, 0xc8bab1][id];
+  for (let s of [-1, 1]) {
+    const upper = new Brush(),
+      lower = new Brush(),
+      shoe = new Brush();
+    upper.loft(
+      [
+        [-464, 35, 31],
+        [-438, 63, 64],
+        [-414, 72, 77],
+        [-378, 74, 82],
+        [-320, 78, 85],
+        [-239, 84, 97],
+        [-140, 96, 111],
+        [-27, 97, 122],
+        [19, 89, 107],
+        [67, 73, 75],
+      ].map(([y, w, d]) => [y, w * radius, d * radius]),
+      pants,
+      3,
+      18,
+      2.5,
+    );
+    lower.loft(
+      [
+        [-435, 69, 70],
+        [-406, 73, 73],
+        [-386, 65, 67],
+        [-360, 69, 78],
+        [-330, 64, 70],
+        [-215, 74, 82, 0, -15],
+        [-122, 73, 79, 0, -12],
+        [-70, 71, 73, 0, -5],
+        [-37, 74, 80],
+        [12, 71, 76],
+        [48, 51, 55],
+        [63, 24, 24],
+      ].map(([y, w, d, x, z]) => [y, w * radius, d * radius, x, z]),
+      pants,
+      3,
+      18,
+      2,
+    );
+    if (id === 0)
+      lower.loft(
+        [
+          [-427, 63, 79],
+          [-326, 68, 74],
+          [-172, 73, 88, 0, -11],
+          [-155, 75, 91, 0, -11],
+        ],
+        suede,
+        3,
+      );
+    shoe.loft(
+      [
+        [-86, 60, 132, 0, 43],
+        [-76, 65, 139, 0, 43],
+        [-62, 65, 138, 0, 43],
+      ],
+      id === 1 || id === 5 ? cream : ink,
+      3,
+    );
+    shoe.loft(
+      [
+        [-62, 65, 136, 0, 43],
+        [-45, 63, 134, 0, 43],
+        [-24, 59, 125, 0, 41],
+        [-3, 57, 89, 0, 8],
+        [31, 54, 67, 0, -8],
+        [52, 48, 61, 0, -8],
+      ],
+      suede,
+      3,
+    );
+    for (let i = 0; i < 5; i++)
+      shoe.tube([-28, -17 + i * 8, 132 - i * 11], [28, -16 + i * 8, 132 - i * 11], 2.8, id % 2 ? cream : ink);
+    const thigh = upper.mesh(body, mat),
+      knee = lower.mesh(thigh, mat, 0, -412),
+      foot = shoe.mesh(body, mat);
+    leg.push({ s, thigh, knee, foot });
+  }
+  return leg;
+}
+function feet(r, side, hip, ankleY, ankleZ, roll = 0) {
+  const { thigh, knee, foot, s } = side;
+  thigh.position.set(s * 89, hip, 0);
+  foot.position.set(s * (r.id < 3 ? 118 : 82), ankleY, ankleZ);
+  foot.rotation.set(roll, s * (r.id < 3 ? 0.158 : 0.051), 0);
+  reach(thigh, knee, foot.position, V(0.076 * s, 0, 1), 412, 408);
+}
+function fingers(b, s, skin) {
+  b.ell(0, -2, 36, 43, 19, 50, skin);
+  b.tube([-s * 26, -4, 25], [-s * 53, -15, 77], 14, skin, 9);
+  b.ell(-s * 53, -15, 77, 10, 8, 10, skin);
+}
+function makePhone(b) {
+  b.loft(
+    [
+      [-108, 32, 5],
+      [-104, 38, 6],
+      [43, 38, 6],
+      [47, 32, 5],
+    ],
+    0x191f22,
+    0,
+    18,
+  );
+  b.flap(0x95b3be, [-34, -95, -6], [34, -95, -6], [34, 38, -6], [-34, 38, -6]);
+  for (let j = 0; j < 6; j++) {
+    let y = 28 - j * 18,
+      x = j % 2 ? -29 : -17;
+    b.flap(j % 2 ? 0xecf4ec : 0x38847f, [x, y, -7], [x + 42, y, -7], [x + 42, y - 12, -7], [x, y - 12, -7]);
+  }
+  b.ell(24, 32, 5, 9, 9, 3, 0x090a0d);
+  b.ell(24, 32, 8, 6, 6, 1, 0x3e4349);
+}
+function wrists(arm, body, mat, id, s, skin) {
+  const b = new Brush();
+  if (id === 0) {
+    fingers(b, s, skin);
+    arm.tips = [];
+    for (let i = 0; i < 4; i++) {
+      const x = s * (-28 + 18 * i),
+        f = new Brush(),
+        L = [51, 60, 55, 43][i];
+      f.tube([0, 0, 0], [0, 1, L * 0.46], 10, skin, 9);
+      f.tube([0, 1, L * 0.46], [0, -16, L], 9, skin, 7);
+      f.ell(0, -16, L, 7, 6, 8, skin, 0, 8);
+      f.ell(0, -10, L - 3, 5, 2, 6, 0xe9c1aa, 0, 8);
+      arm.tips.push(f.mesh(body, mat, x, 0, 71));
+    }
+  } else {
+    if (id === 1 && s === 1) {
+      // Thumb over the glass. Curl the other fingers across the back.
+      b.ell(43, -49, 19, 23, 43, 26, skin);
+      for (let j = 0; j < 4; j++) {
+        let y = -73 + j * 19;
+        b.tube([49, y, 19], [9, y + 4, 23], 11, skin, 9);
+        b.tube([9, y + 4, 23], [-26, y + 6, 15], 9, skin, 8);
+        b.ell(-26, y + 6, 15, 8, 8, 8, skin);
+      }
+      b.tube([46, -53, 8], [43, -27, -13], 15, skin, 12);
+      b.tube([43, -27, -13], [18, -10, -17], 12, skin, 10);
+      b.ell(18, -10, -17, 11, 12, 10, skin);
+      for (let k = 0; k < b.p.length; k += 3) {
+        b.p[k] -= 44;
+        b.p[k + 1] += 66;
+        b.p[k + 2] -= 19;
+      }
+    } else hands(b, s, skin, -37);
+    if (id === 1 && s === -1) {
+      // Close his fingers around the side of the cup.
+      for (let i = 0; i < b.p.length; i += 3) {
+        const d = clamp((-b.p[i + 1] - 89) / 37, 0, 1);
+        b.p[i] += d * d * 31;
+        b.p[i + 1] += d * d * 13;
+      }
+      coffee(b, s);
+    }
+  }
+  arm.hand = b.mesh(body, mat);
+  if (arm.tips) for (const digit of arm.tips) arm.hand.add(digit);
+  if (id === 1 && s === 1) {
+    const device = new Brush();
+    makePhone(device);
+    arm.device = device.mesh(body, mat);
+  }
+}
+function aim(r, arm, x, y, z, rx, ry = 0, rz = 0) {
+  const { shoulder, elbow, sign, hand } = arm;
+  hand.position.set(x, y, z);
+  hand.rotation.set(rx, ry, rz, 'YXZ');
+  const local = hand.position
+    .clone()
+    .sub(r.spine.position)
+    .applyQuaternion(orientation.copy(r.spine.quaternion).invert());
+  local.y += 900;
+  reach(shoulder, elbow, local, V(sign * 0.78, -1, -0.58), 298, 265);
+}
+function write(r, t) {
+  const u = writingTime(t),
+    pause = bell(u - 12.5, 1.39),
+    breath = sin(t * 2.1);
+  const hip = 586;
+  r.spine.position.set(0, hip, 0);
+  r.spine.rotation.x = 0.178 - 0.102 * pause + 0.01 * breath;
+  r.head.rotation.set(0.273 + 0.095 * cos(t * 1.3) - 0.33 * pause, -0.55 * pause + 0.068 * sin(t * 2), 0.028);
+  for (let side of r.leg) feet(r, side, hip, side.s > 0 ? 120 : 86, side.s > 0 ? 482 : 247);
+  for (let a of r.arms) {
+    const s = a.sign;
+    aim(
+      r,
+      a,
+      s * (78 + 9 * cos(t * 4 + s)),
+      828 + 2 * sin(t * 9 + s),
+      391 + 9 * sin(t * 4.1 + s),
+      0.018,
+      -s * 0.13,
+    );
+    a.tips.forEach(
+      (tip, i) =>
+        (tip.rotation.x = 0.046 - (1 - pause) * 0.221 * Math.pow(max(0, cos(t * 17 + i * 2 + s * 1.4)), 3)),
+    );
+  }
+  if (eye.position.distanceToSquared(r.target.position) < 32) typePage(t);
+}
+function breakTime(r, t) {
+  const u = t % 13.1,
+    sip = bell(u - 5.6, 1.02),
+    check = bell(u - 10, 1.87),
+    hip = 839;
+  r.spine.position.set(0, hip, 0);
+  r.spine.rotation.x = -0.155 + 0.015 * sin(t * 2);
+  r.head.rotation.set(
+    0.47 - 0.49 * sip - 0.27 * check,
+    0.231 * (1 - sip) - 0.23 * sip - 0.82 * check,
+    0.054 * sin(t * 1.1),
+  );
+  for (const side of r.leg) feet(r, side, hip, 86, side.s > 0 ? 259 : 51);
+  for (const a of r.arms) {
+    if (a.sign === 1) {
+      const y = 1229 + 21 * cos(t * 0.918) - 110 * sip - 64 * check;
+      a.device.position.set(103, y + 42, 301);
+      a.device.rotation.set(0.688, -0.164, -0.147, 'YXZ');
+      const palm = V(44, -66, 19).applyQuaternion(a.device.quaternion).add(a.device.position);
+      aim(r, a, palm.x, palm.y, palm.z, 0.688, -0.164, -0.147);
+    } else {
+      aim(r, a, -171 + 112 * sip, 1168 + 284 * sip, 242 - 212 * sip, -1.52 - 0.66 * sip, 0.11 + 0.09 * sip);
+    }
+  }
+}
+function read(r, t) {
+  const turn = bell((t % 11) - 8.5, 0.91),
+    hip = 879;
+  r.spine.position.set(0, hip, 0);
+  r.spine.rotation.set(0.034, 0.025 * cos(t * 0.4), 0.009);
+  r.head.rotation.set(
+    0.394 - 0.302 * turn + 0.025 * sin(t * 0.7),
+    -0.166 * cos(t * 1.557) + 0.691 * turn,
+    0.02 * sin(t),
+  );
+  const h = 1320 + 10 * sin(t * 1.6) - 86 * turn;
+  r.paper.position.set(0, h, 457);
+  r.paper.rotation.set(0.416 + 0.133 * turn, 0.023 * sin(t), 0.051 * cos(0.71 * t));
+  for (const a of r.arms) aim(r, a, a.sign * 228, h - 115 + a.sign * 9, 302, -2.21, -a.sign * 0.242);
+  for (const side of r.leg) feet(r, side, hip, 86, side.s * 128);
+}
+
+// Turn back before the pavement closures. Leave the eastern loading bay
+// clear for the camera cases. Integrate distance at the foot's walking speed.
+const northTurn = -21.33,
+  southTurn = 14.337;
+const radius = 0.447,
+  straight = southTurn - northTurn,
+  round = PI * radius,
+  lap = 2 * (straight + round);
+function route(r, t) {
+  const east = r.id === 3;
+  const center = east ? 13.982 : -0.354;
+  const d = r.distance % lap;
+  const around = d >= straight + round;
+  const q = d % (straight + round);
+  const side = around ? -1 : 1;
+  const bend = clamp((q - straight) / radius, 0, PI);
+  const z = (around ? southTurn : northTurn) + side * (min(q, straight) + radius * sin(bend));
+  let x = center + side * radius * cos(bend);
+  // Keep the pedestrian line clear of the racks and the bicycle.
+  if (!east) {
+    x -= 0.303 * bell(z - 3.48, 1.35) + 0.428 * bell(z + 14.25, 1.8);
+    if (around) x += 0.61 * bell(z - 1.28, 1.03);
+  } else if (around) x += 0.61 * bell(z + 0.86, 2.23);
+  const away = eye.position.x < x ? 1 : -1;
+  const close = abs(eye.position.x - x);
+  const near = max(0, 0.587 - close) * bell(z - eye.position.z, 0.99);
+  const shift = eye.position.y < 2.12 ? away * near : 0;
+  const dt = clamp(t - r.last, 0, 0.1);
+  r.last = t;
+  r.offset += (shift - r.offset) * (1 - Math.exp(-dt * 5));
+  r.body.rotation.y = (around ? PI : 0) - bend + 0.026 * sin(t * 0.73);
+  r.target.position.x = east
+    ? clamp(x + r.offset, 13.914, 14.789)
+    : clamp(x + r.offset, -1.037, 0.017 + 0.411 * (1 - bell(z - 3.53, 2.14)));
+  r.target.position.z = z;
+}
+function walk(r, t) {
+  const period = [1.13, 1.04, 0.98][r.id - 3];
+  const step = [1.049, 1.106, 1.063][r.id - 3];
+  const phase = t / period;
+  const k = phase * PI * 2;
+  r.distance = r.start + ((step * r.target.scale.y) / 1.75) * phase;
+  route(r, t);
+  const hip = 870 - 26 * cos(2 * k - 0.31);
+  r.spine.position.set(17 * sin(k), hip, 0);
+  r.spine.rotation.set(0.074 + 0.012 * sin(2 * k), 0.088 * sin(k), 0.022 * cos(k));
+  r.head.rotation.set(
+    0.013 + 0.031 * sin(k * 2 + 0.46),
+    -0.194 * sin(t * 0.88) + 0.398 * bell((t % 17) - 11, 1.44),
+    -0.019 * cos(k),
+  );
+  for (const side of r.leg) {
+    const p = (phase + (side.s < 0 ? 0.5 : 0)) % 1;
+    const u = clamp((p - 0.592) / 0.408, 0, 1);
+    let z = (0.296 - p) * step * 1000;
+    if (u > 0) z += 1000 * step * u * u * (3 - 2 * u);
+    feet(r, side, hip, 86 + 101 * sin(PI * u), z, 0.497 * sin(2 * PI * u));
+    side.shade.position.z = z + 39;
+    side.shade.material.opacity = 0.86 - 0.64 * sin(PI * u);
+  }
+  for (const { sign, shoulder, elbow } of r.arms) {
+    if (r.id === 3) {
+      shoulder.rotation.set(-0.063, -sign * 0.286, sign * 0.099, 'ZXY');
+      elbow.rotation.x = -1.39 - 0.012 * cos(k * 2);
+    } else {
+      const swing = sign * cos(k - 0.275);
+      shoulder.rotation.set(0.108 + 0.33 * swing, 0, sign * 0.091);
+      elbow.rotation.x = -0.333 + 0.159 * swing;
+    }
+  }
+}
+function animateNeighbor(r, t) {
+  if (r.id === 0) write(r, t);
+  else if (r.id === 1) breakTime(r, t);
+  else if (r.id === 2) read(r, t);
+  else walk(r, t);
+}
+function neighbor(id, x, z, height, yaw, start) {
+  const [skin, hair, shirt, pants] = looks[id];
+  const mat = (shared[0] ??= cloth(false));
+  const target = new T.Group();
+  target.name = ['Writer', 'Coffee break', 'Evening edition', 'Shopping', 'Commuter', 'Runner'][id];
+  scene.add(target);
+  target.position.set(x, 0, z);
+  target.scale.setScalar(height);
+  const body = joint(target, 0, 0, 0);
+  body.scale.setScalar(1 / 1750);
+  body.rotation.y = yaw;
+  const leg = legs(body, mat, id, pants),
+    spine = joint(body, 0, 900, 0),
+    torso = joint(spine, 0, -900, 0);
+  const coat = new Brush();
+  coat.loft(
+    [
+      [800, 134, 74],
+      [842, 166, 118],
+      [930, 173, 119],
+      [985, 159, 113],
+    ],
+    pants,
+    3,
+  );
+  const w = jacket(coat, id, skin, shirt);
+  coat.mesh(torso, mat);
+  const head = joint(torso, 0, 1643, 19);
+  const face = new Brush();
+  portrait(face, id, skin, hair);
+  if (id === 1 || id === 4) hat(face, id);
+  face.mesh(head, mat);
+  const arms = [];
+  for (const sign of [-1, 1]) {
+    const upper = new Brush(),
+      lower = new Brush();
+    sleeve(upper, lower, id, sign, skin, shirt);
+    const shoulder = upper.mesh(torso, mat, sign * 205 * w, 1432, 0);
+    const elbow = lower.mesh(shoulder, mat, 0, -298, 0);
+    const arm = { shoulder, elbow, sign };
+    if (id < 3) wrists(arm, body, mat, id, sign, skin);
+    arms.push(arm);
+  }
+  shadow(body, 0, id === 0 ? 286 : 0, 1083, 620);
+  for (const side of leg) {
+    shadow(body, side.s * 107, 0, 301, 478);
+    side.shade = body.children.at(-1);
+  }
+  const r = { id, target, body, leg, spine, torso, head, arms, start, offset: 0, last: 0 };
+  if (id === 2) {
+    r.paper = paperMesh();
+    body.add(r.paper);
+  }
+  animateNeighbor(r, 0);
+  if (id < 3) for (const side of leg) side.shade.position.z = side.foot.position.z + 41;
+  neighbors.push(r);
+}
+export function spawnNeighbors() {
+  neighbor(0, ...writer, 1.75, 0);
+  neighbor(1, ...phone, 1.796, PI / 2);
+  neighbor(2, ...reader, 1.751, -1.29);
+  neighbor(3, 0, 0, 1.659, 0, 25.2);
+  neighbor(4, 0, 0, 1.807, 0, 8.42);
+  neighbor(5, 0, 0, 1.677, 0, 49.9);
 }

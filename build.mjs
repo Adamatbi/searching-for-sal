@@ -15,7 +15,9 @@ const source = await build({
 const code = gzipSync(source.outputFiles[0].contents, { level: 9 }).toString('base64');
 const images = {};
 for (const name of readdirSync('art').filter(
-  (x) => x.endsWith('.webp') && !['sky.webp', 'citizens.webp', 'flowers.webp', 'market.webp'].includes(x),
+  (x) =>
+    x.endsWith('.webp') &&
+    !['sky.webp', 'citizens.webp', 'flowers.webp', 'leaves.webp', 'market.webp'].includes(x),
 )) {
   images[name.split('.')[0]] = 'data:image/webp;base64,' + read('art/' + name).toString('base64');
 }
