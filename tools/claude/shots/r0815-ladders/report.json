@@ -1,0 +1,200 @@
+[
+ {
+  "name": "a-175-east-ladder-from-3m",
+  "file": "tools/claude/shots/r0815-ladders/a-175-east-ladder-from-3m.jpg",
+  "ms": 1291,
+  "xyz": [
+   6.6,
+   -3.905,
+   -8.2
+  ],
+  "yaw": -1.12,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -0.1999999999999993,
+   "depth": -8.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 886,
+   "textures": 1419,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 385.8
+  },
+  "errors": []
+ },
+ {
+  "name": "b-175-east-ladder-close",
+  "file": "tools/claude/shots/r0815-ladders/b-175-east-ladder-close.jpg",
+  "ms": 985,
+  "xyz": [
+   8.5,
+   -3.905,
+   -9.1
+  ],
+  "yaw": -1.08,
+  "pitch": -0.5,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.0999999999999996,
+   "depth": -6.85
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 886,
+   "textures": 1419,
+   "programs": 97,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 372.7
+  },
+  "errors": []
+ },
+ {
+  "name": "c-34-east-ladder",
+  "file": "tools/claude/shots/r0815-ladders/c-34-east-ladder.jpg",
+  "ms": 991,
+  "xyz": [
+   8.6,
+   -5.206,
+   -9.2
+  ],
+  "yaw": -1.15,
+  "pitch": 0.1,
+  "size": 1,
+  "stature": 0.34,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.1999999999999993,
+   "depth": -6.75
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 886,
+   "textures": 1422,
+   "programs": 99,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 385.6
+  },
+  "errors": []
+ },
+ {
+  "name": "d-7-east-ladder",
+  "file": "tools/claude/shots/r0815-ladders/d-7-east-ladder.jpg",
+  "ms": 987,
+  "xyz": [
+   9,
+   -5.455,
+   -9.2
+  ],
+  "yaw": -0.6,
+  "pitch": 0.25,
+  "size": 2,
+  "stature": 0.07,
+  "feet": -5.52,
+  "here": {
+   "left": false,
+   "i": 1,
+   "center": -8,
+   "u": -1.1999999999999993,
+   "depth": -6.35
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 888,
+   "textures": 1422,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 369.9
+  },
+  "errors": []
+ },
+ {
+  "name": "e-175-west-ladder-from-3m",
+  "file": "tools/claude/shots/r0815-ladders/e-175-west-ladder-from-3m.jpg",
+  "ms": 1282,
+  "xyz": [
+   5,
+   -3.905,
+   5
+  ],
+  "yaw": 1.19,
+  "pitch": 0.05,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -3,
+   "depth": -9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 895,
+   "textures": 1422,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 392.2
+  },
+  "errors": []
+ },
+ {
+  "name": "f-175-west-ladder-up",
+  "file": "tools/claude/shots/r0815-ladders/f-175-west-ladder-up.jpg",
+  "ms": 982,
+  "xyz": [
+   3.2,
+   -3.905,
+   5.8
+  ],
+  "yaw": 1.25,
+  "pitch": 0.9,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -5.52,
+  "here": {
+   "left": true,
+   "i": 0,
+   "center": 2,
+   "u": -3.8,
+   "depth": -7.2
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 901,
+   "textures": 1424,
+   "programs": 100,
+   "children": 4723,
+   "pixelRatio": 1,
+   "heapMB": 386.6
+  },
+  "errors": []
+ }
+]

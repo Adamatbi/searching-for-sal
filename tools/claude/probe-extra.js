@@ -3,6 +3,7 @@
 // part of the release build. Everything is defensive: if Codex renames a
 // variable, the hook reports the problem instead of breaking the page.
 import * as ClaudeT from 'three';
+import { stairsPath as claudeStairsPath, entryPaths as claudeEntryPaths } from './route.js';
 
 {
   const tryGet = (fn, fallback = null) => {
@@ -413,6 +414,144 @@ import * as ClaudeT from 'three';
       } catch (e) {
         return null;
       }
+    },
+    // The game's own stair route from one level to the next, and its doors.
+    stairsPath: (i, left, level) => claudeStairsPath({ i, left }, level),
+    entryPaths: (i, left, level) => claudeEntryPaths({ i, left }, level),
+    // Real play. The game's own frame loop runs unpaused, exactly as for a
+    // player; this only holds W and steers toward waypoints [x, z, feet].
+    // It reports a dead loop (the picture freezes), new errors, and where
+    // the visitor stopped. keysDown lists extra keys to hold (ShiftLeft).
+    async drive(points, { timeout = 40, reach = 0.22, keysDown = [], stuck = 3, sound = false } = {}) {
+      const before = (window.__claudeErrors || []).length;
+      // A player's first movement key switches the sound on (unlock in main.js).
+      if (sound) unlock();
+      const t0 = performance.now();
+      const trail = [];
+      let k = 0,
+        sampled = 0,
+        dead = false,
+        blocked = false,
+        frames = 0,
+        worst = 0,
+        seen = last,
+        moved = t0,
+        from = [eye.position.x, eye.position.z, feet];
+      paused = false;
+      playing = true;
+      last = performance.now();
+      try {
+        while (k < points.length) {
+          await frameOnce();
+          const now = performance.now();
+          if (now - t0 > timeout * 1000) break;
+          // frame() writes `last` when it finishes; an exception leaves it stale.
+          if (last !== seen) {
+            frames++;
+            worst = Math.max(worst, last - seen);
+            seen = last;
+          } else if (now - last > 1500) {
+            dead = true;
+            break;
+          }
+          const [tx, tz, ty] = points[k];
+          const dx = tx - eye.position.x,
+            dz = tz - eye.position.z;
+          if (Math.hypot(dx, dz) < reach && (ty === undefined || Math.abs(feet - ty) < 0.4)) {
+            k++;
+            continue;
+          }
+          yaw = Math.atan2(-dx, -dz);
+          eye.rotation.set(pitch, yaw, 0, 'YXZ');
+          keys.add('KeyW');
+          for (const key of keysDown) keys.add(key);
+          if (now - sampled > 250) {
+            sampled = now;
+            trail.push([+eye.position.x.toFixed(2), +eye.position.z.toFixed(2), +feet.toFixed(2)]);
+          }
+          if (
+            Math.hypot(eye.position.x - from[0], eye.position.z - from[1]) > 0.04 ||
+            Math.abs(feet - from[2]) > 0.02
+          ) {
+            from = [eye.position.x, eye.position.z, feet];
+            moved = now;
+          } else if (now - moved > stuck * 1000) {
+            blocked = true;
+            break;
+          }
+        }
+      } finally {
+        keys.delete('KeyW');
+        for (const key of keysDown) keys.delete(key);
+      }
+      return {
+        reached: k,
+        of: points.length,
+        dead,
+        blocked,
+        seconds: +((performance.now() - t0) / 1000).toFixed(1),
+        frames,
+        worstFrameMs: Math.round(worst),
+        hidden: document.hidden,
+        sound: tryGet(() => document.querySelector('#audio').title, null),
+        at: [+eye.position.x.toFixed(3), +eye.position.z.toFixed(3), +feet.toFixed(3)],
+        next: points[k] || null,
+        errors: (window.__claudeErrors || []).slice(before),
+        trail: trail.slice(-8),
+      };
+    },
+    // What the player is being offered right now.
+    prompt() {
+      const b = document.querySelector('#climb'),
+        g = document.querySelector('#guide'),
+        n = document.querySelector('#note');
+      return {
+        climb: b.hidden ? null : b.lastElementChild.textContent,
+        guide: g.hidden ? null : g.textContent,
+        note: n.hidden ? null : n.textContent,
+        place: document.querySelector('h1').textContent,
+        size: document.querySelector('#ratio').textContent,
+        climbing: climb.active,
+      };
+    },
+    // A real key press through the game's own handlers.
+    press(code, hold = 0) {
+      dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }));
+      if (!hold) dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }));
+      return this.prompt();
+    },
+    release(code) {
+      dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }));
+    },
+    // Let the game's own loop run for some wall-clock seconds.
+    async play(seconds = 1, until) {
+      const before = (window.__claudeErrors || []).length;
+      const t0 = performance.now();
+      paused = false;
+      playing = true;
+      last = performance.now();
+      let seen = last,
+        dead = false,
+        frames = 0;
+      while (performance.now() - t0 < seconds * 1000) {
+        await frameOnce();
+        if (last !== seen) {
+          frames++;
+          seen = last;
+        } else if (performance.now() - last > 1500) {
+          dead = true;
+          break;
+        }
+        if (until && until()) break;
+      }
+      return {
+        ...this.state(),
+        ...this.prompt(),
+        dead,
+        frames,
+        seconds: +((performance.now() - t0) / 1000).toFixed(2),
+        errors: (window.__claudeErrors || []).slice(before),
+      };
     },
     // Time a few frames at the current view (ms per draw, CPU side + GPU sync).
     async perf(n = 30) {

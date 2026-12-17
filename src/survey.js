@@ -62,8 +62,27 @@ function passage(p, y, upper, lower, descend, ascend, range = 0.14, rise = 0.22,
   if (Math.abs(y - a[2]) > 0.009 || Math.hypot(p.x - a[0], p.z - a[1]) > (up ? rise : range)) return;
   return { first: [p.x, p.z, y], upper, lower, up, name: up ? ascend : descend, lean };
 }
+// Whatever their size, a visitor leaves by a grate ladder. The shaft and
+// the cracked load bars above it pass somebody of seven centimetres, so a
+// taller visitor shrinks at the foot: fit is the height the way needs.
+// Reach grows with the visitor, so the prompt comes up at arm's length.
+export const reach = (h) => 0.4 + 0.35 * h;
+function wayUp(p, y, h) {
+  if (Math.abs(y - platform) > 0.06) return;
+  for (const [x, z] of grates)
+    if (Math.hypot(p.x - x, p.z - z) < reach(h))
+      return {
+        first: [p.x, p.z, y],
+        upper: [x, z, grateLevel],
+        lower: [x, z, platform],
+        up: true,
+        name: 'Shrink and climb to Hudson',
+        fit: 0.07,
+      };
+}
 export function service(p, y, h) {
-  if (h > 0.071 || y > 0.004) return;
+  if (y > 0.004) return;
+  if (h > 0.071) return wayUp(p, y, h);
   if (h < 0.014) {
     const hatch = passage(
       p,
@@ -103,7 +122,7 @@ export function stationRoute(x, z, y) {
   const g = x > 4.7 ? grates[0] : z < -0.568 ? grates[1] : grates[2];
   if (x < 4.7 && x > 3.285 && Math.abs(z - shrineZ) < 1.14) return [2.168, z, 'Cross the channel'];
   if (x > 4.7 && x < 7.67 && Math.abs(z + 9.46) > 1.41) return [7.816, z, 'To the platform ladder'];
-  return [...g, 'Street grate · 7 cm'];
+  return [...g, 'Ladder to Hudson Street'];
 }
 // The lead passes the middle of the station at :54. Each car is 18.3 m.
 // Make a continuous run past the far end before resetting beyond the bend.

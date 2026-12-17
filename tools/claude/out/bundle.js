@@ -53,11 +53,11 @@ float lanternPower(float z){
     }
     return 1;
   }
-  function hands(m, t2, period) {
-    return m.makeRotationZ(-Math.PI * 2 * (timeOfDay + (period === 60 ? Math.floor(t2) : t2)) / period);
+  function hands(m, t, period) {
+    return m.makeRotationZ(-Math.PI * 2 * (timeOfDay + (period === 60 ? Math.floor(t) : t)) / period);
   }
-  var trainTime = (t2) => t2 % 60 - 45;
-  var mailTime = (t2) => (t2 + 12) % 25;
+  var trainTime = (t) => t % 60 - 45;
+  var mailTime = (t) => (t + 12) % 25;
 
   // src/conduit.js
   var stops = [8.16, 14.66, 0.52, -1.64, -10.13, -4.92, -17.61, -15.71];
@@ -127,8 +127,8 @@ float lanternPower(float z){
     if (offset > 0.014) return to(Math.max(d, end + 0.021));
     return to(slot - 0.02);
   }
-  function capsuleZ(side, t2) {
-    const u = mailTime(t2) / 25;
+  function capsuleZ(side, t) {
+    const u = mailTime(t) / 25;
     const a = stops[side] + 0.143, b = stops[side + 6] - 0.143;
     return side ? b + u * (a - b) : a + u * (b - a);
   }
@@ -223,8 +223,23 @@ float lanternPower(float z){
     if (Math.abs(y - a[2]) > 9e-3 || Math.hypot(p.x - a[0], p.z - a[1]) > (up ? rise3 : range2)) return;
     return { first: [p.x, p.z, y], upper: upper2, lower, up, name: up ? ascend : descend, lean };
   }
+  var reach = (h) => 0.4 + 0.35 * h;
+  function wayUp(p, y, h) {
+    if (Math.abs(y - platform) > 0.06) return;
+    for (const [x, z] of grates)
+      if (Math.hypot(p.x - x, p.z - z) < reach(h))
+        return {
+          first: [p.x, p.z, y],
+          upper: [x, z, grateLevel],
+          lower: [x, z, platform],
+          up: true,
+          name: "Shrink and climb to Hudson",
+          fit: 0.07
+        };
+  }
   function service(p, y, h) {
-    if (h > 0.071 || y > 4e-3) return;
+    if (y > 4e-3) return;
+    if (h > 0.071) return wayUp(p, y, h);
     if (h < 0.014) {
       const hatch = passage(
         p,
@@ -264,14 +279,14 @@ float lanternPower(float z){
     const g2 = x > 4.7 ? grates[0] : z < -0.568 ? grates[1] : grates[2];
     if (x < 4.7 && x > 3.285 && Math.abs(z - shrineZ) < 1.14) return [2.168, z, "Cross the channel"];
     if (x > 4.7 && x < 7.67 && Math.abs(z + 9.46) > 1.41) return [7.816, z, "To the platform ladder"];
-    return [...g2, "Street grate \xB7 7 cm"];
+    return [...g2, "Ladder to Hudson Street"];
   }
-  function express(t2) {
-    const phase = (t2 + 15) % 60;
+  function express(t) {
+    const phase = (t + 15) % 60;
     return (phase - 9) * 18 - 2.5;
   }
-  function surge(t2) {
-    const phase = (t2 + 15) % 60;
+  function surge(t) {
+    const phase = (t + 15) % 60;
     return Math.max(0, Math.min(1, (phase - 5.5) / 3, (16.5 - phase) / 2.79));
   }
 
@@ -1167,8 +1182,8 @@ float lanternPower(float z){
       return 0;
     }
   }
-  function lerp(x, y, t2) {
-    return (1 - t2) * x + t2 * y;
+  function lerp(x, y, t) {
+    return (1 - t) * x + t * y;
   }
   function damp(x, y, lambda, dt) {
     return lerp(x, y, 1 - Math.exp(-lambda * dt));
@@ -1199,10 +1214,10 @@ float lanternPower(float z){
   }
   function seededRandom(s) {
     if (s !== void 0) _seed = s;
-    let t2 = _seed += 1831565813;
-    t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
-    t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
-    return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
+    let t = _seed += 1831565813;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
   }
   function degToRad(degrees) {
     return degrees * DEG2RAD;
@@ -2167,7 +2182,7 @@ float lanternPower(float z){
      * @param {number} t - The interpolation factor. A value in the range `[0,1]` will interpolate. A value outside the range `[0,1]` will extrapolate.
      * @see {@link Quaternion#slerp}
      */
-    static slerpFlat(dst, dstOffset, src0, srcOffset0, src1, srcOffset1, t2) {
+    static slerpFlat(dst, dstOffset, src0, srcOffset0, src1, srcOffset1, t) {
       let x0 = src0[srcOffset0 + 0], y0 = src0[srcOffset0 + 1], z0 = src0[srcOffset0 + 2], w0 = src0[srcOffset0 + 3];
       let x1 = src1[srcOffset1 + 0], y1 = src1[srcOffset1 + 1], z1 = src1[srcOffset1 + 2], w1 = src1[srcOffset1 + 3];
       if (w0 !== w1 || x0 !== x1 || y0 !== y1 || z0 !== z1) {
@@ -2179,21 +2194,21 @@ float lanternPower(float z){
           w1 = -w1;
           dot2 = -dot2;
         }
-        let s = 1 - t2;
+        let s = 1 - t;
         if (dot2 < 0.9995) {
           const theta = Math.acos(dot2);
           const sin69 = Math.sin(theta);
           s = Math.sin(s * theta) / sin69;
-          t2 = Math.sin(t2 * theta) / sin69;
-          x0 = x0 * s + x1 * t2;
-          y0 = y0 * s + y1 * t2;
-          z0 = z0 * s + z1 * t2;
-          w0 = w0 * s + w1 * t2;
+          t = Math.sin(t * theta) / sin69;
+          x0 = x0 * s + x1 * t;
+          y0 = y0 * s + y1 * t;
+          z0 = z0 * s + z1 * t;
+          w0 = w0 * s + w1 * t;
         } else {
-          x0 = x0 * s + x1 * t2;
-          y0 = y0 * s + y1 * t2;
-          z0 = z0 * s + z1 * t2;
-          w0 = w0 * s + w1 * t2;
+          x0 = x0 * s + x1 * t;
+          y0 = y0 * s + y1 * t;
+          z0 = z0 * s + z1 * t;
+          w0 = w0 * s + w1 * t;
           const f = 1 / Math.sqrt(x0 * x0 + y0 * y0 + z0 * z0 + w0 * w0);
           x0 *= f;
           y0 *= f;
@@ -2489,8 +2504,8 @@ float lanternPower(float z){
     rotateTowards(q3, step2) {
       const angle = this.angleTo(q3);
       if (angle === 0) return this;
-      const t2 = Math.min(1, step2 / angle);
-      this.slerp(q3, t2);
+      const t = Math.min(1, step2 / angle);
+      this.slerp(q3, t);
       return this;
     }
     /**
@@ -2619,7 +2634,7 @@ float lanternPower(float z){
      * @param {number} t - The interpolation factor. A value in the range `[0,1]` will interpolate. A value outside the range `[0,1]` will extrapolate.
      * @return {Quaternion} A reference to this quaternion.
      */
-    slerp(qb, t2) {
+    slerp(qb, t) {
       let x = qb._x, y = qb._y, z = qb._z, w = qb._w;
       let dot2 = this.dot(qb);
       if (dot2 < 0) {
@@ -2629,22 +2644,22 @@ float lanternPower(float z){
         w = -w;
         dot2 = -dot2;
       }
-      let s = 1 - t2;
+      let s = 1 - t;
       if (dot2 < 0.9995) {
         const theta = Math.acos(dot2);
         const sin69 = Math.sin(theta);
         s = Math.sin(s * theta) / sin69;
-        t2 = Math.sin(t2 * theta) / sin69;
-        this._x = this._x * s + x * t2;
-        this._y = this._y * s + y * t2;
-        this._z = this._z * s + z * t2;
-        this._w = this._w * s + w * t2;
+        t = Math.sin(t * theta) / sin69;
+        this._x = this._x * s + x * t;
+        this._y = this._y * s + y * t;
+        this._z = this._z * s + z * t;
+        this._w = this._w * s + w * t;
         this._onChangeCallback();
       } else {
-        this._x = this._x * s + x * t2;
-        this._y = this._y * s + y * t2;
-        this._z = this._z * s + z * t2;
-        this._w = this._w * s + w * t2;
+        this._x = this._x * s + x * t;
+        this._y = this._y * s + y * t;
+        this._z = this._z * s + z * t;
+        this._w = this._w * s + w * t;
         this.normalize();
       }
       return this;
@@ -2658,8 +2673,8 @@ float lanternPower(float z){
      * @param {number} t - The interpolation factor in the closed interval `[0, 1]`.
      * @return {Quaternion} A reference to this quaternion.
      */
-    slerpQuaternions(qa, qb, t2) {
-      return this.copy(qa).slerp(qb, t2);
+    slerpQuaternions(qa, qb, t) {
+      return this.copy(qa).slerp(qb, t);
     }
     /**
      * Sets this quaternion to a uniformly random, normalized quaternion.
@@ -6695,9 +6710,9 @@ float lanternPower(float z){
     makeRotationAxis(axis, angle) {
       const c = Math.cos(angle);
       const s = Math.sin(angle);
-      const t2 = 1 - c;
+      const t = 1 - c;
       const x = axis.x, y = axis.y, z = axis.z;
-      const tx = t2 * x, ty = t2 * y;
+      const tx = t * x, ty = t * y;
       this.set(
         tx * x + c,
         tx * y - s * z,
@@ -6709,7 +6724,7 @@ float lanternPower(float z){
         0,
         tx * z - s * y,
         ty * z + s * x,
-        t2 * z * z + c,
+        t * z * z + c,
         0,
         0,
         0,
@@ -8763,12 +8778,12 @@ float lanternPower(float z){
   };
   var _hslA = { h: 0, s: 0, l: 0 };
   var _hslB = { h: 0, s: 0, l: 0 };
-  function hue2rgb(p, q3, t2) {
-    if (t2 < 0) t2 += 1;
-    if (t2 > 1) t2 -= 1;
-    if (t2 < 1 / 6) return p + (q3 - p) * 6 * t2;
-    if (t2 < 1 / 2) return q3;
-    if (t2 < 2 / 3) return p + (q3 - p) * 6 * (2 / 3 - t2);
+  function hue2rgb(p, q3, t) {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q3 - p) * 6 * t;
+    if (t < 1 / 2) return q3;
+    if (t < 2 / 3) return p + (q3 - p) * 6 * (2 / 3 - t);
     return p;
   }
   var Color = class {
@@ -11902,10 +11917,10 @@ float lanternPower(float z){
       function handleVertex(v) {
         n.fromBufferAttribute(normalAttribute, v);
         n2.copy(n);
-        const t2 = tan1[v];
-        tmp3.copy(t2);
-        tmp3.sub(n.multiplyScalar(n.dot(t2))).normalize();
-        tmp22.crossVectors(n2, t2);
+        const t = tan1[v];
+        tmp3.copy(t);
+        tmp3.sub(n.multiplyScalar(n.dot(t))).normalize();
+        tmp22.crossVectors(n2, t);
         const test = tmp22.dot(tan2[v]);
         const w = test < 0 ? -1 : 1;
         tangentAttribute.setXYZW(v, tmp3.x, tmp3.y, tmp3.z, w);
@@ -12851,11 +12866,11 @@ float lanternPower(float z){
         }
         return null;
       }
-      const t2 = -(line3.start.dot(this.normal) + this.constant) / denominator;
-      if (clampToLine === true && (t2 < 0 || t2 > 1)) {
+      const t = -(line3.start.dot(this.normal) + this.constant) / denominator;
+      if (clampToLine === true && (t < 0 || t > 1)) {
         return null;
       }
-      return target.copy(line3.start).addScaledVector(direction, t2);
+      return target.copy(line3.start).addScaledVector(direction, t);
     }
     /**
      * Returns `true` if the given line segment intersects with (passes through) the plane.
@@ -13942,8 +13957,8 @@ float lanternPower(float z){
      * @param {Vector3} target - The target vector that is used to store the method's result.
      * @return {Vector3} A position on the ray.
      */
-    at(t2, target) {
-      return target.copy(this.origin).addScaledVector(this.direction, t2);
+    at(t, target) {
+      return target.copy(this.origin).addScaledVector(this.direction, t);
     }
     /**
      * Adjusts the direction of the ray to point at the given vector in world space.
@@ -13961,8 +13976,8 @@ float lanternPower(float z){
      * @param {number} t - The distance along the ray to interpolate.
      * @return {Ray} A reference to this ray.
      */
-    recast(t2) {
-      this.origin.copy(this.at(t2, _vector$7));
+    recast(t) {
+      this.origin.copy(this.at(t, _vector$7));
       return this;
     }
     /**
@@ -14119,8 +14134,8 @@ float lanternPower(float z){
         }
         return null;
       }
-      const t2 = -(this.origin.dot(plane2.normal) + plane2.constant) / denominator;
-      return t2 >= 0 ? t2 : null;
+      const t = -(this.origin.dot(plane2.normal) + plane2.constant) / denominator;
+      return t >= 0 ? t : null;
     }
     /**
      * Intersects this ray with the given plane, returning the intersection
@@ -14131,11 +14146,11 @@ float lanternPower(float z){
      * @return {?Vector3} The intersection point.
      */
     intersectPlane(plane2, target) {
-      const t2 = this.distanceToPlane(plane2);
-      if (t2 === null) {
+      const t = this.distanceToPlane(plane2);
+      if (t === null) {
         return null;
       }
-      return this.at(t2, target);
+      return this.at(t, target);
     }
     /**
      * Returns `true` if this ray intersects with the given plane.
@@ -18179,8 +18194,8 @@ float lanternPower(float z){
      * @param {number} [detail=0] - Setting this to a value greater than `0` adds vertices making it no longer a dodecahedron.
      */
     constructor(radius = 1, detail = 0) {
-      const t2 = (1 + Math.sqrt(5)) / 2;
-      const r4 = 1 / t2;
+      const t = (1 + Math.sqrt(5)) / 2;
+      const r4 = 1 / t;
       const vertices = [
         // (±1, ±1, ±1)
         -1,
@@ -18210,40 +18225,40 @@ float lanternPower(float z){
         // (0, ±1/φ, ±φ)
         0,
         -r4,
-        -t2,
+        -t,
         0,
         -r4,
-        t2,
+        t,
         0,
         r4,
-        -t2,
+        -t,
         0,
         r4,
-        t2,
+        t,
         // (±1/φ, ±φ, 0)
         -r4,
-        -t2,
+        -t,
         0,
         -r4,
-        t2,
+        t,
         0,
         r4,
-        -t2,
+        -t,
         0,
         r4,
-        t2,
+        t,
         0,
         // (±φ, 0, ±1/φ)
-        -t2,
+        -t,
         0,
         -r4,
-        t2,
+        t,
         0,
         -r4,
-        -t2,
+        -t,
         0,
         r4,
-        t2,
+        t,
         0,
         r4
       ];
@@ -18501,8 +18516,8 @@ float lanternPower(float z){
      * @return {(Vector2|Vector3)} The position on the curve. It can be a 2D or 3D vector depending on the curve definition.
      */
     getPointAt(u, optionalTarget) {
-      const t2 = this.getUtoTmapping(u);
-      return this.getPoint(t2, optionalTarget);
+      const t = this.getUtoTmapping(u);
+      return this.getPoint(t, optionalTarget);
     }
     /**
      * This method samples the curve via {@link Curve#getPoint} and returns an array of points representing
@@ -18617,8 +18632,8 @@ float lanternPower(float z){
       const lengthAfter = arcLengths[i + 1];
       const segmentLength = lengthAfter - lengthBefore;
       const segmentFraction = (targetArcLength - lengthBefore) / segmentLength;
-      const t2 = (i + segmentFraction) / (il - 1);
-      return t2;
+      const t = (i + segmentFraction) / (il - 1);
+      return t;
     }
     /**
      * Returns a unit vector tangent for the given interpolation factor.
@@ -18630,14 +18645,14 @@ float lanternPower(float z){
      * @param {(Vector2|Vector3)} [optionalTarget] - The optional target vector the result is written to.
      * @return {(Vector2|Vector3)} The tangent vector.
      */
-    getTangent(t2, optionalTarget) {
+    getTangent(t, optionalTarget) {
       const delta = 1e-4;
-      let t1 = t2 - delta;
-      let t22 = t2 + delta;
+      let t1 = t - delta;
+      let t2 = t + delta;
       if (t1 < 0) t1 = 0;
-      if (t22 > 1) t22 = 1;
+      if (t2 > 1) t2 = 1;
       const pt1 = this.getPoint(t1);
-      const pt2 = this.getPoint(t22);
+      const pt2 = this.getPoint(t2);
       const tangent = optionalTarget || (pt1.isVector2 ? new Vector2() : new Vector3());
       tangent.copy(pt2).sub(pt1).normalize();
       return tangent;
@@ -18651,8 +18666,8 @@ float lanternPower(float z){
      * @see {@link Curve#getPointAt}
      */
     getTangentAt(u, optionalTarget) {
-      const t2 = this.getUtoTmapping(u);
-      return this.getTangent(t2, optionalTarget);
+      const t = this.getUtoTmapping(u);
+      return this.getTangent(t, optionalTarget);
     }
     /**
      * Generates the Frenet Frames. Requires a curve definition in 3D space. Used
@@ -18803,7 +18818,7 @@ float lanternPower(float z){
      * @param {Vector2} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector2} The position on the curve.
      */
-    getPoint(t2, optionalTarget = new Vector2()) {
+    getPoint(t, optionalTarget = new Vector2()) {
       const point2 = optionalTarget;
       const twoPi = Math.PI * 2;
       let deltaAngle = this.aEndAngle - this.aStartAngle;
@@ -18824,7 +18839,7 @@ float lanternPower(float z){
           deltaAngle = deltaAngle - twoPi;
         }
       }
-      const angle = this.aStartAngle + t2 * deltaAngle;
+      const angle = this.aStartAngle + t * deltaAngle;
       let x = this.aX + this.xRadius * Math.cos(angle);
       let y = this.aY + this.yRadius * Math.sin(angle);
       if (this.aRotation !== 0) {
@@ -18910,10 +18925,10 @@ float lanternPower(float z){
         t2 *= dt1;
         init2(x1, x2, t1, t2);
       },
-      calc: function(t2) {
-        const t22 = t2 * t2;
-        const t3 = t22 * t2;
-        return c0 + c1 * t2 + c2 * t22 + c3 * t3;
+      calc: function(t) {
+        const t2 = t * t;
+        const t3 = t2 * t;
+        return c0 + c1 * t + c2 * t2 + c3 * t3;
       }
     };
   }
@@ -18947,11 +18962,11 @@ float lanternPower(float z){
      * @param {Vector3} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector3} The position on the curve.
      */
-    getPoint(t2, optionalTarget = new Vector3()) {
+    getPoint(t, optionalTarget = new Vector3()) {
       const point2 = optionalTarget;
       const points = this.points;
       const l = points.length;
-      const p = (l - (this.closed ? 0 : 1)) * t2;
+      const p = (l - (this.closed ? 0 : 1)) * t;
       let intPoint = Math.floor(p);
       let weight = p - intPoint;
       if (this.closed) {
@@ -19035,42 +19050,42 @@ float lanternPower(float z){
       return this;
     }
   };
-  function CatmullRom(t2, p0, p1, p2, p3) {
+  function CatmullRom(t, p0, p1, p2, p3) {
     const v0 = (p2 - p0) * 0.5;
     const v1 = (p3 - p1) * 0.5;
-    const t22 = t2 * t2;
-    const t3 = t2 * t22;
-    return (2 * p1 - 2 * p2 + v0 + v1) * t3 + (-3 * p1 + 3 * p2 - 2 * v0 - v1) * t22 + v0 * t2 + p1;
+    const t2 = t * t;
+    const t3 = t * t2;
+    return (2 * p1 - 2 * p2 + v0 + v1) * t3 + (-3 * p1 + 3 * p2 - 2 * v0 - v1) * t2 + v0 * t + p1;
   }
-  function QuadraticBezierP0(t2, p) {
-    const k = 1 - t2;
+  function QuadraticBezierP0(t, p) {
+    const k = 1 - t;
     return k * k * p;
   }
-  function QuadraticBezierP1(t2, p) {
-    return 2 * (1 - t2) * t2 * p;
+  function QuadraticBezierP1(t, p) {
+    return 2 * (1 - t) * t * p;
   }
-  function QuadraticBezierP2(t2, p) {
-    return t2 * t2 * p;
+  function QuadraticBezierP2(t, p) {
+    return t * t * p;
   }
-  function QuadraticBezier(t2, p0, p1, p2) {
-    return QuadraticBezierP0(t2, p0) + QuadraticBezierP1(t2, p1) + QuadraticBezierP2(t2, p2);
+  function QuadraticBezier(t, p0, p1, p2) {
+    return QuadraticBezierP0(t, p0) + QuadraticBezierP1(t, p1) + QuadraticBezierP2(t, p2);
   }
-  function CubicBezierP0(t2, p) {
-    const k = 1 - t2;
+  function CubicBezierP0(t, p) {
+    const k = 1 - t;
     return k * k * k * p;
   }
-  function CubicBezierP1(t2, p) {
-    const k = 1 - t2;
-    return 3 * k * k * t2 * p;
+  function CubicBezierP1(t, p) {
+    const k = 1 - t;
+    return 3 * k * k * t * p;
   }
-  function CubicBezierP2(t2, p) {
-    return 3 * (1 - t2) * t2 * t2 * p;
+  function CubicBezierP2(t, p) {
+    return 3 * (1 - t) * t * t * p;
   }
-  function CubicBezierP3(t2, p) {
-    return t2 * t2 * t2 * p;
+  function CubicBezierP3(t, p) {
+    return t * t * t * p;
   }
-  function CubicBezier(t2, p0, p1, p2, p3) {
-    return CubicBezierP0(t2, p0) + CubicBezierP1(t2, p1) + CubicBezierP2(t2, p2) + CubicBezierP3(t2, p3);
+  function CubicBezier(t, p0, p1, p2, p3) {
+    return CubicBezierP0(t, p0) + CubicBezierP1(t, p1) + CubicBezierP2(t, p2) + CubicBezierP3(t, p3);
   }
   var CubicBezierCurve = class extends Curve {
     /**
@@ -19097,12 +19112,12 @@ float lanternPower(float z){
      * @param {Vector2} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector2} The position on the curve.
      */
-    getPoint(t2, optionalTarget = new Vector2()) {
+    getPoint(t, optionalTarget = new Vector2()) {
       const point2 = optionalTarget;
       const v0 = this.v0, v1 = this.v1, v2 = this.v2, v3 = this.v3;
       point2.set(
-        CubicBezier(t2, v0.x, v1.x, v2.x, v3.x),
-        CubicBezier(t2, v0.y, v1.y, v2.y, v3.y)
+        CubicBezier(t, v0.x, v1.x, v2.x, v3.x),
+        CubicBezier(t, v0.y, v1.y, v2.y, v3.y)
       );
       return point2;
     }
@@ -19156,13 +19171,13 @@ float lanternPower(float z){
      * @param {Vector3} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector3} The position on the curve.
      */
-    getPoint(t2, optionalTarget = new Vector3()) {
+    getPoint(t, optionalTarget = new Vector3()) {
       const point2 = optionalTarget;
       const v0 = this.v0, v1 = this.v1, v2 = this.v2, v3 = this.v3;
       point2.set(
-        CubicBezier(t2, v0.x, v1.x, v2.x, v3.x),
-        CubicBezier(t2, v0.y, v1.y, v2.y, v3.y),
-        CubicBezier(t2, v0.z, v1.z, v2.z, v3.z)
+        CubicBezier(t, v0.x, v1.x, v2.x, v3.x),
+        CubicBezier(t, v0.y, v1.y, v2.y, v3.y),
+        CubicBezier(t, v0.z, v1.z, v2.z, v3.z)
       );
       return point2;
     }
@@ -19212,13 +19227,13 @@ float lanternPower(float z){
      * @param {Vector2} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector2} The position on the line.
      */
-    getPoint(t2, optionalTarget = new Vector2()) {
+    getPoint(t, optionalTarget = new Vector2()) {
       const point2 = optionalTarget;
-      if (t2 === 1) {
+      if (t === 1) {
         point2.copy(this.v2);
       } else {
         point2.copy(this.v2).sub(this.v1);
-        point2.multiplyScalar(t2).add(this.v1);
+        point2.multiplyScalar(t).add(this.v1);
       }
       return point2;
     }
@@ -19226,7 +19241,7 @@ float lanternPower(float z){
     getPointAt(u, optionalTarget) {
       return this.getPoint(u, optionalTarget);
     }
-    getTangent(t2, optionalTarget = new Vector2()) {
+    getTangent(t, optionalTarget = new Vector2()) {
       return optionalTarget.subVectors(this.v2, this.v1).normalize();
     }
     getTangentAt(u, optionalTarget) {
@@ -19272,13 +19287,13 @@ float lanternPower(float z){
      * @param {Vector3} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector3} The position on the line.
      */
-    getPoint(t2, optionalTarget = new Vector3()) {
+    getPoint(t, optionalTarget = new Vector3()) {
       const point2 = optionalTarget;
-      if (t2 === 1) {
+      if (t === 1) {
         point2.copy(this.v2);
       } else {
         point2.copy(this.v2).sub(this.v1);
-        point2.multiplyScalar(t2).add(this.v1);
+        point2.multiplyScalar(t).add(this.v1);
       }
       return point2;
     }
@@ -19286,7 +19301,7 @@ float lanternPower(float z){
     getPointAt(u, optionalTarget) {
       return this.getPoint(u, optionalTarget);
     }
-    getTangent(t2, optionalTarget = new Vector3()) {
+    getTangent(t, optionalTarget = new Vector3()) {
       return optionalTarget.subVectors(this.v2, this.v1).normalize();
     }
     getTangentAt(u, optionalTarget) {
@@ -19334,12 +19349,12 @@ float lanternPower(float z){
      * @param {Vector2} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector2} The position on the curve.
      */
-    getPoint(t2, optionalTarget = new Vector2()) {
+    getPoint(t, optionalTarget = new Vector2()) {
       const point2 = optionalTarget;
       const v0 = this.v0, v1 = this.v1, v2 = this.v2;
       point2.set(
-        QuadraticBezier(t2, v0.x, v1.x, v2.x),
-        QuadraticBezier(t2, v0.y, v1.y, v2.y)
+        QuadraticBezier(t, v0.x, v1.x, v2.x),
+        QuadraticBezier(t, v0.y, v1.y, v2.y)
       );
       return point2;
     }
@@ -19388,13 +19403,13 @@ float lanternPower(float z){
      * @param {Vector3} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector3} The position on the curve.
      */
-    getPoint(t2, optionalTarget = new Vector3()) {
+    getPoint(t, optionalTarget = new Vector3()) {
       const point2 = optionalTarget;
       const v0 = this.v0, v1 = this.v1, v2 = this.v2;
       point2.set(
-        QuadraticBezier(t2, v0.x, v1.x, v2.x),
-        QuadraticBezier(t2, v0.y, v1.y, v2.y),
-        QuadraticBezier(t2, v0.z, v1.z, v2.z)
+        QuadraticBezier(t, v0.x, v1.x, v2.x),
+        QuadraticBezier(t, v0.y, v1.y, v2.y),
+        QuadraticBezier(t, v0.z, v1.z, v2.z)
       );
       return point2;
     }
@@ -19439,10 +19454,10 @@ float lanternPower(float z){
      * @param {Vector2} [optionalTarget] - The optional target vector the result is written to.
      * @return {Vector2} The position on the curve.
      */
-    getPoint(t2, optionalTarget = new Vector2()) {
+    getPoint(t, optionalTarget = new Vector2()) {
       const point2 = optionalTarget;
       const points = this.points;
-      const p = (points.length - 1) * t2;
+      const p = (points.length - 1) * t;
       const intPoint = Math.floor(p);
       const weight = p - intPoint;
       const p0 = points[intPoint === 0 ? intPoint : intPoint - 1];
@@ -19537,8 +19552,8 @@ float lanternPower(float z){
      * @param {(Vector2|Vector3)} [optionalTarget] - The optional target vector the result is written to.
      * @return {?(Vector2|Vector3)} The position on the curve. It can be a 2D or 3D vector depending on the curve definition.
      */
-    getPoint(t2, optionalTarget) {
-      const d = t2 * this.getLength();
+    getPoint(t, optionalTarget) {
+      const d = t * this.getLength();
       const curveLengths = this.getCurveLengths();
       let i = 0;
       while (i < curveLengths.length) {
@@ -20603,13 +20618,13 @@ float lanternPower(float z){
           const contractedContourVertices = [];
           const expandedHoleVertices = [];
           for (let b = 0; b < bevelSegments; b++) {
-            const t2 = b / bevelSegments;
-            const z = bevelThickness * Math.cos(t2 * Math.PI / 2);
-            const bs2 = bevelSize * Math.sin(t2 * Math.PI / 2) + bevelOffset;
+            const t = b / bevelSegments;
+            const z = bevelThickness * Math.cos(t * Math.PI / 2);
+            const bs2 = bevelSize * Math.sin(t * Math.PI / 2) + bevelOffset;
             for (let i = 0, il = contour.length; i < il; i++) {
               const vert3 = scalePt2(contour[i], contourMovements[i], bs2);
               v(vert3.x, vert3.y, -z);
-              if (t2 === 0) contractedContourVertices.push(vert3);
+              if (t === 0) contractedContourVertices.push(vert3);
             }
             for (let h = 0, hl = numHoles; h < hl; h++) {
               const ahole = holes[h];
@@ -20618,9 +20633,9 @@ float lanternPower(float z){
               for (let i = 0, il = ahole.length; i < il; i++) {
                 const vert3 = scalePt2(ahole[i], oneHoleMovements[i], bs2);
                 v(vert3.x, vert3.y, -z);
-                if (t2 === 0) oneHoleVertices.push(vert3);
+                if (t === 0) oneHoleVertices.push(vert3);
               }
-              if (t2 === 0) expandedHoleVertices.push(oneHoleVertices);
+              if (t === 0) expandedHoleVertices.push(oneHoleVertices);
             }
           }
           faces2 = ShapeUtils.triangulateShape(contractedContourVertices, expandedHoleVertices);
@@ -20652,9 +20667,9 @@ float lanternPower(float z){
           }
         }
         for (let b = bevelSegments - 1; b >= 0; b--) {
-          const t2 = b / bevelSegments;
-          const z = bevelThickness * Math.cos(t2 * Math.PI / 2);
-          const bs2 = bevelSize * Math.sin(t2 * Math.PI / 2) + bevelOffset;
+          const t = b / bevelSegments;
+          const z = bevelThickness * Math.cos(t * Math.PI / 2);
+          const bs2 = bevelSize * Math.sin(t * Math.PI / 2) + bevelOffset;
           for (let i = 0, il = contour.length; i < il; i++) {
             const vert3 = scalePt2(contour[i], contourMovements[i], bs2);
             v(vert3.x, vert3.y, depth + z);
@@ -20867,42 +20882,42 @@ float lanternPower(float z){
      * @param {number} [detail=0] - Setting this to a value greater than `0` adds vertices making it no longer a icosahedron.
      */
     constructor(radius = 1, detail = 0) {
-      const t2 = (1 + Math.sqrt(5)) / 2;
+      const t = (1 + Math.sqrt(5)) / 2;
       const vertices = [
         -1,
-        t2,
+        t,
         0,
         1,
-        t2,
+        t,
         0,
         -1,
-        -t2,
+        -t,
         0,
         1,
-        -t2,
+        -t,
         0,
         0,
         -1,
-        t2,
+        t,
         0,
         1,
-        t2,
+        t,
         0,
         -1,
-        -t2,
+        -t,
         0,
         1,
-        -t2,
-        t2,
+        -t,
+        t,
         0,
         -1,
-        t2,
+        t,
         0,
         1,
-        -t2,
+        -t,
         0,
         -1,
-        -t2,
+        -t,
         0,
         1
       ];
@@ -23313,17 +23328,17 @@ float lanternPower(float z){
      * @param {number} t - The interpolation factor.
      * @return {TypedArray} The result buffer.
      */
-    evaluate(t2) {
+    evaluate(t) {
       const pp = this.parameterPositions;
       let i1 = this._cachedIndex, t1 = pp[i1], t0 = pp[i1 - 1];
       validate_interval: {
         seek: {
           let right;
           linear_scan: {
-            forward_scan: if (!(t2 < t1)) {
+            forward_scan: if (!(t < t1)) {
               for (let giveUpAt = i1 + 2; ; ) {
                 if (t1 === void 0) {
-                  if (t2 < t0) break forward_scan;
+                  if (t < t0) break forward_scan;
                   i1 = pp.length;
                   this._cachedIndex = i1;
                   return this.copySampleValue_(i1 - 1);
@@ -23331,16 +23346,16 @@ float lanternPower(float z){
                 if (i1 === giveUpAt) break;
                 t0 = t1;
                 t1 = pp[++i1];
-                if (t2 < t1) {
+                if (t < t1) {
                   break seek;
                 }
               }
               right = pp.length;
               break linear_scan;
             }
-            if (!(t2 >= t0)) {
+            if (!(t >= t0)) {
               const t1global = pp[1];
-              if (t2 < t1global) {
+              if (t < t1global) {
                 i1 = 2;
                 t0 = t1global;
               }
@@ -23352,7 +23367,7 @@ float lanternPower(float z){
                 if (i1 === giveUpAt) break;
                 t1 = t0;
                 t0 = pp[--i1 - 1];
-                if (t2 >= t0) {
+                if (t >= t0) {
                   break seek;
                 }
               }
@@ -23364,7 +23379,7 @@ float lanternPower(float z){
           }
           while (i1 < right) {
             const mid2 = i1 + right >>> 1;
-            if (t2 < pp[mid2]) {
+            if (t < pp[mid2]) {
               right = mid2;
             } else {
               i1 = mid2 + 1;
@@ -23385,7 +23400,7 @@ float lanternPower(float z){
         this._cachedIndex = i1;
         this.intervalChanged_(i1, t0, t1);
       }
-      return this.interpolate_(i1, t0, t2, t1);
+      return this.interpolate_(i1, t0, t, t1);
     }
     /**
      * Returns the interpolation settings.
@@ -23490,8 +23505,8 @@ float lanternPower(float z){
       this._offsetPrev = iPrev * stride2;
       this._offsetNext = iNext * stride2;
     }
-    interpolate_(i1, t0, t2, t1) {
-      const result = this.resultBuffer, values = this.sampleValues, stride2 = this.valueSize, o1 = i1 * stride2, o0 = o1 - stride2, oP = this._offsetPrev, oN = this._offsetNext, wP = this._weightPrev, wN = this._weightNext, p = (t2 - t0) / (t1 - t0), pp = p * p, ppp = pp * p;
+    interpolate_(i1, t0, t, t1) {
+      const result = this.resultBuffer, values = this.sampleValues, stride2 = this.valueSize, o1 = i1 * stride2, o0 = o1 - stride2, oP = this._offsetPrev, oN = this._offsetNext, wP = this._weightPrev, wN = this._weightNext, p = (t - t0) / (t1 - t0), pp = p * p, ppp = pp * p;
       const sP = -wP * ppp + 2 * wP * pp - wP * p;
       const s0 = (1 + wP) * ppp + (-1.5 - 2 * wP) * pp + (-0.5 + wP) * p + 1;
       const s1 = (-1 - wN) * ppp + (1.5 + wN) * pp + 0.5 * p;
@@ -23514,8 +23529,8 @@ float lanternPower(float z){
     constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
       super(parameterPositions, sampleValues, sampleSize, resultBuffer);
     }
-    interpolate_(i1, t0, t2, t1) {
-      const result = this.resultBuffer, values = this.sampleValues, stride2 = this.valueSize, offset1 = i1 * stride2, offset0 = offset1 - stride2, weight1 = (t2 - t0) / (t1 - t0), weight0 = 1 - weight1;
+    interpolate_(i1, t0, t, t1) {
+      const result = this.resultBuffer, values = this.sampleValues, stride2 = this.valueSize, offset1 = i1 * stride2, offset0 = offset1 - stride2, weight1 = (t - t0) / (t1 - t0), weight0 = 1 - weight1;
       for (let i = 0; i !== stride2; ++i) {
         result[i] = values[offset0 + i] * weight0 + values[offset1 + i] * weight1;
       }
@@ -23539,7 +23554,7 @@ float lanternPower(float z){
     }
   };
   var BezierInterpolant = class extends Interpolant {
-    interpolate_(i1, t0, t2, t1) {
+    interpolate_(i1, t0, t, t1) {
       const result = this.resultBuffer;
       const values = this.sampleValues;
       const stride2 = this.valueSize;
@@ -23548,7 +23563,7 @@ float lanternPower(float z){
       const inTangents = this.inTangents;
       const outTangents = this.outTangents;
       if (!inTangents || !outTangents) {
-        const weight1 = (t2 - t0) / (t1 - t0);
+        const weight1 = (t - t0) / (t1 - t0);
         const weight0 = 1 - weight1;
         for (let i = 0; i !== stride2; ++i) {
           result[i] = values[offset0 + i] * weight0 + values[offset1 + i] * weight1;
@@ -23566,7 +23581,7 @@ float lanternPower(float z){
         const inTangentOffset = i1 * tangentStride + i * 2;
         const c1x = inTangents[inTangentOffset];
         const c1y = inTangents[inTangentOffset + 1];
-        const s = solveBezierParameter(t2, t0, c0x, c1x, t1);
+        const s = solveBezierParameter(t, t0, c0x, c1x, t1);
         result[i] = cubicBezier(s, v0, c0y, c1y, v1);
       }
       return result;
@@ -24016,8 +24031,8 @@ float lanternPower(float z){
     constructor(parameterPositions, sampleValues, sampleSize, resultBuffer) {
       super(parameterPositions, sampleValues, sampleSize, resultBuffer);
     }
-    interpolate_(i1, t0, t2, t1) {
-      const result = this.resultBuffer, values = this.sampleValues, stride2 = this.valueSize, alpha = (t2 - t0) / (t1 - t0);
+    interpolate_(i1, t0, t, t1) {
+      const result = this.resultBuffer, values = this.sampleValues, stride2 = this.valueSize, alpha = (t - t0) / (t1 - t0);
       let offset = i1 * stride2;
       for (let end2 = offset + stride2; offset !== end2; offset += 4) {
         Quaternion.slerpFlat(result, 0, values, offset - stride2, values, offset, alpha);
@@ -28831,32 +28846,32 @@ float lanternPower(float z){
       }
     }
     // mix functions
-    _select(buffer, dstOffset, srcOffset, t2, stride2) {
-      if (t2 >= 0.5) {
+    _select(buffer, dstOffset, srcOffset, t, stride2) {
+      if (t >= 0.5) {
         for (let i = 0; i !== stride2; ++i) {
           buffer[dstOffset + i] = buffer[srcOffset + i];
         }
       }
     }
-    _slerp(buffer, dstOffset, srcOffset, t2) {
-      Quaternion.slerpFlat(buffer, dstOffset, buffer, dstOffset, buffer, srcOffset, t2);
+    _slerp(buffer, dstOffset, srcOffset, t) {
+      Quaternion.slerpFlat(buffer, dstOffset, buffer, dstOffset, buffer, srcOffset, t);
     }
-    _slerpAdditive(buffer, dstOffset, srcOffset, t2, stride2) {
+    _slerpAdditive(buffer, dstOffset, srcOffset, t, stride2) {
       const workOffset = this._workIndex * stride2;
       Quaternion.multiplyQuaternionsFlat(buffer, workOffset, buffer, dstOffset, buffer, srcOffset);
-      Quaternion.slerpFlat(buffer, dstOffset, buffer, dstOffset, buffer, workOffset, t2);
+      Quaternion.slerpFlat(buffer, dstOffset, buffer, dstOffset, buffer, workOffset, t);
     }
-    _lerp(buffer, dstOffset, srcOffset, t2, stride2) {
-      const s = 1 - t2;
+    _lerp(buffer, dstOffset, srcOffset, t, stride2) {
+      const s = 1 - t;
       for (let i = 0; i !== stride2; ++i) {
         const j = dstOffset + i;
-        buffer[j] = buffer[j] * s + buffer[srcOffset + i] * t2;
+        buffer[j] = buffer[j] * s + buffer[srcOffset + i] * t;
       }
     }
-    _lerpAdditive(buffer, dstOffset, srcOffset, t2, stride2) {
+    _lerpAdditive(buffer, dstOffset, srcOffset, t, stride2) {
       for (let i = 0; i !== stride2; ++i) {
         const j = dstOffset + i;
-        buffer[j] = buffer[j] + buffer[srcOffset + i] * t2;
+        buffer[j] = buffer[j] + buffer[srcOffset + i] * t;
       }
     }
   };
@@ -31424,8 +31439,8 @@ float lanternPower(float z){
      * @param {Vector3} target - The target vector that is used to store the method's result.
      * @return {Vector3} The point along the line segment.
      */
-    at(t2, target) {
-      return this.delta(target).multiplyScalar(t2).add(this.start);
+    at(t, target) {
+      return this.delta(target).multiplyScalar(t).add(this.start);
     }
     /**
      * Returns a point parameter based on the closest point as projected on the line segment.
@@ -31440,11 +31455,11 @@ float lanternPower(float z){
       const startEnd2 = _startEnd.dot(_startEnd);
       if (startEnd2 === 0) return 0;
       const startEnd_startP = _startEnd.dot(_startP);
-      let t2 = startEnd_startP / startEnd2;
+      let t = startEnd_startP / startEnd2;
       if (clampToLine) {
-        t2 = clamp(t2, 0, 1);
+        t = clamp(t, 0, 1);
       }
-      return t2;
+      return t;
     }
     /**
      * Returns the closest point on the line for a given point.
@@ -31455,8 +31470,8 @@ float lanternPower(float z){
      * @return {Vector3} The closest point on the line.
      */
     closestPointToPoint(point2, clampToLine, target) {
-      const t2 = this.closestPointToPointParameter(point2, clampToLine);
-      return this.delta(target).multiplyScalar(t2).add(this.start);
+      const t = this.closestPointToPointParameter(point2, clampToLine);
+      return this.delta(target).multiplyScalar(t).add(this.start);
     }
     /**
      * Returns the closest squared distance between this line segment and the given one.
@@ -31468,7 +31483,7 @@ float lanternPower(float z){
      */
     distanceSqToLine3(line3, c1 = _c1, c2 = _c2) {
       const EPSILON = 1e-8 * 1e-8;
-      let s, t2;
+      let s, t;
       const p1 = this.start;
       const p2 = line3.start;
       const q1 = this.end;
@@ -31486,12 +31501,12 @@ float lanternPower(float z){
       }
       if (a <= EPSILON) {
         s = 0;
-        t2 = f / e;
-        t2 = clamp(t2, 0, 1);
+        t = f / e;
+        t = clamp(t, 0, 1);
       } else {
         const c = _d1.dot(_r);
         if (e <= EPSILON) {
-          t2 = 0;
+          t = 0;
           s = clamp(-c / a, 0, 1);
         } else {
           const b = _d1.dot(_d2);
@@ -31501,18 +31516,18 @@ float lanternPower(float z){
           } else {
             s = 0;
           }
-          t2 = (b * s + f) / e;
-          if (t2 < 0) {
-            t2 = 0;
+          t = (b * s + f) / e;
+          if (t < 0) {
+            t = 0;
             s = clamp(-c / a, 0, 1);
-          } else if (t2 > 1) {
-            t2 = 1;
+          } else if (t > 1) {
+            t = 1;
             s = clamp((b - c) / a, 0, 1);
           }
         }
       }
       c1.copy(p1).addScaledVector(_d1, s);
-      c2.copy(p2).addScaledVector(_d2, t2);
+      c2.copy(p2).addScaledVector(_d2, t);
       return c1.distanceToSquared(c2);
     }
     /**
@@ -40322,9 +40337,9 @@ float lanternPower(float z){
               _htmlTextures.add(texture2);
               canvas2.onpaint = (event) => {
                 const changed = event.changedElements;
-                for (const t2 of _htmlTextures) {
-                  if (changed.includes(t2.image)) {
-                    t2.needsUpdate = true;
+                for (const t of _htmlTextures) {
+                  if (changed.includes(t.image)) {
+                    t.needsUpdate = true;
                   }
                 }
               };
@@ -44721,7 +44736,7 @@ void main(){
   var access = [11.69, 12.38, cellarFloor];
   var lid = [stem(12.38)[0], 12.38, stem(12.38)[1] + 0.021];
   function bakeryRoute(x, z, y) {
-    if (y - cellarFloor < 0.24) return [ladder.x, ladder.z, "Ladder \xB7 7 cm"];
+    if (y - cellarFloor < 0.24) return [ladder.x, ladder.z, "Ladder to the street"];
     if (z > 12.29) return [lid[0], lid[1], "Climb off the flour bin"];
     const k = Math.max(10.436, Math.min(z + 0.18, 12.385));
     return [stem(k)[0], k, "Along the peel"];
@@ -44767,12 +44782,22 @@ void main(){
     return stationRoute(x, z, y) ?? bakeryRoute(x, z, y);
   }
   function cellarLadder(p, y, h) {
-    if (h > 0.071) return;
     const transit = service(p, y, h);
     if (transit) return transit;
+    const { x, z, top: top4, bottom: bottom2 } = ladder;
+    if (h > 0.071) {
+      if (Math.abs(y - bottom2) > 6e-3 || Math.hypot(p.x - x, p.z - z) > reach(h)) return;
+      return {
+        first: [p.x, p.z, y],
+        upper: [x, z, top4],
+        lower: [x, z, bottom2],
+        up: true,
+        name: "Shrink and climb to the street",
+        fit: 0.07
+      };
+    }
     const step2 = bakerySteps(p, y, h);
     if (step2) return step2;
-    const { x, z, top: top4, bottom: bottom2 } = ladder;
     const up = inCellar(y);
     if (Math.abs(y - (up ? bottom2 : top4)) > 6e-3 || Math.hypot(p.x - x, p.z - z) > (up ? 0.184 : 0.098))
       return;
@@ -45071,8 +45096,8 @@ void main(){
   var bridge = { x: 0.673, z: -0.605, halfLength: 0.215, halfWidth: 0.073, arch: 0.089 };
   var soil = 0.018;
   function deckHeight(z) {
-    const t2 = (z - bridge.z) / bridge.halfLength;
-    return soil + 3e-3 + bridge.arch * Math.max(0, 1 - t2 * t2);
+    const t = (z - bridge.z) / bridge.halfLength;
+    return soil + 3e-3 + bridge.arch * Math.max(0, 1 - t * t);
   }
   function loam(u, v) {
     const edge4 = Math.max(0, Math.min(1, (0.555 - Math.abs(u)) * 17, (0.815 - Math.abs(v)) * 20));
@@ -45201,8 +45226,8 @@ void main(){
   }
   function ramp(j, room, p) {
     const rise3 = floors[j + 1] - floors[j];
-    const t2 = Math.min(1, Math.max(0, (room.u * p.dir - p.start) / (p.end - p.start)));
-    const fraction = !p.turn ? t2 : room.depth < p.divide + p.lane ? t2 / 2 : 1 - t2 / 2;
+    const t = Math.min(1, Math.max(0, (room.u * p.dir - p.start) / (p.end - p.start)));
+    const fraction = !p.turn ? t : room.depth < p.divide + p.lane ? t / 2 : 1 - t / 2;
     return floors[j] + rise3 * fraction;
   }
   function flightIndex(room, from, p = plans[building(room.i, room.left)]) {
@@ -45298,8 +45323,8 @@ float bike(vec2 p){
   var square = (x) => x * x;
   function line(x, y, a, b, X, Y) {
     const dx = X - a, dz = Y - b;
-    const t2 = max(0, min(1, ((x - a) * dx + (y - b) * dz) / (dx * dx + dz * dz)));
-    return sqrt(square(x - a - dx * t2) + square(y - b - dz * t2));
+    const t = max(0, min(1, ((x - a) * dx + (y - b) * dz) / (dx * dx + dz * dz)));
+    return sqrt(square(x - a - dx * t) + square(y - b - dz * t));
   }
   var arrow = (x, y) => min(max(abs(x) - 0.076, abs(y - 0.19) - 0.51), line(abs(x), y, 0, -0.514, 0.307, -0.055) - 0.074);
   function bike(x, y) {
@@ -45318,8 +45343,8 @@ float bike(vec2 p){
   function markHeight(x, z) {
     let d;
     if (x < 3.42 && x > 1.846) {
-      const t2 = x - 3.084;
-      d = min(max(abs(t2) - 0.224, abs(mod(1.2 * t2 + z, 0.764) - 0.382) - 0.069), abs(abs(t2) - 0.223) - 0.045);
+      const t = x - 3.084;
+      d = min(max(abs(t) - 0.224, abs(mod(1.2 * t + z, 0.764) - 0.382) - 0.069), abs(abs(t) - 0.223) - 0.045);
       const y = mod(z + 10.9, 13.48) - 6.74;
       if (abs(y) < 2 && x < 2.812) d = min(d, arrow(x - 2.335, y + 0.976), bike(x - 2.335, y - 0.716));
     } else if (x > 5.226 && x < 7.69) {
@@ -45423,8 +45448,8 @@ float bike(vec2 p){
   function loop(id) {
     const pts = [];
     for (let i = 0; i <= 10; i++) {
-      let t2 = i / 10, a = 2.26 * t2 + id;
-      pts.push(new Vector3(0.067 * sin2(6 * t2 + a) + 0.323 * t2, t2, 0.103 * cos(7 * t2 + a) + 0.059 * t2));
+      let t = i / 10, a = 2.26 * t + id;
+      pts.push(new Vector3(0.067 * sin2(6 * t + a) + 0.323 * t, t, 0.103 * cos(7 * t + a) + 0.059 * t));
     }
     return new TubeGeometry(new CatmullRomCurve3(pts), 5, 0.087, 4);
   }
@@ -45487,11 +45512,11 @@ float bike(vec2 p){
     }
     function trailingAnt(x, y, z, yaw2, carry2) {
       const X = cos(yaw2), Z = -sin2(yaw2);
-      function site(t2, w = 0) {
-        return [x + X * t2 - Z * w, z + Z * t2 + X * w];
+      function site(t, w = 0) {
+        return [x + X * t - Z * w, z + Z * t + X * w];
       }
-      function body(t2, w, d, c) {
-        let [a2, b] = site(t2);
+      function body(t, w, d, c) {
+        let [a2, b] = site(t);
         ant(a2, y + 7e-4, b, d, w, w * 0.978, c, yaw2);
       }
       body(-975e-6, 118e-5, 148e-5, 3351582);
@@ -45554,10 +45579,10 @@ float bike(vec2 p){
         chip(x + s * 203e-5, y + 82e-5, z, 18e-5, 122e-5, 21e-4, 9333041);
       }
     }
-    function found(x, y, z, m, t2) {
+    function found(x, y, z, m, t) {
       let a2 = r4() * tau;
       if (m === oak || m === tile || m === rug) {
-        if (t2 < 0.147) {
+        if (t < 0.147) {
           bent2(
             x,
             y + 126e-6,
@@ -45570,9 +45595,9 @@ float bike(vec2 p){
             r4() < 0.3 ? 14006923 : 3284500,
             57e-5
           );
-        } else if (t2 < 0.23) {
+        } else if (t < 0.23) {
           bauble(x, y, z);
-        } else if (t2 < 0.58) {
+        } else if (t < 0.58) {
           for (let i = 0; i < 18; i++) {
             let b = r4() * tau, d = 35e-4 * r4(), w = 6e-4 + r4() * 17e-4;
             flint(
@@ -45606,8 +45631,8 @@ float bike(vec2 p){
           }
         }
       } else if (m === slate) {
-        if (t2 < 0.205) ants(x, y, z, a2);
-        else if (t2 < 0.553) {
+        if (t < 0.205) ants(x, y, z, a2);
+        else if (t < 0.553) {
           for (let j = 0; j < 49; j++) {
             let b = j * 2.3998, d = 68e-4 * Math.sqrt(j / 49);
             flint(
@@ -45784,8 +45809,8 @@ float bike(vec2 p){
     bottom: -0.298,
     apron: 0.429
   };
-  function earth(t2) {
-    const u = Math.max(0, Math.min(1, (t2 + cut.d * 0.5) / cut.apron));
+  function earth(t) {
+    const u = Math.max(0, Math.min(1, (t + cut.d * 0.5) / cut.apron));
     return cut.bottom * u;
   }
   var blocks = [];
@@ -45810,15 +45835,15 @@ float bike(vec2 p){
   }
   function excavation(x, z, from, h) {
     if (x < -19.373 || x > -18.5 || z < 15.18 || z > 16.092 || from > 1) return;
-    const u = 12 - z - cut.u, t2 = -4 - x - cut.depth;
-    if (Math.abs(u) > cut.w / 2 || Math.abs(t2) > cut.d / 2) return;
+    const u = 12 - z - cut.u, t = -4 - x - cut.depth;
+    if (Math.abs(u) > cut.w / 2 || Math.abs(t) > cut.d / 2) return;
     if (h > 0.071) return NaN;
     const radius = 0.157 * h;
-    if (Math.abs(u) > cut.w * 0.5 - 0.026 - radius || t2 > cut.d * 0.5 - 0.024 - radius) return NaN;
-    const ground2 = earth(t2);
-    if (t2 > 0.052)
+    if (Math.abs(u) > cut.w * 0.5 - 0.026 - radius || t > cut.d * 0.5 - 0.024 - radius) return NaN;
+    const ground2 = earth(t);
+    if (t > 0.052)
       for (let b of blocks) {
-        const a = u - b.x, d = -t2 - b.z;
+        const a = u - b.x, d = -t - b.z;
         if (Math.abs(a * b.c - d * b.s) < 0.0497 + radius && Math.abs(a * b.s + d * b.c) < 0.0953 + radius)
           return NaN;
       }
@@ -46235,7 +46260,7 @@ float bike(vec2 p){
     for (let i = 0; i < 1542; i++) {
       const x = r4() * n, y = r4() * n, w = 3.56 + 24 * r4() ** 4, h = 0.52 + r4() * 0.949, shade3 = 46 + 64 * r4();
       for (let k = floor5(x - w); k < x + w; k++) {
-        const t2 = (k - x) / w, c = y + 1.14 * t2, dx = h * (1 - t2 * t2);
+        const t = (k - x) / w, c = y + 1.14 * t, dx = h * (1 - t * t);
         for (let j = floor5(c - 2); j < c + 2; j++) {
           const id = at2(k, j, 1);
           data[id] -= shade3 * min12(1, max18(-0.22, dx - abs22(c - j)));
@@ -46244,8 +46269,8 @@ float bike(vec2 p){
       const size4 = 0.83 + 6.13 * r4() ** 5;
       for (let j = floor5(y - size4); j <= y + size4; j++)
         for (let k = floor5(x - size4); k <= x + size4; k++) {
-          const t2 = hypot6(k - x, j - y) / size4;
-          if (t2 < 1) data[at2(k, j, 2)] += t2 > 0.64 ? 41 : -119 * (1 - t2 * t2);
+          const t = hypot6(k - x, j - y) / size4;
+          if (t < 1) data[at2(k, j, 2)] += t > 0.64 ? 41 : -119 * (1 - t * t);
         }
     }
     for (let i = 0; i < 174; i++) {
@@ -46399,8 +46424,8 @@ float bike(vec2 p){
     return p;
   }
   function fold(u, v) {
-    const t2 = Math.max(0, (0.708 * (u + 0.5) + 0.292 * (v + 0.5) - 0.535) / 0.465);
-    return t2 * t2 * (0.52 + 0.48 * t2);
+    const t = Math.max(0, (0.708 * (u + 0.5) + 0.292 * (v + 0.5) - 0.535) / 0.465);
+    return t * t * (0.52 + 0.48 * t);
   }
   function liftedSheet(o, axis, width2, depth, rise3) {
     local(o, axis, width2 * 0.5, depth * 0.5, (u, v, base, from, h) => {
@@ -46529,15 +46554,15 @@ float bike(vec2 p){
       return o.y + height3(u, v, from - o.y, h);
     });
   }
-  function filmArch(t2) {
-    return 25e-5 + 0.021 * (1 - Math.min(1, 1.79 * t2)) ** 2 + 54e-4 * t2 ** 4;
+  function filmArch(t) {
+    return 25e-5 + 0.021 * (1 - Math.min(1, 1.79 * t)) ** 2 + 54e-4 * t ** 4;
   }
   function filmPath(o, axis) {
     local(o, axis, 0.203, 0.049, (u, v, base, from, h) => {
       if (h > 0.071 || Math.abs(base - o.y) > 4e-3) return;
-      const t2 = (u - 0.046) / 0.153;
-      if (t2 < 0 || t2 > 1 || Math.abs(v - 0.017 + 0.015 * Math.sin(5 * t2)) > 823e-5 + h * 0.157) return;
-      const top4 = o.y + filmArch(t2);
+      const t = (u - 0.046) / 0.153;
+      if (t < 0 || t > 1 || Math.abs(v - 0.017 + 0.015 * Math.sin(5 * t)) > 823e-5 + h * 0.157) return;
+      const top4 = o.y + filmArch(t);
       if (h < 0.01 && from - o.y < 1e-4 && top4 - o.y > 6e-3) return top4 - o.y > h + 13e-5 ? base : NaN;
       return Math.max(top4, base);
     });
@@ -46642,10 +46667,10 @@ float bike(vec2 p){
   function range(s, dx, dz, r4) {
     const p = dx * s.u + dz * s.v;
     if (s.tilt) {
-      const [k, i, j, t2, l, m, n] = s.tilt;
+      const [k, i, j, t, l, m, n] = s.tilt;
       bottom = s.low - s.y;
       top2 = s.high - s.y;
-      if (!cut2(dx * i + dz * t2, j, s.halfH, r4)) return false;
+      if (!cut2(dx * i + dz * t, j, s.halfH, r4)) return false;
       const q4 = dx * l + dz * n;
       if (s.shape === 2) {
         const w = s.halfW + r4, d2 = s.halfD + r4;
@@ -46883,12 +46908,12 @@ void main(){
       uv.push(0, 0, 1, 0, 0.5, 1);
     }
     const p = lower.map(([x, z]) => [x, -0.5, z]);
-    const t2 = upper2.map(([x, z]) => [x, 0.5, z]);
+    const t = upper2.map(([x, z]) => [x, 0.5, z]);
     for (let i = 0; i < p.length; i++) {
       const j = (i + 1) % p.length;
-      face3(p[i], t2[i], p[j]);
-      face3(p[j], t2[i], t2[j]);
-      face3(t2[i], [0, 0.5, 0], t2[j]);
+      face3(p[i], t[i], p[j]);
+      face3(p[j], t[i], t[j]);
+      face3(t[i], [0, 0.5, 0], t[j]);
     }
     const g2 = shapes[kind] = new BufferGeometry();
     g2.setAttribute("position", new Float32BufferAttribute(vertices, 3));
@@ -46986,9 +47011,9 @@ void main(){
     let k = close ? "ledge" : "crown";
     const beam = (u, y, v, w, H, d, c = 3748143, kind = "box") => paint(x + u, z + v, w, d, H, c, k, h + y, kind);
     for (let s of [-1, 1]) {
-      for (let t2 of [-1, 1]) {
-        beam(0.934 * s, 0.24, 0.932 * t2, 0.151, 2.51, 0.151);
-        if (close) box(x + 0.934 * s, h + 1.411, z, 0.079, 0.083, 3.012, 3617074, "white", 0, t2 * 0.889, 0, k);
+      for (let t of [-1, 1]) {
+        beam(0.934 * s, 0.24, 0.932 * t, 0.151, 2.51, 0.151);
+        if (close) box(x + 0.934 * s, h + 1.411, z, 0.079, 0.083, 3.012, 3617074, "white", 0, t * 0.889, 0, k);
       }
       beam(0.949 * s, 2.677, 0, 0.213, 0.179, 3.27);
       beam(0, 0.173, s * 0.948, 3.36, 0.172, 0.326);
@@ -47330,10 +47355,10 @@ void main(){
     dust.visible = false;
     dust.frustumCulled = false;
     scene2.add(dust);
-    return (p, y, z, t2) => {
+    return (p, y, z, t) => {
       const d = Math.max(-4 - p.x, p.x - 15.35);
       dust.visible = d > -0.42 && d < 7.92 && p.y > 0 && p.y < 13.41;
-      clock3.value = t2;
+      clock3.value = t;
       dust.position.set(p.x < 0 ? -4 : 15.35, y, z);
     };
   }
@@ -47446,7 +47471,7 @@ void main(){
     const vp = new Matrix4(), v = new Vector4();
     function crop(bounds, horizontal, buffer) {
       const a = camera.projectionMatrix.elements;
-      let l = 1, r4 = -1, b = 1, t2 = -1;
+      let l = 1, r4 = -1, b = 1, t = -1;
       vp.multiplyMatrices(eye3.projectionMatrix, eye3.matrixWorldInverse);
       for (const box3 of bounds) {
         const { min: min12, max: max18 } = box3;
@@ -47456,12 +47481,12 @@ void main(){
           l = Math.min(l, x2);
           r4 = Math.max(r4, x2);
           b = Math.min(b, y2);
-          t2 = Math.max(t2, y2);
+          t = Math.max(t, y2);
         }
       }
       const W = buffer.width, H = buffer.height, pad2 = horizontal ? 48 : 17;
       const x = Math.max(0, Math.floor((1 + l) * 0.5 * W) - pad2), y = Math.max(0, Math.floor((1 + b) * 0.5 * H) - pad2);
-      const w = Math.min(W, Math.ceil((1 + r4) * 0.5 * W) + pad2) - x, h = Math.min(H, Math.ceil((1 + t2) * 0.5 * H) + pad2) - y;
+      const w = Math.min(W, Math.ceil((1 + r4) * 0.5 * W) + pad2) - x, h = Math.min(H, Math.ceil((1 + t) * 0.5 * H) + pad2) - y;
       if (w <= 0 || h <= 0) return false;
       buffer.viewport.set(x, y, w, h);
       a[0] *= W / w;
@@ -47647,8 +47672,8 @@ void main(){
   var last = 0;
   var gain = 1;
   function adapt(p) {
-    const t2 = performance.now(), dt = Math.min(250, t2 - last);
-    last = t2;
+    const t = performance.now(), dt = Math.min(250, t - last);
+    last = t;
     const d = Math.max(-p.x - 4, p.x - 15.35);
     const deep = d > 0 && p.y < -1e-4 && p.y > -0.39 || p.y < -0.14 && p.y > -0.39 && Math.abs(p.z + 3.46) < 0.035;
     const mouse = p.y < 0.24 && p.x < -11.04 && p.x > -11.98 && Math.abs(p.z - 4.46) < 1.52;
@@ -47943,21 +47968,21 @@ void main(){
       m.needsUpdate = true;
       return textures[name] = m;
     }
-    const t2 = texture(name, c, repeat);
+    const t = texture(name, c, repeat);
     if (!live) {
       redraw.set(name, () => {
         seed = initialSeed;
         draw2();
-        t2.needsUpdate = true;
+        t.needsUpdate = true;
       });
-      t2.onUpdate = () => {
+      t.onUpdate = () => {
         c.width = c.height = 1;
       };
     }
-    return t2;
+    return t;
   }
   function lettering(name, w, h, paper6, print3, paint4, pixels) {
-    const t2 = canvas(
+    const t = canvas(
       name,
       w,
       h,
@@ -47975,18 +48000,18 @@ void main(){
       const v = new Color(color2).convertLinearToSRGB();
       return new Vector4(v.r, v.g, v.b, 1);
     };
-    t2.format = RedFormat;
-    t2.unpackAlignment = 1;
-    t2.userData.ink = [rgba(paper6), rgba(print3)];
-    return t2;
+    t.format = RedFormat;
+    t.unpackAlignment = 1;
+    t.userData.ink = [rgba(paper6), rgba(print3)];
+    return t;
   }
   function texture(name, img, repeat = false) {
-    let t2 = new Texture(img);
-    t2.needsUpdate = true;
-    if (repeat) t2.wrapS = t2.wrapT = RepeatWrapping;
-    t2.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    textures[name] = t2;
-    return t2;
+    let t = new Texture(img);
+    t.needsUpdate = true;
+    if (repeat) t.wrapS = t.wrapT = RepeatWrapping;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    textures[name] = t;
+    return t;
   }
   async function preload() {
     await Promise.all(
@@ -48178,9 +48203,9 @@ void main(){
     const a = new Euler().setFromQuaternion(q.setFromUnitVectors(V(0, 1, 0), v.normalize()), "YXZ");
     add(kind, (x + X) / 2, (y + Y) / 2, (z + Z) / 2, 2 * r4, len, 2 * r4, col, map, a.x, a.y, a.z, mode);
   }
-  function ring(x, y, z, r4, t2, c, rx = 0, ry = 0, mode) {
-    const id = "ring" + (t2 / r4).toFixed(3);
-    shapes[id] ??= new TorusGeometry(1, t2 / r4, 6, 32);
+  function ring(x, y, z, r4, t, c, rx = 0, ry = 0, mode) {
+    const id = "ring" + (t / r4).toFixed(3);
+    shapes[id] ??= new TorusGeometry(1, t / r4, 6, 32);
     add(id, x, y, z, r4, r4, r4, c, "white", rx, ry, 0, mode);
   }
   var shadowSize = 2560;
@@ -49182,20 +49207,20 @@ void main(){
   var photograph = cameraPass(renderer, eye, sun, shadow, common2.sunMatrix.value);
   var frustum = new Frustum();
   var viewProj = new Matrix4();
-  function draw(t2) {
+  function draw(t) {
     const beforeRead = seed;
     readNearby(eye.position);
     seed = beforeRead;
     air(lens.height);
-    common2.time.value = t2;
+    common2.time.value = t;
     common2.exposure.value = adapt(eye.position);
-    windClocks(t2);
+    windClocks(t);
     renderer.getDrawingBufferSize(common2.resolution.value);
     eye.updateMatrixWorld();
     const camera = eye.position;
     frustum.setFromProjectionMatrix(viewProj.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse));
     const underground = camera.y < -0.222 || camera.y < 1.96 && grates.some(([x, z]) => Math.hypot(x - camera.x, z - camera.z) < 2.16);
-    const nose = express(t2);
+    const nose = express(t);
     for (const s of sections) {
       if (s.level === "local" || s.level === "train") {
         const moving = s.level === "train";
@@ -49212,7 +49237,7 @@ void main(){
       const visible = s.level === "below" ? camera.y < 0.25 : s.level === "post" ? camera.y < 0.13 && (roomX > 5 || camera.y < -0.131) : s.level === "deck" ? camera.y > 11.12 && Math.abs(camera.z - s.z) < 35.1 : s.level === "yard" ? sameSide && (roomX > 0.12 || camera.y > 11.1) && (Math.abs(camera.z - s.z) < 16.2 || camera.y > 11.1) : s.level === 3 && s.z === -18 && s.x > 0 && camera.y >= 13.36 && camera.x > 14 && Math.abs(camera.z + 18) < 8.9 || s.level === "stairs" && camera.y > 11.6 && sameSide && Math.abs(camera.z - s.z) < 17.1 || inside2 && (s.level === "stairs" || camera.y >= s.front.min.y - 0.1 && camera.y <= s.front.max.y + 0.1) || (!sameSide || roomX < 0.2) && frustum.intersectsBox(s.front);
       for (const m of s.meshes) m.visible = visible;
     }
-    motes(camera, floors.findLast((y) => y <= camera.y) ?? 0, address(camera.x, camera.z).center, t2);
+    motes(camera, floors.findLast((y) => y <= camera.y) ?? 0, address(camera.x, camera.z).center, t);
     reflectedDetail(eye, common2.resolution.value.y);
     mirrors.refresh(frustum);
     eyeDetail();
@@ -49399,13 +49424,13 @@ void main(){
               }
               return;
             }
-            const t2 = rand6(0.68, 0.8);
+            const t = rand6(0.68, 0.8);
             grow(
               a,
               b,
               c,
               yaw2 + rand6(-0.36, 0.36),
-              len * t2,
+              len * t,
               pitch3 + rand6(-0.344, 0.324),
               radius * 0.632,
               depth - 1
@@ -49485,14 +49510,14 @@ void main(){
     canvas(veinMap, 128, 256, (c, w, h) => {
       const r4 = variation(941);
       const g2 = c.createLinearGradient(0, 0, w, h * 0.03);
-      for (const [t2, col] of [
+      for (const [t, col] of [
         [0, "#b1b281"],
         [0.331, "#d2cda7"],
         [0.497, "#ece2cf"],
         [0.52, "#bebb9b"],
         [1, "#fff6ce"]
       ])
-        g2.addColorStop(t2, col);
+        g2.addColorStop(t, col);
       c.fillStyle = g2;
       c.fillRect(0, 0, w, h);
       for (let j = 0; j < 420; j++) {
@@ -49520,17 +49545,17 @@ void main(){
       const lobes = [0.1, 0.59, 0.95, 0.53, 0.886, 0.967, 0.532, 0.4, 0.47, 0.322, 0.241, 0.11, 4e-3];
       for (let j = 0; j <= 12; j++)
         for (let i = -1; i <= 1; i++) {
-          const t2 = j / 12, w = name === "figLeaf" ? lobes[j] : Math.pow(
-            Math.sin(t2 ** (name === "cordate" ? 0.676 : 1.1) * pi),
+          const t = j / 12, w = name === "figLeaf" ? lobes[j] : Math.pow(
+            Math.sin(t ** (name === "cordate" ? 0.676 : 1.1) * pi),
             name === "cordate" ? 0.67 : 0.86
           );
           const s = i * i;
           vertices.push(
             0.5 * i * (w + 4e-3),
-            t2 * (1 - 1.462 * t2) + s * w * 0.143 + 0.072 * i * Math.sin(t2 * 6),
-            t2 - (name === "cordate" ? s * w * 0.266 * (1 - t2) : 0.052 * s * w)
+            t * (1 - 1.462 * t) + s * w * 0.143 + 0.072 * i * Math.sin(t * 6),
+            t - (name === "cordate" ? s * w * 0.266 * (1 - t) : 0.052 * s * w)
           );
-          uv.push(i * 0.5 + 0.5, t2);
+          uv.push(i * 0.5 + 0.5, t);
           let k = vertices.length / 3 - 1;
           if (j && i !== -1) ix.push(k - 4, k - 1, k, k - 4, k, k - 3);
         }
@@ -49558,7 +49583,7 @@ void main(){
         const u = x + lean * (j + 1) * 0.155 + 0.16 * Math.sin(0.421 * j + i), v = y + (j + 1) * h / count, q3 = z + r4(0.01, 0.112);
         line2(a, b, c, u, v, q3, 0.0115 - 7e-3 * j / count, 4796964, "twig");
         const k = 2 + (j > 5 ? 1 : 0);
-        for (let t2 = 0; t2 < k; t2++) {
+        for (let t = 0; t < k; t++) {
           const tx = r4(0.076, 0.198);
           blade(
             u,
@@ -49566,7 +49591,7 @@ void main(){
             q3,
             tx,
             tx * 1.028,
-            (t2 - 1) * 0.942 + r4(-0.47, 0.47),
+            (t - 1) * 0.942 + r4(-0.47, 0.47),
             r4(0.137, 1.584),
             palette[Math.floor(r4(0, palette.length))],
             "cordate",
@@ -49586,10 +49611,10 @@ void main(){
       const len = h * r4(0.39, 1), height3 = h * r4(0.43, 1);
       let X = x, Y = y, Z = z;
       for (let j = 1; j <= 9; j++) {
-        const t2 = j / 9, v = t2 * len;
-        const u = x + v * s, b = y + height3 * (2 * t2 - 1.584 * t2 * t2), q3 = z + v * c;
+        const t = j / 9, v = t * len;
+        const u = x + v * s, b = y + height3 * (2 * t - 1.584 * t * t), q3 = z + v * c;
         line2(X, Y, Z, u, b, q3, 42e-4 * h, dry ? 10319153 : 7967800, "twig");
-        const size4 = (0.135 - 0.077 * t2 + 0.145 * Math.sin(t2 * pi)) * len;
+        const size4 = (0.135 - 0.077 * t + 0.145 * Math.sin(t * pi)) * len;
         for (let k of [-1, 1])
           blade(
             u,
@@ -49598,7 +49623,7 @@ void main(){
             size4,
             size4 * 0.277,
             a + k * 0.882,
-            0.82 * t2 - 0.501,
+            0.82 * t - 0.501,
             dry ? 11899697 : greens[(i + j) % 6],
             "lanceolate",
             k * 0.127
@@ -49617,15 +49642,15 @@ void main(){
     pole(x, y + base, z, r4 * 0.858, 0.04 * r4, 3418654, "stone");
     solid(x, y + base * 0.5, z, r4 * 1.733, base, r4 * 1.733);
     for (let j = 0; j < 7; j++) {
-      const t2 = rng(0.463, 1) * h;
+      const t = rng(0.463, 1) * h;
       const X = x + rng(-1.4, 1.4) * r4, Z = z + rng(-1.42, 1.42) * r4;
-      line2(x, y + base, z, X, y + base + t2, Z, 0.038 * r4, 4410650, "twig");
+      line2(x, y + base, z, X, y + base + t, Z, 0.038 * r4, 4410650, "twig");
       for (let k = 0; k < 9; k++) {
         const q3 = 0.332 + 0.668 * k / 8;
         const len = h * rng(0.178, 0.433);
         blade(
           x + (X - x) * q3,
-          y + base + q3 * t2,
+          y + base + q3 * t,
           z + (Z - z) * q3,
           len,
           len * (n % 2 ? 0.562 : 0.769),
@@ -49672,11 +49697,11 @@ void main(){
       const path = (x, v) => 0.1083 * v - 0.163 * x - 0.084 * cos2(3 * x) - 0.013 * cos2(12 * x);
       const at2 = (x, s) => [x, ridge(x, path(x, s)) + 54e-5, path(x, s)];
       for (let k = 0; k < 31; k++) {
-        const sign5 = k % 2 ? 1 : -1, t2 = rnd(0, 1);
+        const sign5 = k % 2 ? 1 : -1, t = rnd(0, 1);
         animateParts(
           ...at2(0, sign5),
           (m, age) => {
-            const u = sign5 * ((age * 0.031 + t2 * 1.88) % 1.88 - 0.94);
+            const u = sign5 * ((age * 0.031 + t * 1.88) % 1.88 - 0.94);
             const [x, y, z] = at2(u, sign5);
             const a = Math.atan2(path(x - 1e-3, sign5) - path(x + 1e-3, sign5), 2e-3) + (sign5 < 0 ? pi : 0);
             m.makeTranslation(x, y - at2(0, sign5)[1] + 57e-6 * sin3(age * 48), z - path(0, sign5)).multiply(
@@ -50049,8 +50074,8 @@ void main(){
       if (h > 73e-4) solid(x, cellarFloor + 0.304 * h, z, w * 0.677, h * 0.601, d * 0.684);
     };
     for (let j = 0; j < 149; j++) {
-      const reach2 = 0.071 + 0.775 * r4() ** 2;
-      const z = 13.793 + (r4() - 0.5) * (0.504 + reach2 * 0.657), x = 15.302 - reach2;
+      const reach3 = 0.071 + 0.775 * r4() ** 2;
+      const z = 13.793 + (r4() - 0.5) * (0.504 + reach3 * 0.657), x = 15.302 - reach3;
       if (z < 13.883 && z > 13.812 && x < 14.976) continue;
       const w = 4e-3 + 0.018 * r4() ** 2;
       hill(x, z, w, 0.714 * w, w * (0.69 + r4() * 0.5), j);
@@ -50507,10 +50532,10 @@ void main(){
       const blue16 = 2314893;
       solid(0, 0.759, 0, 0.627, 0.952, 0.561);
       for (let s of [-1, 1]) {
-        for (let t2 of [-1, 1]) {
-          box(0.256 * s, 0.178, 0.197 * t2, 0.069, 0.356, 0.073, blue16);
-          solid(0.256 * s, 0.176, 0.197 * t2, 0.071, 0.352, 0.072);
-          box(0.256 * s, 0.023, 0.197 * t2, 0.133, 0.046, 0.137, 5263965);
+        for (let t of [-1, 1]) {
+          box(0.256 * s, 0.178, 0.197 * t, 0.069, 0.356, 0.073, blue16);
+          solid(0.256 * s, 0.176, 0.197 * t, 0.071, 0.352, 0.072);
+          box(0.256 * s, 0.023, 0.197 * t, 0.133, 0.046, 0.137, 5263965);
         }
         box(0, 0.314, 0.223 * s, 0.548, 0.135, 0.027, blue16);
         for (let j = 0; j < 8; j++)
@@ -50732,12 +50757,12 @@ void main(){
           add("pole", 0, 0, 0.181, 0.171, 0.026, 0.171, red20, "white", pi / 2);
           box(0, 0, 0.208, 0.047, 0.047, 0.031, brass);
           for (let j = 0; j < 21; j++) {
-            const t2 = j / 20;
+            const t = j / 20;
             add(
               "chain",
               0,
-              -0.079 - 0.245 * sin6(t2 * pi),
-              0.186 - 0.144 * t2,
+              -0.079 - 0.245 * sin6(t * pi),
+              0.186 - 0.144 * t,
               0.031,
               0.018,
               0.021,
@@ -50745,7 +50770,7 @@ void main(){
               "white",
               j % 2 ? 0.385 : 1.898,
               pi / 2,
-              -1.311 * cos5(t2 * pi),
+              -1.311 * cos5(t * pi),
               "metal"
             );
           }
@@ -50795,7 +50820,7 @@ void main(){
     for (let z of [6.72, -13.29]) standpipe(15.35, z);
   }
   function curbFlag(side, k, c) {
-    const z = 1.91 * k, x = side ? 9.64 : 1.66, d = side ? 1 : -1, t2 = k > 0 ? -1 : 1;
+    const z = 1.91 * k, x = side ? 9.64 : 1.66, d = side ? 1 : -1, t = k > 0 ? -1 : 1;
     const u = side ? 1.91 : 1.945;
     const g2 = shapes["ramp" + side + k] = new BoxGeometry(u, 0.166, 1.901, 16, 1, 26);
     const p = g2.attributes.position;
@@ -50806,7 +50831,7 @@ void main(){
     }
     g2.computeVertexNormals();
     add("ramp" + side + k, x + d * u * 0.5, 0, z, 1, 1, 1, c, "stone", 0, 0, 0, "ground");
-    const dz = z + 0.21 * t2;
+    const dz = z + 0.21 * t;
     const warning = side ? 10509377 : 11759938;
     const angle = d * Math.atan(0.118 / 1.547);
     box(
@@ -51482,8 +51507,8 @@ void main(){
             u,
             0.062,
             0.19,
-            (m, t2) => {
-              const q3 = (t2 + (n < 0 ? 0.037 : 0)) % 5.293;
+            (m, t) => {
+              const q3 = (t + (n < 0 ? 0.037 : 0)) % 5.293;
               m.makeScale(1, Math.min(1, Math.abs(q3 - 0.194) * 8 + 0.031), 1);
             },
             () => {
@@ -51699,7 +51724,7 @@ void main(){
         box(0, 3.568, 0.331, 8.853, 0.911, 0.117, 15128237);
         for (let i = -24; i <= 24; i++) box(0.179 * i, 3.587, 0.392, 0.011, 0.842, 9e-3, 11971460);
         for (let k = 0; k < 2; k++) {
-          const d = k ? 0.416 : 0.402, t2 = k ? "#b02b1b" : "#6a3b2c";
+          const d = k ? 0.416 : 0.402, t = k ? "#b02b1b" : "#6a3b2c";
           letters(
             "pizza" + k,
             "Luca\u2019s",
@@ -51708,7 +51733,7 @@ void main(){
             d,
             2.961,
             0.804,
-            t2,
+            t,
             "Georgia",
             "sign",
             "italic 700"
@@ -51721,7 +51746,7 @@ void main(){
             d,
             4.625,
             0.757,
-            t2,
+            t,
             "Arial",
             "sign",
             900,
@@ -51893,10 +51918,10 @@ void main(){
     const shape3 = shapes.silverMoss = new BufferGeometry();
     const r4 = variation(2151);
     const p = [], indices = [], uv = [], normals = [];
-    const crown4 = (a, h, t2 = 1, v = h * 0.54) => {
+    const crown4 = (a, h, t = 1, v = h * 0.54) => {
       const f = sqrt3(Math.max(0, 1 - h * h));
       const x = cos6(a) * f, z = sin7(a) * f;
-      p.push(x * t2, h * t2, z * t2);
+      p.push(x * t, h * t, z * t);
       uv.push(a, v);
       normals.push(x, h, z);
     };
@@ -51908,9 +51933,9 @@ void main(){
       }
     for (let j = 0; j < 247; j++) {
       const h = r4(0.064, 0.998), a = j * 2.399, w = r4(0.033, 0.137), i = p.length / 3;
-      const t2 = r4(1.04, 1.21);
+      const t = r4(1.04, 1.21);
       crown4(a - w, h, 0.916, 0.24 * h);
-      crown4(a + 0.031, Math.min(0.9997, h + 0.086), t2, r4(0.724, 1.031));
+      crown4(a + 0.031, Math.min(0.9997, h + 0.086), t, r4(0.724, 1.031));
       crown4(a + w, h, 0.916, 0.24 * h);
       indices.push(i, i + 1, i + 2);
     }
@@ -51948,8 +51973,8 @@ void main(){
       patch(u + sin7(a) * q3, d + cos6(a) * q3, r4(5e-3, 0.028) * (1 - 0.493 * k / 16), j % 37 === 0);
     }
     for (let j = 0; j < 29; j++) {
-      const a = side + 0.143 * sin7(j * 0.173), t2 = 0.214 + 631e-5 * j;
-      patch(u + t2 * cos6(a), d + t2 * sin7(a), r4(4e-3, 0.018));
+      const a = side + 0.143 * sin7(j * 0.173), t = 0.214 + 631e-5 * j;
+      patch(u + t * cos6(a), d + t * sin7(a), r4(4e-3, 0.018));
     }
     if (id === 7) {
       for (let j = 0; j < 147; j++) {
@@ -51983,29 +52008,29 @@ void main(){
       ball(0, 0, 0, 0.026, 0.029, 0.026, 14536106);
       for (let i = 0; i < 16; i++) {
         const a = i * pi / 8, r4 = i === 3 ? 0.046 : 0.032;
-        const pt = (t2) => {
-          const v = 0.012 + (r4 - 0.012) * t2;
+        const pt = (t) => {
+          const v = 0.012 + (r4 - 0.012) * t;
           return [
             v * cos7(a),
-            sin8(a) * v * cos7(tilt) + 0.061 * sin8(tilt) * t2,
-            sin8(a) * v * sin8(tilt) - 0.061 * cos7(tilt) * t2
+            sin8(a) * v * cos7(tilt) + 0.061 * sin8(tilt) * t,
+            sin8(a) * v * sin8(tilt) - 0.061 * cos7(tilt) * t
           ];
         };
         line2(...pt(0), ...pt(1), 7e-4, 15069112, "twig");
         const [X, Y, Z] = pt(0.671);
         add("ball", X, Y, Z, 6e-3, 1e-3, 0.041, 14935996, "white", tilt, 0, a - pi / 2);
       }
-      for (const [t2, col] of [
+      for (const [t, col] of [
         [0.117, 1532576],
         [0.852, 13819283],
         [0.984, 15004838]
       ])
         ring(
           0,
-          0.061 * sin8(tilt) * t2,
-          -0.061 * cos7(tilt) * t2,
-          0.012 + 0.02 * t2,
-          t2 < 0.5 ? 26e-4 : 11e-4,
+          0.061 * sin8(tilt) * t,
+          -0.061 * cos7(tilt) * t,
+          0.012 + 0.02 * t,
+          t < 0.5 ? 26e-4 : 11e-4,
           col,
           tilt
         );
@@ -52079,9 +52104,9 @@ void main(){
   }
   function glassDetails() {
     const { seat, edge: edge4, span } = skylight;
-    const w = slotWidth, t2 = shimAngle;
+    const w = slotWidth, t = shimAngle;
     const z = -edge4 - span / 2;
-    box(0, seat / 2 - 0.016 * cos7(t2), z + 0.016 * sin8(t2), w, 0.032, hypot5(span, seat), 10186817, "wood", 0, -t2);
+    box(0, seat / 2 - 0.016 * cos7(t), z + 0.016 * sin8(t), w, 0.032, hypot5(span, seat), 10186817, "wood", 0, -t);
     for (let s of [-1, 1]) {
       line2(
         s * (w / 2 - 9e-3),
@@ -52099,14 +52124,14 @@ void main(){
           add(
             "pole",
             s * (w / 2 - 0.049),
-            seat / 2 + q3 * sin8(t2) + 9e-4,
-            z + q3 * cos7(t2),
+            seat / 2 + q3 * sin8(t) + 9e-4,
+            z + q3 * cos7(t),
             0.01,
             3e-3,
             0.01,
             lead,
             "white",
-            -t2
+            -t
           );
         }
       }
@@ -52239,13 +52264,13 @@ void main(){
     for (let k = 0; k < p.count; k++) {
       let x = p.getX(k), y = p.getY(k), z = p.getZ(k);
       const v = Math.max(abs5(x) + abs5(y), abs5(y) + abs5(z), abs5(x) + abs5(z));
-      const t2 = 1 - (0.06 + 0.07 * sin9(48 * y + 33 * z)) * Math.max(0, v - 0.92) * 7.9;
+      const t = 1 - (0.06 + 0.07 * sin9(48 * y + 33 * z)) * Math.max(0, v - 0.92) * 7.9;
       x *= 1 - 0.17 * z;
       p.setXYZ(
         k,
-        x * t2 + 0.011 * cos8(y * 23 + 47 * z),
-        y * t2 + 0.021 * cos8(12 * x + 25 * z),
-        z * t2 + 6e-3 * sin9(19 * x + 4 * y)
+        x * t + 0.011 * cos8(y * 23 + 47 * z),
+        y * t + 0.021 * cos8(12 * x + 25 * z),
+        z * t + 6e-3 * sin9(19 * x + 4 * y)
       );
     }
     g2.computeVertexNormals();
@@ -52328,8 +52353,8 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => {
-          const progress = (t2 + q3) % 5.6;
+        (m, t) => {
+          const progress = (t + q3) % 5.6;
           const v = Math.min(1, progress % 2.8 / 0.146);
           const back3 = progress >= 2.8 ? 1 : 0;
           m.makeRotationZ(v * tau3).setPosition((back3 ? 1 - v : v) * 0.035, 0.104 * v * (1 - v), 0);
@@ -52609,19 +52634,19 @@ void main(){
         96e-4
       );
       for (let j = 0; j < 103; j++) {
-        const t2 = r(0, tau4), d = r(0, 1), w = r(0.03, 0.095);
+        const t = r(0, tau4), d = r(0, 1), w = r(0.03, 0.095);
         add(
           "clod",
-          cos9(t2) * d * 0.166,
+          cos9(t) * d * 0.166,
           0.024 + (1 - d) * 0.083,
-          sin10(t2) * d * 0.137,
+          sin10(t) * d * 0.137,
           w,
           w * 0.824,
           w * 0.903,
           7295301,
           "humus",
           r(0, pi),
-          t2
+          t
         );
       }
       for (let s of [-1, 1]) {
@@ -52874,11 +52899,11 @@ void main(){
       512,
       (c, w, h) => {
         const r4 = variation(face3 ? 913 : 773);
-        const stripe = (x, y, z, t2, x1, y1, s, color2) => {
+        const stripe = (x, y, z, t, x1, y1, s, color2) => {
           c.beginPath();
           c.moveTo(x, y);
-          c.quadraticCurveTo(z, t2, x1, y1);
-          c.quadraticCurveTo(z + s, t2 + s * 0.4, x, y);
+          c.quadraticCurveTo(z, t, x1, y1);
+          c.quadraticCurveTo(z + s, t + s * 0.4, x, y);
           c.fillStyle = color2;
           c.fill();
         };
@@ -53080,7 +53105,7 @@ void main(){
           0,
           263,
           55,
-          (m, t2) => {
+          (m, t) => {
             const dx = eye.position.x - o.x, dz = eye.position.z - o.z;
             const d = Math.hypot(dx, dz);
             const angle = Math.atan2(dx * front2.z - dz * front2.x, dx * front2.x + dz * front2.z);
@@ -53089,10 +53114,10 @@ void main(){
               return x * x * (3 - 2 * x);
             };
             attention = ease((2 - d) * 1.6) * ease((0.297 - eye.position.y) * 6) * ease((2.345 - abs7(angle)) / 0.75);
-            turn2.y = attention * MathUtils.clamp(angle, -1.23, 1.23) + (1 - attention) * (0.23 * sin11(0.712 * t2) + 0.14 * cos10(1.381 * t2));
-            turn2.x = attention * Math.min(0.916, Math.atan2(o.y + 0.06 - eye.position.y, d)) + 0.09 + 0.039 * sin11(t2 * 1.971);
-            turn2.z = 0.045 * sin11(t2 * 0.673) + attention * 0.088;
-            lids = (1 - 0.78 * attention) * Math.pow(0.5 + 0.5 * sin11(t2 * 1.336), 27);
+            turn2.y = attention * MathUtils.clamp(angle, -1.23, 1.23) + (1 - attention) * (0.23 * sin11(0.712 * t) + 0.14 * cos10(1.381 * t));
+            turn2.x = attention * Math.min(0.916, Math.atan2(o.y + 0.06 - eye.position.y, d)) + 0.09 + 0.039 * sin11(t * 1.971);
+            turn2.z = 0.045 * sin11(t * 0.673) + attention * 0.088;
+            lids = (1 - 0.78 * attention) * Math.pow(0.5 + 0.5 * sin11(t * 1.336), 27);
             m.copy(R.makeRotationFromEuler(turn2));
           },
           () => {
@@ -53222,11 +53247,11 @@ void main(){
           -153,
           23,
           -48,
-          (m, t2) => m.makeRotationY(
-            0.152 * sin11(t2 * 1.61) + (0.271 + 0.165 * attention) * (0.5 + 0.5 * cos10(t2 * 2.43)) ** 7
+          (m, t) => m.makeRotationY(
+            0.152 * sin11(t * 1.61) + (0.271 + 0.165 * attention) * (0.5 + 0.5 * cos10(t * 2.43)) ** 7
           ),
           () => {
-            const tail = (t2) => [-153 + 67 * t2 * t2, 23 - 5 * t2, -48 + t2 * 164];
+            const tail = (t) => [-153 + 67 * t * t, 23 - 5 * t, -48 + t * 164];
             for (let i = 0; i <= 12; i++)
               fur(
                 ...tail(i / 12),
@@ -53425,8 +53450,8 @@ void main(){
                 0,
                 "sign"
               );
-              for (let t2 of [33.6, 35.92])
-                box(-3 * s, t2, 0.27, 119, t2 > 35 ? 1.37 : 0.61, 0.45, t2 > 35 ? red20 : steel17);
+              for (let t of [33.6, 35.92])
+                box(-3 * s, t, 0.27, 119, t > 35 ? 1.37 : 0.61, 0.45, t > 35 ? red20 : steel17);
               for (let x of [10, 33]) box(x * s, 37, 0.47, 0.59, 46, 0.69, rust6);
               for (let x of [-55, 3, 26]) {
                 box(x * s, 62, 0.05, 7, 1.4, 1.45, 5389612);
@@ -53508,15 +53533,15 @@ void main(){
           const u = a + r4(-0.098, 0.128) + j * 0.116, h = b + r4(0.453, 0.766), d = c + r4(7e-3, 0.198), w = 0.074 - i * 6e-3;
           line2(a, b, c, u, h, d, w, 14538692, "twig", "stone");
           for (let k = 1; k < 6; k++) {
-            const t2 = r4(0.024, 0.981);
-            const X = a + (u - a) * t2, Z = c + (d - c) * t2, Y = b + (h - b) * t2;
+            const t = r4(0.024, 0.981);
+            const X = a + (u - a) * t, Z = c + (d - c) * t, Y = b + (h - b) * t;
             ball(
               X,
               Y,
               Z,
-              2 * w * (1.092 - t2 * 0.326),
+              2 * w * (1.092 - t * 0.326),
               0.026,
-              2 * w * (1.08 - t2 * 0.327),
+              2 * w * (1.08 - t * 0.327),
               k % 2 ? 7956052 : 11775126
             );
           }
@@ -53530,11 +53555,11 @@ void main(){
                 const X = tx + r4(-0.611, 0.423), Z = tz + r4(-0.482, 0.496), Y = ty + r4(-0.617, 0.226);
                 line2(tx, ty, tz, X, Y, Z, 7e-3, 6571569, "twig");
                 for (let l = 0; l < 8; l++) {
-                  const t2 = (l + 1) / 8;
+                  const t = (l + 1) / 8;
                   blade(
-                    tx + t2 * (X - tx),
-                    ty + t2 * (Y - ty),
-                    tz + t2 * (Z - tz),
+                    tx + t * (X - tx),
+                    ty + t * (Y - ty),
+                    tz + t * (Z - tz),
                     r4(0.1, 0.253),
                     0.154,
                     2.4 * l,
@@ -53565,15 +53590,15 @@ void main(){
           const x = i * 0.291, z = j * 0.421;
           pole(x, 0.184, z, 0.092, 0.127, 10044458, "stone");
           for (let k = 0; k < 14; k++) {
-            const t2 = k / 14;
+            const t = k / 14;
             blade(
               x,
-              0.237 + t2 * 0.031,
+              0.237 + t * 0.031,
               z,
-              0.156 - 0.101 * t2,
+              0.156 - 0.101 * t,
               0.059,
               k * 2.399,
-              -t2 * 1.297 - 0.07,
+              -t * 1.297 - 0.07,
               k % 2 ? 5539133 : 8032572,
               "lanceolate"
             );
@@ -53616,7 +53641,7 @@ void main(){
     });
   }
   function lightsAlong(a, b, dip, n, lit = true) {
-    const at2 = (t2) => a.map((u, i) => u + t2 * (b[i] - u) - (i === 1 ? dip * 4 * t2 * (1 - t2) : 0));
+    const at2 = (t) => a.map((u, i) => u + t * (b[i] - u) - (i === 1 ? dip * 4 * t * (1 - t) : 0));
     for (let i = 1; i <= n; i++) {
       const p = at2((i - 1) / n), q3 = at2(i / n);
       line2(...p, ...q3, 9e-3, 2433569, "twig");
@@ -53644,13 +53669,13 @@ void main(){
       box(0, 2.953, z, 8.182, 0.153, 0.098, 7162672, "wood");
       if (i % 2) continue;
       for (let j = 0; j < 37; j++) {
-        const x = -3.86 + j * 0.214, t2 = 3 + 0.059 * sin12(j * 0.527);
-        line2(x, t2, z, x + 0.214, 3 + 0.059 * sin12((j + 1) * 0.527), z, 0.023, 5977636, "twig");
+        const x = -3.86 + j * 0.214, t = 3 + 0.059 * sin12(j * 0.527);
+        line2(x, t, z, x + 0.214, 3 + 0.059 * sin12((j + 1) * 0.527), z, 0.023, 5977636, "twig");
         for (let k of [0, 1, 2])
           if (r4() > 0.134)
             blade(
               x,
-              t2,
+              t,
               z,
               0.416,
               0.316,
@@ -53783,7 +53808,7 @@ void main(){
             s * (w + 0.088),
             0.439 + j * 0.482,
             0,
-            (m, t2) => m.makeTranslation(0, -0.131 * ((t2 * 5 + 0.2 * s + 0.31 * j) % 1), 0),
+            (m, t) => m.makeTranslation(0, -0.131 * ((t * 5 + 0.2 * s + 0.31 * j) % 1), 0),
             () => ball(s * (w + 0.089), 0.439 + j * 0.482, 0, 0.013, 0.016, 0.014, 11652818, "white", "metal")
           );
         }
@@ -54083,7 +54108,7 @@ void main(){
     for (let s of [-1, 1]) {
       for (let k = 0; k < 24; k++) {
         const p = k / 24, q3 = (k + 1) / 24;
-        const X = (t2) => -0.37 + s * 0.534 + 0.482 * sin13(8 * t2) + 1.761 * t2;
+        const X = (t) => -0.37 + s * 0.534 + 0.482 * sin13(8 * t) + 1.761 * t;
         chalk2(X(p), -16.67 + p * 4.696, X(q3), -16.67 + q3 * 4.696, s < 0 ? 15260605 : 14658915);
       }
     }
@@ -54298,8 +54323,8 @@ void main(){
     });
     group(0.563, 0, -16.147, 0.379, () => {
       for (let s of [-1, 1])
-        for (let t2 of [-1, 1])
-          line2(0.323 * s, 0.026, 0.542 * t2, 0.231 * s, 1.9, 0.064 * t2, 0.047, honey, "twig", "wood");
+        for (let t of [-1, 1])
+          line2(0.323 * s, 0.026, 0.542 * t, 0.231 * s, 1.9, 0.064 * t, 0.047, honey, "twig", "wood");
       for (let i = 1; i < 6; i++)
         box(0, i * 0.306, 0.539 - i * 0.077, 0.695 - i * 0.03, 0.05, 0.14, wood2, "wood");
       box(0, 1.909, 0, 0.634, 0.071, 0.314, cedar, "wood");
@@ -54529,7 +54554,7 @@ void main(){
   function cookout() {
     group(-2.019, 0, -16.178, -0.186, () => {
       for (let s of [-1, 1]) {
-        for (let t2 of [-1, 1]) line2(0.274 * s, 0, 0.29 * t2, 0.194 * s, 0.694, 0.187 * t2, 0.023, steel3);
+        for (let t of [-1, 1]) line2(0.274 * s, 0, 0.29 * t, 0.194 * s, 0.694, 0.187 * t, 0.023, steel3);
         ring(s * 0.25, 0.083, -0.285, 0.068, 0.017, iron, 0, pi / 2);
       }
       solid(0, 0.527, 0, 0.712, 1.079, 0.689);
@@ -55031,7 +55056,7 @@ void main(){
     for (const h of [head, sill, center4]) box(x, h, 0.046, 1.029, 0.054, 0.122, col);
     if (b.id !== 7) box(x, center4, 0.051, 0.031, head - sill, 0.069, col);
     if (b.id === 6) {
-      for (const t2 of [-1, 1]) box(x + 0.16 * t2, 1.997, 0.052, 0.019, 0.873, 0.049, col);
+      for (const t of [-1, 1]) box(x + 0.16 * t, 1.997, 0.052, 0.019, 0.873, 0.049, col);
       box(x, 1.963, 0.052, 1.006, 0.024, 0.049, col);
     }
     plane(x, center4, 0.011, 1.011, head - sill, 14674147, "white", 0, 0, 0, "vitrine");
@@ -55131,10 +55156,10 @@ void main(){
           for (let i = 0; i < 22; i++) box(x - 1.929 + 0.183 * i, y, 0.727, 0.113, 0.058, 1.201, metal2);
           for (let h of [0, 0.331, 0.953]) box(x, y + h, 1.293, 4.173, 0.052, 0.048, metal2);
           for (let i = -13; i <= 13; i++) box(x + 0.156 * i, y + 0.474, 1.293, 0.026, 0.976, 0.021, metal2);
-          for (let t2 of [-1, 1]) {
-            line2(x + 1.928 * t2, y, 1.254, x + 1.928 * t2, y - 0.971, 0.079, 0.036, metal2);
-            box(x + 1.983 * t2, y + 0.953, 0.748, 0.028, 0.041, 1.071, metal2);
-            box(x + s * 1.553 + t2 * 0.213, y + 1.642, 1.361, 0.027, 3.424, 0.066, metal2);
+          for (let t of [-1, 1]) {
+            line2(x + 1.928 * t, y, 1.254, x + 1.928 * t, y - 0.971, 0.079, 0.036, metal2);
+            box(x + 1.983 * t, y + 0.953, 0.748, 0.028, 0.041, 1.071, metal2);
+            box(x + s * 1.553 + t * 0.213, y + 1.642, 1.361, 0.027, 3.424, 0.066, metal2);
           }
           for (let i = 0; i < 11; i++)
             box(x + s * 1.551, y + 0.131 + i * 0.287, 1.357, 0.482, 0.031, 0.041, metal2);
@@ -55168,9 +55193,9 @@ void main(){
         const [u, v, h] = rim[j], m = [0.893, 1, 0.942, 0.79][k] * rnd2(0.943, 1.042);
         p.push(u * m, [0, 0.216, 0.887, 0.978][k] + h, v * m);
         uv.push(0.5 + u * 0.89 * m, 0.5 + v * 0.89 * m);
-        const i = k * n + j, t2 = k * n + (j + 1) % n;
-        if (k) idx.push(i - n, i, t2, t2, t2 - n, i - n);
-        if (k === 3) idx.push(4 * n, t2, i);
+        const i = k * n + j, t = k * n + (j + 1) % n;
+        if (k) idx.push(i - n, i, t, t, t - n, i - n);
+        if (k === 3) idx.push(4 * n, t, i);
       }
     }
     p.push(0.048, 1.01, 0.033);
@@ -55182,14 +55207,14 @@ void main(){
     for (let j = 0; j < 8; j++) {
       const a = 2.4 * j + 1, x = sin14(a), z = cos13(a), h = rnd2(0.027, 0.103), r4 = rnd2(0.021, 0.069), drop2 = rnd2(0.13, 0.61), half20 = rnd2(1e-3, 252e-5);
       for (let i = 0; i < 6; i++) {
-        const t2 = i / 5, b = p.length / 3, m = half20 * (1 - t2 ** 3) * (0.8 + 0.2 * t2), bend = a + t2 * 0.93, dx = r4 * (0.06 + 0.94 * t2 * t2);
+        const t = i / 5, b = p.length / 3, m = half20 * (1 - t ** 3) * (0.8 + 0.2 * t), bend = a + t * 0.93, dx = r4 * (0.06 + 0.94 * t * t);
         for (const s of [-1, 1]) {
           p.push(
             dx * x + m * s * cos13(bend),
-            h * (t2 + drop2 * 4 * t2 * (1 - t2) - drop2 * t2) - 2e-3,
+            h * (t + drop2 * 4 * t * (1 - t) - drop2 * t) - 2e-3,
             dx * z - m * s * sin14(bend)
           );
-          uv.push(0.5 + 0.5 * s, t2);
+          uv.push(0.5 + 0.5 * s, t);
         }
         if (i) ix.push(b - 2, b, b - 1, b - 1, b, b + 1);
       }
@@ -55345,13 +55370,13 @@ void main(){
   }
   function slate6(x, z, j) {
     const d = rnd2(0.042, 0.078);
-    const t2 = loam(x - 1.06, z + 0.84);
+    const t = loam(x - 1.06, z + 0.84);
     const h = rnd2(32e-4, 62e-4);
     const a = rnd2(-0.46, 0.46);
     add(
       "sett" + j % 3,
       x,
-      t2 - 16e-4,
+      t - 16e-4,
       z,
       d,
       h + 12e-4,
@@ -55362,7 +55387,7 @@ void main(){
       a,
       0.011
     );
-    add("box", x, t2 + 0.33 * h, z, d * 0.83, h * 0.69, 0.032, 6181701, "stone", 0, a);
+    add("box", x, t + 0.33 * h, z, d * 0.83, h * 0.69, 0.032, 6181701, "stone", 0, a);
   }
 
   // src/october.js
@@ -55375,10 +55400,10 @@ void main(){
     const g2 = shapes.basil = new PlaneGeometry(1, 1, 8, 16);
     const v = g2.attributes.position;
     for (let j = 0; j < v.count; j++) {
-      const x = v.getX(j), t2 = v.getY(j) + 0.5;
-      const wave = sin15(pi * t2) ** 0.728;
-      const d = (0.059 * cos14(32 * t2 + 3 * Math.abs(x)) + 0.121 * Math.abs(x)) * wave;
-      v.setXYZ(j, x * wave, 0.52 * t2 - 0.887 * t2 * t2 + 0.091 * t2 * t2 * t2 - d + 0.18 * wave, t2);
+      const x = v.getX(j), t = v.getY(j) + 0.5;
+      const wave = sin15(pi * t) ** 0.728;
+      const d = (0.059 * cos14(32 * t + 3 * Math.abs(x)) + 0.121 * Math.abs(x)) * wave;
+      v.setXYZ(j, x * wave, 0.52 * t - 0.887 * t * t + 0.091 * t * t * t - d + 0.18 * wave, t);
     }
     g2.computeVertexNormals();
     canvas("frost", 128, 200, (c, w, h) => {
@@ -55461,7 +55486,7 @@ void main(){
       if (i === 2) continue;
       animateParts(
         ...p,
-        (m, t2) => m.makeRotationZ(0.064 * sin15(t2 * 1.86 + a) * (0.61 + 0.39 * sin15(3.78 * t2))),
+        (m, t) => m.makeRotationZ(0.064 * sin15(t * 1.86 + a) * (0.61 + 0.39 * sin15(3.78 * t))),
         () => {
           stitch(p, [p[0], p[1] + 0.071, p[2]], 14e-4, 8672290);
           for (let k = 0; k < 8; k++)
@@ -55636,10 +55661,10 @@ void main(){
     for (const s of [-1, 1]) {
       const pts = [];
       for (let j = 0; j <= 32; j++) {
-        const t2 = j / 32, a = t2 * tau5 * (s === 1 ? 0.83 : 0.67) + s * 0.68, r4 = 0.053 + t2 * 0.039;
+        const t = j / 32, a = t * tau5 * (s === 1 ? 0.83 : 0.67) + s * 0.68, r4 = 0.053 + t * 0.039;
         pts.push([
           s * r4 * sin15(a) + s * 0.026,
-          35e-4 + (0.03 + s * 0.014) * (0.5 + 0.5 * sin15(a * 2 - 0.6)) ** 1.5 + t2 ** 12 * 0.019,
+          35e-4 + (0.03 + s * 0.014) * (0.5 + 0.5 * sin15(a * 2 - 0.6)) ** 1.5 + t ** 12 * 0.019,
           r4 * cos14(a) - 0.042 + s * 0.027
         ]);
       }
@@ -55696,8 +55721,8 @@ void main(){
       const y = 3e-3 + 0.051 * z * z;
       const a = rand2(0, tau5), b = rand2(0.31, 1.84), color2 = [7492404, 13409628, 11177053, 4929824, 14271896][j % 5];
       const pt = (i) => {
-        const t2 = a + b * i / 5, l = r4 + 4e-3 * sin15(t2 * 13) + 0.018 * (i === 5);
-        return [l * sin15(t2), y + 4e-3 * sin15(t2 * 15) + 5e-3 * (i === 5), l * cos14(t2) * 0.837];
+        const t = a + b * i / 5, l = r4 + 4e-3 * sin15(t * 13) + 0.018 * (i === 5);
+        return [l * sin15(t), y + 4e-3 * sin15(t * 15) + 5e-3 * (i === 5), l * cos14(t) * 0.837];
       };
       for (let k = 0; k < 5; k++) stitch(pt(k), pt(k + 1), rand2(67e-5, 183e-5), color2);
     }
@@ -55710,9 +55735,9 @@ void main(){
       });
     }
     for (let n = 0; n < 2; n++) {
-      const p = (t2) => {
-        const a = 2.98 + t2 * 5.47, r4 = 0.052 + 0.027 * t2 + 0.034 * t2 ** 9;
-        return [r4 * sin15(a), 0.014 + 0.034 * t2 + 9e-3 * sin15(9 * a) - t2 ** 11 * 0.044, r4 * cos14(a) * 0.9];
+      const p = (t) => {
+        const a = 2.98 + t * 5.47, r4 = 0.052 + 0.027 * t + 0.034 * t ** 9;
+        return [r4 * sin15(a), 0.014 + 0.034 * t + 9e-3 * sin15(9 * a) - t ** 11 * 0.044, r4 * cos14(a) * 0.9];
       };
       for (let i = 0; i < 61; i++) {
         const [x, y, z] = p(i / 61), [X, Y, Z] = p((i + 1) / 61);
@@ -55817,7 +55842,7 @@ void main(){
       0,
       3e-3,
       0,
-      (m, t2) => m.makeRotationX(0.063 * sin15(t2 * 1.894)).multiply(roll.makeRotationZ(0.021 * sin15(t2 * 2.04))),
+      (m, t) => m.makeRotationX(0.063 * sin15(t * 1.894)).multiply(roll.makeRotationZ(0.021 * sin15(t * 2.04))),
       () => {
         add("paperBoat", 0, 2e-3, 0, 1, 1, 1, 16777215, "foldedListing", 0, 0.274, 0, "paper");
       },
@@ -55980,7 +56005,7 @@ void main(){
             );
         }
         for (let k = 0; k < 48; k++) {
-          let p = (t2) => [-0.051 - t2 * 0.094, 44e-5, 0.011 * Math.sin(t2 * 4.2)];
+          let p = (t) => [-0.051 - t * 0.094, 44e-5, 0.011 * Math.sin(t * 4.2)];
           stem2(p(k / 48), p((k + 1) / 48), 17e-4, 12693906);
         }
         add("whorl", 4e-3, 0.038, 0, 0.035, 0.032, 0.024, 16777215, "shellStripe", 0, 0, -0.12, "metal");
@@ -55990,7 +56015,7 @@ void main(){
             0.064,
             0.038,
             5e-3 * s,
-            (m, t2) => m.makeRotationZ(0.152 * Math.sin(t2 * 1.87 + yaw2 + s)),
+            (m, t) => m.makeRotationZ(0.152 * Math.sin(t * 1.87 + yaw2 + s)),
             () => {
               const bend = [0.071, 0.051, 8e-3 * s];
               line2(0.064, 0.038, 5e-3 * s, ...bend, 198e-5, 10253897, "twig");
@@ -56007,13 +56032,13 @@ void main(){
   }
   function footbridge() {
     const { x, z, halfLength: l, halfWidth: w, arch } = bridge, n = 28;
-    function point2(t2, dx, dy) {
-      const Z = z + (2 * t2 - 1) * l;
+    function point2(t, dx, dy) {
+      const Z = z + (2 * t - 1) * l;
       return [x + dx, deckHeight(Z) + dy, Z];
     }
     for (let j = 0; j < n; j++) {
-      const t2 = (j + 0.5) / n, theta = Math.atan(2 * arch / l * (2 * t2 - 1));
-      const [u, h, v] = point2(t2, 0, -38e-4);
+      const t = (j + 0.5) / n, theta = Math.atan(2 * arch / l * (2 * t - 1));
+      const [u, h, v] = point2(t, 0, -38e-4);
       box(
         u,
         h,
@@ -56036,16 +56061,16 @@ void main(){
       const dx = s * (w - 6e-3);
       solid(x + dx, 0.076, z, 7e-3, 0.151, 2 * l);
       for (let j = 0; j <= 7; j++) {
-        const t2 = j / 7;
-        const [a, b, c] = point2(t2, dx, 0.014);
+        const t = j / 7;
+        const [a, b, c] = point2(t, dx, 0.014);
         box(a, b - 4e-3, c, 85e-4, 0.066, 85e-4, 8143655);
         box(a, b - 0.014, c, 0.012, 5e-3, 0.012, 10049327);
         pole(a, b + 7e-3, c, 6e-3, 4e-3, 9791536);
         add("nut", a, b + 0.026, c, 0.01, 45e-4, 0.01, brass);
         if (j < 7) {
-          stem2(point2(t2, dx, 0.039), point2((j + 1) / 7, dx, 0.039), 23e-4, 9986874);
+          stem2(point2(t, dx, 0.039), point2((j + 1) / 7, dx, 0.039), 23e-4, 9986874);
           const m = point2((j + 0.5) / 7, dx, 0.012);
-          stem2(point2(t2, dx, 0.021), m, 12e-4, cream);
+          stem2(point2(t, dx, 0.021), m, 12e-4, cream);
           stem2(m, point2((j + 1) / 7, dx, 0.021), 12e-4, cream);
         }
         if (j === 0 || j === 7) {
@@ -56271,7 +56296,7 @@ void main(){
     for (let i = 0; i < 6; i++) {
       const a = 2.4 * i, b = Math.sin(a), c = Math.cos(a), l = rand3(0.58, 1.16) * size4;
       for (let j = 0; j < 9; j++) {
-        const t2 = j / 9, u = x + t2 * b * l, v = z + t2 * c * l, y = soil + size4 * (1.37 * t2 - 0.98 * t2 * t2);
+        const t = j / 9, u = x + t * b * l, v = z + t * c * l, y = soil + size4 * (1.37 * t - 0.98 * t * t);
         const m = (j + 1) / 9;
         stem2(
           [u, y, v],
@@ -56281,7 +56306,7 @@ void main(){
         );
         if (j < 2) continue;
         for (const sign5 of [-1, 1]) {
-          const d = l * (0.43 - 0.366 * t2);
+          const d = l * (0.43 - 0.366 * t);
           add(
             "frond",
             u,
@@ -56310,10 +56335,10 @@ void main(){
     }
     for (let i = 0; i < 11; i++) {
       const a = tau6 * i / 11, dx = Math.cos(a), dy = Math.sin(a), r4 = 0.09 / Math.max(Math.abs(dx), Math.abs(dy));
-      const reach2 = 0.096 / Math.abs(dx);
+      const reach3 = 0.096 / Math.abs(dx);
       knots.push([r4 * dx, 0.115 + r4 * dy, 0]);
       stem2([0, 0.115, -8e-3], [r4 * dx, 0.115 + r4 * dy, 0], 46e-5, silk2);
-      if (reach2 < 0.157) stem2([r4 * dx, 0.115 + r4 * dy, 0], [reach2 * dx, 0.115 + reach2 * dy, 0], 53e-5, silk2);
+      if (reach3 < 0.157) stem2([r4 * dx, 0.115 + r4 * dy, 0], [reach3 * dx, 0.115 + reach3 * dy, 0], 53e-5, silk2);
     }
     for (let i = 0; i < 11; i++)
       for (let j = 1; j < 7; j++) {
@@ -56410,10 +56435,10 @@ void main(){
     const offset = Math.abs(path[1][1]) * 137;
     const M = new Matrix4(), R = M.clone(), W = M.clone();
     let last3, stroke;
-    function fly(m, t2, side = 0) {
-      if (last3 !== t2) {
-        last3 = t2;
-        const tick = (t2 + offset) / 1.79;
+    function fly(m, t, side = 0) {
+      if (last3 !== t) {
+        last3 = t;
+        const tick = (t + offset) / 1.79;
         const k = Math.floor(tick) % path.length, v = tick % 1;
         const [a, b, c] = path[k], [A, B, C] = path[(k + 1) % path.length];
         const p = MathUtils.smoothstep(v, 0.321, 0.923), lift = MathUtils.smoothstep(v, 0.21, 0.51) * (1 - MathUtils.smoothstep(v, 0.71, 1));
@@ -56422,13 +56447,13 @@ void main(){
         const bearing2 = turn2 + Math.atan2(Math.sin(angle - turn2), Math.cos(angle - turn2)) * MathUtils.smoothstep(v, 0.12, 0.48);
         const rise3 = Math.max(b, B) + 0.036 + 0.012 * Math.sin(k * 5);
         const y = b + (B - b) * p;
-        M.makeRotationY(bearing2).multiply(R.makeRotationX(-0.239 * (1 - lift) + 0.095 * Math.sin(t2 * 18)));
+        M.makeRotationY(bearing2).multiply(R.makeRotationX(-0.239 * (1 - lift) + 0.095 * Math.sin(t * 18)));
         M.setPosition(
-          a + (A - a) * p + 6e-3 * lift * Math.sin(t2 * 16),
-          y + (rise3 - y) * lift + 1e-3 * Math.sin(t2 * 14),
-          c + (C - c) * p + 8e-3 * lift * Math.cos(t2 * 13)
+          a + (A - a) * p + 6e-3 * lift * Math.sin(t * 16),
+          y + (rise3 - y) * lift + 1e-3 * Math.sin(t * 14),
+          c + (C - c) * p + 8e-3 * lift * Math.cos(t * 13)
         );
-        stroke = 0.486 + (0.1 + 0.887 * lift) * Math.sin(t2 * 236);
+        stroke = 0.486 + (0.1 + 0.887 * lift) * Math.sin(t * 236);
       }
       m.copy(M);
       if (side) m.multiply(W.makeRotationZ(stroke * side));
@@ -56466,7 +56491,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => fly(m, t2, s),
+        (m, t) => fly(m, t, s),
         () => {
           for (let j = 0; j < 2; j++)
             add(
@@ -56602,7 +56627,7 @@ void main(){
   // src/ballooning.js
   var { sin: sin16, cos: cos15 } = Math;
   function silk(a, b, droop, wave) {
-    const at2 = (t2) => a.map((x, i) => x + (b[i] - x) * t2 + (i === 1 ? -droop : i === 2 ? wave : 0) * sin16(pi * t2));
+    const at2 = (t) => a.map((x, i) => x + (b[i] - x) * t + (i === 1 ? -droop : i === 2 ? wave : 0) * sin16(pi * t));
     for (let k = 0; k < 20; k++) {
       line2(...at2(k / 20), ...at2((k + 1) / 20), 237e-6, 15914654, "rod", "white", "gossamer");
     }
@@ -56614,10 +56639,10 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => {
-          const q3 = t2 * (0.533 + 0.046 * phase) + phase;
+        (m, t) => {
+          const q3 = t * (0.533 + 0.046 * phase) + phase;
           const theta = (1 - Math.tanh(8 * cos15(q3))) * pi * 0.5 + 0.091 * sin16(q3 * 2.9);
-          m.makeRotationY(theta).setPosition(v * sin16(q3), 17e-5 * Math.abs(sin16(t2 * 26)), 24e-4 * sin16(2 * q3));
+          m.makeRotationY(theta).setPosition(v * sin16(q3), 17e-5 * Math.abs(sin16(t * 26)), 24e-4 * sin16(2 * q3));
         },
         () => beetle(0, 0, 0, 0, morph, 0.248),
         3.8
@@ -56680,13 +56705,13 @@ void main(){
     draw2((width2, length3, F) => {
       let prev;
       for (let j = 0; j <= length3; j++) {
-        const t2 = j / length3;
-        const [x, y, z, a, v] = F(t2), w = width2 * (0.37 + 0.63 * sin17(0.31 + t2 * 2.791)) * 0.5;
+        const t = j / length3;
+        const [x, y, z, a, v] = F(t), w = width2 * (0.37 + 0.63 * sin17(0.31 + t * 2.791)) * 0.5;
         const k = vertices.length / 3;
         for (const side of [-1, 1]) {
           const u = side * w;
           vertices.push(x + u * sin17(a) * cos16(v), max7(1e-4, y + u * sin17(v)), z + u * cos16(a) * cos16(v));
-          uv.push(t2, side === 1 ? 1 : 0);
+          uv.push(t, side === 1 ? 1 : 0);
         }
         if (j) faces2.push(prev, prev + 1, k, k, prev + 1, k + 1);
         prev = k;
@@ -56704,9 +56729,9 @@ void main(){
     canvas("down", 160, 320, (c, w, h) => {
       const r4 = variation(577);
       for (let j = 0; j < 279; j++) {
-        const t2 = j / 279, y = h - 9 - t2 * 291;
-        const x = 76 + 18 * sin17(3.8 * t2);
-        const span = (8 + 55 * pow(sin17(pi * t2), 0.76)) * r4(0.69, 1.08);
+        const t = j / 279, y = h - 9 - t * 291;
+        const x = 76 + 18 * sin17(3.8 * t);
+        const span = (8 + 55 * pow(sin17(pi * t), 0.76)) * r4(0.69, 1.08);
         for (let s of [-1, 1]) {
           const v = span * s * (s === 1 ? 0.74 : 1);
           c.beginPath();
@@ -56719,8 +56744,8 @@ void main(){
             x + v,
             y - r4(0.46, 1.02) * span
           );
-          c.strokeStyle = t2 < 0.26 ? "#c9c8b8b4" : s > 0 ? "#b7b8b1" : "#efead8";
-          c.lineWidth = t2 < 0.26 ? r4(0.3, 1.57) : r4(1.4, 2.597);
+          c.strokeStyle = t < 0.26 ? "#c9c8b8b4" : s > 0 ? "#b7b8b1" : "#efead8";
+          c.lineWidth = t < 0.26 ? r4(0.3, 1.57) : r4(1.4, 2.597);
           c.stroke();
         }
       }
@@ -56774,10 +56799,10 @@ void main(){
       group(0, 0, 0, 0, wheel, 1e-3);
       for (let side of [-1, 1]) {
         for (let branch = 0; branch < 2; branch++) {
-          const pt = (t2) => [
-            side * (81e-5 + 294e-5 * t2 + 87e-5 * sin17(t2 * 5.27)),
-            -65e-5 - 614e-5 * t2 + 395e-6 * sin17(t2 * 13),
-            35e-6 + 603e-6 * cos16(t2 * 6 + (branch ? 0 : pi)) - 282e-6 * t2
+          const pt = (t) => [
+            side * (81e-5 + 294e-5 * t + 87e-5 * sin17(t * 5.27)),
+            -65e-5 - 614e-5 * t + 395e-6 * sin17(t * 13),
+            35e-6 + 603e-6 * cos16(t * 6 + (branch ? 0 : pi)) - 282e-6 * t
           ];
           for (let i = 0; i < 11; i++) line2(...pt(i / 11), ...pt((i + 1) / 11), 47e-6, 15260860, "twig");
         }
@@ -56790,8 +56815,8 @@ void main(){
           const X = -0.023 + r4(-44e-4, 42e-4), Z = 0.131 + r4(-55e-4, 1e-3);
           const Y = Math.max(32e-5, 56e-4 - Math.hypot(X + 0.023, (Z - 0.131) * 0.61)) * r4(0.46, 1.36);
           const turn2 = r4(13, 30);
-          make(r4(42e-6, 214e-6), 14, (t2) => {
-            const u = a + t2 * turn2, b = (t2 - 0.5) * 77e-4, loft4 = Math.pow(sin17(t2 * pi), 0.92);
+          make(r4(42e-6, 214e-6), 14, (t) => {
+            const u = a + t * turn2, b = (t - 0.5) * 77e-4, loft4 = Math.pow(sin17(t * pi), 0.92);
             return [
               X + b * cos16(a) + sw * sin17(u),
               23e-5 + (Y + sw * sin17(u * pitch3)) * loft4,
@@ -56803,12 +56828,12 @@ void main(){
         }
         for (let j = 0; j < 11; j++) {
           const X = -0.023 + r4(-53e-4, 68e-4), Z = r4(0.124, 0.1368), a = r4(1, 6);
-          make(147e-6, 18, (t2) => [
-            X + 4e-3 * sin17(a + t2 * 6),
-            12e-4 + 0.016 * t2 + 11e-4 * cos16(a + t2 * 16),
-            Z - 0.041 * t2,
-            a + t2,
-            t2 * 9
+          make(147e-6, 18, (t) => [
+            X + 4e-3 * sin17(a + t * 6),
+            12e-4 + 0.016 * t + 11e-4 * cos16(a + t * 16),
+            Z - 0.041 * t,
+            a + t,
+            t * 9
           ]);
         }
       });
@@ -56821,9 +56846,9 @@ void main(){
         for (let i = 0; i < 99; i++) {
           const rad = r4(0.046, 0.117), theta = r4(0, pi * 2), turn2 = r4(0.33, 2.46);
           const y = i < 15 ? 14e-5 : r4(4e-3, 0.072), twist = r4(-1.9, 2.3), phase = r4(0.4, 6.184);
-          make(r4(56e-5, 229e-5), 11, (t2) => {
-            const a = theta + turn2 * t2, angle = phase + 9 * t2;
-            const v = rad + 9e-3 * cos16(angle) + 0.011 * sin17(a * 2.3 + phase) + 8e-3 * (t2 - 0.5);
+          make(r4(56e-5, 229e-5), 11, (t) => {
+            const a = theta + turn2 * t, angle = phase + 9 * t;
+            const v = rad + 9e-3 * cos16(angle) + 0.011 * sin17(a * 2.3 + phase) + 8e-3 * (t - 0.5);
             const Y = y + (i < 15 ? 11e-4 : 53e-4) * sin17(angle * 0.883) + sin17(a * 3.71) * 322e-5;
             return [v * sin17(a), max7(13e-5, Y), v * 0.88 * cos16(a), a, twist * sin17(angle * 0.5)];
           });
@@ -56846,7 +56871,7 @@ void main(){
     }
     plume(-0.017, 5e-4, 0.109, -1.225, 0.087, 0.029, 16051166, 0.014, 0.03);
     for (let j = 0; j < 49; j++) {
-      const at2 = (t2) => [0.098 * sin17(t2), 0.038 + 0.016 * cos16(3 * t2), 0.109 * cos16(t2)];
+      const at2 = (t) => [0.098 * sin17(t), 0.038 + 0.016 * cos16(3 * t), 0.109 * cos16(t)];
       line2(...at2(j * 0.127), ...at2((j + 1) * 0.127), 68e-5, 3700630, "twig");
     }
     for (let s of [-1, 1]) {
@@ -56935,13 +56960,13 @@ void main(){
       ].map((v) => new Vector3(...v))
     );
     for (let j = 0; j < a.count; j++) {
-      const u = a.getX(j), v = 0.5 - a.getY(j), t2 = path.getTangent(v), q3 = path.getPoint(v);
+      const u = a.getX(j), v = 0.5 - a.getY(j), t = path.getTangent(v), q3 = path.getPoint(v);
       const amp = (0.24 + 0.71 * v * v) * (0.015 * sin18(27 * u + 3 * v) + 0.011 * cos17(16 * u - 2 * v) + 4e-3 * sin18(42 * u - 4 * v));
       a.setXYZ(
         j,
         u * 0.287 - 0.089 + 0.035 * sin18(v * 3) + 0.021 * v,
-        q3.y + t2.z * amp - 0.023 * u * sin18(4 * v),
-        q3.z - t2.y * amp
+        q3.y + t.z * amp - 0.023 * u * sin18(4 * v),
+        q3.z - t.y * amp
       );
     }
     sheet3.computeVertexNormals();
@@ -56996,8 +57021,8 @@ void main(){
     group(4.333, 0.035, -1.634, -0.746, () => {
       ball(0, 0, 0, 0.069, 0.069, 0.069, 12766297, "stone");
       for (let i = 0; i < 30; i++) {
-        const p = (t2) => {
-          const a = t2 * pi * 2, b = 0.61 * sin18(a * 2);
+        const p = (t) => {
+          const a = t * pi * 2, b = 0.61 * sin18(a * 2);
           return [0.0344 * cos17(b) * sin18(a), 0.0344 * sin18(b), 0.0344 * cos17(a) * cos17(b)];
         };
         line2(...p(i / 30), ...p((i + 1) / 30), 125e-5, cream, "twig");
@@ -57157,8 +57182,8 @@ void main(){
             const d = r4(0.041, 0.069), X2 = u + 0.046 * cos18(j * 2.39), Y2 = v - 0.035 - 0.03 * j, Z2 = w + 0.04 * sin19(j * 2.39);
             line2(u, v, w, X2, Y2, Z2, 24e-4, 6914107, "twig");
             ball(X2, Y2, Z2, d, d * 1.05, d, [15287831, 12134673, 14515481, 11247918][Math.floor(r4(0, 4))]);
-            for (let t2 = 0; t2 < 4; t2++)
-              blade(X2, Y2 + d * 0.5, Z2, 0.022, 7e-3, t2 * 1.571, 0.336, ivy, "lanceolate");
+            for (let t = 0; t < 4; t++)
+              blade(X2, Y2 + d * 0.5, Z2, 0.022, 7e-3, t * 1.571, 0.336, ivy, "lanceolate");
           }
         }
       }
@@ -57167,7 +57192,7 @@ void main(){
   }
   function daubs(x, z, r4) {
     for (let i = 0; i < 21; i++) {
-      const a = 2.399 * i, t2 = Math.sqrt(i / 21), u = x + 0.286 * t2 * sin19(a), v = 0.761 - 0.178 * t2 * t2 + r4(-0.113, 0.103), q3 = z + 0.285 * t2 * cos18(a);
+      const a = 2.399 * i, t = Math.sqrt(i / 21), u = x + 0.286 * t * sin19(a), v = 0.761 - 0.178 * t * t + r4(-0.113, 0.103), q3 = z + 0.285 * t * cos18(a);
       line2(x, 0.283, z, u, v, q3, 4e-3, ivy, "twig");
       for (let k = 0; k < 5; k++) {
         const j = k / 7;
@@ -57213,9 +57238,9 @@ void main(){
           box(0.251 * s, h, 0, 0.019, 0.029, 0.484, c);
         }
         for (let j = -5; j <= 5; j++) {
-          const t2 = 0.047 * j;
-          box(t2, 0.173, s * 0.239, 0.015, 0.316, 0.024, c);
-          box(0.252 * s, 0.172, t2, 0.026, 0.31, 0.013, c);
+          const t = 0.047 * j;
+          box(t, 0.173, s * 0.239, 0.015, 0.316, 0.024, c);
+          box(0.252 * s, 0.172, t, 0.026, 0.31, 0.013, c);
         }
         box(0, 0.283, 0.248 * s, 0.208, 0.055, 0.032, c);
         box(0, 0.283, 0.269 * s, 0.151, 0.026, 6e-3, iron);
@@ -57241,8 +57266,8 @@ void main(){
           );
           let x2 = 0.21 * sin19(a), z2 = 0.21 * cos18(a), y = 0.33;
           for (let j = 1; j < 22; j++) {
-            const t2 = 0.211 - j * 0.011;
-            const u = t2 * sin19(a) + 0.042 * sin19(j * 1.311), v = 0.33 + j * 0.069, q3 = t2 * cos18(a) + 0.042 * cos18(j * 1.311);
+            const t = 0.211 - j * 0.011;
+            const u = t * sin19(a) + 0.042 * sin19(j * 1.311), v = 0.33 + j * 0.069, q3 = t * cos18(a) + 0.042 * cos18(j * 1.311);
             line2(x2, y, z2, u, v, q3, 4e-3, ivy, "twig");
             blade(u, v, q3, 0.164, 0.149, j * 2.4, r4(-0.39, 0.712), j % 4 ? 7439929 : 12690983);
             if (j % 5 === 0) line2(u, v, q3, u + 0.028, v - 0.151, q3 + 0.039, 0.0125, 9016870, "twig");
@@ -57335,10 +57360,10 @@ void main(){
     );
     const pos = new Vector3(), fwd = pos.clone(), wing = new Matrix4(), rot = new Euler();
     let last3 = -1, roll = 0, heading = 0, lean = 0, up = 0;
-    function frame7(t2) {
-      if (t2 === last3) return;
-      last3 = t2;
-      const age = (t2 + 2) % 27.72;
+    function frame7(t) {
+      if (t === last3) return;
+      last3 = t;
+      const age = (t + 2) % 27.72;
       const q3 = Math.max(0, Math.min(1, (age - 7.5) / 12.546));
       path.getPointAt(q3, pos);
       path.getTangentAt(q3, fwd);
@@ -57354,12 +57379,12 @@ void main(){
       lean = -0.28 * fwd.y * up;
       const bank = 0.3 * sin19(q3 * 10);
       roll = up * bank;
-      pos.y += 0.097 * hop + 44e-4 * sin19(t2 * 5.194);
+      pos.y += 0.097 * hop + 44e-4 * sin19(t * 5.194);
     }
     group(-3.133, 1.339, -3.254, 0, () => {
       const moving = (pose2, build) => animateParts(0, 0, 0, pose2, build, 86);
-      function move2(m, t2) {
-        frame7(t2);
+      function move2(m, t) {
+        frame7(t);
         return m.makeRotationFromEuler(rot.set(lean, heading, roll, "YXZ")).setPosition(pos);
       }
       moving(move2, () => {
@@ -57377,9 +57402,9 @@ void main(){
       });
       for (let s of [-1, 1]) {
         moving(
-          (m, t2) => {
-            move2(m, t2);
-            const stroke = 0.837 * sin19(2 * pi * t2 * 5.21) + 0.143;
+          (m, t) => {
+            move2(m, t);
+            const stroke = 0.837 * sin19(2 * pi * t * 5.21) + 0.143;
             const spread = 0.102 + 1.446 * up;
             const sweep2 = rot.set(-stroke * up, s * (pi - spread), -0.243 * s * up, "YXZ");
             m.multiply(wing.makeTranslation(s * 0.039, 0.103, 0.024)).multiply(
@@ -57451,10 +57476,10 @@ void main(){
     group(x, 0, z, yaw2, () => {
       for (let s of [-1, 1]) {
         const u = s * 0.302;
-        for (let t2 of [-1, 1]) {
-          line2(u, 0.021, t2 * 0.338, u, 0.387, -t2 * 0.287, 0.017, alloy);
-          ball(u, 0.023, t2 * 0.338, 0.042, 0.04, 0.04, alloy);
-          ball(u, 0.387, t2 * 0.287, 0.04, 0.047, 0.041, alloy);
+        for (let t of [-1, 1]) {
+          line2(u, 0.021, t * 0.338, u, 0.387, -t * 0.287, 0.017, alloy);
+          ball(u, 0.023, t * 0.338, 0.042, 0.04, 0.04, alloy);
+          ball(u, 0.387, t * 0.287, 0.04, 0.047, 0.041, alloy);
         }
         line2(u, 0.387, -0.289, u, 1.036, -0.498, 0.018, alloy);
         line2(u, 0.391, 0.199, u, 0.614, 0.212, 0.014, alloy);
@@ -57756,7 +57781,7 @@ void main(){
         "sign"
       );
       for (let s of [-1, 1])
-        for (let t2 of [-1, 1]) ball(0.218 * s, 0.109 * t2, 0.024, 0.018, 0.018, 0.011, brass);
+        for (let t of [-1, 1]) ball(0.218 * s, 0.109 * t, 0.024, 0.018, 0.018, 0.011, brass);
     });
     const rand6 = variation(id + 846);
     for (let j = 0; j < 54; j++) {
@@ -57876,8 +57901,8 @@ void main(){
       x,
       y,
       z,
-      (m, t2) => {
-        const q3 = t2 % cycle, u = Math.min(fall, q3), distance = 4.905 * u * u;
+      (m, t) => {
+        const q3 = t % cycle, u = Math.min(fall, q3), distance = 4.905 * u * u;
         const radius = q3 < fall ? 1 : Math.max(1e-3, Math.min(1, (q3 - fall) * 0.6));
         m.makeScale(radius, radius * (1 + u * 1.65), radius).setPosition(0, q3 < fall ? -distance : 0, 0);
       },
@@ -58334,7 +58359,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeRotationY(t2 * 0.793 + Math.cos(0.49 * t2) + x),
+        (m, t) => m.makeRotationY(t * 0.793 + Math.cos(0.49 * t) + x),
         () => {
           ball(0, 0.61, 0, 0.417, 0.342, 0.416, steel4);
           for (let i = 0; i < 19; i++)
@@ -58437,7 +58462,7 @@ void main(){
     const W = r4 * 2 / segments;
     for (let j = 0; j < segments; j++) {
       const start = x - r4 + W * j, end2 = start + W;
-      const f = (t2) => y + height3 * Math.sqrt(Math.max(0, 1 - ((t2 - x) / r4) ** 2));
+      const f = (t) => y + height3 * Math.sqrt(Math.max(0, 1 - ((t - x) / r4) ** 2));
       const a = f(start), b = f(end2);
       box(
         (start + end2) / 2,
@@ -58684,7 +58709,7 @@ void main(){
           0,
           y,
           0.585,
-          (m, t2) => hands(m, t2, period),
+          (m, t) => hands(m, t, period),
           () => {
             const h = period === 3600 ? 0.248 : 0.163;
             box(0, y + h / 2, 0.585, 0.028, h, 0.022, iron4);
@@ -58824,15 +58849,15 @@ void main(){
 
   // src/touch.js
   var objects = [];
-  function touch(x, y, z, radius, reach2, title, use2, available) {
-    objects.push({ at: point(x, y, z), radius, reach: reach2, title, use: use2, available });
+  function touch(x, y, z, radius, reach3, title, use2, available) {
+    objects.push({ at: point(x, y, z), radius, reach: reach3, title, use: use2, available });
   }
-  function touchKey(x, y, z, w, h, d, reach2, title, use2) {
+  function touchKey(x, y, z, w, h, d, reach3, title, use2) {
     const bounds = new Box3().setFromPoints([
       point(x - w / 2, y - h / 2, z - d / 2),
       point(x + w / 2, y + h / 2, z + d / 2)
     ]);
-    objects.push({ at: point(x, y, z), bounds, reach: reach2, title, use: use2 });
+    objects.push({ at: point(x, y, z), bounds, reach: reach3, title, use: use2 });
   }
   var raycaster = new Raycaster();
   var screen = new Vector2();
@@ -58982,10 +59007,10 @@ void main(){
       const a = 2.397 * j, r4 = 6e-3 + 8e-3 * sin21(17 * j) ** 2;
       const offset = vertices.length / 3;
       for (let k = 0; k <= 38; k++) {
-        const u = k / 38, t2 = a + u * (j % 3 ? 3.43 : 7.21);
-        const x = r4 * cos20(t2) + 6e-3 * cos20(a * 3), y = 0.012 + (4e-3 + 9e-3 * abs9(sin21(a))) * sin21(3 * t2 + 0.314 * j), z = r4 * sin21(t2) + 7e-3 * cos20(a);
+        const u = k / 38, t = a + u * (j % 3 ? 3.43 : 7.21);
+        const x = r4 * cos20(t) + 6e-3 * cos20(a * 3), y = 0.012 + (4e-3 + 9e-3 * abs9(sin21(a))) * sin21(3 * t + 0.314 * j), z = r4 * sin21(t) + 7e-3 * cos20(a);
         const w = 74e-6 + 199e-6 * sin21(j) ** 2;
-        vertices.push(x - w, y - w, z, x + w, y + w, z + 219e-6 * cos20(t2));
+        vertices.push(x - w, y - w, z, x + w, y + w, z + 219e-6 * cos20(t));
         let l = offset + k * 2;
         if (k) indices.push(l - 2, l - 1, l, l - 1, l, l + 1);
       }
@@ -59049,18 +59074,18 @@ void main(){
   }
   function wear(hinge, n) {
     for (let k = 0; k < 33; k++) {
-      const t2 = (k + 0.5) * 0.045, r4 = 0.89 - 7e-3 * sin21(k * 3.17);
+      const t = (k + 0.5) * 0.045, r4 = 0.89 - 7e-3 * sin21(k * 3.17);
       const tint2 = n % 2 ? 14990218 : 15846805;
       box(
-        hinge * (0.476 - r4 * cos20(t2)),
+        hinge * (0.476 - r4 * cos20(t)),
         131e-6 + 21e-6 * sin21(k),
-        r4 * sin21(t2),
+        r4 * sin21(t),
         23e-4 + 4e-3 * sin21(k) ** 2,
         17e-5,
         0.035,
         tint2,
         "white",
-        hinge * t2
+        hinge * t
       );
     }
   }
@@ -59082,17 +59107,17 @@ void main(){
     );
     terrain(point(0, 0, 0), point(1, 0, 0), 0.967, 0.164, n % 2 ? (u, v2) => rise(-u, -v2) : rise);
     for (let i = 1; i <= 24; i++) {
-      const t2 = n * 71 + i * 2.414;
-      const x2 = 0.419 * sin21(t2), z = -0.292 + 0.205 * cos20(1.691 * t2);
+      const t = n * 71 + i * 2.414;
+      const x2 = 0.419 * sin21(t), z = -0.292 + 0.205 * cos20(1.691 * t);
       if (i % 2)
-        add("pebble", x2, 13e-4, z, 32e-4, 2e-3, 27e-4, i % 3 ? 14665624 : 6775374, "white", t2, 0, n);
+        add("pebble", x2, 13e-4, z, 32e-4, 2e-3, 27e-4, i % 3 ? 14665624 : 6775374, "white", t, 0, n);
       else
         line2(
           x2,
           6e-4,
           z,
-          x2 + 2e-3 * cos20(t2),
-          14e-4 + 3e-3 * sin21(t2) ** 2,
+          x2 + 2e-3 * cos20(t),
+          14e-4 + 3e-3 * sin21(t) ** 2,
           z + 2e-3,
           18e-5,
           i % 4 ? 11897958 : 8348726,
@@ -59136,9 +59161,9 @@ void main(){
         0,
         1e-3,
         0,
-        (m, t2) => {
-          m.makeRotationZ(0.26 * sin21(t2 * 2.319 + n) * (0.59 + 0.41 * cos20(t2 * 0.717)));
-          m.elements[12] = 24e-4 * cos20(2.31 * t2 + n);
+        (m, t) => {
+          m.makeRotationZ(0.26 * sin21(t * 2.319 + n) * (0.59 + 0.41 * cos20(t * 0.717)));
+          m.elements[12] = 24e-4 * cos20(2.31 * t + n);
         },
         () => {
           add("dustBall", 0, 3e-3, 0, 1.19, 1.38, 1.28, n % 2 ? 11839893 : 10525332);
@@ -59592,8 +59617,8 @@ void main(){
     if (p.turn && z === p.near) return;
     const qty = p.turn ? 1 : 3;
     for (let k = 0; k < qty; k++) {
-      const t2 = (k + 0.5) / qty;
-      const x = from + t2 * (to - from), y = level + 1.59 + t2 * rise3;
+      const t = (k + 0.5) / qty;
+      const x = from + t * (to - from), y = level + 1.59 + t * rise3;
       box(x, y, -10.894, 0.432, 0.306, 0.059, trim7);
       sign2(
         "landing" + j + dir,
@@ -60134,7 +60159,7 @@ void main(){
         "sign"
       );
       for (let s of [-1, 1])
-        for (let t2 of [-1, 1]) ball(s * 0.742, 1.253 + t2 * 0.285, 0.028, 0.016, 0.016, 9e-3, aluminum);
+        for (let t of [-1, 1]) ball(s * 0.742, 1.253 + t * 0.285, 0.028, 0.016, 0.016, 9e-3, aluminum);
     });
   }
   function worksite() {
@@ -60346,13 +60371,13 @@ void main(){
     for (let x of [-4.15, -1.85, 1.82, 4.15]) {
       add("pole", x, 2.515, 0.093, 0.194, 0.07, 0.194, iron, "white", pi / 2);
       for (let k = 0; k < 9; k++) {
-        const t2 = k * pi / 9;
+        const t = k * pi / 9;
         line2(
           x,
-          2.512 + 0.144 * Math.sin(t2),
+          2.512 + 0.144 * Math.sin(t),
           0.123 + 0.021 * k,
           x,
-          2.512 + 0.144 * Math.sin(t2 + pi / 9),
+          2.512 + 0.144 * Math.sin(t + pi / 9),
           0.144 + 0.021 * k,
           0.018,
           brass
@@ -60788,14 +60813,14 @@ void main(){
               c.rotate(pi / 2);
             }
             const g2 = c.createLinearGradient(x - 34, 0, x + 45, 0);
-            for (let [t2, a] of [
+            for (let [t, a] of [
               [0, "#80602300"],
               [0.481, "#61351529"],
               [0.5, "#fffdee97"],
               [0.61, "#fffdf54a"],
               [1, "#fffdf500"]
             ])
-              g2.addColorStop(t2, a);
+              g2.addColorStop(t, a);
             c.fillStyle = g2;
             c.fillRect(x - 33, 0, 78, w);
             c.restore();
@@ -60803,10 +60828,10 @@ void main(){
         if (Math.abs(seed6) % 4 === 2)
           for (let j = 0; j < 41; j++) {
             c.beginPath();
-            let t2 = r4(0, 6.22);
+            let t = r4(0, 6.22);
             c.strokeStyle = "#8943161a";
             c.lineWidth = r4(1, 6);
-            c.arc(651, 471, r4(132, 146), t2, t2 + r4(0.08, 1.04));
+            c.arc(651, 471, r4(132, 146), t, t + r4(0.08, 1.04));
             c.stroke();
           }
         stains(c, r4, 3700, w, h);
@@ -61259,10 +61284,10 @@ void main(){
           const r4 = variation(3312 + i);
           c.fillStyle = base;
           c.fillRect(0, 0, W, H);
-          function diamond(x2, y2, t2, h, col) {
+          function diamond(x2, y2, t, h, col) {
             c.fillStyle = col;
             c.beginPath();
-            for (let b = 0; b < 4; b++) c.lineTo(x2 + t2 * sin22(b * half2), y2 + h * cos21(b * half2));
+            for (let b = 0; b < 4; b++) c.lineTo(x2 + t * sin22(b * half2), y2 + h * cos21(b * half2));
             c.closePath();
             c.fill();
           }
@@ -61678,8 +61703,8 @@ void main(){
     if ((j * 5 + k * 2 + n) % 5 === 0 || j === 1 && k === 3) {
       let y = h + 0.032;
       box(end2 - 0.502, y + 0.049, 0.143, 0.98, 0.098, 0.053, brown, "wood");
-      for (let t2 = 0; t2 < 4; t2++) {
-        let x = end2 - 0.869 + t2 * 0.241, d = 0.301 + 0.023 * cos22(t2 * 41 + row2);
+      for (let t = 0; t < 4; t++) {
+        let x = end2 - 0.869 + t * 0.241, d = 0.301 + 0.023 * cos22(t * 41 + row2);
         group(
           x,
           y + d / 2,
@@ -61687,7 +61712,7 @@ void main(){
           0,
           () => {
             box(0, 0, 0, 0.218, d, 0.036, 6374182);
-            plate("bookshop", (row2 * 19 + t2 + 3 * k) % 52, 0, 0, 0.019, 0.212, d - 5e-3);
+            plate("bookshop", (row2 * 19 + t + 3 * k) % 52, 0, 0, 0.019, 0.212, d - 5e-3);
           },
           1,
           -0.214
@@ -61698,8 +61723,8 @@ void main(){
     if (row2 % 9 !== 3 || k === 0) return false;
     for (let m = 0; m < 3; m++) {
       let y = h + 0.035;
-      for (let t2 = 0; t2 < 4 + (row2 + m) % 4; t2++) {
-        let w = 0.269 + 0.019 * sin23(17 * t2 + m);
+      for (let t = 0; t < 4 + (row2 + m) % 4; t++) {
+        let w = 0.269 + 0.019 * sin23(17 * t + m);
         box(
           end2 - 0.837 + 0.324 * m,
           y + 0.02,
@@ -61707,9 +61732,9 @@ void main(){
           w,
           0.039,
           0.333,
-          [3630424, 8792086, 2113652, 16497241, 14864822, 10522719][(t2 + row2 + m) % 6],
+          [3630424, 8792086, 2113652, 16497241, 14864822, 10522719][(t + row2 + m) % 6],
           "white",
-          0.124 * sin23(t2 * 7)
+          0.124 * sin23(t * 7)
         );
         y += 0.041;
       }
@@ -62139,9 +62164,9 @@ void main(){
     const positions = [], uv = [], index2 = [];
     for (let j = 0; j < p.length; j++)
       for (let k = 0; k <= n; k++) {
-        let t2 = k / n, v = fn(t2 * 2 * pi, p[j], j);
+        let t = k / n, v = fn(t * 2 * pi, p[j], j);
         positions.push(...v);
-        uv.push(t2, j / (p.length - 1));
+        uv.push(t, j / (p.length - 1));
         let l = positions.length / 3 - 1;
         if (j && k) index2.push(l - n - 2, l - n - 1, l, l - n - 2, l, l - 1);
       }
@@ -62151,8 +62176,8 @@ void main(){
     g2.setAttribute("uv", new Float32BufferAttribute(uv, 2));
     g2.computeVertexNormals();
   }
-  function tailor(t2, [y, w, d, z], i) {
-    const x = w * sin24(t2), c = cos23(t2);
+  function tailor(t, [y, w, d, z], i) {
+    const x = w * sin24(t), c = cos23(t);
     const eye3 = i > 5 && i < 10 ? 0.022 * max9(0, c) * Math.exp(-((x / 0.041) ** 2)) : 0;
     return [x, y, z + c * d - eye3];
   }
@@ -62195,12 +62220,12 @@ void main(){
       pole(0, 0.104 + 0.049 * k, 0, 0.049 + 0.014 * sin24(2 * k), 0.041, k % 3 ? oak4 : gold);
     for (let h of [0.156, 0.453, 0.866]) ball(0, h, 0, 0.127, 0.096, 0.127, oak4, "wood");
     const key5 = "bias" + n, shade3 = n === 1 ? 9254209 : 2842967;
-    const hem = (t2, u) => {
-      const r4 = 0.137 + (0.273 + 0.036 * cos23(22 * t2 + u) + 0.018 * sin24(t2 * 9 - u * 4)) * pow2(u, 0.698);
+    const hem = (t, u) => {
+      const r4 = 0.137 + (0.273 + 0.036 * cos23(22 * t + u) + 0.018 * sin24(t * 9 - u * 4)) * pow2(u, 0.698);
       return [
-        sin24(t2) * r4,
-        1.213 - u * (n === 1 ? 0.702 : 0.523) + u * u * (0.018 * sin24(5 * t2) + 0.021 * sin24(11 * t2 + u)),
-        cos23(t2) * r4 * 0.89
+        sin24(t) * r4,
+        1.213 - u * (n === 1 ? 0.702 : 0.523) + u * u * (0.018 * sin24(5 * t) + 0.021 * sin24(11 * t + u)),
+        cos23(t) * r4 * 0.89
       ];
     };
     loft2(
@@ -62367,8 +62392,8 @@ void main(){
       let x = r4(0.227, 0.592), z = r4(-2.833, -2.186);
       ring(x, 76e-5, z, 33e-4, 12e-4, j % 2 ? gold : 1677171, r4(1.15, 1.82), r4(-0.38, 0.33), "metal");
     }
-    const t2 = shapeThread();
-    add(t2, 0.363, 99e-5, -2.533, 1, 1, 1, 14268826);
+    const t = shapeThread();
+    add(t, 0.363, 99e-5, -2.533, 1, 1, 1, 14268826);
   }
   var bronze4 = 11831884;
   function shapeThread() {
@@ -63099,7 +63124,7 @@ void main(){
         x,
         0.074,
         0,
-        (m, t2) => m.makeRotationY((j % 2 ? 1 : -1) * (12 * t2 / n + 0.5 * pi / n)),
+        (m, t) => m.makeRotationY((j % 2 ? 1 : -1) * (12 * t / n + 0.5 * pi / n)),
         () => {
           ring(x, 0.074, 0, r4 - 6e-3, 9e-3, brass4, half4, 0, "metal");
           pole(x, 0.074, 0, 0.019, 0.018, brass4);
@@ -63293,7 +63318,7 @@ void main(){
         0,
         1.817,
         0.317,
-        (m, t2) => hands(m, t2, k ? 3600 : 43200),
+        (m, t) => hands(m, t, k ? 3600 : 43200),
         () => {
           box(
             0,
@@ -63313,7 +63338,7 @@ void main(){
       0,
       1.371,
       0.277,
-      (m, t2) => m.makeRotationZ(0.117 * sin25(t2 * pi)),
+      (m, t) => m.makeRotationZ(0.117 * sin25(t * pi)),
       () => {
         box(0, 0.939, 0.265, 0.019, 0.866, 0.018, brass4);
         line2(0, 0.544, 0.257, 0, 0.544, 0.304, 0.147, brass4, "pole", "white", "metal");
@@ -63835,8 +63860,8 @@ void main(){
       group(0.134, 0, 0.156, 0.042, () => back2(0.766, 0.641, 0), 1, -0.154);
       const r4 = variation(712);
       for (let j = 0; j < 56; j++) {
-        let t2 = j * 0.119, R = r4(0.024, 0.047);
-        ball(-0.011 + R * cos25(t2), 32e-5, 0.317 + 0.53 * R * sin26(t2), 0.015, 87e-5, 7e-3, 7151371);
+        let t = j * 0.119, R = r4(0.024, 0.047);
+        ball(-0.011 + R * cos25(t), 32e-5, 0.317 + 0.53 * R * sin26(t), 0.015, 87e-5, 7e-3, 7151371);
       }
       add("ball", 0, 7e-4, 0.317, 0.087, 21e-4, 0.041, 11738892, "white", 0, 0.043, 0, "porcelain");
       line2(-0.04, 21e-4, 0.297, 0.039, 22e-4, 0.316, 33e-5, 15251564);
@@ -63961,8 +63986,8 @@ void main(){
         ring(0, 0.273, 0, 0.145, 6e-3, 14844760, half5);
         pole(0, 0.267, 0, 0.133, 0.019, 4797225);
         for (let j = 0; j < 80; j++) {
-          let a = r4(0, tau9), t2 = r4(0.033, 0.128);
-          ball(t2 * cos25(a), 0.278, t2 * sin26(a), 0.013, 9e-3, 0.012, j % 4 ? 5649957 : 14734783);
+          let a = r4(0, tau9), t = r4(0.033, 0.128);
+          ball(t * cos25(a), 0.278, t * sin26(a), 0.013, 9e-3, 0.012, j % 4 ? 5649957 : 14734783);
         }
         for (let j = 0; j < 68; j++) {
           let a = 0.12 * j, y = 0.047 + 4e-3 * sin26(4 * a) + r4(-9e-3, 0.021), rad = 0.089 + 0.196 * (y - 0.02);
@@ -63980,8 +64005,8 @@ void main(){
         line2(0.031, 0.28, -1e-3, 0.034, 0.695, 5e-3, 4e-3, 14134322);
         ring(0.018, 0.524, 5e-3, 0.022, 23e-4, 12425330, half5);
         for (let i = 0; i < 12; i++) {
-          let t2 = i / 12, a = i * 2.403 + n, d = 0.192 - 0.11 * t2;
-          let u = cos25(a) * d, v = sin26(a) * d, y = 0.486 + t2 * 0.282;
+          let t = i / 12, a = i * 2.403 + n, d = 0.192 - 0.11 * t;
+          let u = cos25(a) * d, v = sin26(a) * d, y = 0.486 + t * 0.282;
           line2(0.01, y, 0.01, u, y + 0.077, v, 35e-4, green5, "twig");
           add(
             "blade",
@@ -64015,7 +64040,7 @@ void main(){
           0,
           0.065,
           0.147,
-          (m, t2) => m.makeTranslation(0.016 * cos25(6.644 * t2), 0.039 + 0.039 * sin26(t2 * 3.41), 0.017 * cos25(4.331 * t2)),
+          (m, t) => m.makeTranslation(0.016 * cos25(6.644 * t), 0.039 + 0.039 * sin26(t * 3.41), 0.017 * cos25(4.331 * t)),
           () => {
             ball(0, 0.065, 0.147, 2e-3, 23e-4, 5e-3, iron6);
             for (let s of [-1, 1]) {
@@ -64036,7 +64061,7 @@ void main(){
     seedling(1.744, -1.11, 0.674, 2);
     const r4 = variation(18764);
     for (let j = 0; j < 69; j++) {
-      let t2 = r4(0, 0.137), a = r4(0, tau9), x = 2.086 + cos25(a) * t2, z = -1.477 + sin26(a) * t2;
+      let t = r4(0, 0.137), a = r4(0, tau9), x = 2.086 + cos25(a) * t, z = -1.477 + sin26(a) * t;
       add(
         "pebble",
         x,
@@ -64233,12 +64258,12 @@ void main(){
       z,
       angle,
       () => {
-        const w = 0.0317, d = 0.0157, h = 95e-4, t2 = 126e-5;
+        const w = 0.0317, d = 0.0157, h = 95e-4, t = 126e-5;
         solid(0, h * 0.5, 0, w, h, d);
-        box(0, h - 63e-5, 0, w, t2, d, tint2);
+        box(0, h - 63e-5, 0, w, t, d, tint2);
         for (let a of [-1, 1]) {
-          box(0, h * 0.5, a * (d - t2) / 2, w, h, t2, tint2);
-          box(a * (w - t2) / 2, h * 0.5, 0, t2, h, d, tint2);
+          box(0, h * 0.5, a * (d - t) / 2, w, h, t, tint2);
+          box(a * (w - t) / 2, h * 0.5, 0, t, h, d, tint2);
           for (let i = 0; i < 4; i++) {
             let x2 = (i - 1.5) * 8e-3;
             pole(x2, h + 85e-5, 4e-3 * a, 237e-5, 17e-4, tint2);
@@ -64692,14 +64717,14 @@ void main(){
     add(id, 0, 0, 0, 1, 1, 1, ivory4, id);
     line2(-aw, 0.019, 0, 0, 0, 0, 7e-3, wood8);
     for (let j = 0; j < 4; j++) {
-      let v = 0.19 + j * 0.182, t2 = (1 - v) * (1 + v * 0.36);
+      let v = 0.19 + j * 0.182, t = (1 - v) * (1 + v * 0.36);
       line2(
-        -aw * t2,
-        v * ah + (0.019 + 0.023 * v) * t2,
+        -aw * t,
+        v * ah + (0.019 + 0.023 * v) * t,
         0,
-        -aw * t2 * 0.722,
-        v * ah + (0.014 + 0.016 * v) * t2,
-        0.038 * t2,
+        -aw * t * 0.722,
+        v * ah + (0.014 + 0.016 * v) * t,
+        0.038 * t,
         2e-3,
         ivory4
       );
@@ -64793,7 +64818,7 @@ void main(){
       for (let k = 0; k < 3; k++) {
         const dye = [12425064, 11831378, 14789992][k], pts = [];
         for (let n = 0; n <= 364; n++) {
-          let t2 = n / 364, a = t2 * tau11 * 16 + tau11 * k / 3, b = t2 * tau11, r4 = 0.182 + 84e-4 * cos27(a);
+          let t = n / 364, a = t * tau11 * 16 + tau11 * k / 3, b = t * tau11, r4 = 0.182 + 84e-4 * cos27(a);
           pts.push([r4 * cos27(b), 0.017 + 86e-4 * sin28(a), -r4 * sin28(b)]);
         }
         cable("coil" + k, pts, 78e-4, dye, 243);
@@ -64813,8 +64838,8 @@ void main(){
       for (let k = 0; k < 3; k++) {
         let pts = [];
         for (let j = 0; j <= 472; j++) {
-          const t2 = j / 472, u = 1.368 + 6.267 * t2, taper = Math.max(0, (t2 - 0.814) / 0.186);
-          let a = t2 * 2 * pi * 16 + tau11 * k / 3, r4 = 0.179 + 85e-4 * cos27(a);
+          const t = j / 472, u = 1.368 + 6.267 * t, taper = Math.max(0, (t - 0.814) / 0.186);
+          let a = t * 2 * pi * 16 + tau11 * k / 3, r4 = 0.179 + 85e-4 * cos27(a);
           pts.push([
             cos27(u) * r4 + 0.146 * taper,
             0.108 + 8e-3 * sin28(a) - 0.092 * taper * taper,
@@ -64839,7 +64864,7 @@ void main(){
       }
       const whipping = [];
       for (let i = 0; i <= 138; i++) {
-        let f = i / 138, t2 = 0.939 + 0.037 * f, a = 1.368 + 6.267 * t2, u = (t2 - 0.814) / 0.186, theta = f * tau11 * 12;
+        let f = i / 138, t = 0.939 + 0.037 * f, a = 1.368 + 6.267 * t, u = (t - 0.814) / 0.186, theta = f * tau11 * 12;
         whipping.push([
           cos27(a) * 0.179 + 0.146 * u + 0.012 * cos27(theta),
           0.108 - 0.092 * u * u - 0.011 * cos27(theta),
@@ -65290,7 +65315,7 @@ void main(){
       x,
       y,
       z,
-      (m, t2) => m.makeRotationZ(t2 * speed),
+      (m, t) => m.makeRotationZ(t * speed),
       () => {
         for (let front2 of [-1, 1]) {
           const d = z + 0.024 * front2;
@@ -65380,16 +65405,16 @@ void main(){
     add("projection", 0, 0, 0, 1, 1, 1, 16777215, "white", 0, 0, 0, "projected");
     const r4 = variation(469);
     for (let j = 0; j < 34; j++) {
-      const t2 = r4(0.08, 0.943);
-      const x = -3.734 + t2 * (0.676 + r4(-0.922, 0.924)), y = 1.286 + t2 * (0.308 + r4(-0.5, 0.5)), z = -1.584 - t2 * 3;
+      const t = r4(0.08, 0.943);
+      const x = -3.734 + t * (0.676 + r4(-0.922, 0.924)), y = 1.286 + t * (0.308 + r4(-0.5, 0.5)), z = -1.584 - t * 3;
       animateParts(
         x,
         y,
         z,
-        (m, t3) => m.makeTranslation(
-          0.037 * sin29(1.52 * t3 + j),
-          0.06 * sin29(0.532 * t3 + j * 1.98),
-          0.048 * cos28(0.82 * t3 + j)
+        (m, t2) => m.makeTranslation(
+          0.037 * sin29(1.52 * t2 + j),
+          0.06 * sin29(0.532 * t2 + j * 1.98),
+          0.048 * cos28(0.82 * t2 + j)
         ),
         () => ball(x, y, z, 2e-3, 2e-3, 2e-3, 16701588, "white", "glow"),
         5
@@ -65483,13 +65508,13 @@ void main(){
       });
       canvas("throughFilm", 512, 146, (c, w, h) => {
         const g2 = c.createLinearGradient(0, 0, 0, h);
-        for (let [t2, a] of [
+        for (let [t, a] of [
           [0, 0],
           [0.2, 0.24],
           [0.72, 0.67],
           [1, 0]
         ])
-          g2.addColorStop(t2, "rgba(248,158,81," + a + ")");
+          g2.addColorStop(t, "rgba(248,158,81," + a + ")");
         c.fillStyle = g2;
         c.fillRect(0, 0, w, h);
         c.globalCompositeOperation = "destination-out";
@@ -65543,7 +65568,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeScale(1, 1 + 0.036 * sin29(t2 * 2.21), 1),
+        (m, t) => m.makeScale(1, 1 + 0.036 * sin29(t * 2.21), 1),
         () => {
           ball(-0.044, 0.101, 0.017, 0.446, 0.213, 0.299, black18, "velvet", "fur");
           ball(0.096, 0.085, 0.022, 0.151, 0.155, 0.239, white3, "velvet", "fur");
@@ -66043,7 +66068,7 @@ void main(){
           0,
           y,
           z,
-          (m, t2) => hands(m, t2, period),
+          (m, t) => hands(m, t, period),
           () => line2(0, y - 6e-3, z, 0, y + len, z, width2, color2)
         );
       }
@@ -66551,7 +66576,7 @@ void main(){
         );
       add("cap", -s * 0.283, top4 - 0.915, z, 0.052, 0.091, 0.052, wood10, "white", pi);
     } else if (i % 3 === 2) {
-      for (let t2 of [-1, 1]) pole(t2 * 0.017, top4 + 0.047, z, 0.016, 0.012, metal9);
+      for (let t of [-1, 1]) pole(t * 0.017, top4 + 0.047, z, 0.016, 0.012, metal9);
     } else {
       line2(-0.151 * s, top4 - 0.053, z + d * 0.5, -0.151 * s, top4 - 0.053, z + d * 0.5 + 0.022, 0.017, metal9);
       box(
@@ -66623,10 +66648,10 @@ void main(){
     const h = flat4 ? 0.89 : 0.87;
     group(x, h, z, 0, () => {
       if (kind === "legs" || kind === "console") {
-        for (let t2 of [-1, 1]) {
-          line2(t2 * 0.322, 2e-3, -0.223, t2 * 0.322, 2e-3, 0.244, 0.017, metal9);
-          pole(t2 * 0.322, -h * 0.5, 0.218, 0.018, h, metal9, "white", "metal");
-          for (let y of [-0.143, -0.478, -h + 0.034]) pole(t2 * 0.322, y, 0.218, 0.029, 0.031, metal9);
+        for (let t of [-1, 1]) {
+          line2(t * 0.322, 2e-3, -0.223, t * 0.322, 2e-3, 0.244, 0.017, metal9);
+          pole(t * 0.322, -h * 0.5, 0.218, 0.018, h, metal9, "white", "metal");
+          for (let y of [-0.143, -0.478, -h + 0.034]) pole(t * 0.322, y, 0.218, 0.029, 0.031, metal9);
         }
         box(0, -0.59, 0.017, 0.695, 0.031, 0.453, 13351844, "stone");
         pole(0, -0.274, 0, 0.031, 0.33, metal9);
@@ -66687,8 +66712,8 @@ void main(){
       pole(0, -0.139, 0.052, 0.049, 9e-3, metal9, "white", "alloy");
       pole(0, -0.134, 0.052, 0.029, 2e-3, ink5);
       add("ball", 0, -0.136, 0.052, 0.054, 0.013, 0.052, metal9);
-      for (let t2 of [-1, 1]) box(0, -0.113, 0.244 * t2, 0.752, 0.088, 0.067, color2);
-      for (let t2 of [-1, 1]) box(t2 * 0.335, -0.113, 0, 0.081, 0.088, 0.462, color2);
+      for (let t of [-1, 1]) box(0, -0.113, 0.244 * t, 0.752, 0.088, 0.067, color2);
+      for (let t of [-1, 1]) box(t * 0.335, -0.113, 0, 0.081, 0.088, 0.462, color2);
       const basin = "washbowl" + i % 3;
       profile(
         basin,
@@ -66719,11 +66744,11 @@ void main(){
       line2(0, 0, -0.182, 0, 0.192, -0.182, 0.017, metal9);
       line2(0, 0.192, -0.182, 0, 0.192, -0.032, 0.015, metal9);
       line2(0, 0.195, -0.032, 0, 0.154, -0.032, 0.017, metal9);
-      for (let t2 of [-1, 1]) {
-        pole(t2 * 0.133, 0.044, -0.183, 0.022, 0.09, metal9);
+      for (let t of [-1, 1]) {
+        pole(t * 0.133, 0.044, -0.183, 0.022, 0.09, metal9);
         for (let j = 0; j < 2; j++)
-          box(t2 * 0.133, 0.086, -0.183, j ? 0.017 : 0.093, 0.017, j ? 0.093 : 0.017, metal9);
-        pole(t2 * 0.133, 0.098, -0.183, 0.011, 7e-3, t2 < 0 ? 11879457 : 2250372);
+          box(t * 0.133, 0.086, -0.183, j ? 0.017 : 0.093, 0.017, j ? 0.093 : 0.017, metal9);
+        pole(t * 0.133, 0.098, -0.183, 0.011, 7e-3, t < 0 ? 11879457 : 2250372);
       }
     });
   }
@@ -66944,8 +66969,8 @@ void main(){
       const Y = y + (child ? 0.143 : 0.181) + 5e-3 * i;
       line2(x + dx * 0.52, y + 0.098, Z, x + dx, Y, Z, 6e-3, color2);
       box(x + dx, Y + 0.011, Z, 0.012, 0.027, 5e-3, color2);
-      for (const t2 of [-1, 1])
-        box(x + dx, Y + 0.011 + 6e-3 * t2, Z + 7e-3, 0.01, 0.01, 0.011, t2 < 0 ? ivory5 : 12245719);
+      for (const t of [-1, 1])
+        box(x + dx, Y + 0.011 + 6e-3 * t, Z + 7e-3, 0.01, 0.01, 0.011, t < 0 ? ivory5 : 12245719);
     });
   }
   function pump(x, y, z, c, s) {
@@ -66966,10 +66991,10 @@ void main(){
         pole(0, 0.091, 0, 0.032, 0.012, 7550753);
         line2(0, 0.096, 0, 0.031, 0.258, 0, 3e-3, 5793838);
         for (let i = 0; i < 5; i++) {
-          const t2 = i % 2 ? -1 : 1;
+          const t = i % 2 ? -1 : 1;
           add(
             "ball",
-            0.011 + 5e-3 * i + t2 * 0.036,
+            0.011 + 5e-3 * i + t * 0.036,
             0.149 + i * 0.03,
             0,
             0.093,
@@ -66979,7 +67004,7 @@ void main(){
             "white",
             0.34,
             0,
-            t2 * 0.59
+            t * 0.59
           );
         }
       } else {
@@ -67006,8 +67031,8 @@ void main(){
   }
   function flatWashroom(sink, tub, s, c, key5) {
     box(sink, 1.161, -7.735, 0.832, 0.027, 0.172, ivory5);
-    for (const t2 of [-1, 1])
-      line2(sink + t2 * 0.313, 1.036, -7.821, sink + t2 * 0.313, 1.15, -7.674, 9e-3, nickel);
+    for (const t of [-1, 1])
+      line2(sink + t * 0.313, 1.036, -7.821, sink + t * 0.313, 1.15, -7.674, 9e-3, nickel);
     tumbler(sink - s * 0.312, 1.175, -7.713, key5 === "lou" ? 2642840 : c, [key5]);
     kit(sink + s * 0.215, 1.175, -7.731, key5, c);
     pump(tub + s * 0.415, 0.4235, -7.232, amber, s);
@@ -67018,13 +67043,13 @@ void main(){
     pump(sink + s * 0.312, 0.87, -7.629, people.length > 1 ? amber : c, s);
     if (key5 === "sun") {
       box(sink, 0.196, -6.947, 0.416, 0.035, 0.271, 14241588);
-      for (const t2 of [-1, 1]) box(sink + t2 * 0.163, 0.093, -6.947, 0.034, 0.178, 0.223, ivory5);
+      for (const t of [-1, 1]) box(sink + t * 0.163, 0.093, -6.947, 0.034, 0.178, 0.223, ivory5);
       for (let j = -1; j <= 1; j++) box(sink, 0.215, -6.947 + j * 0.067, 0.342, 4e-3, 0.02, ivory5);
       const x = tub - 0.227;
       ball(x, 0.532, -6.628, 0.12, 0.081, 0.116, 16759585);
       ball(x, 0.591, -6.595, 0.08, 0.08, 0.08, 16760868);
       ball(x, 0.58, -6.555, 0.061, 0.022, 0.043, 15358246);
-      for (const t2 of [-1, 1]) ball(x + t2 * 0.021, 0.6, -6.563, 0.012, 0.012, 0.012, dark4);
+      for (const t of [-1, 1]) ball(x + t * 0.021, 0.6, -6.563, 0.012, 0.012, 0.012, dark4);
     } else {
       kit(tub - s * 0.229, 0.495, -6.621, key5, c);
     }
@@ -67059,10 +67084,10 @@ void main(){
     plane(0, 1.266, -0.298, w, 0.654, 16777215, key5);
     box(0, 1.279, -0.311, w, 0.675, 0.021, wood11);
     box(0, 1.579, -0.104, w, 0.034, 0.31, wood11, "wood");
-    for (const t2 of [-1, 1]) {
-      box(t2 * w * 0.325, 1.546, -0.042, w * 0.243, 0.026, 0.054, parchment, "white", 0, 0, 0, "glow");
+    for (const t of [-1, 1]) {
+      box(t * w * 0.325, 1.546, -0.042, w * 0.243, 0.026, 0.054, parchment, "white", 0, 0, 0, "glow");
       for (let j = 0; j < 3; j++) {
-        const x = t2 * (0.5 * j + 0.25) * w * 0.3;
+        const x = t * (0.5 * j + 0.25) * w * 0.3;
         box(x, 1.233, -0.257, 0.088, 0.13, 0.019, parchment);
         for (const k of [-1, 1]) box(x + 0.013 * k, 1.242, -0.245, 7e-3, 0.024, 4e-3, dark5);
       }
@@ -68418,7 +68443,7 @@ void main(){
             0,
             b,
             v,
-            (m, t2) => hands(m, t2, period),
+            (m, t) => hands(m, t, period),
             () => {
               box(0, b + r4 * 0.37, v, w, r4 * 1.26, 14e-5, ink8);
             },
@@ -68766,11 +68791,11 @@ void main(){
     box(0.145, 0.048, -0.229, 0.059, 0.011, 8e-3, 12922902);
     let prev;
     for (let j = 0; j <= 22; j++) {
-      let t2 = j / 22;
+      let t = j / 22;
       const pos = [
-        0.145 + 0.059 * t2 + 0.043 * sin31(pi * t2),
-        0.065 + 0.041 * t2 - 0.043 * sin31(pi * t2),
-        -0.251 + 0.169 * t2
+        0.145 + 0.059 * t + 0.043 * sin31(pi * t),
+        0.065 + 0.041 * t - 0.043 * sin31(pi * t),
+        -0.251 + 0.169 * t
       ];
       if (j) line2(...prev, ...pos, 84e-4, 14787620);
       if (!(j % 11)) pole(...pos, 0.012, 0.012, gold2, "white", "metal");
@@ -68931,7 +68956,7 @@ void main(){
             box(x, 9e-3 + k * 5e-3 + j * 0.053, z + 0.161, 0.421, 1e-3, 2e-3, 9600866, "white", j * 0.014);
         }
         plane(3.866, 0.374, -5.154, 0.422, 0.287, 16777215, "eveningPaper", 0.093, -half11);
-        for (let t2 of [-1, 1]) box(3.867 + 0.154 * t2, 0.189, -5.16, 6e-3, 0.38, 0.336, oak10, "white", 0.076);
+        for (let t of [-1, 1]) box(3.867 + 0.154 * t, 0.189, -5.16, 6e-3, 0.38, 0.336, oak10, "white", 0.076);
       }
     }
   }
@@ -68965,7 +68990,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeRotationY(i * 2.67 + t2 * (0.433 / (0.771 + 0.33 * i) ** 1.5)),
+        (m, t) => m.makeRotationY(i * 2.67 + t * (0.433 / (0.771 + 0.33 * i) ** 1.5)),
         () => {
           pole(0, h, 0, 0.014, 0.01, bronze6, "white", "metal");
           line2(0, h, 0, r4, h, 0, 26e-4, bronze6);
@@ -69186,12 +69211,12 @@ void main(){
     tube.fillStyle = c;
     tube.fillRect(x, y, w, h);
   };
-  function text(t2, x, y, h, w, c = "#fff7ec", font = "Arial") {
+  function text(t, x, y, h, w, c = "#fff7ec", font = "Arial") {
     tube.font = "bold " + h + "px " + font;
     tube.fillStyle = c;
-    tube.fillText(t2, x, y, w);
+    tube.fillText(t, x, y, w);
   }
-  function card2(j, t2) {
+  function card2(j, t) {
     const c = tube;
     c.save();
     c.beginPath();
@@ -69208,7 +69233,7 @@ void main(){
       }
       box2(-43, -207, 13, 440, "#f9cb50");
       box2(-220, -15, 439, 10, "#f8d269");
-      ellipse(c, -36, -10, 19 + Math.sin(t2 * 4) * 7, 19 + Math.sin(t2 * 4) * 7, "#e848447b");
+      ellipse(c, -36, -10, 19 + Math.sin(t * 4) * 7, 19 + Math.sin(t * 4) * 7, "#e848447b");
       ellipse(c, -36, -10, 9, 9, "#f74931");
       text("PERRY ST", 4, -21, 17, 95);
       c.rotate(-pi / 2);
@@ -69223,7 +69248,7 @@ void main(){
       for (let j2 = 0; j2 < 2; j2++) {
         c.save();
         c.translate(0, 9 - j2 * 18);
-        c.rotate(j2 * (-0.08 - 0.081 * Math.sin(t2 * 4)));
+        c.rotate(j2 * (-0.08 - 0.081 * Math.sin(t * 4)));
         box2(0, -10, 165, 17, "#19181d");
         c.transform(1, 0, 0.69, 1, 0, 0);
         for (let k = 0; k < 6; k++) box2(10 + k * 26, -9, 12, 15, "#fff6d7");
@@ -69258,11 +69283,11 @@ void main(){
     }
     c.restore();
   }
-  function anchor2(t2, u) {
+  function anchor2(t, u) {
     const c = tube, skin = "#ac6043", warm3 = "#ce8359";
     const down2 = Math.max(0, 1 - Math.pow((u - 6.99) / 1.011, 2));
     c.save();
-    c.translate(155 + 4 * Math.sin(t2 * 0.96), 163 + down2 * 7);
+    c.translate(155 + 4 * Math.sin(t * 0.96), 163 + down2 * 7);
     const path = (d, col) => {
       c.fillStyle = col;
       c.fill(new Path2D(d));
@@ -69272,7 +69297,7 @@ void main(){
     path("M-99 28 L-38 11 L-3 123 L-75 65 L-56 52 Z M96 28 L38 11 L9 123 L64 62 L51 52 Z", "#283865");
     box2(-22, -14, 47, 41, skin);
     c.save();
-    c.rotate(-0.056 + 0.054 * down2 + 0.032 * Math.sin(t2 * 2));
+    c.rotate(-0.056 + 0.054 * down2 + 0.032 * Math.sin(t * 2));
     ellipse(c, -3, -66, 63, 73, "#201723");
     ellipse(c, 2, -51, 47, 66, skin);
     ellipse(c, 11, -53, 39, 61, warm3);
@@ -69287,7 +69312,7 @@ void main(){
       c.beginPath();
       c.ellipse(x, y + 1, 16, 12, 0, 0, pi * 2);
       c.stroke();
-      if (t2 % 3.64 > 0.13) {
+      if (t % 3.64 > 0.13) {
         ellipse(c, x, y, 8, 4, "#f0dfc7");
         ellipse(c, x + 2, y + down2 * 3, 4, 4, "#351a17");
         ellipse(c, x + 1, y - 2, 1.4, 1.4, "white");
@@ -69295,18 +69320,18 @@ void main(){
     }
     path("M-47 -48 L-50 -103 L34 -118 Q13 -96 -28 -87 Z", "#241b24");
     path("M2 -61 L11 -38 L0 -36 Z", "#834235");
-    let talk = down2 > 0.1 ? 0 : Math.abs(Math.sin(t2 * 13) * Math.sin(t2 * 8.5));
+    let talk = down2 > 0.1 ? 0 : Math.abs(Math.sin(t * 13) * Math.sin(t * 8.5));
     ellipse(c, 5, -18, 15, 3 + talk * 7, "#822c35");
     if (talk > 0.4) ellipse(c, 5, -19, 11, talk * 4, "#f6ddd2");
     c.restore();
-    c.rotate(0.081 * Math.sin(3 * t2));
+    c.rotate(0.081 * Math.sin(3 * t));
     box2(-51, 96 - 21 * down2, 119, 62, "#c6c7bf");
     ellipse(c, -51, 119 - 11 * down2, 25, 11, skin);
     ellipse(c, 73, 119, 26, 12, warm3);
     c.restore();
   }
-  function transmission(t2) {
-    const c = tube, u = t2 % 8, story = Math.floor(t2 / 8) % copy.length;
+  function transmission(t) {
+    const c = tube, u = t % 8, story = Math.floor(t / 8) % copy.length;
     const [district, title, sub] = copy[story];
     const bg = c.createLinearGradient(0, 0, 0, 350);
     bg.addColorStop(0, "#253567");
@@ -69322,13 +69347,13 @@ void main(){
     }
     for (let x of [21, 264, 617]) box2(x, 0, 9, 320, "#322537");
     box2(312, 49, 299, 196, "#93bedf");
-    card2(story, t2);
-    anchor2(t2, u);
+    card2(story, t);
+    anchor2(t, u);
     box2(0, 283, 640, 32, "#753731");
     box2(0, 283, 640, 5, "#d6bbb1");
     box2(0, 0, 640, 39, "#142957");
     text("HUDSON   /   EVENING NEWS", 21, 29, 25, 483);
-    const hh = Math.floor((t2 + timeOfDay) / 3600) % 12 || 12, mm = Math.floor((t2 + timeOfDay) / 60) % 60;
+    const hh = Math.floor((t + timeOfDay) / 3600) % 12 || 12, mm = Math.floor((t + timeOfDay) / 60) % 60;
     text(hh + ":" + String(mm).padStart(2, "0") + "  PM", 491, 29, 23, 131);
     box2(0, 294, 375, 39, "#a42829");
     text(district, 22, 321, 21, 319);
@@ -69340,13 +69365,13 @@ void main(){
     text("1", 563, 402, 87, 51);
     c.font = "bold 22px Arial";
     const span = c.measureText(ticker).width;
-    for (let x = -(t2 * 76) % span; x < 640; x += span) text(ticker, x, 465, 22, span + 1);
+    for (let x = -(t * 76) % span; x < 640; x += span) text(ticker, x, 465, 22, span + 1);
     if (u < 0.231) box2(u * 3140, 0, 83, 480, "#f7e8d7ba");
     for (let i = 0; i < 480; i += 3) box2(0, i, 640, 0.83, "#1c214534");
     textures.hudson1.needsUpdate = true;
   }
-  function bulletin(t2, p) {
-    const next = Math.floor(t2 * 18);
+  function bulletin(t, p) {
+    const next = Math.floor(t * 18);
     if (tube && frame3 !== next && Math.abs(p.y - 11.53) < 2.214 && (p.x - 17) ** 2 + (p.z - 11.34) ** 2 < 164) {
       frame3 = next;
       transmission(next / 18);
@@ -69545,8 +69570,8 @@ void main(){
     });
   }
   function shoes(c) {
-    for (const t2 of pair)
-      group(0.094 * t2, 0, 0.846 + 0.043 * t2, 0.23 * t2, () => {
+    for (const t of pair)
+      group(0.094 * t, 0, 0.846 + 0.043 * t, 0.23 * t, () => {
         soft(0, 0.018, 0, 0.109, 0.035, 0.265, coal4);
         soft(0, 0.055, -0.028, 0.107, 0.071, 0.204, c);
         oval(0, 0.069, 0.047, 0.087, 0.048, 0.134, 6765872);
@@ -69657,8 +69682,8 @@ void main(){
         box(0, 5e-3, 0, 0.236, 0.01, 0.297, ivory7);
         line2(0, 0.012, 0.116, 0, 0.012, -0.113, 3e-3, 5334589, "tenon");
         for (let i = -2; i <= 2; i++)
-          for (const t2 of pair)
-            add("bead", 0.04 * t2, 0.015, 0.042 * i, 0.092, 0.012, 0.031, 5472333, "white", 0, t2 * 0.37);
+          for (const t of pair)
+            add("bead", 0.04 * t, 0.015, 0.042 * i, 0.092, 0.012, 0.031, 5472333, "white", 0, t * 0.37);
         break;
       case "bea":
       case "vera":
@@ -69669,8 +69694,8 @@ void main(){
         }
         break;
       case "ari":
-        for (const t2 of pair)
-          group(0.103 * t2, 0, 0, 0.042 * t2, () => {
+        for (const t of pair)
+          group(0.103 * t, 0, 0, 0.042 * t, () => {
             box(0, 3e-3, 0, 0.199, 6e-3, 0.283, ivory7);
             for (let i = 0; i < 10; i++) box(0, 7e-3, 0.02 * i - 0.09, 0.161, 2e-3, 3e-3, coal4);
           });
@@ -69685,8 +69710,8 @@ void main(){
         break;
       case "kay":
       case "lights":
-        for (const t2 of pair)
-          group(0.089 * t2, 0, 0, t2 * 0.21, () => {
+        for (const t of pair)
+          group(0.089 * t, 0, 0, t * 0.21, () => {
             box(0, 3e-3, 0, 0.126, 6e-3, 0.069, key5 === "lights" ? 16225962 : gold3);
             box(0.032, 7e-3, 0, 3e-3, 2e-3, 0.067, coal4);
             for (let i = -1; i <= 1; i++) box(-0.015, 7e-3, 0.011 * i, 0.061, 2e-3, 4e-3, coal4);
@@ -69717,8 +69742,8 @@ void main(){
     const length3 = 0.114 + 0.035 * (residence2 % 4);
     soft(0, 0.674, -0.505 + length3 / 2, w - 0.117, 0.04, length3, ivory7);
     box(0, 0.695, -0.53 + length3, w - 0.192, 4e-3, 0.014, c);
-    for (const t2 of pair)
-      box(0, 0.682, 0.662 + t2 * 0.152, w - 0.068, 6e-3, t2 > 0 ? 0.035 : 0.014, c, "velvet");
+    for (const t of pair)
+      box(0, 0.682, 0.662 + t * 0.152, w - 0.068, 6e-3, t > 0 ? 0.035 : 0.014, c, "velvet");
     if (residence2 % 3 === 0) soft(-s * w * 0.21, 0.803, -0.633, 0.376, 0.197, 0.24, c, s * 0.12);
     tuckedAway(key5);
     group(s * w * 0.127, 0.666, 0.052, s * (0.12 + 0.066 * (residence2 % 5)), () => onSpread(key5, c));
@@ -69982,10 +70007,10 @@ void main(){
     shapes.tenon = new CylinderGeometry(0.5, 0.5, 1, 9);
     const p = [], u = [], triangles = [];
     for (let j = 0; j <= 4; j++) {
-      const t2 = j / 4, r4 = Math.sin(t2 * pi);
+      const t = j / 4, r4 = Math.sin(t * pi);
       for (let k = -1; k <= 1; k++) {
-        p.push(k * r4 * 0.49, t2 - 0.5, 0.3 * r4 - 0.58 * t2 * t2 - 0.17 * Math.abs(k) * r4);
-        u.push((k + 1) / 2, t2);
+        p.push(k * r4 * 0.49, t - 0.5, 0.3 * r4 - 0.58 * t * t - 0.17 * Math.abs(k) * r4);
+        u.push((k + 1) / 2, t);
         if (j && k > -1) {
           const i = j * 3 + k + 1;
           triangles.push(i - 4, i - 3, i, i - 4, i, i - 1);
@@ -70117,8 +70142,8 @@ void main(){
         add("cap", 0, 0.113, 0, 0.246, 0.224, 0.246, c, "white", pi);
         rod(0, 0.228, 0, 0.123, 0.021, walnut3);
         for (let i = 0; i < 11; i++) {
-          const t2 = i * 2.4, r4 = 0.161 * random() + 0.049, h = random() * 0.392 + 0.299;
-          group(0, 0, 0, t2, () => {
+          const t = i * 2.4, r4 = 0.161 * random() + 0.049, h = random() * 0.392 + 0.299;
+          group(0, 0, 0, t, () => {
             add(
               "blade",
               r4 * 0.54,
@@ -70148,7 +70173,7 @@ void main(){
     rod(tub, 0.993, -7.689, 0.021, 1.926, steel12);
     rod(tub, 1.941, -7.543, 0.017, 0.321, steel12, half13);
     rod(tub, 1.877, -7.391, 0.078, 0.095, steel12);
-    for (const t2 of sides2) disc2(tub + t2 * 0.088, 0.644, -7.641, 0.043, 0.117, steel12);
+    for (const t of sides2) disc2(tub + t * 0.088, 0.644, -7.641, 0.043, 0.117, steel12);
     box(tub, 0.483, -6.621, 0.887, 0.024, 0.187, walnut3, "wood");
     round(tub, 0.522, -6.62, 0.113, 0.051, 0.088, tea2);
     const sink = s * 2.917;
@@ -70227,7 +70252,7 @@ void main(){
         for (let i = 0; i < 2; i++) {
           const y = 1.59 + i * 0.346;
           box(x, y, -0.125, w, 0.036, 0.341, birch3, "wood");
-          for (let t2 = -1; t2 <= 1; t2++) rod(x + 0.166 * t2, y + 0.11, -0.086, 0.051, 0.184, color());
+          for (let t = -1; t <= 1; t++) rod(x + 0.166 * t, y + 0.11, -0.086, 0.051, 0.184, color());
         }
       } else {
         box(x, 1.986, -0.137, w - 0.01, 0.808, 0.381, accent);
@@ -70275,7 +70300,7 @@ void main(){
       wall(0, 0.458, 0, 1.182, 0.916, 0.433, walnut3, "wood");
       for (let j = 0; j < 3; j++) {
         box(0, 0.176 + 0.292 * j, 0.227, 1.127, 0.263, 0.042, c);
-        for (const t2 of sides2) disc2(t2 * 0.334, 0.176 + 0.292 * j, 0.264, 0.029, 0.043, brass10);
+        for (const t of sides2) disc2(t * 0.334, 0.176 + 0.292 * j, 0.264, 0.029, 0.043, brass10);
       }
       books2(-0.488, 0.921, 0.036, 9);
       lamp(0.291, 0.926, 0.023, brass10);
@@ -70287,10 +70312,10 @@ void main(){
       solid(0, 0.443, 0, 2.476, 0.448, 0.862);
       pad(0, 0.377, 0, 2.475, 0.317, 0.841, c);
       pad(0, 0.77, -0.328, 2.421, 0.76, 0.233, c, 0, -0.106);
-      for (const t2 of sides2) {
-        pad(t2 * 1.146, 0.576, 0.018, 0.214, 0.481, 0.855, c);
-        pad(t2 * 0.511, 0.519, 0.061, 1.03, 0.19, 0.783, c);
-        pad(t2 * 0.754, 0.821, -0.129, 0.42, 0.41, 0.196, t2 === 1 ? brass10 : enamel2, 0.16 * t2, -0.221);
+      for (const t of sides2) {
+        pad(t * 1.146, 0.576, 0.018, 0.214, 0.481, 0.855, c);
+        pad(t * 0.511, 0.519, 0.061, 1.03, 0.19, 0.783, c);
+        pad(t * 0.754, 0.821, -0.129, 0.42, 0.41, 0.196, t === 1 ? brass10 : enamel2, 0.16 * t, -0.221);
       }
     });
   }
@@ -70303,11 +70328,11 @@ void main(){
     const col = homes[n][2];
     sharedMeal(n, x, z);
     worktop(x, z, w, 0.802, 0.786);
-    for (const t2 of sides2) {
-      stool(x + 9e-3, z + t2 * 0.708, col);
-      rod(x, 0.797, z + t2 * 0.209, 0.141, 0.021, porcelain);
-      rod(x + 0.219, 0.873, z + t2 * 0.209, 0.059, 0.165, col);
-      for (const s of sides2) box(x + 0.166 * s, 0.803, z + t2 * 0.173, 0.012, 0.01, 0.127, steel12);
+    for (const t of sides2) {
+      stool(x + 9e-3, z + t * 0.708, col);
+      rod(x, 0.797, z + t * 0.209, 0.141, 0.021, porcelain);
+      rod(x + 0.219, 0.873, z + t * 0.209, 0.059, 0.165, col);
+      for (const s of sides2) box(x + 0.166 * s, 0.803, z + t * 0.173, 0.012, 0.01, 0.127, steel12);
     }
     if (n !== 2) roller(x - 0.352, 0.787, z, 0.646, col);
     hanging(x, z, brass10, 2.08);
@@ -70422,7 +70447,7 @@ void main(){
           round(0, 0.559, -0.104, 0.242, 0.351, 0.153, porcelain);
           round(0, 0.768, -0.104, 0.091, 0.123, 0.089, birch3);
           add("cap", 0, 0.358, -0.104, 0.42, 0.204, 0.42, enamel2);
-          for (const t2 of sides2) round(t2 * 0.13, 0.719, -0.144, 0.065, 0.35, 0.089, enamel2, -t2 * 0.513);
+          for (const t of sides2) round(t * 0.13, 0.719, -0.144, 0.065, 0.35, 0.089, enamel2, -t * 0.513);
         } else {
           for (let i = -2; i <= 2; i++)
             for (let j = 0; j < 3; j++)
@@ -70626,7 +70651,7 @@ void main(){
       const c = homes[n][2];
       wall(0, 0.761, -0.149, 1.884, 1.522, 0.052, walnut3, "wood");
       solid(0, 0.789, 0, 1.89, 1.579, 0.336);
-      for (const t2 of [-0.94, 0, 0.94]) box(t2, 0.787, 0, 0.051, 1.574, 0.362, walnut3, "wood");
+      for (const t of [-0.94, 0, 0.94]) box(t, 0.787, 0, 0.051, 1.574, 0.362, walnut3, "wood");
       for (let j = 0; j < 5; j++) {
         const y = 0.044 + j * 0.382;
         box(0, y, 0, 1.94, 0.044, 0.383, birch3, "wood");
@@ -70641,7 +70666,7 @@ void main(){
           } else books2(X - 0.367, y + 0.024, 0.029, 7 + Math.floor(random() * 6));
         }
       }
-      for (const t2 of sides2) box(-0.249 + t2 * 0.27, 1.801, -0.139, 0.033, 0.421, 0.046, walnut3, "wood");
+      for (const t of sides2) box(-0.249 + t * 0.27, 1.801, -0.139, 0.033, 0.421, 0.046, walnut3, "wood");
       picture(-0.249, 2.073, -0.103, 0, sketch2(title, c), 0.723, 0.881);
       roller(0.611, 1.604, 0.012, 0.924, c);
     });
@@ -70662,7 +70687,7 @@ void main(){
     });
   }
   function studio2(n, s) {
-    const [, , , , t2, , u] = homes[n], title = s < 0 ? t2 : u;
+    const [, , , , t, , u] = homes[n], title = s < 0 ? t : u;
     const c = s < 0 ? homes[n][2] : [navy, scarlet2, tea2, rose][Math.floor(n / 2) % 4];
     bath(s, c);
     group(0.426 * s, 0, -4.57, s * half13, () => kitchen2(3.016, c, n + s, s));
@@ -71039,9 +71064,9 @@ void main(){
               g2.rotate(pi / 12);
             }
             for (let i = 0; i < 539; i++) {
-              const r4 = random() * 181, t2 = random() * pi * 2;
+              const r4 = random() * 181, t = random() * pi * 2;
               g2.beginPath();
-              g2.arc(r4 * Math.cos(t2), r4 * Math.sin(t2), random() * 1.644, 0, pi * 2);
+              g2.arc(r4 * Math.cos(t), r4 * Math.sin(t), random() * 1.644, 0, pi * 2);
               g2.fill();
             }
           });
@@ -71092,7 +71117,7 @@ void main(){
       supports(0, 0, 0.762, 0.734, 0.274);
       pad(0, 0.37, 0, 0.954, 0.311, 0.842, c);
       pad(0, 0.736, -0.344, 0.894, 0.792, 0.252, c, 0, -0.164);
-      for (const t2 of sides2) pad(t2 * 0.434, 0.602, 0, 0.174, 0.321, 0.796, c);
+      for (const t of sides2) pad(t * 0.434, 0.602, 0, 0.174, 0.321, 0.796, c);
       pad(0.096, 0.702, -0.113, 0.461, 0.402, 0.197, brass10, 0.17, -0.183);
     });
   }
@@ -71128,7 +71153,7 @@ void main(){
         for (let j = 0; j < 5; j++)
           group(-4.367 + j * 0.533, 0, -2.871, j % 2 ? 0.47 : -0.47, () => {
             wall(0, 1.09, 0, 0.586, 2.157, 0.052, walnut3, "wood");
-            for (const t2 of sides2) box(0, 1.095, t2 * 0.029, 0.509, 1.972, 0.014, j % 2 ? rose : c, "pinetwill");
+            for (const t of sides2) box(0, 1.095, t * 0.029, 0.509, 1.972, 0.014, j % 2 ? rose : c, "pinetwill");
           });
         floorcloth(2.718, -3.326, 3.227, 2.266, "tartan", 15382928, 0.068);
         handhold(
@@ -71196,7 +71221,7 @@ void main(){
       group(0, 0, 0, j * 2 * pi / 3, () => {
         gouge();
         rod(0.431, 0.213, 0, 0.023, 0.45, brass10, 0, 0.336);
-        for (const t2 of sides2) rod(0.217, 0.858, 0.024 * t2, 0.023, 1.184, walnut3, 0, 0.336);
+        for (const t of sides2) rod(0.217, 0.858, 0.024 * t, 0.023, 1.184, walnut3, 0, 0.336);
         for (const h of [0.358, 1.187])
           box((1.451 - h) * 0.35, h, 0, 0.083, 0.063, 0.099, brass10, "white", 0, 0, 0.336);
         rod(0.127, 0.797, 0, 0.013, 0.291, brass10, 0, half13);
@@ -71207,8 +71232,8 @@ void main(){
     rod(0.022, 1.562, 0, 0.043, 0.461, brass10, 0, half13);
     rod(-0.209, 1.562, 0, 0.081, 0.037, ink10, 0, half13);
     const tilt = 0.308;
-    function tube3(t2, r4, len, color2, offset = 0) {
-      rod(0, 1.695 + Math.sin(tilt) * t2 + offset, Math.cos(tilt) * t2, r4, len, color2, half13 - tilt);
+    function tube3(t, r4, len, color2, offset = 0) {
+      rod(0, 1.695 + Math.sin(tilt) * t + offset, Math.cos(tilt) * t, r4, len, color2, half13 - tilt);
     }
     tube3(0, 0.104, 1.316, 13143106);
     tube3(0.661, 0.124, 0.192, ink10);
@@ -71216,7 +71241,7 @@ void main(){
     tube3(0.773, 0.104, 9e-3, 1521483);
     tube3(0.774, 0.09, 0.012, 3236470);
     tube3(-0.603, 0.116, 0.174, ink10);
-    for (const t2 of [-0.668, -0.565, -0.25, -0.165, 0.21, 0.266, 0.573, 0.712]) tube3(t2, 0.116, 0.018, brass10);
+    for (const t of [-0.668, -0.565, -0.25, -0.165, 0.21, 0.266, 0.573, 0.712]) tube3(t, 0.116, 0.018, brass10);
     tube3(-0.741, 0.054, 0.181, brass10);
     tube3(-0.859, 0.041, 0.141, ink10);
     tube3(-0.919, 0.057, 0.038, brass10);
@@ -71244,9 +71269,9 @@ void main(){
     const potColors = [12474421, 5209715, 3296599, 15062703, 12088130];
     function tendril(x, y, z, h) {
       for (let j = 0; j < 9; j++) {
-        const t2 = j / 9;
-        const dx = x + 0.042 * Math.sin(5 * t2), Y = y - h * t2;
-        box(dx, Y - h * 0.058, z, 7e-3, h * 0.124, 7e-3, tea2, "white", 0, 0, 0.206 / h * Math.cos(t2 * 5));
+        const t = j / 9;
+        const dx = x + 0.042 * Math.sin(5 * t), Y = y - h * t;
+        box(dx, Y - h * 0.058, z, 7e-3, h * 0.124, 7e-3, tea2, "white", 0, 0, 0.206 / h * Math.cos(t * 5));
         const k = j % 2 ? 1 : -1;
         add(
           "blade",
@@ -71293,20 +71318,20 @@ void main(){
       if (i % 2) rod(x, y + r4 * 1.117, z, r4 * 0.937, r4 * 0.112, brass10);
       const base = y + 1.779 * r4;
       for (let j = 0; j < 8; j++) {
-        const h = r4 * (1.393 + random() * 2.45), t2 = j * 2.399 + i;
+        const h = r4 * (1.393 + random() * 2.45), t = j * 2.399 + i;
         const a = 0.463 + random() * 0.561;
         add(
           "blade",
-          x + h * 0.323 * Math.sin(t2),
+          x + h * 0.323 * Math.sin(t),
           base + h * 0.359,
-          z + h * 0.323 * Math.cos(t2),
+          z + h * 0.323 * Math.cos(t),
           r4 * (0.48 + random() * 0.566),
           h,
           r4 * 1.327,
           foliage2[(i + j) % 6],
           "white",
           a,
-          t2,
+          t,
           0.145
         );
       }
@@ -71324,7 +71349,7 @@ void main(){
       for (let a of sides2) wall(1.261 * a, 1.034, 0, 0.042, 2.066, 0.503, walnut3, "wood");
       solid(0, 0.773, 0, 2.634, 1.519, 0.462);
     });
-    for (let t2 of sides2) box(0, 2.827, -1.37 + t2 * 0.492, 9.614, 0.064, 0.053, tea2);
+    for (let t of sides2) box(0, 2.827, -1.37 + t * 0.492, 9.614, 0.064, 0.053, tea2);
     for (let i = 0; i < 9; i++) {
       const x = -3.951 + i * 0.941, z = -1.37 + (i % 2 ? 0.492 : -0.492), h = 1.865 + 0.179 * (i % 3);
       rod(x, h + (2.829 - h) / 2, z, 8e-3, 2.829 - h, brass10);
@@ -71345,8 +71370,8 @@ void main(){
       rod(0, 0.611, 0, 0.31, 0.021, 5255714);
       rod(0, 1.203, 0, 0.045, 1.236, walnut3);
       for (let i = 0; i < 8; i++) {
-        const t2 = i * 2.4;
-        group(0, 1.194 + 0.091 * i, 0, t2, () => {
+        const t = i * 2.4;
+        group(0, 1.194 + 0.091 * i, 0, t, () => {
           rod(0.164, 0.136, 0, 0.014, 0.465, walnut3, 0, -0.892);
           for (let j = 0; j < 8; j++) {
             const a = j * 2.31;
@@ -71398,8 +71423,8 @@ void main(){
   ]);
   function apartmentArt() {
     const pillow = shapes.cushion = new SphereGeometry(0.5, 20, 12), pos = pillow.attributes.position;
-    function square2(t2) {
-      return Math.sign(t2) * Math.pow(Math.abs(2 * t2), 0.482) * 0.5;
+    function square2(t) {
+      return Math.sign(t) * Math.pow(Math.abs(2 * t), 0.482) * 0.5;
     }
     for (let i = 0; i < pos.count; i++) {
       const x = square2(pos.getX(i)), y = square2(pos.getY(i)), z = square2(pos.getZ(i));
@@ -71456,10 +71481,10 @@ void main(){
         c.fillStyle = hex2(base);
         c.fillRect(0, 0, w, h);
         for (let j = 0; j < 9; j++) {
-          const t2 = 6 + 4 * j;
+          const t = 6 + 4 * j;
           c.lineWidth = j % 3 + 1;
           c.strokeStyle = j % 2 ? hex2(paper6) : "#271921";
-          c.strokeRect(t2, t2, w - 2 * t2, h - 2 * t2);
+          c.strokeRect(t, t, w - 2 * t, h - 2 * t);
         }
         if (i % 3 === 0) {
           for (let k = 0; k < 132; k++) {
@@ -71797,14 +71822,14 @@ void main(){
             ball(0.084 * side, y, -0.041, 0.012, 0.036, 0.033, brass);
           }
           for (let j = 0; j < 14; j++) {
-            let t2 = j * 0.462;
+            let t = j * 0.462;
             let X = (a) => side * (0.129 + 0.014 * sin33(a) - 0.036 * a / 6.53);
             line2(
-              X(t2),
-              0.545 + 0.037 * t2,
+              X(t),
+              0.545 + 0.037 * t,
               0.018,
-              X(t2 + 0.462),
-              0.545 + 0.037 * (t2 + 0.462),
+              X(t + 0.462),
+              0.545 + 0.037 * (t + 0.462),
               0.018,
               8e-3,
               1905166,
@@ -72063,8 +72088,8 @@ void main(){
     for (let dx of [-0.049, 0.058]) {
       let z = -2.21 + 0.587 + dx;
       line2(-3.727, 0.616, z, -3.599, 0.616, z - 0.011, 9e-3, black4);
-      for (let t2 = -4; t2 <= 4; t2++)
-        line2(-3.599, 0.616, z - 0.011, -3.483, 0.614, z + t2 * 0.01, 1e-3, silver9, "twig");
+      for (let t = -4; t <= 4; t++)
+        line2(-3.599, 0.616, z - 0.011, -3.483, 0.614, z + t * 0.01, 1e-3, silver9, "twig");
     }
     group(-1.714, 0, -6.464, 0.09, () => {
       pole(0, 0.48, 0, 0.027, 0.942, black4);
@@ -72129,10 +72154,10 @@ void main(){
     function stand(x, z, h, r4, swing = 0) {
       pole(x, h * 0.5, z, 8e-3, h, silver9, "white", "metal");
       pole(x, h * 0.289, z, 0.014, h * 0.572, iron);
-      for (let t2 of [0.141, 0.2, h * 0.56, h - 0.022]) {
-        pole(x, t2, z, 0.019, 0.023, silver9);
-        line2(x, t2, z, x + 0.024, t2, z + 0.024, 4e-3, brass);
-        box(x + 0.026, t2, z + 0.027, 0.017, 9e-3, 5e-3, iron, "white", 0.441);
+      for (let t of [0.141, 0.2, h * 0.56, h - 0.022]) {
+        pole(x, t, z, 0.019, 0.023, silver9);
+        line2(x, t, z, x + 0.024, t, z + 0.024, 4e-3, brass);
+        box(x + 0.026, t, z + 0.027, 0.017, 9e-3, 5e-3, iron, "white", 0.441);
       }
       for (let k = 0; k < 3; k++) {
         let a = k * twopi / 3 + swing, X = r4 * cos32(a), Z = r4 * sin33(a);
@@ -72173,7 +72198,7 @@ void main(){
                 74e-5,
                 silver9
               );
-            for (let t2 of [-1, 1]) box((r4 - 0.013) * t2, -d / 2 - 6e-3, 0, 0.018, 4e-3, 0.054, brass);
+            for (let t of [-1, 1]) box((r4 - 0.013) * t, -d / 2 - 6e-3, 0, 0.018, 4e-3, 0.054, brass);
             line2(-0.121, d * 0.5 + 0.012, -0.113, 0.121, d * 0.5 + 0.012, 0.11, 56e-4, 13610084);
             line2(-0.137, d * 0.5 + 0.021, -0.064, 0.119, d * 0.5 + 0.024, 0.063, 58e-4, pineStick);
           }
@@ -72243,8 +72268,8 @@ void main(){
           }
           add("ride", 0, 0, 0, r4, r4 * up, r4, 12753742, "white", 0, 0, 0, "metal");
           for (let j = 0; j < 38; j++) {
-            let t2 = 0.295 + 0.019 * j;
-            ring(0, r4 * 0.073 * (1 - t2) * up, 0, t2 * r4, 59e-5, j % 4 ? 14265183 : 9528885, half20, 0, "metal");
+            let t = 0.295 + 0.019 * j;
+            ring(0, r4 * 0.073 * (1 - t) * up, 0, t * r4, 59e-5, j % 4 ? 14265183 : 9528885, half20, 0, "metal");
           }
           pole(0, 0.041, 0, 0.018, 0.018, black4);
           box(0, 0.057, 0, 0.053, 0.019, 9e-3, silver9);
@@ -72854,12 +72879,12 @@ void main(){
         );
       }
       for (let k = 0; k < 51; k++) {
-        const t2 = k * 2.391, r4 = 15e-4 + 39e-4 * Math.abs(sin35(k * 2.8)) ** 4;
+        const t = k * 2.391, r4 = 15e-4 + 39e-4 * Math.abs(sin35(k * 2.8)) ** 4;
         add(
           "pebble",
-          -0.059 + 0.171 * cos34(t2),
+          -0.059 + 0.171 * cos34(t),
           top3 + 0.26 * r4,
-          -0.216 + 0.067 * sin35(t2 * 3),
+          -0.216 + 0.067 * sin35(t * 3),
           r4,
           0.51 * r4,
           1.48 * r4,
@@ -73218,8 +73243,8 @@ void main(){
   function bentwood(x, z) {
     group(x, 0, z, -pi / 2 + (z < -5 ? 0.24 : z < -3 ? -0.126 : 0.041), () => {
       for (let s of [-1, 1])
-        for (let t2 of [-1, 1]) {
-          let u = 0.139 * s, v = 0.118 * t2;
+        for (let t of [-1, 1]) {
+          let u = 0.139 * s, v = 0.118 * t;
           line2(u, 0.416, v, u * 1.29, 0, v * 1.47, 0.011, iron);
           solid(1.17 * u, 0.211, v * 1.26, 0.044, 0.422, 0.061);
         }
@@ -73384,9 +73409,9 @@ void main(){
         pole(0, 6e-3, 0, 0.015, 0.012, white4);
         add("ball", -3e-3, 0.024, 0, 0.019, 0.033, 0.013, white4, "white", 0, 0, 0.221);
         add("ball", 3e-3, 0.04, 0, 0.026, 0.015, 0.013, white4, "white", 0, 0, -0.395);
-        for (let t2 of [-1, 1]) {
-          ball(-4e-3, 0.047, 4e-3 * t2, 4e-3, 0.01, 3e-3, white4);
-          ball(5e-3, 0.042, t2 * 6e-3, 2e-3, 2e-3, 2e-3, iron);
+        for (let t of [-1, 1]) {
+          ball(-4e-3, 0.047, 4e-3 * t, 4e-3, 0.01, 3e-3, white4);
+          ball(5e-3, 0.042, t * 6e-3, 2e-3, 2e-3, 2e-3, iron);
         }
       });
       flat(
@@ -73743,9 +73768,9 @@ void main(){
             d += swell;
             if (y >= 0.025) y += swell + r4(-2e-3, 2e-3);
           } else if (y > 0.017) y += r4(-1e-3, 2e-3);
-          let t2 = a + variant * pi * 0.5;
+          let t = a + variant * pi * 0.5;
           pos.push(sin38(a) * d, y, cos37(a) * d);
-          uv.push(0.5 + d * sin38(t2) * 1.89, 0.5 - d * cos37(t2) * 1.89);
+          uv.push(0.5 + d * sin38(t) * 1.89, 0.5 - d * cos37(t) * 1.89);
           if (j && k) {
             const u = j * n + k;
             idx.push(u - n - 1, u, u - 1, u, u - n - 1, u - n);
@@ -74277,10 +74302,10 @@ void main(){
       if (x <= 0.39 || Math.abs(z) > 0.178) return storey(landing2);
       const lane = x > 0.564 ? 1 : 0;
       const part = (0.178 + (lane ? z : -z)) / 0.356;
-      const t2 = Math.min(1, Math.ceil(part * treads) / treads);
-      if (lane === 0) return storey((last3 > storey(1.51) ? 2 : 0) + t2);
+      const t = Math.min(1, Math.ceil(part * treads) / treads);
+      if (lane === 0) return storey((last3 > storey(1.51) ? 2 : 0) + t);
       if (last3 < storey(0.5) || last3 > storey(2.5)) return storey(landing2);
-      return storey(1 + t2);
+      return storey(1 + t);
     });
     const run2 = Math.hypot(rise2, 0.356);
     canvas("clothMeasure", 72, 1760, (c, w, h) => {
@@ -74449,7 +74474,7 @@ void main(){
     }
     line2(0, hub, -0.019, 0, hub, 0.019, 3e-3, brass);
     for (let k = 0; k < 12; k++) {
-      const t2 = k * pi / 6, x = r4 * Math.sin(t2), y = r4 * Math.cos(t2);
+      const t = k * pi / 6, x = r4 * Math.sin(t), y = r4 * Math.cos(t);
       animateParts(
         0,
         hub,
@@ -74465,7 +74490,7 @@ void main(){
         x,
         hub + y,
         0,
-        (m, v) => m.makeTranslation(r4 * Math.sin(t2 + v * 0.21) - x, r4 * Math.cos(t2 + v * 0.21) - y, 0),
+        (m, v) => m.makeTranslation(r4 * Math.sin(t + v * 0.21) - x, r4 * Math.cos(t + v * 0.21) - y, 0),
         () => {
           const paint4 = [red10, cream, 4624002, 14984242][k % 4];
           box(x, hub + y - 4e-3, 0, 0.012, 59e-4, 0.017, paint4);
@@ -74872,7 +74897,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeRotationZ(0.022 * sin39(t2 * 1.31 + i)),
+        (m, t) => m.makeRotationZ(0.022 * sin39(t * 1.31 + i)),
         () => {
           line2(0, 0, 0, 0, -0.146, 0, 12e-4, 13943453);
           ball(0, -0.181, 0, 0.113, 0.128, 0.123, beech);
@@ -75016,7 +75041,7 @@ void main(){
           0,
           0,
           0,
-          (m, t2) => m.makeRotationZ(0.038 * sin39(0.961 * t2 + i)),
+          (m, t) => m.makeRotationZ(0.038 * sin39(0.961 * t + i)),
           () => {
             line2(0, 0, 0, 0, -drop2 + 0.389, 0, 21e-4, iron);
             ball(0, -drop2, 0, 0.752, 0.839, 0.75, cream);
@@ -75062,8 +75087,8 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => {
-          const a = t2 * 0.533 - 0.361 * j;
+        (m, t) => {
+          const a = t * 0.533 - 0.361 * j;
           m.makeRotationY(atan2(-0.892 * cos38(a), -1.247 * sin39(a))).setPosition(...at2(a));
         },
         () => {
@@ -75245,11 +75270,11 @@ void main(){
     const dark13 = "#1c1b1c";
     const strong = "900 41px Arial";
     const w = 240;
-    const rect = (x, y, a, b, t2) => {
-      c.fillStyle = t2;
+    const rect = (x, y, a, b, t) => {
+      c.fillStyle = t;
       c.fillRect(x, y, a, b);
     };
-    const disk3 = (x, y, a, t2) => ellipse(c, x, y, a, a, t2);
+    const disk3 = (x, y, a, t) => ellipse(c, x, y, a, a, t);
     rect(0, 0, w, w, bg);
     c.save();
     switch (i % 11) {
@@ -75700,7 +75725,7 @@ void main(){
             X,
             h - 0.039,
             face3 + 0.031,
-            (m, t2) => m.makeRotationZ(0.277 * sin40(8 * t2) + 0.13 * cos40(t2 * 17 + s) + 0.141),
+            (m, t) => m.makeRotationZ(0.277 * sin40(8 * t) + 0.13 * cos40(t * 17 + s) + 0.141),
             () => box(X, h + 0.02, face3 + 0.031, 4e-3, 0.107, 5e-3, 4465174),
             7
           );
@@ -75799,7 +75824,7 @@ void main(){
       handhold("repair stool", point(0, 0, 0), point(1, 0, 0), 0.764, 0.572, top4, false, -0.131);
       wall(0, 0.343, 0, 0.764, 0.038, 0.572, 9786419, "wood");
       for (let s of [-1, 1])
-        for (let t2 of [-1, 1]) wall(s * 0.297, 0.156, t2 * 0.222, 0.044, 0.342, 0.044, 3682339);
+        for (let t of [-1, 1]) wall(s * 0.297, 0.156, t * 0.222, 0.044, 0.342, 0.044, 3682339);
       box(0, 0.533, -0.254, 0.691, 0.333, 0.014, dark9, "white", 0, -0.09);
       for (let k = -11; k <= 11; k++)
         box(0.026 * k, 0.603, -0.24, 9e-3, 0.083, 9e-3, 5195318, "white", 0, -0.09, 0, "metal");
@@ -75918,7 +75943,7 @@ void main(){
           ring(0, 0.417, 0, 0.079, 0.013, navy4, pi / 2);
           pole(0, 0.414, 0, 0.023, 0.816, oak12, "wood");
           for (let j = 0; j < 17; j++) {
-            const p = (t2) => [0.065 * (cos40(t2 * pi) - 1), 0.817 + 0.066 * sin40(t2 * pi), 0];
+            const p = (t) => [0.065 * (cos40(t * pi) - 1), 0.817 + 0.066 * sin40(t * pi), 0];
             line2(...p(j / 17), ...p((j + 1) / 17), 0.016, oak12);
           }
           line2(-0.127, 0.827, 0, -0.111, 0.681, 0.032, 37e-4, 6502176);
@@ -76029,7 +76054,7 @@ void main(){
     );
     for (let i = 0; i < 35; i++) {
       const a = 1.582 * i;
-      const p = (t2) => [1.734 + 0.011 * cos40(t2 * 1.582), 1.019 + 0.011 * sin40(t2 * 1.582), -1.866 - 47e-4 * t2];
+      const p = (t) => [1.734 + 0.011 * cos40(t * 1.582), 1.019 + 0.011 * sin40(t * 1.582), -1.866 - 47e-4 * t];
       line2(...p(i), ...p(i + 1), 22e-4, dark9, "rod");
     }
     hiFi();
@@ -76059,8 +76084,8 @@ void main(){
       0,
       0,
       (m) => {
-        const t2 = (performance.now() - struck) / 254;
-        m.makeTranslation(0, t2 < 1 ? -0.016 * sin41(pi * t2) ** 2 : 0, 0);
+        const t = (performance.now() - struck) / 254;
+        m.makeTranslation(0, t < 1 ? -0.016 * sin41(pi * t) ** 2 : 0, 0);
       },
       () => {
         pole(0, 0.103, 0, 6e-3, 0.031, iron);
@@ -76087,7 +76112,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => {
+        (m, t) => {
           const age = (performance.now() - reply) * 1e-3;
           const out = Math.min(1, Math.max(0, Math.min((age - 0.31) * 3.7, (3.1 - age) * 2.43)));
           const bob = 8e-3 * sin41(age * 12.52);
@@ -76130,7 +76155,7 @@ void main(){
         0,
         0.2,
         0,
-        (m, t2) => m.makeRotationY(-pi * 2 * (61500 + t2) / (j ? 3600 : 43200)),
+        (m, t) => m.makeRotationY(-pi * 2 * (61500 + t) / (j ? 3600 : 43200)),
         () => {
           box(0, 0.2 + j * 3e-3, -(j ? 0.04 : 0.024), 6e-3, 2e-3, j ? 0.086 : 0.056, cream);
         },
@@ -76186,7 +76211,7 @@ void main(){
       0,
       0.119,
       0.128,
-      (m, t2) => m.makeRotationZ(0.426 * cos41(pi * 2 * t2)),
+      (m, t) => m.makeRotationZ(0.426 * cos41(pi * 2 * t)),
       () => {
         box(0, 0.255, 0.13, 0.013, 0.301, 9e-3, brass, "white", 0, 0, 0, "metal");
         eased(0, 0.233, 0.142, 0.05, 0.029, 0.022, nickel2, 0, 0, 0, "metal");
@@ -76285,7 +76310,7 @@ void main(){
       0,
       2.131,
       0.117,
-      (m, t2) => m.makeRotationZ(0.137 * sin41(3.51 * t2 + 0.721)),
+      (m, t) => m.makeRotationZ(0.137 * sin41(3.51 * t + 0.721)),
       () => {
         box(0, 1.661, 0.117, 0.03, 0.996, 0.026, bronze8);
         ball(0, 1.344, 0.147, 0.201, 0.201, 0.056, gold6, "white", "metal");
@@ -76326,7 +76351,7 @@ void main(){
       x,
       y,
       0.177,
-      (m, t2) => m.makeRotationZ(phase + t2 * 2 * pi * spin),
+      (m, t) => m.makeRotationZ(phase + t * 2 * pi * spin),
       () => {
         add(name, x, y, 0.166, r4, r4, 0.027, c, "white", 0, 0, 0, "metal");
         ring(x, y, 0.196, r4 * 0.874, 47e-4, gold6);
@@ -76365,7 +76390,7 @@ void main(){
           0,
           2.094,
           0.26,
-          (m, t2) => hands(m, t2, i ? 3600 : 43200),
+          (m, t) => hands(m, t, i ? 3600 : 43200),
           () => {
             box(0, 2.277 + i * 0.054, 0.251 + i * 0.029, 0.018 + i * 7e-3, 0.486 + i * 0.214, 0.012, cream);
           },
@@ -76390,7 +76415,7 @@ void main(){
         box(0, y + 0.037, 0.389, 2.471, 9e-3, 0.012, bronze8);
       }
       for (let s of sides3) {
-        for (let t2 of sides3) pole(1.154 * s, 0.988, 0.324 * t2, 0.014, 0.442, brass, "white", "metal");
+        for (let t of sides3) pole(1.154 * s, 0.988, 0.324 * t, 0.014, 0.442, brass, "white", "metal");
         plane(1.158 * s, 0.981, 0, 0.653, 0.445, 16777215, "white", pi / 2, 0, 0, "vitrine");
         line2(1.158 * s, 1.205, -0.324, 1.158 * s, 1.205, 0.324, 0.014, brass);
         box(0, 1.206, s * 0.324, 2.323, 0.028, 0.032, brass, "white", 0, 0, 0, "metal");
@@ -76790,12 +76815,12 @@ void main(){
   function weights2() {
     for (const s of sides4) {
       const x = 0.214 * s, z = 0.151, drop2 = s > 0 ? 0.886 : 0.622;
-      const fall = (t2) => 0.257 * (t2 / 604800 % 1);
+      const fall = (t) => 0.257 * (t / 604800 % 1);
       animateParts(
         x,
         1.548,
         z,
-        (m, t2) => m.makeScale(1, 1 + fall(t2) / drop2, 1),
+        (m, t) => m.makeScale(1, 1 + fall(t) / drop2, 1),
         () => {
           for (let i = 0; i < 2; i++) {
             const X = x + (i - 0.5) * 0.037;
@@ -76811,7 +76836,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeTranslation(0, -fall(t2), 0),
+        (m, t) => m.makeTranslation(0, -fall(t), 0),
         () => {
           add("pole", x, Y, z, 0.049, 0.024, 0.049, brass, "white", pi / 2, 0, 0, "metal");
           pole(x, Y - 0.034, z, 7e-3, 0.057, brass);
@@ -76849,7 +76874,7 @@ void main(){
         0,
         1.551,
         -0.091,
-        (m, t2) => m.makeRotationZ(0.144 * sin42(pi * t2)),
+        (m, t) => m.makeRotationZ(0.144 * sin42(pi * t)),
         () => {
           for (let i = -2; i <= 2; i++)
             pole(0.012 * i, 1.006, -0.091, 49e-4, 1.089, i % 2 ? silver12 : gold7, "white", "metal");
@@ -77124,7 +77149,7 @@ void main(){
         c.fillText(watch, 300, 148, 435);
         c.fillStyle = warn2 ? "#b71712" : "#133258";
         c.font = "bold italic 34px Georgia";
-        note2.split("|").forEach((t2, i) => c.fillText(t2, 299, 233 + 44 * i, 435));
+        note2.split("|").forEach((t, i) => c.fillText(t, 299, 233 + 44 * i, 435));
         if (warn2) {
           c.strokeStyle = c.fillStyle;
           c.lineWidth = 6;
@@ -77143,10 +77168,10 @@ void main(){
       ring2(-0.066, 52e-5, 0, 321e-5, 681e-6, brass, pi / 2);
       pole(-0.066, 43e-5, 0, 256e-5, 59e-5, 4336159);
       for (let s of [-1, 1]) {
-        const pt = (t2) => [
-          -0.066 - 0.052 * sin43(t2 * pi * 0.79),
-          983e-6 + 174e-5 * sin43(pi * t2),
-          s * 0.012 * t2 - 0.016 * t2 * t2
+        const pt = (t) => [
+          -0.066 - 0.052 * sin43(t * pi * 0.79),
+          983e-6 + 174e-5 * sin43(pi * t),
+          s * 0.012 * t - 0.016 * t * t
         ];
         for (let i = 0; i < 14; i++) line2(...pt(i / 14), ...pt((i + 1) / 14), 47e-5, cream, "twig");
       }
@@ -77256,11 +77281,11 @@ void main(){
         if (i === 2)
           for (let s of [-1, 1])
             for (let j = 0; j < 15; j++) {
-              const t2 = 0.21 + j * 0.023;
+              const t = 0.21 + j * 0.023;
               ring(
-                a + (x - a) * t2 + s * 0.039,
-                b + (y - b) * t2,
-                c + (z - c) * t2,
+                a + (x - a) * t + s * 0.039,
+                b + (y - b) * t,
+                c + (z - c) * t,
                 0.013,
                 27e-4,
                 silver13,
@@ -77384,8 +77409,8 @@ void main(){
     );
   }
   function canvasTail(w, d, H) {
-    const span = 0.142, side = -0.041, reach2 = 0.761, lip3 = d * 0.5 + turnout;
-    workshop(point(0, 0, 0), point(1, 0, 0), w, d, H, side, span, reach2, "Down the canvas strap");
+    const span = 0.142, side = -0.041, reach3 = 0.761, lip3 = d * 0.5 + turnout;
+    workshop(point(0, 0, 0), point(1, 0, 0), w, d, H, side, span, reach3, "Down the canvas strap");
     canvas(
       "toolroll",
       128,
@@ -77417,7 +77442,7 @@ void main(){
       8e4
     );
     profiledSurface(() => {
-      const slope3 = Math.atan2(H, reach2), len = Math.hypot(H, reach2), z = lip3 + reach2 / 2;
+      const slope3 = Math.atan2(H, reach3), len = Math.hypot(H, reach3), z = lip3 + reach3 / 2;
       box(
         side,
         H * 0.5 - 1e-3 * cos44(slope3),
@@ -77434,11 +77459,11 @@ void main(){
       box(side, H + 53e-5, lip3 - 0.061, span, 1e-3, 0.122, 11703909);
       for (let s of [-1, 1]) {
         const q3 = side + s * span * 0.487;
-        line2(q3, 1e-3, lip3 + reach2, q3, H + 9e-4, lip3, 171e-5, 14599834, "twig");
+        line2(q3, 1e-3, lip3 + reach3, q3, H + 9e-4, lip3, 171e-5, 14599834, "twig");
         line2(q3, H + 9e-4, lip3, q3, H + 9e-4, lip3 - 0.121, 16e-4, 2379337, "twig");
       }
-      ring(side, 3e-3, lip3 + reach2 + 0.024, 0.025, 33e-4, brass, pi / 2);
-      line2(side, 0, lip3 + reach2, side, 2e-3, lip3 + reach2 + 0.016, 8e-3, 11703909, "twig");
+      ring(side, 3e-3, lip3 + reach3 + 0.024, 0.025, 33e-4, brass, pi / 2);
+      line2(side, 0, lip3 + reach3, side, 2e-3, lip3 + reach3 + 0.016, 8e-3, 11703909, "twig");
     });
   }
   function drawer(x) {
@@ -77930,8 +77955,8 @@ void main(){
         box(0, 0.302, s * 0.263, 1.05, 0.201, 0.023, red13);
         box(0, 0.402, s * 0.263, 1.07, 0.023, 0.033, ivory8);
         box(0.516 * s, 0.302, 0, 0.025, 0.207, 0.508, red13);
-        for (const t2 of sides5) {
-          const x = 0.375 * t2;
+        for (const t of sides5) {
+          const x = 0.375 * t;
           line2(x, 0.117, s * 0.212, x, 0.117, s * 0.298, 0.117, ink12);
           line2(x, 0.117, s * 0.299, x, 0.117, s * 0.309, 0.08, ivory8);
           line2(x, 0.117, s * 0.309, x, 0.117, s * 0.317, 0.053, red13);
@@ -77987,7 +78012,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeRotationY(5 * t2),
+        (m, t) => m.makeRotationY(5 * t),
         () => {
           add("cap", 0, 0.043, 0, 0.143, 0.084, 0.143, 14979356, "white", pi);
           pole(0, 0.086, 0, 0.077, 0.011, red13);
@@ -78026,7 +78051,7 @@ void main(){
       solid(0, 0.334, 0, 1.217, 0.668, 0.553);
       for (const s of sides5) {
         box(0, 0.061, 0.22 * s, 1.26, 0.055, 0.041, ink12);
-        for (const t2 of sides5) box(0.613 * s, 0.352, t2 * 0.218, 0.038, 0.704, 0.044, ink12);
+        for (const t of sides5) box(0.613 * s, 0.352, t * 0.218, 0.038, 0.704, 0.044, ink12);
         box(s * 0.613, 0.698, 0, 0.037, 0.032, 0.485, ink12);
       }
       for (let j = 0; j < 4; j++) {
@@ -78068,7 +78093,7 @@ void main(){
       solid(0, 0.138, 0, 0.546, 0.276, 0.41);
       box(0, 0.035, 0, 0.553, 0.051, 0.407, 11501125, "wood");
       for (const s of sides5) {
-        for (const t2 of sides5) box(s * 0.251, 0.154, t2 * 0.172, 0.036, 0.308, 0.036, 11566663, "wood");
+        for (const t of sides5) box(s * 0.251, 0.154, t * 0.172, 0.036, 0.308, 0.036, 11566663, "wood");
         for (let k = 0; k < 3; k++) {
           box(0, 0.07 + 0.086 * k, s * 0.201, 0.56, 0.069, 0.019, 15383167, "wood");
           box(s * 0.279, 0.07 + 0.086 * k, 0, 0.019, 0.069, 0.414, 14198381, "wood");
@@ -78313,12 +78338,12 @@ void main(){
   function metal5(x, y, z, w, h, d, c = gilt2, ry = 0, rx = 0, rz = 0) {
     box(x, y, z, w, h, d, c, "white", ry, rx, rz, "metal");
   }
-  function legs(x, z, w, d, h, c = walnut5, t2 = 0.074) {
+  function legs(x, z, w, d, h, c = walnut5, t = 0.074) {
     for (const a of [-1, 1])
       for (const b of [-1, 1]) {
-        const X = x + a * (w / 2 - t2 * 1.1), Z = z + b * (d / 2 - t2 * 1.1);
-        wall(X, h * 0.5, Z, t2, h, t2, c, "wood");
-        metal5(X, 0.052, Z, t2 + 8e-3, 0.104, t2 + 8e-3);
+        const X = x + a * (w / 2 - t * 1.1), Z = z + b * (d / 2 - t * 1.1);
+        wall(X, h * 0.5, Z, t, h, t, c, "wood");
+        metal5(X, 0.052, Z, t + 8e-3, 0.104, t + 8e-3);
       }
   }
   function table(x, z, w, d, h, c = oak14) {
@@ -78499,7 +78524,7 @@ void main(){
         x,
         1.107,
         -2.33,
-        (m, t2) => m.makeRotationY(-t2 * 3.49),
+        (m, t) => m.makeRotationY(-t * 3.49),
         () => {
           box(x + 0.164, 1.102, -2.33, 0.053, 3e-3, 2e-3, pewter);
           box(x - 0.038, 1.107, -2.33, 0.033, 2e-3, 0.014, ink13);
@@ -78641,14 +78666,14 @@ void main(){
           for (let j = 0; j < n; j++) {
             const end2 = (j + 1) * 1.091 - w / 2 - 0.043;
             if ((k === 2 || k === 3) && j === 0 && n === 6) {
-              for (let t2 = 0; t2 < 11; t2++)
+              for (let t = 0; t < 11; t++)
                 volume(
-                  14 + (k - 2) * 11 + t2,
-                  end2 - 0.956 + t2 * 0.09,
+                  14 + (k - 2) * 11 + t,
+                  end2 - 0.956 + t * 0.09,
                   h + 0.032,
                   0.245,
                   0.087,
-                  0.303 + 0.032 * Math.sin(t2 * 1.21),
+                  0.303 + 0.032 * Math.sin(t * 1.21),
                   0.264
                 );
               continue;
@@ -78731,14 +78756,14 @@ void main(){
     group(cx, 0.866, cz, 0, () => {
       box(0, 7e-3, 0, 3.053, 0.014, 2.351, 3630149);
       for (let i = 0; i < 64; i++) {
-        const t2 = i * pi / 32;
-        const r4 = Math.atan2(0.892 * Math.cos(t2), 1.247 * Math.sin(t2));
-        box(1.247 * Math.cos(t2), 0.019, 0.892 * Math.sin(t2), 0.031, 0.016, 0.197, walnut5, "white", r4 - pi / 2);
+        const t = i * pi / 32;
+        const r4 = Math.atan2(0.892 * Math.cos(t), 1.247 * Math.sin(t));
+        box(1.247 * Math.cos(t), 0.019, 0.892 * Math.sin(t), 0.031, 0.016, 0.197, walnut5, "white", r4 - pi / 2);
         for (const k of [-1, 1])
           metal5(
-            (1.247 + k * 0.069) * Math.cos(t2),
+            (1.247 + k * 0.069) * Math.cos(t),
             0.034,
-            (0.892 + k * 0.069) * Math.sin(t2),
+            (0.892 + k * 0.069) * Math.sin(t),
             0.142,
             0.014,
             0.017,
@@ -78760,10 +78785,10 @@ void main(){
         for (const a of [-1, 1])
           box(a * 0.312, 0.747, s * 0.351, 0.089, 1.667, 0.093, 4294552, "white", 0, 0, a * 0.399);
         for (let k = 0; k < 28; k++) {
-          const t2 = k * pi / 14;
+          const t = k * pi / 14;
           box(
-            1.221 * Math.sin(t2),
-            1.468 + 1.221 * Math.cos(t2),
+            1.221 * Math.sin(t),
+            1.468 + 1.221 * Math.cos(t),
             0.23 * s,
             0.293,
             0.052,
@@ -78772,19 +78797,19 @@ void main(){
             "white",
             0,
             0,
-            -t2
+            -t
           );
         }
       }
       for (let i = 0; i < 12; i++) {
-        const t2 = i * pi / 6, x = 1.213 * Math.sin(t2), y = 1.467 + 1.213 * Math.cos(t2);
+        const t = i * pi / 6, x = 1.213 * Math.sin(t), y = 1.467 + 1.213 * Math.cos(t);
         animateParts(
           0,
           1.467,
           0,
           (m, v) => m.makeRotationZ(-v * 0.21),
           () => {
-            box(x / 2, 1.467 + (y - 1.467) / 2, 0.226, 0.032, 1.218, 0.039, gilt2, "white", 0, 0, -t2);
+            box(x / 2, 1.467 + (y - 1.467) / 2, 0.226, 0.032, 1.218, 0.039, gilt2, "white", 0, 0, -t);
             bulb2(x, y, 0.292, 0.081);
           }
         );
@@ -78793,8 +78818,8 @@ void main(){
           y,
           0,
           (m, v) => m.makeTranslation(
-            1.213 * Math.sin(t2 + v * 0.21) - x,
-            1.467 + 1.213 * Math.cos(t2 + v * 0.21) - y,
+            1.213 * Math.sin(t + v * 0.21) - x,
+            1.467 + 1.213 * Math.cos(t + v * 0.21) - y,
             0
           ),
           () => {
@@ -78987,7 +79012,7 @@ void main(){
         x,
         y,
         z,
-        (m, t2) => hands(m, t2, d > 0.6 ? 3600 : 43200),
+        (m, t) => hands(m, t, d > 0.6 ? 3600 : 43200),
         () => box(
           x,
           y + r4 * d * 0.5,
@@ -79003,7 +79028,7 @@ void main(){
       x,
       y,
       z,
-      (m, t2) => hands(m, t2, 60),
+      (m, t) => hands(m, t, 60),
       () => {
         box(x, y + r4 * 0.318, z + 0.089, 0.016 * r4, 0.852 * r4, 4e-3, tomato2);
       }
@@ -79278,11 +79303,11 @@ void main(){
   function leafGeometry() {
     const p = [], u = [], tri = [];
     for (let j = 0; j <= 6; j++) {
-      const t2 = j / 6;
+      const t = j / 6;
       for (let i = -1; i <= 1; i++) {
-        const q3 = Math.pow(Math.sin(pi * t2), 0.68);
-        p.push(0.5 * q3 * i, t2 * (2.4 - 1.74 * t2) - 0.068 * Math.abs(i * q3), t2 * t2);
-        u.push(0.5 + 0.5 * i, t2);
+        const q3 = Math.pow(Math.sin(pi * t), 0.68);
+        p.push(0.5 * q3 * i, t * (2.4 - 1.74 * t) - 0.068 * Math.abs(i * q3), t * t);
+        u.push(0.5 + 0.5 * i, t);
         if (j && i > -1) {
           const a = j * 3 + i + 1;
           tri.push(a - 4, a - 3, a, a - 4, a, a - 1);
@@ -79309,7 +79334,7 @@ void main(){
         cylinder(0, 0.582, 0, 0.296, 9e-3, 2431258);
         solid(0, 0.278, 0, 0.472, 0.557, 0.472);
         for (let j = 0; j < 30; j++) {
-          const a = 2.4 * j, H = rand4(0.67, 1.93), reach2 = rand4(0.42, 0.81) * (1.58 - H * 0.428);
+          const a = 2.4 * j, H = rand4(0.67, 1.93), reach3 = rand4(0.42, 0.81) * (1.58 - H * 0.428);
           add(
             "frond",
             0,
@@ -79317,7 +79342,7 @@ void main(){
             0,
             rand4(0.091, 0.215) * (species ? 0.674 : 1),
             H * (species ? 1.31 : 1),
-            reach2,
+            reach3,
             pick3([4817974, 3763496, 5867321, 4482614, 6923582]),
             "jade",
             rand4(-0.17, 0.13),
@@ -79345,8 +79370,8 @@ void main(){
         c.fillRect(20, 118, 152, 106);
         c.fillStyle = "#aaa194";
         for (let j = 0; j < 12; j++) {
-          const t2 = rand4(15, 85);
-          c.fillRect(26 + j * 12, 222 - t2, 9, t2);
+          const t = rand4(15, 85);
+          c.fillRect(26 + j * 12, 222 - t, 9, t);
         }
         for (let j = 0; j < 4; j++)
           for (let k = 0; k < 48; k++) {
@@ -79567,12 +79592,12 @@ void main(){
       for (let y of [0.438, 0.531, 0.624]) trim5(0, y, 2.439, 0.874, 0.016, 0.011, silver15);
       trim5(0, 0.318, 2.419, 1.53, 0.035, 0.042, silver15);
       trim5(0, 0.354, -2.472, 1.57, 0.041, 0.029, silver15);
-      for (const t2 of [-1, 1]) {
-        trim5(0, 0.413, t2 > 0 ? 2.461 : -2.492, 0.34, 0.148, 0.019, 15115577);
-        trim5(t2 * 0.891, 0.967, 0.767, 0.223, 0.121, 0.158, c);
-        trim5(t2 * 0.916, 0.842, -0.062, 0.021, 0.038, 2.698, silver15, 0.03);
+      for (const t of [-1, 1]) {
+        trim5(0, 0.413, t > 0 ? 2.461 : -2.492, 0.34, 0.148, 0.019, 15115577);
+        trim5(t * 0.891, 0.967, 0.767, 0.223, 0.121, 0.158, c);
+        trim5(t * 0.916, 0.842, -0.062, 0.021, 0.038, 2.698, silver15, 0.03);
         box(
-          t2 * 0.805,
+          t * 0.805,
           1.176,
           type2 === 2 ? -0.55 : -0.214,
           0.057,
@@ -79582,21 +79607,21 @@ void main(){
           "white",
           0,
           0,
-          t2 * 0.264,
+          t * 0.264,
           "ledge"
         );
-        trim5(t2 * 0.583, 0.593, 2.401, 0.381, 0.151, 0.049, 16573613, 0, "glow");
-        trim5(t2 * 0.594, 0.612, -2.444, 0.361, 0.163, 0.058, 12987163, 0, "glow");
+        trim5(t * 0.583, 0.593, 2.401, 0.381, 0.151, 0.049, 16573613, 0, "glow");
+        trim5(t * 0.594, 0.612, -2.444, 0.361, 0.163, 0.058, 12987163, 0, "glow");
         for (const u of [-1, 1]) {
           for (const [X, r4, w, col] of [
             [0.838, 0.673, 0.233, 1513499],
             [0.957, 0.41, 0.015, silver15],
             [0.968, 0.25, 0.018, 3814707]
           ])
-            add("pole", t2 * X, 0.337, 1.454 * u, r4, w, r4, col, "white", 0, 0, pi / 2, "ledge");
+            add("pole", t * X, 0.337, 1.454 * u, r4, w, r4, col, "white", 0, 0, pi / 2, "ledge");
         }
-        if (taxi) trim5(t2 * 0.949, 0.648, 0, 0.011, 0.067, 2.024, dark10);
-        if (type2 === 1) trim5(0, 1.639, -0.593 + 0.586 * t2, 1.317, 0.087, 0.089, dark10);
+        if (taxi) trim5(t * 0.949, 0.648, 0, 0.011, 0.067, 2.024, dark10);
+        if (type2 === 1) trim5(0, 1.639, -0.593 + 0.586 * t, 1.317, 0.087, 0.089, dark10);
       }
       if (taxi) {
         trim5(0, 1.583, -0.143, 0.764, 0.131, 0.449, dark10);
@@ -79678,12 +79703,12 @@ void main(){
           const x = 65 + k * 128;
           g2.strokeStyle = "#ecd29b";
           g2.lineWidth = 4;
-          for (let t2 of [-1, 1]) {
+          for (let t of [-1, 1]) {
             g2.beginPath();
-            g2.ellipse(x + 22 * t2, 169, 21, 17, 0, 0, pi * 2);
+            g2.ellipse(x + 22 * t, 169, 21, 17, 0, 0, pi * 2);
             g2.stroke();
             g2.fillStyle = "#485c65";
-            g2.fillRect(x + 23 * t2 - 12, 213, 28, 52);
+            g2.fillRect(x + 23 * t - 12, 213, 28, 52);
           }
         }
       } else if (id === 2) {
@@ -79830,16 +79855,16 @@ void main(){
     if (j === 0 || j === 2) {
       const angle = dir < 0 ? 0 : pi;
       group(x, 0, z - dir * 5.413, angle, () => {
-        for (let t2 of [-1, 1])
-          group(3.731 * t2, 0, 0, 0, () => bay2(7.451, (id + (t2 > 0 ? 1 : 0)) % 8, j === 0 || t2 === 1, j !== 0));
+        for (let t of [-1, 1])
+          group(3.731 * t, 0, 0, 0, () => bay2(7.451, (id + (t > 0 ? 1 : 0)) % 8, j === 0 || t === 1, j !== 0));
         if (j !== 0) return;
         for (let i = 0; i < Math.min(4, Math.floor((h - 3.53) / 3.17)); i++) {
           group(1.392, 3.476 + i * 3.17, 0.511, 0, () => {
             trim5(0, 0, 0, 4.745, 0.093, 0.941, dark10);
             trim5(0, 0.883, 0.441, 4.779, 0.069, 0.056, dark10);
             for (let k = -8; k <= 8; k++) trim5(0.287 * k, 0.444, 0.446, 0.038, 0.888, 0.036, dark10);
-            for (let t2 of [-1, 1])
-              box(0, 1.582, t2 * 0.36, 4.848, 0.081, 0.065, dark10, "white", 0, 0, i % 2 ? -0.71 : 0.71, "ledge");
+            for (let t of [-1, 1])
+              box(0, 1.582, t * 0.36, 4.848, 0.081, 0.065, dark10, "white", 0, 0, i % 2 ? -0.71 : 0.71, "ledge");
             for (let k = -4; k <= 4; k++)
               trim5(0.397 * k, (i % 2 ? -1 : 1) * 0.338 * k + 1.588, 0, 0.324, 0.057, 0.754, dark10);
           });
@@ -79847,13 +79872,13 @@ void main(){
       });
     }
     group(x - s * 7.512, 0, z, -s * pi / 2, () => {
-      for (const t2 of [-1, 1])
+      for (const t of [-1, 1])
         group(
-          2.681 * t2,
+          2.681 * t,
           0,
           0,
           0,
-          () => bay2(5.349, 8 + (id + 4 + (t2 > 0 ? 1 : 0)) % 8, j < 3 && t2 < 0, j !== 0)
+          () => bay2(5.349, 8 + (id + 4 + (t > 0 ? 1 : 0)) % 8, j < 3 && t < 0, j !== 0)
         );
     });
   }
@@ -80645,6 +80670,7 @@ void main(){
       line2(9.829, -0.061 - j * 0.114, z - 0.069, 9.862, -0.061 - j * 0.114, z - 0.069, 5e-3, brass13);
     }
     const fz = z - 0.266;
+    solid(9.878, -1.009, fz - 0.041, 9e-3, 86e-4, 0.037);
     box(9.846, -0.966, fz, 0.031, 0.093, 0.142, green11);
     paperOnWall(
       "sigPlate",
@@ -81053,8 +81079,8 @@ void main(){
           X,
           0,
           Z,
-          (m, t2) => {
-            const v = surge(t2) * Math.max(0, sin46(t2 % 60 * 4.189 + k + X));
+          (m, t) => {
+            const v = surge(t) * Math.max(0, sin46(t % 60 * 4.189 + k + X));
             m.makeRotationX(0.657 * v).setPosition(0.104 * v * cos46(a), 0.221 * v, 0.489 * v);
           },
           () => {
@@ -81137,7 +81163,7 @@ void main(){
           x,
           0.047,
           z,
-          (m, t2) => m.makeRotationY(0.112 * sin47(t2 * 1.7 + k)).setPosition(0, 37e-5 * sin47(3 * t2 + k), 0),
+          (m, t) => m.makeRotationY(0.112 * sin47(t * 1.7 + k)).setPosition(0, 37e-5 * sin47(3 * t + k), 0),
           () => {
             group(x, 0.047, z, 0.49 + 2.117 * k, () => {
               line2(0, 1e-4, -0.014, 0, 2e-4, 6e-3, 33e-5, brass14);
@@ -81206,7 +81232,7 @@ void main(){
           0,
           h * 0.934,
           0,
-          (m, t2) => m.makeRotationZ((j % 2 ? -1 : 1) * (0.094 * sin47(t2 * 11 + j) + surge(t2) * 0.468)),
+          (m, t) => m.makeRotationZ((j % 2 ? -1 : 1) * (0.094 * sin47(t * 11 + j) + surge(t) * 0.468)),
           () => {
             add("cap", 0, h * 0.934 + 9e-3, 0, 84e-4, 0.017, 84e-4, 16750386, "white", 0, 0, 0.071, "flame");
             ball(0, h * 0.934 + 4e-3, 0, 96e-4, 97e-4, 96e-4, cream11, "white", "glow");
@@ -81411,9 +81437,9 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => {
-          const u = surge(t2);
-          m.makeRotationZ(u * (0.136 * sin47(t2 * 14.971) + 0.153 * cos47(5.6 * t2)));
+        (m, t) => {
+          const u = surge(t);
+          m.makeRotationZ(u * (0.136 * sin47(t * 14.971) + 0.153 * cos47(5.6 * t)));
         },
         () => {
           line2(0, 0, 0, 0, -0.173, 0, 12e-4, gold8);
@@ -81596,7 +81622,7 @@ void main(){
     editions(
       "edition-rush",
       (c, i, r4) => {
-        const t2 = covers[i];
+        const t = covers[i];
         const a = [
           "#a23b24",
           "#13394e",
@@ -81624,11 +81650,11 @@ void main(){
         c.fillStyle = [2, 3, 4, 6, 7, 8, 11, 12, 13, 17, 19].includes(i) ? "#281811" : "#fce5c3";
         c.textAlign = "center";
         c.font = "bold 33px Georgia";
-        c.fillText(t2.toUpperCase(), 120, 52, 215);
-        if (t2 === "Crossword")
+        c.fillText(t.toUpperCase(), 120, 52, 215);
+        if (t === "Crossword")
           for (let j = 0; j < 14; j++)
             for (let k = 0; k < 14; k++) c.fillRect(22 + k * 14, 68 + j * 11, r4() < 0.22 ? 13 : 1.5, 10);
-        else if (t2 === "Nocturnes")
+        else if (t === "Nocturnes")
           for (let j = 0; j < 3; j++) {
             for (let k = 0; k < 5; k++) c.fillRect(19, 82 + j * 49 + 5 * k, 200, 1.6);
             for (let k = 0; k < 11; k++) c.fillRect(28 + k * 17, 80 + j * 49 + r4() * 19, 6, 7);
@@ -81641,10 +81667,10 @@ void main(){
           c.fillStyle = a;
           c.font = "bold italic 99px Georgia";
           c.fillText("B", 119, 164);
-        } else if (t2 === "Map" || t2 === "Cornice")
+        } else if (t === "Map" || t === "Cornice")
           for (let k = 0; k < 9; k++) {
-            c.strokeStyle = t2 === "Map" ? ["#944633", "#154991", "#4f7325"][k % 3] : "#244555";
-            c.lineWidth = t2 === "Map" ? 5 : 1;
+            c.strokeStyle = t === "Map" ? ["#944633", "#154991", "#4f7325"][k % 3] : "#244555";
+            c.lineWidth = t === "Map" ? 5 : 1;
             c.strokeRect(21 + k * 13, 74 + r4() * 54, 56, 91);
           }
         else {
@@ -81908,7 +81934,7 @@ void main(){
     const angle = mode === "hang" ? 0.1 * cos48(i) : i === 7 ? -0.093 : i === 39 ? 0.444 : 0.221 * sin48(5 * i);
     const pants = [3027001, 1717326, 6117453, 3753062, 3158059][i % 5];
     const hip = standing ? 0.875 * k : 0.445 + 0.064 * k;
-    const wave = (m, t2) => m.makeRotationZ((standing ? 0.026 : 0.014) * sin48(t2 * 3.74 + 2.131 * i) + 9e-3 * cos48(7 * t2 + i));
+    const wave = (m, t) => m.makeRotationZ((standing ? 0.026 : 0.014) * sin48(t * 3.74 + 2.131 * i) + 9e-3 * cos48(7 * t + i));
     group(
       standing ? 0.411 : 1.061,
       hip,
@@ -81947,10 +81973,10 @@ void main(){
                 box(s * 0.071, 0.437, 0.119, 0.073, 0.291, 0.026, flap, "white", s * 0.167, 0, -s * 0.383);
                 box(s * 0.085, 0.532, 0.136, 0.073, 0.108, 0.026, flap, "white", s * 0.069, 0, s * 0.408);
                 box(s * 0.113, 0.173, 0.097, 0.094, 0.021, 0.018, coat2, "white", 0, 0, s * 0.19);
-                const reach2 = mode === "hang" && s === 1;
-                const elbow = reach2 ? [0.216, 0.703, 0.13] : [s * 0.226, 0.242, 0.069];
+                const reach3 = mode === "hang" && s === 1;
+                const elbow = reach3 ? [0.216, 0.703, 0.13] : [s * 0.226, 0.242, 0.069];
                 const Y = standing ? 0.319 : i === 1 ? 0.171 : mode === "read" ? 0.272 : i === 7 ? 0.338 : 0.216;
-                const hand = reach2 ? [0.126, 1.782 / k - 0.875, -0.159] : mode === "asleep" ? [-s * 0.113, 0.352, 0.138] : i === 1 && s === 1 ? [s * 0.094, 0.672, 0.148] : [s * 0.137, Y - 0.034, 0.303];
+                const hand = reach3 ? [0.126, 1.782 / k - 0.875, -0.159] : mode === "asleep" ? [-s * 0.113, 0.352, 0.138] : i === 1 && s === 1 ? [s * 0.094, 0.672, 0.148] : [s * 0.137, Y - 0.034, 0.303];
                 const shoulder = [s * 0.177, 0.492, -7e-3];
                 line2(...shoulder, ...elbow, 0.084, coat2, "cap");
                 ball(...shoulder, 0.17, 0.156, 0.19, coat2);
@@ -81971,7 +81997,7 @@ void main(){
                     "twig"
                   );
                 }
-                if (reach2) {
+                if (reach3) {
                   line2(...hand, 0.104, 1.942 / k - 0.875, -0.151, 0.016, 11765834);
                 }
                 if (i === 9) line2(s * 0.181, 0.484, 0.055, s * 0.228, 0.296, 0.11, 0.034, 14736788);
@@ -82076,15 +82102,15 @@ void main(){
       return head3;
     });
     const rotation2 = new Matrix4();
-    return (t2) => {
-      const nose = express(t2), p = eye.position, active = p.y < -0.25 && nose > -38 && nose < 124;
+    return (t) => {
+      const nose = express(t), p = eye.position, active = p.y < -0.25 && nose > -38 && nose < 124;
       for (let j = 0; j < faces.length; j++) {
         const { i, spine: spine2, wave, head: head3 } = faces[j], o = objects2[j];
         const z = spine2.elements[14] + nose;
         o.visible = active && Math.abs(p.z - z) < 12.97;
         if (!o.visible) continue;
         const m = o.matrix;
-        m.copy(spine2).multiply(wave(rotation2, t2)).multiply(head3);
+        m.copy(spine2).multiply(wave(rotation2, t)).multiply(head3);
         if (i === 7) m.multiply(rotation2.makeScale(1.175, 1.123, 1.145));
         if (i === 39) m.multiply(rotation2.makeRotationY(-0.611 * Math.exp(-0.111 * z * z)));
         m.elements[14] += nose;
@@ -82372,10 +82398,10 @@ void main(){
           X,
           4e-3,
           0.187,
-          (m, t2) => m.makeTranslation(
-            sin49(t2 + j) * 0.018 * surge(t2),
-            8e-3 * surge(t2) * (1 + sin49(12 * t2 + j)),
-            0.016 * cos49(t2) * surge(t2)
+          (m, t) => m.makeTranslation(
+            sin49(t + j) * 0.018 * surge(t),
+            8e-3 * surge(t) * (1 + sin49(12 * t + j)),
+            0.016 * cos49(t) * surge(t)
           ),
           () => {
             blade(X, 2e-3 + j * 6e-4, 0.152 + j * 0.031, 0.079, 0.043, 1.1 * j, 0.102, 13540160);
@@ -82391,10 +82417,10 @@ void main(){
     group(x, bottom2, z, 0, () => {
       const shaft2 = mini ? 1.119 : x > 6 ? 2.836 : 1.479;
       const width2 = mini ? 0.0247 : 0.461, depth = mini ? 0.0247 : 0.623;
-      const t2 = mini ? 2e-3 : 0.065;
+      const t = mini ? 2e-3 : 0.065;
       for (const s of [-1, 1]) {
-        box((width2 + t2) * s / 2, h - shaft2 / 2, 0, t2, shaft2, depth + 2 * t2, mini ? rust5 : 5456444, "brick");
-        box(0, h - shaft2 / 2, s * (depth + t2) / 2, width2, shaft2, t2, mini ? iron10 : 7623493, "brick");
+        box((width2 + t) * s / 2, h - shaft2 / 2, 0, t, shaft2, depth + 2 * t, mini ? rust5 : 5456444, "brick");
+        box(0, h - shaft2 / 2, s * (depth + t) / 2, width2, shaft2, t, mini ? iron10 : 7623493, "brick");
         pole(s * w, h * 0.5, d, r4, h, mini ? gold10 : rust5, "white", "metal");
         solid(s * w, h * 0.5, d, r4 * 1.948, h, r4 * 1.948);
       }
@@ -82447,7 +82473,7 @@ void main(){
           a,
           0,
           -0.101,
-          (m, t3) => m.makeTranslation(0, h - 0.149 - h * ((t3 * 0.658 + i * 0.163 + 0.08 * z) % 1) ** 2, 0),
+          (m, t2) => m.makeTranslation(0, h - 0.149 - h * ((t2 * 0.658 + i * 0.163 + 0.08 * z) % 1) ** 2, 0),
           () => {
             ball(a, 0, -0.101, 44e-4, 0.0188, 44e-4, 12245213, "white", "glass");
           },
@@ -82732,8 +82758,8 @@ void main(){
         const segment = dist(start, waypoint);
         while (ahead < segment && index2 < capacity) {
           if (offset > len - 0.72 * h) break outer;
-          const t2 = ahead / segment;
-          const x = start[0] * (1 - t2) + waypoint[0] * t2, z = start[1] * (1 - t2) + waypoint[1] * t2;
+          const t = ahead / segment;
+          const x = start[0] * (1 - t) + waypoint[0] * t, z = start[1] * (1 - t) + waypoint[1] * t;
           const floor5 = footing2(x, z, y, h);
           if (!Number.isFinite(floor5) || Math.abs(floor5 - y) > 0.161) break outer;
           y = floor5;
@@ -82920,17 +82946,17 @@ void main(){
           return feet3 - 0.048 * h * Math.sin(Math.PI * dip);
         }
         const s = step2;
-        const t2 = Math.min(1, (s.age += dt) / s.duration);
+        const t = Math.min(1, (s.age += dt) / s.duration);
         const up = s.rise > 0;
-        const phase = up ? t2 * t2 * (3 - 2 * t2) : t2 * t2;
+        const phase = up ? t * t * (3 - 2 * t) : t * t;
         let y = s.base + s.rise * phase;
         if (up) {
-          const v = Math.max(0, (t2 - 0.72) / 0.28), stride2 = v * v * (3 - 2 * v);
+          const v = Math.max(0, (t - 0.72) / 0.28), stride2 = v * v * (3 - 2 * v);
           p.x = s.startX + (s.x - s.startX) * stride2;
           p.z = s.startZ + (s.z - s.startZ) * stride2;
-          if (!reduced2) y += h * 0.058 * Math.sin(Math.PI * t2);
+          if (!reduced2) y += h * 0.058 * Math.sin(Math.PI * t);
         }
-        if (t2 === 1) {
+        if (t === 1) {
           p.x = s.x;
           p.z = s.z;
           if (!up) {
@@ -82973,11 +82999,25 @@ void main(){
   }
 
   // src/climb.js
-  var ladders = Object.entries(tanks).map(([n, [u, v, r4, h, t2]]) => {
+  var ladders = Object.entries(tanks).map(([n, [u, v, r4, h, t]]) => {
     const id = +n, west = id % 2 === 0, side = west ? -1 : 1;
     const [x, z] = world(Math.floor(id / 2) - 1, west, u, r4 + 0.235 - v);
-    return { id, x, z, side, top: roof + h + t2 - 0.16 };
+    return { id, x, z, side, top: roof + h + t - 0.16 };
   });
+  var walked = null;
+  function openWalk(fits2, p, feet3, [x, z], h) {
+    if (walked && Math.hypot(p.x - walked[0], p.z - walked[1]) < 4e-3 && walked[2] === x && walked[3] === z)
+      return walked[4];
+    const d = Math.hypot(x - p.x, z - p.z), n = Math.ceil(d / 0.021);
+    let ok = true;
+    for (let i = 0; i < n && d * (1 - i / n) > 0.13; i++)
+      if (!fits2(p.x + (x - p.x) * i / n, p.z + (z - p.z) * i / n, h, feet3)) {
+        ok = false;
+        break;
+      }
+    walked = [p.x, p.z, x, z, ok];
+    return ok;
+  }
   function ladderControl(button3) {
     let route2 = null, near = null;
     function prompt(other = "") {
@@ -83004,6 +83044,7 @@ void main(){
       if (h < 0.071 && feet3 < 2e-3 && Math.hypot(p.x - serviceMast.x, p.z - serviceMast.z) < 0.062)
         near = { ...serviceMast, foot: serviceMast.x, x0: p.x, z0: p.z };
       if (!near) near = cellarLadder(p, feet3, h);
+      if (near?.fit < h && !openWalk(fits2, p, feet3, near.lower, near.fit)) near = null;
       if (!near && !other) near = pullUp(p, feet3, yaw2, h, fits2);
       prompt(other);
     }
@@ -83024,17 +83065,19 @@ void main(){
       const { up, upper: upper2, lower, first, dir } = route2;
       const a = up ? lower : upper2;
       const rise3 = upper2[2] - lower[2];
-      const t2 = route2.t = Math.max(0, Math.min(1, route2.t + dir * dt / (0.43 + rise3 * 1.16)));
+      const span = 0.43 + rise3 * 1.16, walk2 = route2.fit ? Math.hypot(a[0] - first[0], a[1] - first[1]) / 0.9 : 0;
+      const pace = route2.t < 0.175 && walk2 > 0.175 * span ? 0.175 / walk2 : 1 / span;
+      const t = route2.t = Math.max(0, Math.min(1, route2.t + dir * dt * pace));
       const arc = (v) => v >= 1 ? 1 : v <= 0 ? 0 : v * v * (3 - 2 * v);
-      const align = arc(t2 / 0.175);
-      const u = up ? t2 : 1.175 - t2;
+      const align = arc(t / 0.175);
+      const u = up ? t : 1.175 - t;
       const k = arc((u - 0.175) / 0.66);
       const over = arc((u - 0.815) / 0.185);
       const bounce = bob ? 9e-3 * Math.sin(6 * Math.PI * k) : 0;
       p.x = first[0] + (a[0] - first[0]) * align + (upper2[0] - lower[0]) * (up ? over : over - 1);
       p.z = first[1] + (a[1] - first[1]) * align + (upper2[1] - lower[1]) * (up ? over : over - 1);
       const y = lower[2] + rise3 * k + 0.026 * Math.sin(Math.PI * over) + bounce + (first[2] - a[2]) * (1 - align);
-      if (t2 === 1 || !t2 && dir < 0) cancel();
+      if (t === 1 || !t && dir < 0) cancel();
       return y;
     }
     function travel(p, dt, h, bob) {
@@ -83060,6 +83103,10 @@ void main(){
       },
       get mast() {
         return !!route2?.mast;
+      },
+      // The height a route in progress needs, if it is a narrow one.
+      get fit() {
+        return route2?.fit;
       },
       get active() {
         return Boolean(route2);
@@ -83126,7 +83173,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeRotationY(t2 * 1.57),
+        (m, t) => m.makeRotationY(t * 1.57),
         () => {
           box(-0.34, 0.121, -0.23, 0.463, 0.084, 0.221, cream13);
         },
@@ -83413,7 +83460,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeRotationZ(1.66 - mailTime(t2) * 0.133),
+        (m, t) => m.makeRotationZ(1.66 - mailTime(t) * 0.133),
         () => box(0, 0.359, 0.452, 0.066, 1.227, 0.051, red16),
         4
       );
@@ -83432,7 +83479,7 @@ void main(){
         x2,
         4.34,
         2.382,
-        (m, t2) => m.makeRotationZ(0.021 * sin50(t2 * 14 + j) * (0.4 + cos50(t2 * 3.5))),
+        (m, t) => m.makeRotationZ(0.021 * sin50(t * 14 + j) * (0.4 + cos50(t * 3.5))),
         () => {
           line2(x2, 4.42, 2.381, x2, 4.431 - d, 2.381, 9e-3, cream13);
           for (let i = 0; i < d / 0.187; i++)
@@ -83786,7 +83833,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeTranslation(0, 0, capsuleZ(side, t2)),
+        (m, t) => m.makeTranslation(0, 0, capsuleZ(side, t)),
         () => {
           const body = (z, r4, h, c, metal9) => add("pole", 0, 0, z, r4 * 2, h, r4 * 2, c, "white", pi / 2, 0, 0, metal9 ? "metal" : "lit");
           body(0, 292e-5, 0.0146, cream14);
@@ -84192,8 +84239,8 @@ void main(){
   // src/wardrobe.js
   var { sin: sin51, cos: cos51, abs: abs14, PI: PI2, pow: pow5, exp, max: max10, min: min7 } = Math;
   function smoothstep2(x, lo, hi) {
-    const t2 = min7(1, max10(0, (x - lo) / (hi - lo)));
-    return t2 * t2 * (3 - 2 * t2);
+    const t = min7(1, max10(0, (x - lo) / (hi - lo)));
+    return t * t * (3 - 2 * t);
   }
   var gauss = (x, w) => exp(-(x * x) / (w * w));
   var ink16 = 2235932;
@@ -84277,8 +84324,8 @@ void main(){
       let j = 0;
       while (j < stations2.length - 2 && stations2[j + 1][0] < y) j++;
       const [y0, w0, d0, z0] = stations2[j], [y1, w1, d1, z1] = stations2[j + 1];
-      const t2 = (y - y0) / (y1 - y0), w = (w0 + t2 * (w1 - w0)) * size4, d = (d0 + t2 * (d1 - d0)) * depth;
-      const offset = (z0 + t2 * (z1 - z0)) * depth;
+      const t = (y - y0) / (y1 - y0), w = (w0 + t * (w1 - w0)) * size4, d = (d0 + t * (d1 - d0)) * depth;
+      const offset = (z0 + t * (z1 - z0)) * depth;
       const s = sin51(a), c = cos51(a), edge4 = abs14(s);
       const wave = sin51(a * 6.66 - 511e-5 * y) + 0.78 * sin51(a * 12.077 + 0.0113 * y) + 0.36 * sin51(a * 23 + 0.019 * y);
       const buckle = gauss(y - 1098 - 65 * cos51(2 * a - 0.1), 121);
@@ -84299,25 +84346,25 @@ void main(){
     const { point: point2, opening, lock } = j;
     const sal2 = id === 6, high = id === 1 || id === 5 || id === 7;
     for (const s of [-1, 1]) {
-      const place = (u, t2, under = 0) => {
-        const Y = lock + (1507 - lock) * t2;
-        const dart = sal2 ? 1 : 1 - 0.562 * max10(0, 1 - abs14(0.773 - t2) * 22.27);
-        const sweep2 = sal2 ? 0.012 + 0.414 * t2 : high ? 0.029 + 0.283 * t2 : 0.016 + 0.391 * sin51(t2 * 2.09);
-        const y = Y - (sal2 ? 31 : high ? 5 : 13) * u + min7(1, 3 * t2) * pow5(t2, 4) * 24;
+      const place = (u, t, under = 0) => {
+        const Y = lock + (1507 - lock) * t;
+        const dart = sal2 ? 1 : 1 - 0.562 * max10(0, 1 - abs14(0.773 - t) * 22.27);
+        const sweep2 = sal2 ? 0.012 + 0.414 * t : high ? 0.029 + 0.283 * t : 0.016 + 0.391 * sin51(t * 2.09);
+        const y = Y - (sal2 ? 31 : high ? 5 : 13) * u + min7(1, 3 * t) * pow5(t, 4) * 24;
         const angle = opening(min7(1514, Y)) + sweep2 * dart * u;
         const [x, base, z, l] = point2(
           s * angle,
           min7(1514, y),
-          7 + 14.6 * sin51(u * PI2) * sin51(PI2 * t2 * 0.71) - under
+          7 + 14.6 * sin51(u * PI2) * sin51(PI2 * t * 0.71) - under
         );
-        return [x, base + max10(0, y - 1514), z + 3.21 * t2, l * (0.798 + 0.331 * u)];
+        return [x, base + max10(0, y - 1514), z + 3.21 * t, l * (0.798 + 0.331 * u)];
       };
       panel(b, 7, 21, (u, v) => place(u, v, 5), trim7);
       panel(b, 7, 21, (u, v) => place(u, v), shirt, sal2 ? 1 : 3);
       for (const k of [0, 1]) panel(b, 1, 21, (u, v) => place(k, v, u * 5), trim7);
       for (const k of [0, 1]) panel(b, 7, 1, (u, v) => place(u, k, v * 5), trim7);
-      stitch2(b, 41, (t2) => place(0.936, t2), sal2 ? 16764747 : trim7, 0.811, 0.716);
-      stitch2(b, 26, (t2) => place(5e-3, t2), trim7, 1.728);
+      stitch2(b, 41, (t) => place(0.936, t), sal2 ? 16764747 : trim7, 0.811, 0.716);
+      stitch2(b, 26, (t) => place(5e-3, t), trim7, 1.728);
       if (sal2) button(b, place(0.824, 0.267), 4.91, 10318892);
     }
     const band2 = (u, v) => {
@@ -84329,7 +84376,7 @@ void main(){
       return [rx * sin51(a), y - 11 * c, -c * ((sal2 ? 84 : 81) - 10 * v) - 6, 0.72 + 0.29 * v];
     };
     panel(b, 32, 6, band2, shirt, sal2 ? 1 : 3);
-    stitch2(b, 38, (t2) => band2(t2, 1), trim7, 2.41);
+    stitch2(b, 38, (t) => band2(t, 1), trim7, 2.41);
   }
   function centre(b, id, j, shirt, trim7, skin) {
     const { point: point2, opening, hem, lock } = j, sal2 = id === 6;
@@ -84352,7 +84399,7 @@ void main(){
         skin,
         8
       );
-      stitch2(b, 14, (t2) => point2((t2 - 0.5) * 0.831, 1473 + (t2 - 0.5) ** 2 * 27, 1), 13087117, 2.78);
+      stitch2(b, 14, (t) => point2((t - 0.5) * 0.831, 1473 + (t - 0.5) ** 2 * 27, 1), 13087117, 2.78);
     } else {
       b.loft(
         [
@@ -84372,8 +84419,8 @@ void main(){
       }
     }
     for (const s of [-1, 1]) {
-      const at2 = (u, t2, add2 = 0) => {
-        const y = hem + t2 * (lock + 26 - hem);
+      const at2 = (u, t, add2 = 0) => {
+        const y = hem + t * (lock + 26 - hem);
         return point2(
           s * (opening(y) - u * 0.065),
           y,
@@ -84381,16 +84428,16 @@ void main(){
         );
       };
       panel(b, 3, 31, at2, zip ? trim7 : shirt, sal2 ? 1 : 3);
-      stitch2(b, 31, (t2) => at2(0.74, t2), trim7, zip ? 2.23 : 1.2);
+      stitch2(b, 31, (t) => at2(0.74, t), trim7, zip ? 2.23 : 1.2);
       if (zip) {
         const tape = id === 5 ? 15126186 : 12489827;
-        stitch2(b, 56, (t2) => at2(0.899, t2, 0.9), tape, 1.318, 0.628, 11);
+        stitch2(b, 56, (t) => at2(0.899, t, 0.9), tape, 1.318, 0.628, 11);
         if (s > 0) {
           b.tube(at2(0.93, 0.99).slice(0, 3), at2(0.89, 0.93, 9).slice(0, 3), 2.939, brass17, 3.44, 7, 11);
           b.ell(...at2(0.85, 0.923, 9).slice(0, 3), 4.6, 6.34, 2.3, brass17, 0, 8, 11);
         }
       } else {
-        stitch2(b, 62, (t2) => at2(0.18, t2, 1.6), sal2 ? 11632689 : trim7, 0.648, 0.62);
+        stitch2(b, 62, (t) => at2(0.18, t, 1.6), sal2 ? 11632689 : trim7, 0.648, 0.62);
       }
     }
     if (!zip) {
@@ -84412,25 +84459,25 @@ void main(){
           return point2(a, y, 4.71 + 2.56 * sin51(v * PI2));
         };
         panel(b, 10, 4, at3, shirt);
-        stitch2(b, 15, (t2) => at3(t2, 0), trim7, 4.21);
-        stitch2(b, 31, (t2) => at3(t2, 0.83), trim7, 0.822, 0.71);
+        stitch2(b, 15, (t) => at3(t, 0), trim7, 4.21);
+        stitch2(b, 31, (t) => at3(t, 0.83), trim7, 0.822, 0.71);
         if (id !== 5) button(b, at3(0.61, 0.5), 5.868, ink16);
       }
     if (![6, 7, 1, 3].includes(id)) return;
     const sal2 = id === 6;
     const s = id === 3 ? -1 : 1;
-    const at2 = (u, v, t2 = 0) => {
+    const at2 = (u, v, t = 0) => {
       const a = s * (0.18 + 0.539 * u);
       const y = (sal2 ? 1218 : 1191) + v * 123 + 29 * abs14(u - 0.5) * (1 - v);
-      return point2(a, y, 4.68 + 3 * sin51(u * PI2) + t2);
+      return point2(a, y, 4.68 + 3 * sin51(u * PI2) + t);
     };
     panel(b, 11, 10, at2, shirt, sal2 ? 1 : 3);
-    for (const i of [0, 1]) stitch2(b, 22, (t2) => at2(i, t2), trim7, 0.792, 0.648);
-    stitch2(b, 22, (t2) => at2(t2, 0.028), trim7, 0.754, 0.687);
+    for (const i of [0, 1]) stitch2(b, 22, (t) => at2(i, t), trim7, 0.792, 0.648);
+    stitch2(b, 22, (t) => at2(t, 0.028), trim7, 0.754, 0.687);
     if (!sal2) {
       const lid2 = (u, v) => at2(u, 0.776 + v * 0.279 + 0.091 * abs14(u - 0.5), 3.61);
       panel(b, 9, 5, lid2, trim7);
-      stitch2(b, 11, (t2) => lid2(t2, 1), shirt, 2.14);
+      stitch2(b, 11, (t) => lid2(t, 1), shirt, 2.14);
       button(b, lid2(0.5, 0.36), 7.44, brass17, true);
       return;
     }
@@ -84440,9 +84487,9 @@ void main(){
       return point2(a, y, 4.027 + 1.41 * sin51(u * 13 + 3.1 * v));
     };
     panel(b, 12, 6, slip, 16776174, 19);
-    stitch2(b, 2, (t2) => slip(0.643 + t2 * 0.234, 0.913), brass17, 0.928);
+    stitch2(b, 2, (t) => slip(0.643 + t * 0.234, 0.913), brass17, 0.928);
     panel(b, 12, 3, (u, v) => at2(u, 0.892 + 0.118 * v, 1.81), shirt, 1);
-    stitch2(b, 29, (t2) => at2(t2, 0.906, 2.08), trim7, 0.736, 0.682);
+    stitch2(b, 29, (t) => at2(t, 0.906, 2.08), trim7, 0.736, 0.682);
     const pen = (y, r4 = 8) => point2(0.289, y, r4).slice(0, 3);
     b.tube(pen(1338), pen(1391), 5.43, 1581107, 5.37, 12);
     b.ell(...pen(1391), 5.54, 3.39, 5.53, brass17, 0, 10, 11);
@@ -84463,20 +84510,20 @@ void main(){
         return [w * sin51(a), y, (w + 16) * cos51(a) + 5, 0.854 + 0.094 * sin51(PI2 * v) + 0.075 * sin51(4 * PI2 * v)];
       };
       panel(b, 43, 11, at2, c);
-      for (let i = 0; i <= 1; i++) stitch2(b, 44, (t2) => at2(t2, i), c, 2.66);
+      for (let i = 0; i <= 1; i++) stitch2(b, 44, (t) => at2(t, i), c, 2.66);
     }
     const long = id === 0;
     for (const s of long ? [-1, 1] : [1]) {
       const base = long ? s > 0 ? 1094 : 1171 : 1241;
-      const at2 = (u, t2) => {
-        const a = s * (0.081 + 0.476 * u + 0.128 * sin51(2.91 * t2) - 0.112 * t2);
-        const y = base + t2 * (1457 - base) + 9.54 * u + 4 * sin51(u * PI2 * 3);
+      const at2 = (u, t) => {
+        const a = s * (0.081 + 0.476 * u + 0.128 * sin51(2.91 * t) - 0.112 * t);
+        const y = base + t * (1457 - base) + 9.54 * u + 4 * sin51(u * PI2 * 3);
         const [x, y0, z] = point2(a, y, 24 + 4.81 * sin51(4.11 * PI2 * u + 0.019 * y) + (s < 0 ? 1.1 : 11.64));
         return [x, y0, z, 0.931 + 0.125 * cos51(u * PI2 * 3.8 + 0.016 * y)];
       };
       panel(b, 13, 22, at2, c);
-      for (const i of [0, 1]) stitch2(b, 22, (t2) => at2(i, t2), c, 2.479);
-      for (const v of [0.036, 0.057, 0.079]) stitch2(b, 15, (t2) => at2(t2, v), edge4, 1.31);
+      for (const i of [0, 1]) stitch2(b, 22, (t) => at2(i, t), c, 2.479);
+      for (const v of [0.036, 0.057, 0.079]) stitch2(b, 15, (t) => at2(t, v), edge4, 1.31);
       for (let j = 0; j < 29; j++) {
         const [x, y, z] = at2(j / 28, 0);
         const length3 = random2(27, 43);
@@ -84492,30 +84539,30 @@ void main(){
       return [w * sin51(a), y + 14 * sin51(4 * a + 2 * v), -109 * cos51(a) - 67 + 29 * v, 0.799 + 0.272 * v];
     };
     panel(b, 38, 13, at2, shirt);
-    for (let k = 0; k < 2; k++) stitch2(b, 41, (t2) => at2(t2, k), k ? 4921629 : shirt, 5.61);
+    for (let k = 0; k < 2; k++) stitch2(b, 41, (t) => at2(t, k), k ? 4921629 : shirt, 5.61);
     for (let s of [-1, 1]) {
-      const cord2 = (t2) => [s * (66 - 13 * t2), 1469 - 158 * t2, 91 + 44 * sin51(1.7 * t2)];
+      const cord2 = (t) => [s * (66 - 13 * t), 1469 - 158 * t, 91 + 44 * sin51(1.7 * t)];
       stitch2(b, 13, cord2, 13157546, 1.87);
       b.tube(cord2(0.92), cord2(1), 2.73, ink16, 2.93, 6);
     }
   }
   function satchel(b, j) {
     for (const s of [-1, 1]) {
-      const over = (u, t2, d = 0) => {
+      const over = (u, t, d = 0) => {
         const a = s * 115 + (u - 0.5) * 47;
-        const angle = PI2 * t2;
+        const angle = PI2 * t;
         return [
-          a * (1 + 0.101 * cos51(3.4 * t2)),
+          a * (1 + 0.101 * cos51(3.4 * t)),
           1321 + sin51(angle) * 181 - 7 * abs14(u - 0.5),
           134 * cos51(angle) - 5 + d
         ];
       };
       panel(b, 4, 17, over, leather2);
-      for (let i = 0; i < 2; i++) stitch2(b, 27, (t2) => over(i, t2), 8935744, 1.62);
-      const belt = (u, t2) => j.point(s * (0.564 + 0.217 * u + 1.423 * t2 * t2), 1376 - 295 * t2, 11.84);
+      for (let i = 0; i < 2; i++) stitch2(b, 27, (t) => over(i, t), 8935744, 1.62);
+      const belt = (u, t) => j.point(s * (0.564 + 0.217 * u + 1.423 * t * t), 1376 - 295 * t, 11.84);
       panel(b, 3, 22, belt, leather2);
-      for (let i = 0; i < 2; i++) stitch2(b, 36, (t2) => belt(i, t2), 11698527, 0.931, 0.723);
-      for (let k = 0; k < 2; k++) stitch2(b, 5, (t2) => belt(t2, 0.26 + 0.053 * k), brass17, 2.46);
+      for (let i = 0; i < 2; i++) stitch2(b, 36, (t) => belt(i, t), 11698527, 0.931, 0.723);
+      for (let k = 0; k < 2; k++) stitch2(b, 5, (t) => belt(t, 0.26 + 0.053 * k), brass17, 2.46);
     }
     b.loft(
       [
@@ -84544,15 +84591,15 @@ void main(){
       21
     );
     for (const side of [-1, 1]) {
-      const strap2 = (u, t2) => [
+      const strap2 = (u, t) => [
         side * 75 + 24 * (u - 0.5),
-        1026 + 326 * t2,
-        -310 + 37 * abs14(t2 - 0.39) + 44 * max10(0, t2 - 0.72)
+        1026 + 326 * t,
+        -310 + 37 * abs14(t - 0.39) + 44 * max10(0, t - 0.72)
       ];
       panel(b, 3, 15, strap2, 4598554);
-      for (const t2 of [0.28, 0.33]) stitch2(b, 5, (u) => strap2(u, t2), brass17, 2.3);
+      for (const t of [0.28, 0.33]) stitch2(b, 5, (u) => strap2(u, t), brass17, 2.3);
       for (let k = 0; k < 3; k++) b.ell(...strap2(0.5, 0.098 + 0.057 * k), 2.6, 2.6, 2.6, brass17, 0, 8, 11);
-      stitch2(b, 27, (t2) => [143 * side, 961 + 392 * t2, -190 - 43 * sin51(t2 * PI2)], ink16, 4);
+      stitch2(b, 27, (t) => [143 * side, 961 + 392 * t, -190 - 43 * sin51(t * PI2)], ink16, 4);
     }
   }
   function keys2(b) {
@@ -84565,7 +84612,7 @@ void main(){
       ],
       4335385
     );
-    const at2 = (t2) => [34 * cos51(t2 * 2 * PI2), 965 + 17 * sin51(t2 * 2 * PI2), 142];
+    const at2 = (t) => [34 * cos51(t * 2 * PI2), 965 + 17 * sin51(t * 2 * PI2), 142];
     stitch2(b, 30, at2, brass17, 3.416, 1, 11);
     b.tube([-27, 964, 142], [18, 967, 143], 2.462, brass17, 1.91, 7, 11);
     b.loft(
@@ -84575,9 +84622,9 @@ void main(){
       ],
       leather2
     );
-    stitch2(b, 21, (t2) => [-108 + 17 * sin51(t2 * 2 * PI2), 937 + 17 * cos51(t2 * 2 * PI2), 125], brass17, 1.524, 1, 11);
+    stitch2(b, 21, (t) => [-108 + 17 * sin51(t * 2 * PI2), 937 + 17 * cos51(t * 2 * PI2), 125], brass17, 1.524, 1, 11);
     for (let s of [-1, 1]) {
-      const key5 = (t2) => [-108 + s * (6.846 + 13 * t2), 911 - 36 * t2, 127 + 6 * t2];
+      const key5 = (t) => [-108 + s * (6.846 + 13 * t), 911 - 36 * t, 127 + 6 * t];
       const c = s > 0 ? brass17 : 11646134;
       b.ell(...key5(-0.12), 10.68, 10.68, 2.8, c, 0.21 * s, 10, 11);
       b.tube(key5(0), key5(1), 3.423, c, 3.24, 7, 11);
@@ -84593,26 +84640,26 @@ void main(){
     const trim7 = [9462075, 1977662, 3679259, 3751974, 1973532, 5382185, 10975526, 2700841][id];
     neckline(b, id, skin);
     for (const s of [-1, 1]) {
-      const around2 = (u, t2, offset = 0) => {
-        const y = hem + t2 * (1515 - hem), start = opening(y, s);
+      const around2 = (u, t, offset = 0) => {
+        const y = hem + t * (1515 - hem), start = opening(y, s);
         return point2((start + (PI2 - start) * u) * s, y, offset);
       };
       panel(b, 22, 47, around2, shirt, id === 6 ? 1 : 3);
       for (let k = 0; k < 2; k++) {
         panel(b, 22, 2, (u, v) => around2(u, k, -v * 13), trim7);
-        stitch2(b, 32, (t2) => around2(t2, k), trim7, 1.23);
+        stitch2(b, 32, (t) => around2(t, k), trim7, 1.23);
       }
-      stitch2(b, 47, (t2) => around2(0.0121, t2, 0.94), trim7, 1.341);
-      stitch2(b, 43, (t2) => around2(0.434, t2, 0.24), trim7, 1.161);
-      stitch2(b, 46, (t2) => around2(t2, 0.0191), trim7, 0.713, 0.729);
+      stitch2(b, 47, (t) => around2(0.0121, t, 0.94), trim7, 1.341);
+      stitch2(b, 43, (t) => around2(0.434, t, 0.24), trim7, 1.161);
+      stitch2(b, 46, (t) => around2(t, 0.0191), trim7, 0.713, 0.729);
     }
     for (const y of [hem, 1506]) {
       panel(
         b,
         47,
         2,
-        (t2, v) => {
-          const [x, yy, z] = point2(2 * PI2 * t2, y, -6);
+        (t, v) => {
+          const [x, yy, z] = point2(2 * PI2 * t, y, -6);
           return [x * v, yy, z * v, 0.617];
         },
         trim7
@@ -84725,8 +84772,8 @@ void main(){
     for (let k = 0; k < 4; k++) {
       const slash = (u, v) => crust(0.411 * (u - 0.5), 0.342 + 0.153 * k + 0.097 * u + 0.061 * sin52(PI3 * u) * v, 2.878 * sin52(PI3 * u));
       panel(b, 16, 4, slash, 15706449, 21);
-      stitch2(b, 16, (t2) => slash(t2, 0.088), 10508587, 1.44);
-      stitch2(b, 16, (t2) => slash(t2, 0.658), 15580544, 1.59);
+      stitch2(b, 16, (t) => slash(t, 0.088), 10508587, 1.44);
+      stitch2(b, 16, (t) => slash(t, 0.658), 15580544, 1.59);
     }
     for (let k = 0; k < 76; k++) {
       const u = r4(-0.34, 0.34), v = r4(0.34, 0.956);
@@ -84767,7 +84814,7 @@ void main(){
       stitch2(
         b,
         24,
-        (t2) => [x + (33 + j * 5) * sin52(PI3 * 2 * t2), 1317.5, z + (33 + j * 5) * cos52(PI3 * 2 * t2)],
+        (t) => [x + (33 + j * 5) * sin52(PI3 * 2 * t), 1317.5, z + (33 + j * 5) * cos52(PI3 * 2 * t)],
         13416861,
         0.92,
         1,
@@ -84783,15 +84830,15 @@ void main(){
       for (let j = 0; j < 3; j++) {
         const h = r4(61, 168);
         const phi = r4(0, PI3 * 2), dx = bent2 + r4(-23, 46), dz = fall + r4(-31, 31);
-        const leaf2 = (u, t2) => {
-          const w = (u - 0.5) * (8.11 + 3 * sin52(PI3 * t2)) * (1 - 0.851 * t2 * t2 * t2);
-          const x0 = x + 12 + t2 * dx + w * cos52(phi);
-          const y = 1283 + t2 * h + sin52(PI3 * t2) * (0.543 * h) + pow6(abs15(w) * 0.298, 2.4);
-          const z0 = z + 5 + t2 * t2 * dz + sin52(phi) * w;
-          return [x0, y, z0, 0.683 + 0.186 * t2 + 0.274 * abs15(u - 0.5)];
+        const leaf2 = (u, t) => {
+          const w = (u - 0.5) * (8.11 + 3 * sin52(PI3 * t)) * (1 - 0.851 * t * t * t);
+          const x0 = x + 12 + t * dx + w * cos52(phi);
+          const y = 1283 + t * h + sin52(PI3 * t) * (0.543 * h) + pow6(abs15(w) * 0.298, 2.4);
+          const z0 = z + 5 + t * t * dz + sin52(phi) * w;
+          return [x0, y, z0, 0.683 + 0.186 * t + 0.274 * abs15(u - 0.5)];
         };
         panel(b, 3, 10, leaf2, [7178552, 9218631, 4746547, 4225615][(i + j) % 4]);
-        if (j === 0) stitch2(b, 10, (t2) => leaf2(0.73, t2), 8959047, 0.74);
+        if (j === 0) stitch2(b, 10, (t) => leaf2(0.73, t), 8959047, 0.74);
       }
     }
   }
@@ -84813,13 +84860,13 @@ void main(){
       ];
     };
     for (const s of [-1, 1]) {
-      panel(b, 30, 15, (u, t2) => front2(u, t2, s), 16777215, 15);
+      panel(b, 30, 15, (u, t) => front2(u, t, s), 16777215, 15);
       panel(
         b,
         30,
         2,
-        (u, t2) => {
-          const p = front2(u, 1 - t2 * 0.054, s);
+        (u, t) => {
+          const p = front2(u, 1 - t * 0.054, s);
           p[2] += s * 1.227;
           return p;
         },
@@ -84827,16 +84874,16 @@ void main(){
       );
       const side = (u, v) => {
         const a = front2(s > 0 ? 1 : 0, v, -1), c = front2(s > 0 ? 1 : 0, v, 1);
-        const t2 = 1 - abs15(2 * u - 1), bend = 17 * t2 * sin52(v * 1.76);
+        const t = 1 - abs15(2 * u - 1), bend = 17 * t * sin52(v * 1.76);
         return [
           a[0] - s * bend + 1.336 * sin52(31 * v + 6 * u),
           a[1] + u * (c[1] - a[1]) + 4.651 * sin52(31 * u) * v ** 9,
           a[2] + (c[2] - a[2]) * u,
-          0.918 - 0.239 * t2
+          0.918 - 0.239 * t
         ];
       };
       panel(b, 11, 17, side, colour);
-      stitch2(b, 17, (t2) => side(0.5, t2), 9004094, 0.671);
+      stitch2(b, 17, (t) => side(0.5, t), 9004094, 0.671);
     }
     b.flap(
       10843718,
@@ -84894,9 +84941,9 @@ void main(){
   ];
   var screen2;
   var letters3 = -1;
-  var writingTime = (t2) => t2 % 21.6;
-  function typePage(t2) {
-    const u = writingTime(t2);
+  var writingTime = (t) => t % 21.6;
+  function typePage(t) {
+    const u = writingTime(t);
     const count = u > 20.31 ? 0 : Math.min(95, Math.floor(u * 8.68));
     const marked = u > 19.42 && u <= 20.31;
     const key5 = marked ? "select" : count;
@@ -84973,8 +85020,8 @@ void main(){
     solid(phone[0] - 0.034, 0.85, phone[1], 0.43, 1.7, 0.39);
     solid(reader[0], 0.87, reader[1], 0.338, 1.74, 0.432);
   }
-  function sinWave(x, y, s, t2, flutter) {
-    return -8.3 + 3.91 * Math.sin(s + 4.21 * t2 + 3 * x) + 13.41 * flutter * Math.sin(17 * t2 - 3.3 * y + s);
+  function sinWave(x, y, s, t, flutter) {
+    return -8.3 + 3.91 * Math.sin(s + 4.21 * t + 3 * x) + 13.41 * flutter * Math.sin(17 * t - 3.3 * y + s);
   }
   function paperMesh(chess = false) {
     const paper6 = new Group();
@@ -85005,10 +85052,10 @@ void main(){
       paper6.add(inner);
     }
     let last3 = -1;
-    paper6.userData.rustle = (t2) => {
-      if (Math.floor(t2 * 24) === last3) return;
-      last3 = Math.floor(t2 * 24);
-      const beat = t2 % 11;
+    paper6.userData.rustle = (t) => {
+      if (Math.floor(t * 24) === last3) return;
+      last3 = Math.floor(t * 24);
+      const beat = t % 11;
       const flutter = Math.exp(-(((beat - 8.39) / 0.51) ** 2));
       for (let i = 0; i < 4; i++) {
         const p = paper6.children[i].geometry.attributes.position;
@@ -85017,7 +85064,7 @@ void main(){
           const u = p.getX(k) / 126.5;
           const rise3 = Math.max(0, (p.getY(k) + 28) / 198);
           const leaf2 = Math.max(0, (u * sign5 + 1) * 0.5);
-          const wave = sinWave(u, rise3, sign5, t2, flutter);
+          const wave = sinWave(u, rise3, sign5, t, flutter);
           p.setZ(k, 9 * Math.cos(u * 1.57) - 9 + rise3 * rise3 * leaf2 * wave);
         }
         p.needsUpdate = true;
@@ -85181,18 +85228,18 @@ void main(){
         const span = f.sal ? 40 : id === 2 ? 33 : 29;
         const density = f.sal ? 74 : id === 2 ? 48 : 17;
         for (let j = 0; j < density; j++) {
-          const t2 = j / density;
-          const x = 0.6 + t2 * (span - 7), y = -43.6 - 4.27 * t2 - 3 * sin53(t2 * PI4) + r4(-2, 0.67);
+          const t = j / density;
+          const x = 0.6 + t * (span - 7), y = -43.6 - 4.27 * t - 3 * sin53(t * PI4) + r4(-2, 0.67);
           const grey = f.age && r4() < (f.sal ? 0.463 : 0.603);
           const w = grey ? 0.095 + r4() * 0.354 : r4(0.498, 1.659);
           const lift = r4(0.41, 1.696);
-          const turn2 = r4(4.316, 9.161) * sin53(t2 * 2.3);
-          const fall = r4(10.98, 16.213) + (f.sal ? 1 : 0) * 7 * t2 * t2 * t2;
+          const turn2 = r4(4.316, 9.161) * sin53(t * 2.3);
+          const fall = r4(10.98, 16.213) + (f.sal ? 1 : 0) * 7 * t * t * t;
           strand(
             b,
             (u) => {
-              const X = (x + turn2 * sin53(u * 2.089) + 0.5 * sin53(7 * u + t2 * 12)) * s;
-              const Y = y - fall * u - s * 1.05 * t2;
+              const X = (x + turn2 * sin53(u * 2.089) + 0.5 * sin53(7 * u + t * 12)) * s;
+              const Y = y - fall * u - s * 1.05 * t;
               return [X, Y, at2(X, Y) + lift + 1.42 * sin53(u * 3.73) - 1.23];
             },
             forward,
@@ -85216,11 +85263,11 @@ void main(){
       ][id];
       const brow = f.sal ? 3088668 : id === 2 ? 10390912 : hair;
       for (let j = 0; j < (f.sal ? 36 : 19); j++) {
-        const t2 = r4(), X = 11 + t2 * 37, y0 = height3 + 1.632 + 4.36 * sin53(2.92 * t2) - 2.63 * t2 + r4(-2.913, 1.12);
+        const t = r4(), X = 11 + t * 37, y0 = height3 + 1.632 + 4.36 * sin53(2.92 * t) - 2.63 * t + r4(-2.913, 1.12);
         strand(
           b,
           (v) => {
-            const x = (X + v * (5 + 6.63 * t2)) * s, y = y0 + v * (4.97 - 9.92 * t2);
+            const x = (X + v * (5 + 6.63 * t)) * s, y = y0 + v * (4.97 - 9.92 * t);
             return [x, y, at2(x, y) + -0.104 + 0.802 * sin53(v * PI4)];
           },
           forward,
@@ -85234,13 +85281,13 @@ void main(){
     }
   }
   function hairline(a, id) {
-    const t2 = cos53(a), u = sin53(a);
+    const t = cos53(a), u = sin53(a);
     const tall = id === 2 || id === 6;
-    let y = 64 * t2 - 9 + 7 * u * u + 3.93 * sin53(4 * a + 0.9);
-    if (id === 2) y += 28 * max12(0, t2);
+    let y = 64 * t - 9 + 7 * u * u + 3.93 * sin53(4 * a + 0.9);
+    if (id === 2) y += 28 * max12(0, t);
     if (id === 5) y += 3.3;
-    y += 9.11 * max12(0, t2) * abs16(sin53(a * 2)) - (tall ? 20 : 28) * Math.exp(-(((t2 - 0.274) / 0.133) ** 2));
-    y += 12.3 * Math.exp(-((t2 / 0.198) ** 2));
+    y += 9.11 * max12(0, t) * abs16(sin53(a * 2)) - (tall ? 20 : 28) * Math.exp(-(((t - 0.274) / 0.133) ** 2));
+    y += 12.3 * Math.exp(-((t / 0.198) ** 2));
     return y;
   }
   function tied(b, id, hair, r4) {
@@ -85254,9 +85301,9 @@ void main(){
         const a = j * 2 * PI4 / 48;
         strand(
           b,
-          (t2) => {
-            const s = a + 2.4 * t2;
-            return [53.7 * sin53(s) * sin53(PI4 * t2), cy + 51 * cos53(s) * sin53(PI4 * t2), -132 - 43 * cos53(PI4 * t2)];
+          (t) => {
+            const s = a + 2.4 * t;
+            return [53.7 * sin53(s) * sin53(PI4 * t), cy + 51 * cos53(s) * sin53(PI4 * t), -132 - 43 * cos53(PI4 * t)];
           },
           (p) => [p[0], p[1] - cy, p[2] + 132],
           r4(3.8, 8.27),
@@ -85272,30 +85319,30 @@ void main(){
       }
       return;
     }
-    const center4 = (t2) => [
-      (runner2 ? -37 : 29) * t2 + 11 * sin53(t2 * 6.6),
-      cy + 9 - t2 * length3,
-      -125 - (runner2 ? 39 : 25) * sin53(1.3 * PI4 * t2) - 21.3 * t2
+    const center4 = (t) => [
+      (runner2 ? -37 : 29) * t + 11 * sin53(t * 6.6),
+      cy + 9 - t * length3,
+      -125 - (runner2 ? 39 : 25) * sin53(1.3 * PI4 * t) - 21.3 * t
     ];
-    const radius = (t2) => (17.2 + 20.2 * sin53(pow7(t2, 0.62) * PI4)) * (1.26 - 0.47 * t2);
+    const radius = (t) => (17.2 + 20.2 * sin53(pow7(t, 0.62) * PI4)) * (1.26 - 0.47 * t);
     const rows2 = Array.from({ length: 15 }, (_, j) => {
-      const t2 = j / 14, [x, y, z] = center4(t2), w = radius(t2);
+      const t = j / 14, [x, y, z] = center4(t), w = radius(t);
       return [y, w, w * 0.67, x, z];
     }).reverse();
     b.loft(rows2, hair, 4, 24, 1.21);
     for (let j = 0; j < 63; j++) {
       const a = j * 2 * PI4 / 63, drift = r4(-0.46, 0.46), h = r4(0.91, 1.18);
-      const theta = (t2) => a + t2 * drift + 0.16 * sin53(a * 3 + t2 * 10);
-      const rad = (t2) => [sin53(theta(t2)), 0, cos53(theta(t2))];
+      const theta = (t) => a + t * drift + 0.16 * sin53(a * 3 + t * 10);
+      const rad = (t) => [sin53(theta(t)), 0, cos53(theta(t))];
       const w = r4(1.4, 7.72), m = r4(0.973, 1.17);
       strand(
         b,
-        (t2) => {
-          const [x, y, z] = center4(t2 * h), [u, _, v] = rad(t2);
-          const d = radius(t2) * m;
+        (t) => {
+          const [x, y, z] = center4(t * h), [u, _, v] = rad(t);
+          const d = radius(t) * m;
           return [x + u * d, y, z + v * d * 0.72];
         },
-        (p, t2) => rad(t2),
+        (p, t) => rad(t),
         w,
         hair,
         r4(0.74, 1.4),
@@ -85310,25 +85357,25 @@ void main(){
     const { id, female } = f;
     const cropped = id === 1, capped = cropped || id === 6 || id === 7 || id === 4;
     const height3 = capped ? 3.26 : id === 2 ? 7.2 : 10.39;
-    function surface5(a, t2, lift) {
+    function surface5(a, t, lift) {
       const start = hairline(a, id);
-      const h = sin53(min8(1, t2) * PI4 / 2);
+      const h = sin53(min8(1, t) * PI4 / 2);
       const y = start + (114 - start) * h;
       const { w, d, z } = skull2(y);
       const c = cos53(a), s = sin53(a);
-      const amp = height3 * (0.466 + 0.549 * min8(1, max12(0, t2 * 8))) + lift;
+      const amp = height3 * (0.466 + 0.549 * min8(1, max12(0, t * 8))) + lift;
       const up = Math.max(0, y / 114) ** 3.55;
       const l = sqrt6(max12(0, 1 - up * up));
-      const bulge = !capped ? 0.923 + 0.119 * cos53(11 * a + t2 * 1.99) : 0.983;
+      const bulge = !capped ? 0.923 + 0.119 * cos53(11 * a + t * 1.99) : 0.983;
       return [(w + amp * l * bulge) * s, y + up * amp, z + c * (d + amp * l)];
     }
     const normal = ([x, y, z]) => [x, y * 0.81, z * 0.81 + 12];
     const n = 64;
     for (let j = -1; j <= 18; j++) {
       for (let i = 0; i < n; i++) {
-        const a = i * 2 * PI4 / n, t2 = max12(j, 0) / 18;
-        const p = surface5(a, t2, j === -1 ? -9 : 0);
-        b.v(...p, hair, j < 1 ? 0.836 : 1, 4, i / n, t2);
+        const a = i * 2 * PI4 / n, t = max12(j, 0) / 18;
+        const p = surface5(a, t, j === -1 ? -9 : 0);
+        b.v(...p, hair, j < 1 ? 0.836 : 1, 4, i / n, t);
       }
       if (j >= 0) b.band(n);
     }
@@ -85337,19 +85384,19 @@ void main(){
     for (let j = 0; j < count; j++) {
       const a = 2 * PI4 * (j + r4(-0.52, 0.53)) / count;
       const bend = r4(-0.167, 0.19) + dir;
-      const reach2 = capped ? r4(0.122, 0.322) : r4(0.593, 1.03);
+      const reach3 = capped ? r4(0.122, 0.322) : r4(0.593, 1.03);
       const lift = cropped ? r4(0.27, 1.41) : r4(0.838, 4.712);
       const wave = r4(-0.046, 0.046), wave0 = r4(0, 6.28);
       const root = r4(-0.031, 0.014);
       const c = id === 6 && r4() < 0.52 ? 8219483 : hair;
       strand(
         b,
-        (t2) => {
-          const angle = a + sin53(t2 * 2.73) * bend + wave * sin53(t2 * 9 + wave0);
+        (t) => {
+          const angle = a + sin53(t * 2.73) * bend + wave * sin53(t * 9 + wave0);
           return surface5(
             angle,
-            root + t2 * reach2,
-            lift * sin53(PI4 * t2) ** 0.5 - 0.69 + 1.64 * sin53(t2 * 8.1 + wave0)
+            root + t * reach3,
+            lift * sin53(PI4 * t) ** 0.5 - 0.69 + 1.64 * sin53(t * 8.1 + wave0)
           );
         },
         normal,
@@ -85374,11 +85421,11 @@ void main(){
           const color2 = grey && r4() < 0.637 ? f.sal ? 8023392 : 13089965 : hair;
           strand(
             b,
-            (t2) => {
-              const bend = sin53(PI4 * t2);
-              const y = p[1] * (1 - t2) + t2 * end2;
-              const x = p[0] + s * bend * (amp * sin53(t2 * (grey ? 14 : 7) + theta) + (grey ? 3.12 : 2.147)) - s * 5.6 * t2 * t2;
-              const z = p[2] + t2 * (front2 ? 0.97 : 11) + bend * amp * cos53(t2 * (grey ? 13 : 6) + theta);
+            (t) => {
+              const bend = sin53(PI4 * t);
+              const y = p[1] * (1 - t) + t * end2;
+              const x = p[0] + s * bend * (amp * sin53(t * (grey ? 14 : 7) + theta) + (grey ? 3.12 : 2.147)) - s * 5.6 * t * t;
+              const z = p[2] + t * (front2 ? 0.97 : 11) + bend * amp * cos53(t * (grey ? 13 : 6) + theta);
               return [x, y, z];
             },
             normal,
@@ -85397,10 +85444,10 @@ void main(){
             const phi = side * (a + (s === 1 ? 0.1 : 0));
             strand(
               b,
-              (t2) => surface5(
-                phi + side * 0.581 * t2,
-                0.134 * frac * (1 - t2) + 0.223 * t2 - 0.129 * sin53(PI4 * t2),
-                2.6 + 5.96 * sin53(PI4 * t2)
+              (t) => surface5(
+                phi + side * 0.581 * t,
+                0.134 * frac * (1 - t) + 0.223 * t - 0.129 * sin53(PI4 * t),
+                2.6 + 5.96 * sin53(PI4 * t)
               ),
               normal,
               r4(1.63, 4.77),
@@ -85452,15 +85499,15 @@ void main(){
     [110, 22, 27, -23],
     [114, 0.12, 0.15, -22]
   ];
-  function cubic(a, b, c, d, t2) {
+  function cubic(a, b, c, d, t) {
     const delta = c - b, u = 0.5 * (c - a), v = 0.5 * (d - b);
-    return b + t2 * (u + t2 * (3 * delta - 2 * u - v + t2 * (-2 * delta + u + v)));
+    return b + t * (u + t * (3 * delta - 2 * u - v + t * (-2 * delta + u + v)));
   }
   function skull(y, f) {
     y = clamp2(y, -121, 114);
     const i = sections2.findIndex((s, j) => j && s[0] >= y);
-    const a = sections2[i - 1], b = sections2[i], t2 = (y - a[0]) / (b[0] - a[0]);
-    const sample = (k) => cubic(sections2[max13(i - 2, 0)][k], a[k], b[k], sections2[min9(i + 1, sections2.length - 1)][k], t2);
+    const a = sections2[i - 1], b = sections2[i], t = (y - a[0]) / (b[0] - a[0]);
+    const sample = (k) => cubic(sections2[max13(i - 2, 0)][k], a[k], b[k], sections2[min9(i + 1, sections2.length - 1)][k], t);
     const width2 = sample(1) * f.width * (1 + f.jaw * gauss2(y + 78, 31));
     return { y, w: width2, d: sample(2), z: sample(3) };
   }
@@ -85508,8 +85555,8 @@ void main(){
     const { cx, cy, span, noseY, lipY, chinY, mouth: mouth2, sal: sal2 } = f;
     const roll = sal2 ? -0.014 : f.id === 2 ? -0.012 : 0;
     const X = cx + x * (span / (2 * f.half));
-    const t2 = (-y - 40) / (-mouth2 - 40), g2 = (-y + mouth2) / (118 + mouth2);
-    const Y = (y > 0 ? cy - y * span / 64 : y > -40 ? cy + (noseY - cy) * (-y / 40) : y > mouth2 ? noseY + t2 * (lipY - noseY) : lipY + g2 * (chinY - lipY)) + roll * (X - cx);
+    const t = (-y - 40) / (-mouth2 - 40), g2 = (-y + mouth2) / (118 + mouth2);
+    const Y = (y > 0 ? cy - y * span / 64 : y > -40 ? cy + (noseY - cy) * (-y / 40) : y > mouth2 ? noseY + t * (lipY - noseY) : lipY + g2 * (chinY - lipY)) + roll * (X - cx);
     return [X / (sal2 ? 1254 : 768), 1 - Y / (sal2 ? 1254 : 512)];
   }
   function front(x, y, f) {
@@ -85553,8 +85600,8 @@ void main(){
   function eye2(b, f, s) {
     const n = 22, row2 = 9;
     const aperture = [0.916, 0.881, 0.765, 0.904, 0.871, 0.824, 0.811, 0.824][f.id];
-    const at2 = (t2, h) => {
-      const a = clamp2(t2 * 2 - 1, -1, 1);
+    const at2 = (t, h) => {
+      const a = clamp2(t * 2 - 1, -1, 1);
       const x = s * (f.half + 14.068 * a);
       const open = Math.pow(max13(1e-3, 1 - a * a), 0.783) * aperture;
       const y = (f.id === 5 ? 1.04 : 0.22) * a + (h * 9.27 - 4.16 - 0.753 * a) * open;
@@ -85565,8 +85612,8 @@ void main(){
       const v = k / (row2 - 1);
       const base = b.p.length / 3;
       for (let j = 0; j <= n; j++) {
-        const t2 = j / n, [x, y, z] = at2(t2, v), i = base + j;
-        b.v(x, y, z, f.iris, 1, 7, t2, v, f.id / 255);
+        const t = j / n, [x, y, z] = at2(t, v), i = base + j;
+        b.v(x, y, z, f.iris, 1, 7, t, v, f.id / 255);
         if (j && k) b.i.push(i - 1, i - n - 2, i, i, i - n - 2, i - n - 1);
       }
     }
@@ -85597,17 +85644,17 @@ void main(){
       b.ell(x + s * 6.1, -41.7, -1.44, 3.2, 4.5, 3, c, 0, 10, 11);
       if (f.id === 0)
         for (let j = 0; j < 19; j++) {
-          const t2 = j * PI5 * 2 / 19;
+          const t = j * PI5 * 2 / 19;
           const e = (a) => [x + s * (7.3 + 0.84 * sin54(a)), -50.6 + 8.9 * cos54(a), -1.74 + 8 * sin54(a)];
-          b.tube(e(t2), e(t2 + PI5 * 2 / 19), 0.792, c, 0.82, 5, 11);
+          b.tube(e(t), e(t + PI5 * 2 / 19), 0.792, c, 0.82, 5, 11);
         }
     }
   }
   function spectacles2(b, s, f) {
     const amber2 = f.id === 0;
     const wire2 = amber2 ? 11963211 : 2563095;
-    const edge4 = (t2, r4 = 1) => {
-      const c = cos54(t2), u = sin54(t2), x = 31.3 + (amber2 ? 23.7 : 25.8) * c * r4;
+    const edge4 = (t, r4 = 1) => {
+      const c = cos54(t), u = sin54(t), x = 31.3 + (amber2 ? 23.7 : 25.8) * c * r4;
       return [
         s * (x + 0.96 * u),
         -2.6 + (amber2 ? 20.4 : 18.3) * u * r4 + (1.04 + 2.45 * c * c) * u * u + 0.69 * c,
@@ -85617,10 +85664,10 @@ void main(){
     const radius = amber2 ? 0.971 : 1.89;
     const rim = b.p.length / 3;
     for (let j = 0; j < 44; j++) {
-      const t2 = j * PI5 / 22;
+      const t = j * PI5 / 22;
       for (let k = 0; k < 7; k++) {
         const u = cos54(k * 2 * PI5 / 7), v = sin54(k * 2 * PI5 / 7);
-        const [x, y, z] = edge4(t2, 1 + u * radius / 22.5);
+        const [x, y, z] = edge4(t, 1 + u * radius / 22.5);
         b.v(x, y, z + radius * v, wire2, 0.84 + 0.16 * u, amber2 ? 11 : 0);
         const i = rim + j * 7 + k, i1 = rim + j * 7 + (k + 1) % 7;
         const i2 = rim + (j + 1) % 44 * 7 + k, i3 = rim + (j + 1) % 44 * 7 + (k + 1) % 7;
@@ -85963,11 +86010,11 @@ void main(){
   var gauss3 = (v, w) => exp2(-v * v / (w * w));
   function piece(b, rows2, tint2, side, mode, amount, seam2, peak3 = 0, ny = 30) {
     const base = rows2[0][0], length3 = rows2.at(-1)[0] - base;
-    const contour = (t2, u, extra = 0) => {
+    const contour = (t, u, extra = 0) => {
       let y = base + u * length3, k = 0;
       while (k < rows2.length - 2 && rows2[k + 1][0] < y) k++;
       const [y0, w, d, x = 0, z = 0] = rows2[k], [y1, r4, q3, X = 0, Z = 0] = rows2[k + 1];
-      const v = (y - y0) / (y1 - y0), a = PI6 * 2 * t2, s = sin55(a), c = cos55(a);
+      const v = (y - y0) / (y1 - y0), a = PI6 * 2 * t, s = sin55(a), c = cos55(a);
       const edge4 = gauss3(y - peak3, 64), wave = y + 32 * sin55(a * 1.94 + y * 6e-3) + 28 * s;
       const diagonal = 3.63 * sin55(wave * 0.109) * sin55(1.6 * a + y * 0.028) + 3 * sin55(wave * 0.258 + a * 0.92);
       const wrinkle = amount * (1.632 * sin55(7 * a - y * 0.014) + 0.871 * sin55(11 * a + 78e-4 * y) + edge4 * diagonal);
@@ -85986,8 +86033,8 @@ void main(){
         b,
         24,
         1,
-        (t2, v) => {
-          const [x, y, z] = contour(t2, u);
+        (t, v) => {
+          const [x, y, z] = contour(t, u);
           return [cx + (x - cx) * v, y, cz + (z - cz) * v, 0.68];
         },
         tint2,
@@ -85996,22 +86043,22 @@ void main(){
     }
     if (seam2) {
       const angle = side < 0 ? 0.728 : 0.272;
-      stitch2(b, ny, (t2) => contour(angle, t2, 1.1), seam2, 1.147);
-      stitch2(b, 43, (t2) => contour(angle + 9e-3, t2, 1.27), seam2, 0.739, 0.722);
+      stitch2(b, ny, (t) => contour(angle, t, 1.1), seam2, 1.147);
+      stitch2(b, 43, (t) => contour(angle + 9e-3, t, 1.27), seam2, 0.739, 0.722);
     }
     return contour;
   }
   function cuff(b, s, shirt, fit, id, at2) {
     const runner2 = id === 5, sal2 = id === 6;
-    const atHem = (t2, v) => {
+    const atHem = (t, v) => {
       const u = sal2 ? v * 0.166 : v * 0.114;
-      return at2(t2, u, 4.81 + 2.79 * sin55(v * 2 * PI6) + 1.41 * sin55(v * 12));
+      return at2(t, u, 4.81 + 2.79 * sin55(v * 2 * PI6) + 1.41 * sin55(v * 12));
     };
     const c = runner2 ? 2236969 : shirt;
     panel(b, 24, 8, atHem, c, sal2 ? 1 : runner2 || id === 1 ? 10 : 3);
     const trim7 = [9458488, 3164771, 3482396, 3750189, 1645085, 1512470, 12684328, 2110506][id];
-    for (const v of [0, 0.976]) stitch2(b, 24, (t2) => atHem(t2, v), trim7, 1.629);
-    stitch2(b, 39, (t2) => atHem(t2, 0.158), trim7, 0.71, 0.739);
+    for (const v of [0, 0.976]) stitch2(b, 24, (t) => atHem(t, v), trim7, 1.629);
+    stitch2(b, 39, (t) => atHem(t, 0.158), trim7, 0.71, 0.739);
     if (!runner2) {
       const side = s < 0 ? 0.753 : 0.247;
       const p = atHem(side, 0.443).slice(0, 3);
@@ -86263,15 +86310,15 @@ void main(){
         -364,
         16
       );
-      stitch2(lower, 36, (t2) => boot(t2, 0.861, 1.6), 10120262, 1.112, 0.631);
-      stitch2(lower, 24, (t2) => boot(t2, 0.986, 1.9), 3284244, 2.693);
+      stitch2(lower, 36, (t) => boot(t, 0.861, 1.6), 10120262, 1.112, 0.631);
+      stitch2(lower, 24, (t) => boot(t, 0.986, 1.9), 3284244, 2.693);
       return;
     }
     const rolled = id === 5 || id === 1 || id === 7;
-    const hem = (t2, u) => low(t2, (rolled ? 0.083 : 0.045) * u, 3.1 + 1.46 * sin55(u * PI6));
+    const hem = (t, u) => low(t, (rolled ? 0.083 : 0.045) * u, 3.1 + 1.46 * sin55(u * PI6));
     panel(lower, 23, 4, hem, rolled ? trim7 : pants);
-    for (const u of [0, 1]) stitch2(lower, 26, (t2) => hem(t2, u), trim7, 1.76);
-    stitch2(lower, 59, (t2) => hem(t2, 0.296), rolled ? 11573878 : trim7, 0.722, 0.611);
+    for (const u of [0, 1]) stitch2(lower, 26, (t) => hem(t, u), trim7, 1.76);
+    stitch2(lower, 59, (t) => hem(t, 0.296), rolled ? 11573878 : trim7, 0.722, 0.611);
     if (rolled) {
       const r4 = variation(2143 + id + 3 * s);
       for (let j = 0; j < 33; j++) {
@@ -86287,8 +86334,8 @@ void main(){
       }
     }
     if (id === 2 || id === 6) {
-      stitch2(upper2, 22, (t2) => upperLeg(2e-4, 0.143 + t2 * 0.618, 1.17), trim7, 0.917);
-      stitch2(lower, 20, (t2) => low(2e-4, 0.16 + t2 * 0.642, 1.04), trim7, 0.953);
+      stitch2(upper2, 22, (t) => upperLeg(2e-4, 0.143 + t * 0.618, 1.17), trim7, 0.917);
+      stitch2(lower, 20, (t) => low(2e-4, 0.16 + t * 0.642, 1.04), trim7, 0.953);
     }
   }
 
@@ -86331,8 +86378,8 @@ void main(){
   function section2(z) {
     let i = 0;
     while (i < profile3.length - 2 && profile3[i + 1][0] < z) i++;
-    const p = profile3[i], q3 = profile3[i + 1], t2 = (z - p[0]) / (q3[0] - p[0]);
-    return [p[1] + (q3[1] - p[1]) * t2, p[2] + (q3[2] - p[2]) * t2, p[3] + (q3[3] - p[3]) * t2];
+    const p = profile3[i], q3 = profile3[i + 1], t = (z - p[0]) / (q3[0] - p[0]);
+    return [p[1] + (q3[1] - p[1]) * t, p[2] + (q3[2] - p[2]) * t, p[3] + (q3[3] - p[3]) * t];
   }
   var g = (x, r4) => exp3(-x * x / (r4 * r4));
   function shoesFor(b, id, s) {
@@ -86346,8 +86393,8 @@ void main(){
     const lift = (z) => 0.096 * max15(0, z - 116) + 26e-4 * max15(0, z - 154) ** 2;
     const base = (x, y, z, light3 = 1) => [x * scale * s, y - 86, z * scale, light3];
     const floor5 = (x, z) => (sport ? 0.931 : 1.763) * lift(z) + worn2(x, z) + (sport ? 3.41 : 8.29) * g(z - 13, 39);
-    const pad2 = (u, t2, w = 1) => {
-      const z = -87 + 270 * t2;
+    const pad2 = (u, t, w = 1) => {
+      const z = -87 + 270 * t;
       const [r4, c] = section2(z);
       const x = c + (r4 + 3.1) * u * w;
       return base(x, floor5(u, z) + 0.879, z);
@@ -86363,25 +86410,25 @@ void main(){
       };
       panel(b, 43, 6, outsole, edge4, 14);
       panel(b, 43, 2, (u, v) => outsole(u, 0.21 * v, 1.146), ink18, 14);
-      for (const k of [0.21, 0.847]) stitch2(b, 43, (t2) => outsole(t2, k, 1.33), sport ? 9274225 : ink18, 1.21);
-      stitch2(b, 82, (t2) => outsole(t2, 0.697, 1.021), sport ? 14998986 : 12031086, 0.679, 0.659);
+      for (const k of [0.21, 0.847]) stitch2(b, 43, (t) => outsole(t, k, 1.33), sport ? 9274225 : ink18, 1.21);
+      stitch2(b, 82, (t) => outsole(t, 0.697, 1.021), sport ? 14998986 : 12031086, 0.679, 0.659);
       for (let k = 0; k < (sport ? 21 : 16); k++) {
         const z = -79 + k * (sport ? 12.32 : 16.11), span = sport ? 7.79 : 10.62;
         const v = side;
-        const edgePoint = (u, t2, m = 0) => {
-          const Z = z + t2 * span + 5.81 * sin56(PI7 * u);
+        const edgePoint = (u, t, m = 0) => {
+          const Z = z + t * span + 5.81 * sin56(PI7 * u);
           const [w, c] = section2(Z);
           const u1 = (0.077 + u * 0.971) * v;
           return base(c + u1 * (w + 3.03), floor5(u1, Z) + m, Z);
         };
         const tone = sport && k % 6 === 0 ? panelColour : ink18;
         panel(b, 4, 1, edgePoint, tone, 14);
-        panel(b, 1, 1, (t2, u) => edgePoint(1, t2, u * (sport ? 6.1 : 3.4)), tone, 14);
-        for (const row2 of [0, 1]) panel(b, 4, 1, (u, t2) => edgePoint(u, row2, t2 * 3.76), tone, 14);
+        panel(b, 1, 1, (t, u) => edgePoint(1, t, u * (sport ? 6.1 : 3.4)), tone, 14);
+        for (const row2 of [0, 1]) panel(b, 4, 1, (u, t) => edgePoint(u, row2, t * 3.76), tone, 14);
       }
     }
-    for (const t2 of [0, 1]) {
-      const z = -87 + 270 * t2;
+    for (const t of [0, 1]) {
+      const z = -87 + 270 * t;
       const [w, c] = section2(z);
       panel(
         b,
@@ -86402,20 +86449,20 @@ void main(){
     }
     panel(b, 28, 53, (u, v) => top4(sin56(PI7 * (u - 0.5)), -87 + 270 * v), leather4, sport ? 3 : 13);
     for (const side of [-1, 1]) {
-      const vamp = (u, t2) => {
-        const z = -69 + t2 * (sport ? 169 : 166) - u * t2 * 17.433;
-        const edge5 = 0.341 + 0.187 * sin56(t2 * PI7) + 0.217 * max15(0, 1 - 6 * t2);
+      const vamp = (u, t) => {
+        const z = -69 + t * (sport ? 169 : 166) - u * t * 17.433;
+        const edge5 = 0.341 + 0.187 * sin56(t * PI7) + 0.217 * max15(0, 1 - 6 * t);
         return top4((edge5 + (0.997 - edge5) * u) * side, z, 1.71);
       };
       panel(b, 10, 26, vamp, leather4, sport ? 3 : 13);
-      for (const u of [0.033, 0.104]) stitch2(b, 38, (t2) => vamp(u, t2), sport ? 15524555 : edge4, 0.686, 0.636);
+      for (const u of [0.033, 0.104]) stitch2(b, 38, (t) => vamp(u, t), sport ? 15524555 : edge4, 0.686, 0.636);
       const patch = (u, v) => top4(side * (0.577 + 0.391 * u), -78 + (sport ? 46 : 31) * v + 13 * u, 3.816);
       panel(b, 6, 10, patch, panelColour, 13);
-      stitch2(b, 19, (t2) => patch(t2, 0.968), edge4, 0.819, 0.647);
+      stitch2(b, 19, (t) => patch(t, 0.968), edge4, 0.819, 0.647);
       if (pullOn) {
         const gore = (u, v) => top4(side * (0.643 + u * 0.315), -28 + 59 * v + 0.779 * sin56(61 * v), 4.48);
         panel(b, 5, 19, gore, ink18, 10);
-        for (const k of [0, 1]) stitch2(b, 13, (t2) => gore(t2, k), edge4, 0.861, 0.567);
+        for (const k of [0, 1]) stitch2(b, 13, (t) => gore(t, k), edge4, 0.861, 0.567);
       }
       if (id === 5) {
         for (let k = 0; k < 3; k++) {
@@ -86431,7 +86478,7 @@ void main(){
       } else if (sport) {
         const sweep2 = (u, v) => top4(side * (0.901 - 0.103 * sin56(u * PI7) + v * 0.083 - 0.229 * u * u), -39 + 164 * u + 6 * v, 4.08);
         panel(b, 17, 3, sweep2, panelColour, 13);
-        stitch2(b, 36, (t2) => sweep2(t2, 0.723), lace, 0.584, 0.596);
+        stitch2(b, 36, (t) => sweep2(t, 0.723), lace, 0.584, 0.596);
         for (let k = 0; k < 5; k++)
           for (let j = 0; j < 3; j++) {
             const point2 = top4(side * (0.603 + j * 0.054), -1.724 + k * 8.13 + 3.714 * j, 2.8);
@@ -86439,15 +86486,15 @@ void main(){
           }
       }
     }
-    const toe = (u, t2) => {
+    const toe = (u, t) => {
       const a = u * 2 - 1;
       const z0 = (id === 5 ? 167 : sport ? 149 : pullOn ? 168 : 127) - (sport ? 21 : 5) * a * a - (brogue ? 42 * abs19(a) + 6.27 * sin56(2.667 * PI7 * abs19(a)) : 0);
-      const z = z0 + t2 * (183 - z0);
+      const z = z0 + t * (183 - z0);
       return top4(sin56(a * PI7 * 0.5), z, 1.93);
     };
     panel(b, 23, 9, toe, cap3, sport ? 14 : 13);
     for (let j = 0; j < 2; j++)
-      stitch2(b, 37, (t2) => toe(t2, 0.063 + 0.087 * j), sport ? 15722193 : 9466199, 0.749, 0.683);
+      stitch2(b, 37, (t) => toe(t, 0.063 + 0.087 * j), sport ? 15722193 : 9466199, 0.749, 0.683);
     if (brogue) {
       for (let k = 0; k < 23; k++) {
         const p2 = toe(0.077 + 0.846 * k / 22, 0.222);
@@ -86462,13 +86509,13 @@ void main(){
     if (pullOn) return;
     for (let j = 0; j < (id === 1 ? 8 : id === 4 ? 6 : 3); j++) {
       const u = seed6(0.6, 0.856), v = seed6(0.373, 0.873);
-      stitch2(b, 2, (t2) => toe(u + 0.026 * t2, v + 0.037 * t2), sport ? 9800566 : 5651243, 0.314, 0.841);
+      stitch2(b, 2, (t) => toe(u + 0.026 * t, v + 0.037 * t), sport ? 9800566 : 5651243, 0.314, 0.841);
     }
     panel(
       b,
       10,
       9,
-      (u, t2) => top4(0.818 * (u - 0.5), 33 + 68 * t2, 2.97),
+      (u, t) => top4(0.818 * (u - 0.5), 33 + 68 * t, 2.97),
       sport ? 9801085 : leather4,
       sport ? 3 : 13
     );
@@ -86484,9 +86531,9 @@ void main(){
         b.ell(a[0], a[1] + 1.56, a[2] + 0.51, 2.94, 1.34, 2.94, ink18, 0, 8);
         if (i === n - 1 && side === -1) continue;
         const next = side === 1 ? i : i + 1;
-        const between = (t2) => {
-          const u = (0.441 - 0.024 * (i + (next - i) * t2)) * side * (1 - 2 * t2);
-          const q3 = top4(u, 97 - 12 * (i + (next - i) * t2), 5.091 + sin56(PI7 * t2) * (1.349 + side * 0.957));
+        const between = (t) => {
+          const u = (0.441 - 0.024 * (i + (next - i) * t)) * side * (1 - 2 * t);
+          const q3 = top4(u, 97 - 12 * (i + (next - i) * t), 5.091 + sin56(PI7 * t) * (1.349 + side * 0.957));
           q3[2] += 1.4;
           return q3;
         };
@@ -86496,13 +86543,13 @@ void main(){
     b.ell(...p.slice(0, 3), 8, 5.219, 4.491, lace, 0, 10, 3);
     for (const side of [-1, 1]) {
       const length3 = seed6(19, 31);
-      const loop2 = (t2) => [
-        p[0] + side * length3 * sin56(t2 * PI7),
-        p[1] + sin56(t2 * PI7) * 4.536,
-        p[2] + 8.22 * sin56(t2 * 2 * PI7)
+      const loop2 = (t) => [
+        p[0] + side * length3 * sin56(t * PI7),
+        p[1] + sin56(t * PI7) * 4.536,
+        p[2] + 8.22 * sin56(t * 2 * PI7)
       ];
       stitch2(b, 13, loop2, lace, sport ? 2.31 : 1.576);
-      const drop2 = (t2) => [p[0] + side * 34 * t2, p[1] + 6 * sin56(PI7 * t2) - 19 * t2, p[2] + 17 * t2];
+      const drop2 = (t) => [p[0] + side * 34 * t, p[1] + 6 * sin56(PI7 * t) - 19 * t, p[2] + 17 * t];
       stitch2(b, 8, drop2, lace, sport ? 2.22 : 1.496);
       b.tube(drop2(0.896), drop2(1.14), 1.86, sport ? 8288621 : ink18, 1.731, 6);
     }
@@ -86540,20 +86587,20 @@ void main(){
       22,
       32
     );
-    stitch2(b, 44, (t2) => at2(t2, 1, -1.85), cream16, 1.966, 1, 22);
-    const handle = (t2) => [40 + 32 * sin57(PI8 * t2), 27 * cos57(PI8 * t2), 0];
+    stitch2(b, 44, (t) => at2(t, 1, -1.85), cream16, 1.966, 1, 22);
+    const handle = (t) => [40 + 32 * sin57(PI8 * t), 27 * cos57(PI8 * t), 0];
     stitch2(b, 19, handle, 2909017, 6.511, 1, 22);
-    for (const t2 of [0, 1]) b.ell(...handle(t2), 9.661, 8.64, 7.88, c, 0, 10, 22);
+    for (const t of [0, 1]) b.ell(...handle(t), 9.661, 8.64, 7.88, c, 0, 10, 22);
     for (let k = 0; k < 131; k++) {
       const u = r4(), v = r4(0.056, 0.964);
       b.ell(...at2(u, v, -0.047).slice(0, 3), 0.647, 0.673, 0.597, k % 4 ? 2378308 : 9533266, 0, 6);
     }
-    stitch2(b, 11, (t2) => at2(0.071 + 1e-3 * sin57(t2 * 7), 1 - t2 * 0.641, 0.23), 8803896, 1.379);
+    stitch2(b, 11, (t) => at2(0.071 + 1e-3 * sin57(t * 7), 1 - t * 0.641, 0.23), 8803896, 1.379);
     b.ell(...at2(0.07, 0.364, 0.763).slice(0, 3), 2.051, 3.641, 1.64, 7951157, 0, 8);
-    const line3 = (t2) => [-27 - 2 * t2, 24 + 23 * t2, 19 + 20 * t2];
+    const line3 = (t) => [-27 - 2 * t, 24 + 23 * t, 19 + 20 * t];
     stitch2(b, 3, line3, cream16, 0.577);
     tag3.tube([0, 0, 0], [0, -26.88, 0], 0.61, cream16, 0.64, 6);
-    panel(tag3, 3, 2, (u, t2) => [(u - 0.5) * 20, -49 + 23 * t2, 0], 16777215, 18);
+    panel(tag3, 3, 2, (u, t) => [(u - 0.5) * 20, -49 + 23 * t, 0], 16777215, 18);
     tea4.loft(
       [
         [-2.1, 42, 42],
@@ -86568,10 +86615,10 @@ void main(){
       tea4.ell(39.8 * sin57(a), 0.03, 39.8 * cos57(a), r4(0.63, 1.53), 0.63, r4(0.61, 1.49), 12616772, 0, 6);
     }
   }
-  function sip(r4, t2) {
-    const reach2 = smooth2(t2, 11.42, 12.68) * (1 - smooth2(t2, 17.39, 18.574));
-    const rise3 = smooth2(t2, 12.864, 14.34) * (1 - smooth2(t2, 15.66, 17.233));
-    const tip = smooth2(t2, 14.241, 14.812) * (1 - smooth2(t2, 15.117, 15.789));
+  function sip(r4, t) {
+    const reach3 = smooth2(t, 11.42, 12.68) * (1 - smooth2(t, 17.39, 18.574));
+    const rise3 = smooth2(t, 12.864, 14.34) * (1 - smooth2(t, 15.66, 17.233));
+    const tip = smooth2(t, 14.241, 14.812) * (1 - smooth2(t, 15.117, 15.789));
     r4.cup.rotation.set(-0.386 * tip, -0.168 * rise3, -0.026 * rise3);
     mouth.set(3, -65, 86).applyQuaternion(r4.head.quaternion).add(r4.head.position).add(r4.torso.position).applyQuaternion(r4.spine.quaternion).add(r4.spine.position);
     pot3.set(1, 45, -43).applyQuaternion(r4.cup.quaternion);
@@ -86582,13 +86629,13 @@ void main(){
     r4.tea.rotation.x = 0.386 * tip;
     r4.tea.position.set(0, 27.22, 0);
     r4.tea.scale.z = 1 + 0.077 * tip;
-    r4.tag.rotation.set(0.059 * tip, -0.463, rise3 * 0.128 * sin57(1.928 * t2));
+    r4.tag.rotation.set(0.059 * tip, -0.463, rise3 * 0.128 * sin57(1.928 * t));
     r4.tag.position.set(-29, 47, 40.13);
     const angle = -PI8 / 2;
     rotation.set(0, 0, angle, "YXZ");
     q2.copy(r4.cup.quaternion).multiply(new Quaternion().setFromEuler(rotation));
     const wrist = V2(87, -3, -67).applyQuaternion(r4.cup.quaternion).add(r4.cup.position);
-    return { wrist, q: q2, reach: reach2 };
+    return { wrist, q: q2, reach: reach3 };
   }
 
   // src/hands.js
@@ -86682,8 +86729,8 @@ void main(){
   function crown3(b, contours, shape3, colour, finish3, segments = 52) {
     for (let j = 0; j < contours.length; j++) {
       for (let k = 0; k < segments; k++) {
-        const t2 = 2 * PI10 * k / segments;
-        const [x, y, z] = shape3(t2, contours[j]);
+        const t = 2 * PI10 * k / segments;
+        const [x, y, z] = shape3(t, contours[j]);
         b.v(x, y, z, colour, contours[j][4] ?? 1, finish3, k / segments, j / (contours.length - 1));
       }
       if (j) b.band(segments);
@@ -86692,13 +86739,13 @@ void main(){
   function watchCap(b, id) {
     const red20 = id === 7, base = red20 ? 7482147 : 3354414, fold2 = red20 ? 9584429 : 4602420;
     const size4 = red20 ? 0.978 : 1;
-    const fit = (t2, [y, w, d, z]) => {
+    const fit = (t, [y, w, d, z]) => {
       const rise3 = 1 - y / 145;
-      const pinch = (2.43 * sin59(t2 * 8 + 0.011 * y) + 1.108 * sin59(4 * t2 - 0.049 * y)) * (1 - 0.55 * rise3);
+      const pinch = (2.43 * sin59(t * 8 + 0.011 * y) + 1.108 * sin59(4 * t - 0.049 * y)) * (1 - 0.55 * rise3);
       return [
-        (w + pinch) * sin59(t2) * size4 + 14.21 * (1 - rise3) ** 3,
-        y + (11 * cos59(t2) - 4.63 * sin59(t2 - 1)) * rise3,
-        z + (d + pinch) * cos59(t2)
+        (w + pinch) * sin59(t) * size4 + 14.21 * (1 - rise3) ** 3,
+        y + (11 * cos59(t) - 4.63 * sin59(t - 1)) * rise3,
+        z + (d + pinch) * cos59(t)
       ];
     };
     crown3(
@@ -86749,12 +86796,12 @@ void main(){
   }
   function peak2(b, flat4, c) {
     const n = 36;
-    const at2 = (u, t2, h = 0) => {
+    const at2 = (u, t, h = 0) => {
       const a = u * 1.441, w = flat4 ? 78 : 87;
-      const x = w * sin59(a) * (0.866 + 0.168 * t2);
+      const x = w * sin59(a) * (0.866 + 0.168 * t);
       const crown4 = flat4 ? 38 : 35;
-      const y = crown4 - (flat4 ? 5.21 : 11.76) * u * u - (flat4 ? 5.91 : 12.41) * t2 + h;
-      const z = 44 + (flat4 ? 41 : 43) * cos59(a) + t2 * (17 + (flat4 ? 33 : 56) * pow9(cos59(a), 0.583));
+      const y = crown4 - (flat4 ? 5.21 : 11.76) * u * u - (flat4 ? 5.91 : 12.41) * t + h;
+      const z = 44 + (flat4 ? 41 : 43) * cos59(a) + t * (17 + (flat4 ? 33 : 56) * pow9(cos59(a), 0.583));
       return [x, y, z];
     };
     const N = n + 1;
@@ -86771,10 +86818,10 @@ void main(){
       [0, 0]
     ];
     for (let k = 0; k < section3.length; k++) {
-      const [t2, h] = section3[k];
+      const [t, h] = section3[k];
       for (let j = 0; j <= n; j++) {
         const i = b.p.length / 3;
-        b.v(...at2(j * 2 / n - 1, t2, h), k < 5 ? c : flat4 ? 3615266 : 2304298, 1, 3);
+        b.v(...at2(j * 2 / n - 1, t, h), k < 5 ? c : flat4 ? 3615266 : 2304298, 1, 3);
         if (k && j) b.i.push(i, i - 1, i - N - 1, i - N - 1, i - N, i);
       }
     }
@@ -86783,8 +86830,8 @@ void main(){
     }
     for (let k = 0; k < (flat4 ? 1 : 3); k++) {
       for (let j = 0; j < 58; j++) {
-        const u = j / 29 - 1, t2 = 0.929 - 0.074 * k;
-        b.tube(at2(u, t2, 0.12), at2(u + 0.0242, t2, 0.12), 0.383, flat4 ? 11372134 : 5727350, 0.33, 4);
+        const u = j / 29 - 1, t = 0.929 - 0.074 * k;
+        b.tube(at2(u, t, 0.12), at2(u + 0.0242, t, 0.12), 0.383, flat4 ? 11372134 : 5727350, 0.33, 4);
       }
     }
   }
@@ -86828,33 +86875,33 @@ void main(){
       [140, 13, 21, -27],
       [141, 0.16, 0.16, -27]
     ];
-    const shape3 = (t2, [y, w, d, z]) => {
+    const shape3 = (t, [y, w, d, z]) => {
       const r4 = 1 - y / 142;
-      const wrinkled = (0.818 * sin59(11 * t2 + 0.02 * y) + 1.24 * sin59(5 * t2 - 0.027 * y)) * r4;
+      const wrinkled = (0.818 * sin59(11 * t + 0.02 * y) + 1.24 * sin59(5 * t - 0.027 * y)) * r4;
       const lean = flat4 ? -5.87 : 2.36;
-      const run2 = flat4 ? -14.39 * max16(0, cos59(t2)) ** 1.182 : 10.61 * cos59(t2);
+      const run2 = flat4 ? -14.39 * max16(0, cos59(t)) ** 1.182 : 10.61 * cos59(t);
       return [
-        sin59(t2) * (w + wrinkled) + lean * (1 - r4),
-        y + r4 * (run2 + 1.149 * sin59(6 * t2)),
-        z + cos59(t2) * (d + wrinkled)
+        sin59(t) * (w + wrinkled) + lean * (1 - r4),
+        y + r4 * (run2 + 1.149 * sin59(6 * t)),
+        z + cos59(t) * (d + wrinkled)
       ];
     };
     crown3(b, sections3, shape3, c, flat4 ? 12 : 3, 64);
     const darts = flat4 ? 8 : 6;
     for (let j = 0; j < darts; j++) {
-      const t2 = j * PI10 * 2 / darts;
+      const t = j * PI10 * 2 / darts;
       for (let k = flat4 ? 5 : 2; k < sections3.length; k++) {
-        const p = shape3(t2, sections3[k - 1]), q3 = shape3(t2, sections3[k]);
+        const p = shape3(t, sections3[k - 1]), q3 = shape3(t, sections3[k]);
         b.tube(p, q3, 0.89, seam2, 0.81, 6);
         if (k >= sections3.length - 2) continue;
         for (let side of [-1, 1]) {
           const distance = side * 1.951 / sections3[k][1];
-          const A = shape3(t2 + distance, sections3[k - 1]), B = shape3(t2 + distance, sections3[k]);
+          const A = shape3(t + distance, sections3[k - 1]), B = shape3(t + distance, sections3[k]);
           b.tube(A, B, 0.483, flat4 ? 7890004 : 4279392, 0.412, 5);
         }
       }
       if (!flat4) {
-        const mid2 = t2 + PI10 / darts;
+        const mid2 = t + PI10 / darts;
         const p = shape3(mid2, sections3[8]);
         b.ell(...p, 4.11, 4.45, 4.26, 3821162, 0, 10, 3);
         b.ell(p[0] + 2.28 * sin59(mid2), p[1] + 1.93, p[2] + 2.28 * cos59(mid2), 2.34, 2.28, 2.27, 856867, 0, 8);
@@ -86925,14 +86972,14 @@ void main(){
     smoke2.renderOrder = 3;
     body.add(smoke2);
     let last3 = -1;
-    return (t2, tip, mouth2, breath) => {
-      const tick = Math.floor(t2 * 16);
-      m.uniforms.clock.value = t2;
+    return (t, tip, mouth2, breath) => {
+      const tick = Math.floor(t * 16);
+      m.uniforms.clock.value = t;
       if (tick === last3) return;
       if (tick < last3) origin.array.fill(0);
       last3 = tick;
-      origin.setXYZW(tick % 32, tip.x, tip.y, tip.z, t2);
-      if (breath) origin.setXYZW(32 + tick % 22, mouth2.x, mouth2.y, mouth2.z + 21, t2);
+      origin.setXYZW(tick % 32, tip.x, tip.y, tip.z, t);
+      if (breath) origin.setXYZW(32 + tick % 22, mouth2.x, mouth2.y, mouth2.z + 21, t);
       origin.needsUpdate = true;
     };
   }
@@ -86988,9 +87035,9 @@ void main(){
     });
     return { stages, duration: time2 };
   });
-  function errand(id, t2) {
+  function errand(id, t) {
     const { stages, duration } = schedules[id - 3];
-    const local3 = t2 % duration;
+    const local3 = t % duration;
     const stage = stages.findLast((s) => s.time <= local3);
     const { curve, time: time2, distance, walk: walk2, speed, gesture, yaw: yaw2, pause, prior } = stage;
     const age = local3 - time2;
@@ -87102,7 +87149,7 @@ void main(){
       for (let p of [a, b]) {
         let s = p === a ? r4 : r22;
         for (let j = 0; j < n; j++) {
-          let t2 = j * 2 * PI11 / n, A = s * cos60(t2), B = s * sin60(t2);
+          let t = j * 2 * PI11 / n, A = s * cos60(t), B = s * sin60(t);
           this.v(p[0] + A * v.x + B * w.x, p[1] + A * v.y + B * w.y, p[2] + A * v.z + B * w.z, c, 1, mode);
         }
       }
@@ -87319,23 +87366,23 @@ void main(){
     if (sal2) stock4.clear();
     return target;
   }
-  function pose(r4, t2) {
+  function pose(r4, t) {
     const { body, target, head: head3, crown: crown4, arms, spine: spine2 } = r4;
     const width2 = target.scale.y;
     const delta = eye.position.clone().sub(target.position);
     const dist = delta.length() / width2;
-    const dt = clamp4(t2 - r4.last, 0, 0.1);
-    r4.last = t2;
+    const dt = clamp4(t - r4.last, 0, 0.1);
+    r4.last = t;
     const localBearing = Math.atan2(delta.x, delta.z) - body.rotation.y;
     let angle = Math.atan2(sin60(localBearing), cos60(localBearing));
     if (!r4.turn && dt > 0 && (dist < 3.61 || r4.win !== null) && abs21(angle) > 1.235) {
-      r4.turn = { at: t2, dir: body.rotation.y, arc: angle * 0.879 };
-      r4.glanceAt = t2;
+      r4.turn = { at: t, dir: body.rotation.y, arc: angle * 0.879 };
+      r4.glanceAt = t;
     }
     let step2 = null;
     if (r4.turn) {
       const { at: at2, dir, arc } = r4.turn;
-      const phase = clamp4((t2 - at2) / (0.53 + 0.099 * abs21(arc)), 0, 1);
+      const phase = clamp4((t - at2) / (0.53 + 0.099 * abs21(arc)), 0, 1);
       const advance = (p) => MathUtils.smoothstep(p, 0, 1);
       const lead6 = advance((phase - 0.013) * 1.861), follow = advance((phase - 0.461) * 1.855);
       const centre2 = (lead6 + follow) * 0.5;
@@ -87345,12 +87392,12 @@ void main(){
       step2 = { arc, lead: lead6, follow, centre: centre2 };
       if (phase === 1) r4.turn = null;
     }
-    const elapsed = r4.win === null ? 0 : max17(0, t2 - r4.win);
-    const beat = t2 * 1.517 + 1.063;
+    const elapsed = r4.win === null ? 0 : max17(0, t - r4.win);
+    const beat = t * 1.517 + 1.063;
     const interested = dist < 4.04 || r4.win !== null;
-    if (interested && !r4.near) r4.glanceAt = t2;
+    if (interested && !r4.near) r4.glanceAt = t;
     r4.near = interested;
-    const notice = interested ? max17(0, t2 - r4.glanceAt) : 0;
+    const notice = interested ? max17(0, t - r4.glanceAt) : 0;
     const start = MathUtils.smoothstep;
     const tip = start(elapsed, 0.036, 0.398) * (1 - start(elapsed, 0.894, 1.391));
     const salute = start(notice, 0.223, 0.836) * (1 - start(notice, 2.13, 2.844));
@@ -87376,7 +87423,7 @@ void main(){
           z * cos60(rot) - 127 * s * sin60(rot)
         );
         foot.rotation.y += rot;
-        reach(thigh, knee, foot.position, V3(0.076 * s, 0, 1), 412, 408);
+        reach2(thigh, knee, foot.position, V3(0.076 * s, 0, 1), 412, 408);
       }
     }
     spine2.position.set(0, 948 - drop2, 0);
@@ -87403,10 +87450,10 @@ void main(){
       );
       const palm2 = new Quaternion();
       if (shy) {
-        const raised = V3(-341 + 36 * sin60(t2 * 6), 1467 + 27 * cos60(beat), 193);
+        const raised = V3(-341 + 36 * sin60(t * 6), 1467 + 27 * cos60(beat), 193);
         wrist.lerp(raised, wave);
         wrist.z += 149 * sin60(PI11 * wave);
-        const pose2 = new Quaternion().setFromEuler(new Euler(-PI11 + 0.25, 1.43, 0.207 * sin60(5 * t2), "ZXY"));
+        const pose2 = new Quaternion().setFromEuler(new Euler(-PI11 + 0.25, 1.43, 0.207 * sin60(5 * t), "ZXY"));
         palm2.copy(pose2);
         const hold = V3(-46, 30, 112).applyQuaternion(crown4.quaternion).add(crown4.position).applyQuaternion(head3.quaternion).add(head3.position);
         const grip2 = new Quaternion().setFromUnitVectors(
@@ -87418,19 +87465,19 @@ void main(){
         wrist.z += 188 * sin60(PI11 * tip) * (1 - wave);
         palm2.slerp(grip2, tip);
       }
-      reach(shoulder, elbow, wrist, V3(sign5 * 0.671, -0.49, -0.191 + 0.447 * (wave + tip)), 298, 265);
+      reach2(shoulder, elbow, wrist, V3(sign5 * 0.671, -0.49, -0.191 + 0.447 * (wave + tip)), 298, 265);
       hand.position.copy(wrist);
       hand.quaternion.multiplyQuaternions(shoulder.quaternion, elbow.quaternion);
       if (shy) hand.quaternion.slerp(palm2, min11(1, wave + tip));
     }
   }
-  function updatePeople(t2, crowdTime = t2) {
-    for (const rig of actors) pose(rig, t2);
+  function updatePeople(t, crowdTime = t) {
+    for (const rig of actors) pose(rig, t);
     for (const rig of neighbors2) animateNeighbor(rig, crowdTime);
   }
   var down = V3(0, -1, 0);
   var orientation = new Quaternion();
-  function reach(first, second2, tip, pole2, a, b) {
+  function reach2(first, second2, tip, pole2, a, b) {
     const direction = tip.clone().sub(first.position);
     const distance = clamp4(direction.length(), Math.abs(a - b) + 0.01, a + b - 0.01);
     direction.normalize();
@@ -87458,7 +87505,7 @@ void main(){
     thigh.position.set(s * 89, hip, 0);
     foot.position.set(s * (r4.id === 6 ? 127 : r4.id < 3 ? 118 : 82), ankleY, ankleZ);
     foot.rotation.set(roll, s * (r4.id === 6 ? 0.211 : r4.id < 3 ? 0.158 : 0.051), 0);
-    reach(thigh, knee, foot.position, V3(0.076 * s, 0, 1), 412, 408);
+    reach2(thigh, knee, foot.position, V3(0.076 * s, 0, 1), 412, 408);
   }
   function fingers(b, s, skin) {
     b.ell(0, -2, 36, 41, 18.72, 51, skin, 0, 16, 8);
@@ -87482,7 +87529,7 @@ void main(){
       0,
       18
     );
-    panel(b, 2, 2, (u, t2) => [33.7 - 67.4 * u, -96 + 134 * t2, -6.41], 16777215, 17);
+    panel(b, 2, 2, (u, t) => [33.7 - 67.4 * u, -96 + 134 * t, -6.41], 16777215, 17);
     b.ell(24, 32, 5, 9, 9, 3, 592397);
     b.ell(24, 32, 8, 6, 6, 1, 4080457);
   }
@@ -87544,10 +87591,10 @@ void main(){
     }
     const local3 = hand.position.clone().sub(r4.spine.position).applyQuaternion(orientation.copy(r4.spine.quaternion).invert());
     local3.y += 900;
-    reach(shoulder, elbow, local3, V3(sign5 * 0.78, -1, -0.58), 298, 265);
+    reach2(shoulder, elbow, local3, V3(sign5 * 0.78, -1, -0.58), 298, 265);
   }
-  function write(r4, t2) {
-    const u = writingTime(t2), breath = sin60(t2 * 2.1);
+  function write(r4, t) {
+    const u = writingTime(t), breath = sin60(t * 2.1);
     const pause = MathUtils.smoothstep(u, 11.021, 12.237) * (1 - MathUtils.smoothstep(u, 18.11, 19.36));
     const nod = bell(u - 12.03, 0.889), lift = bell(u - 15, 1.014), study = bell(u - 17.072, 0.831);
     const hip = 586;
@@ -87555,8 +87602,8 @@ void main(){
     r4.spine.rotation.x = 0.178 - 0.089 * pause + 0.011 * breath;
     r4.spine.rotation.y = 0.06 * pause;
     r4.head.rotation.set(
-      0.251 + 0.064 * cos60(t2 * 1.31) + 0.119 * nod - 0.338 * lift - 0.167 * study,
-      0.44 * nod + 0.25 * study + 0.042 * sin60(t2 * 1.721),
+      0.251 + 0.064 * cos60(t * 1.31) + 0.119 * nod - 0.338 * lift - 0.167 * study,
+      0.44 * nod + 0.25 * study + 0.042 * sin60(t * 1.721),
       0.032 - 0.113 * lift
     );
     for (const side of r4.leg) feet(r4, side, hip, side.s > 0 ? 120 : 86, side.s > 0 ? 482 : 247);
@@ -87567,113 +87614,113 @@ void main(){
       aim(
         r4,
         a,
-        s * (78 + 9 * cos60(t2 * 4 + s)),
-        831 + 2 * sin60(t2 * 9 + s),
-        393 + 9 * sin60(t2 * 4.1 + s),
+        s * (78 + 9 * cos60(t * 4 + s)),
+        831 + 2 * sin60(t * 9 + s),
+        393 + 9 * sin60(t * 4.1 + s),
         0.018,
         -s * 0.13,
         0,
         s > 0 ? hold : null
       );
       a.tips.forEach((tip, i) => {
-        tip.rotation.x = 0.047 + handle * (0.486 + i * 0.033) - (1 - pause) * 0.219 * Math.pow(max17(0, cos60(t2 * 17 + i * 2 + s * 1.4)), 3);
+        tip.rotation.x = 0.047 + handle * (0.486 + i * 0.033) - (1 - pause) * 0.219 * Math.pow(max17(0, cos60(t * 17 + i * 2 + s * 1.4)), 3);
         tip.rotation.y = -0.034 + 0.019 * i;
       });
     }
-    if (eye.position.distanceToSquared(r4.target.position) < 32) typePage(t2);
+    if (eye.position.distanceToSquared(r4.target.position) < 32) typePage(t);
   }
-  function breakTime(r4, t2) {
-    const u = t2 % 14.7;
+  function breakTime(r4, t) {
+    const u = t % 14.7;
     const drag2 = MathUtils.smoothstep(u, 0.45, 1.53) * (1 - MathUtils.smoothstep(u, 3.3, 4.28));
     const exhale = bell(u - 4.29, 1.1);
     const check = bell(u - 9.6, 1.39);
     const hip = 867;
     r4.spine.position.set(0, hip, 0);
-    r4.spine.rotation.x = -0.071 + 0.014 * sin60(t2 * 2);
+    r4.spine.rotation.x = -0.071 + 0.014 * sin60(t * 2);
     r4.head.rotation.set(
       0.35 - 0.294 * drag2 - 0.34 * exhale - 0.19 * check,
       0.193 * (1 - drag2) - 0.39 * exhale - 0.77 * check,
-      0.025 * sin60(t2 * 1.1)
+      0.025 * sin60(t * 1.1)
     );
     for (const side of r4.leg) feet(r4, side, hip, 86, side.s > 0 ? 191 : 51);
     for (const a of r4.arms) {
       if (a.sign === 1) {
-        const y = 1229 + 21 * cos60(t2 * 0.918) - 112 * drag2 - 94 * check;
+        const y = 1229 + 21 * cos60(t * 0.918) - 112 * drag2 - 94 * check;
         a.device.position.set(103, y + 42, 301);
         a.device.rotation.set(0.688, -0.164, -0.147, "YXZ");
         const palm2 = V3(44, -66, 19).applyQuaternion(a.device.quaternion).add(a.device.position);
         aim(r4, a, palm2.x, palm2.y, palm2.z, 0.688, -0.164, -0.147);
       } else {
         const mouth2 = V3(-6, -64, 93).applyQuaternion(r4.head.quaternion).add(r4.head.position).add(r4.torso.position).applyQuaternion(r4.spine.quaternion).add(r4.spine.position);
-        const wrist = V3(-302 + 28 * sin60(t2), 1032 + 29 * sin60(t2 * 1.4), 245).lerp(
+        const wrist = V3(-302 + 28 * sin60(t), 1032 + 29 * sin60(t * 1.4), 245).lerp(
           mouth2.clone().sub(V3(101, 76, -45)),
           drag2
         );
         wrist.z += 71 * sin60(PI11 * drag2);
         aim(r4, a, wrist.x, wrist.y, wrist.z, 0.2 * (1 - drag2), -0.42 * (1 - drag2), -0.95 * (1 - drag2));
         const tip = V3(80, 76, 40).applyQuaternion(a.hand.quaternion).add(wrist);
-        r4.smoke(t2, tip, mouth2, u > 3.59 && u < 4.74);
+        r4.smoke(t, tip, mouth2, u > 3.59 && u < 4.74);
       }
     }
   }
-  function puzzle(r4, t2) {
+  function puzzle(r4, t) {
     const delta = eye.position.clone().sub(r4.target.position);
     const near = 1 - MathUtils.smoothstep(delta.length(), 2, 3.1);
-    r4.attention = (r4.attention || 0) + (near - (r4.attention || 0)) * (1 - Math.exp(-5 * clamp4(t2 - r4.last, 0, 0.25)));
-    r4.last = t2;
+    r4.attention = (r4.attention || 0) + (near - (r4.attention || 0)) * (1 - Math.exp(-5 * clamp4(t - r4.last, 0, 0.25)));
+    r4.last = t;
     const lift = r4.attention, hip = 532;
     r4.spine.position.set(0, hip, 0);
-    r4.spine.rotation.set(0.219 - 0.165 * lift + 0.011 * sin60(t2 * 1.88), 0.01 * sin60(t2), 0);
+    r4.spine.rotation.set(0.219 - 0.165 * lift + 0.011 * sin60(t * 1.88), 0.01 * sin60(t), 0);
     r4.head.rotation.set(
-      0.39 * (1 - lift) - lift * clamp4(Math.atan2(delta.y - 1.26, Math.hypot(delta.x, delta.z)), -0.61, 0.49) + 0.04 * sin60(1.61 * t2),
-      -0.13 * cos60(t2 * 1.2) * (1 - lift) + lift * clamp4(Math.atan2(-delta.x, -delta.z), -1.05, 1.05),
+      0.39 * (1 - lift) - lift * clamp4(Math.atan2(delta.y - 1.26, Math.hypot(delta.x, delta.z)), -0.61, 0.49) + 0.04 * sin60(1.61 * t),
+      -0.13 * cos60(t * 1.2) * (1 - lift) + lift * clamp4(Math.atan2(-delta.x, -delta.z), -1.05, 1.05),
       0.048 * lift
     );
-    const h = 931 - 97 * lift + 6 * sin60(t2 * 1.65);
+    const h = 931 - 97 * lift + 6 * sin60(t * 1.65);
     r4.paper.position.set(0, h, 498);
-    r4.paper.rotation.set(0.68 + 0.19 * lift, 0, 0.025 * sin60(t2 * 1.28));
-    holdPaper(r4, t2);
+    r4.paper.rotation.set(0.68 + 0.19 * lift, 0, 0.025 * sin60(t * 1.28));
+    holdPaper(r4, t);
     for (const side of r4.leg) feet(r4, side, hip, 86, side.s === 1 ? 355 : 518);
   }
-  function holdPaper(r4, t2) {
+  function holdPaper(r4, t) {
     const { paper: paper6 } = r4;
-    paper6.userData.rustle(t2);
+    paper6.userData.rustle(t);
     for (const arm of r4.arms) {
       const pos = V3(...paperWrist(arm.sign)).applyQuaternion(paper6.quaternion).add(paper6.position);
       const local3 = pos.sub(r4.spine.position).applyQuaternion(orientation.copy(r4.spine.quaternion).invert());
       local3.y += 900;
-      reach(arm.shoulder, arm.elbow, local3, V3(arm.sign * 0.648, -1, -0.63), 298, 265);
+      reach2(arm.shoulder, arm.elbow, local3, V3(arm.sign * 0.648, -1, -0.63), 298, 265);
       arm.hand.position.copy(paper6.position);
       arm.hand.quaternion.copy(paper6.quaternion);
     }
   }
-  function read(r4, t2) {
-    const turn2 = bell(t2 % 11 - 8.5, 0.91), hip = 883, shift = 16 + 7 * sin60(t2 * 0.413);
+  function read(r4, t) {
+    const turn2 = bell(t % 11 - 8.5, 0.91), hip = 883, shift = 16 + 7 * sin60(t * 0.413);
     r4.spine.position.set(-shift, hip, 0);
     r4.spine.rotation.set(
       0.018 - 0.042 * turn2,
-      0.054 * cos60(t2 * 0.513) + 0.194 * turn2,
-      -0.026 - 0.014 * sin60(t2 * 0.413)
+      0.054 * cos60(t * 0.513) + 0.194 * turn2,
+      -0.026 - 0.014 * sin60(t * 0.413)
     );
     r4.head.rotation.set(
-      0.394 - 0.302 * turn2 + 0.025 * sin60(t2 * 0.7),
-      -0.166 * cos60(t2 * 1.557) + 0.691 * turn2,
-      0.02 * sin60(t2)
+      0.394 - 0.302 * turn2 + 0.025 * sin60(t * 0.7),
+      -0.166 * cos60(t * 1.557) + 0.691 * turn2,
+      0.02 * sin60(t)
     );
-    const h = 1320 + 10 * sin60(t2 * 1.6) - 86 * turn2;
+    const h = 1320 + 10 * sin60(t * 1.6) - 86 * turn2;
     r4.paper.position.set(5 + 47 * turn2, h, 457 - 46 * turn2);
     r4.paper.rotation.set(
       0.416 + 0.133 * turn2,
-      0.023 * sin60(t2) + 0.191 * turn2,
-      0.041 * cos60(0.71 * t2) - 0.053 * turn2
+      0.023 * sin60(t) + 0.191 * turn2,
+      0.041 * cos60(0.71 * t) - 0.053 * turn2
     );
-    holdPaper(r4, t2);
+    holdPaper(r4, t);
     for (const side of r4.leg) feet(r4, side, hip, 86, side.s > 0 ? 148 : -76);
   }
-  function walk(r4, t2) {
-    const { x, z, heading, drive, action, gesture, stop, meters } = errand(r4.id, t2 + r4.start);
-    const dt = clamp4(t2 - r4.last, 0, 0.1);
-    r4.last = t2;
+  function walk(r4, t) {
+    const { x, z, heading, drive, action, gesture, stop, meters } = errand(r4.id, t + r4.start);
+    const dt = clamp4(t - r4.last, 0, 0.1);
+    r4.last = t;
     const dx = x - eye.position.x;
     const shift = eye.position.y < 2.12 ? Math.sign(dx) * max17(0, 0.59 - abs21(dx)) * bell(z - eye.position.z, 0.92) * drive : 0;
     r4.offset += (shift - r4.offset) * (1 - Math.exp(-dt * 5));
@@ -87691,16 +87738,16 @@ void main(){
     const hail = gesture === "taxi" ? action * (0.65 + 0.35 * cos60(stop * 1.04)) : 0;
     const stretch = gesture === "stretch" ? action : 0;
     const nod = gesture === "nod" ? action : 0;
-    const hip = 878 - drive * (15 + 29 * cos60(2 * k - 0.31)) - run2 * 24 + 2 * sin60(2 * t2);
+    const hip = 878 - drive * (15 + 29 * cos60(2 * k - 0.31)) - run2 * 24 + 2 * sin60(2 * t);
     r4.spine.position.set(17 * sin60(k) * drive + 13 * action, hip, 0);
     r4.spine.rotation.set(
-      0.022 + 0.046 * drive + 0.095 * run2 + 0.115 * look2 + 0.09 * checking + 0.012 * sin60(2 * t2),
+      0.022 + 0.046 * drive + 0.095 * run2 + 0.115 * look2 + 0.09 * checking + 0.012 * sin60(2 * t),
       0.071 * sin60(k) * drive + 0.13 * checking + 0.07 * nod,
-      0.025 * cos60(k) * drive + 0.17 * stretch * sin60(t2 * 1.9)
+      0.025 * cos60(k) * drive + 0.17 * stretch * sin60(t * 1.9)
     );
     r4.head.rotation.set(
-      0.021 + 0.034 * sin60(k * 2 + 0.46) * drive + 0.42 * checking + 0.125 * look2 * cos60(0.71 * t2) + 0.133 * nod * sin60(t2 * 4.3) + 0.14 * wave - 0.107 * run2,
-      -0.139 * sin60(t2 * 0.88) + 0.237 * look2 * sin60(1.33 * t2) - 0.35 * checking + 0.467 * action * (gesture === "traffic" || gesture === "taxi") * sin60(0.77 * t2),
+      0.021 + 0.034 * sin60(k * 2 + 0.46) * drive + 0.42 * checking + 0.125 * look2 * cos60(0.71 * t) + 0.133 * nod * sin60(t * 4.3) + 0.14 * wave - 0.107 * run2,
+      -0.139 * sin60(t * 0.88) + 0.237 * look2 * sin60(1.33 * t) - 0.35 * checking + 0.467 * action * (gesture === "traffic" || gesture === "taxi") * sin60(0.77 * t),
       -0.019 * cos60(k) * drive + 0.087 * look2
     );
     for (const side of r4.leg) {
@@ -87721,7 +87768,7 @@ void main(){
     }
     for (const { sign: sign5, shoulder, elbow } of r4.arms) {
       if (r4.id === 3) {
-        reach(shoulder, elbow, V3(...marketWrist(sign5)), V3(sign5 * 0.61, -1, -0.517), 298, 265);
+        reach2(shoulder, elbow, V3(...marketWrist(sign5)), V3(sign5 * 0.61, -1, -0.517), 298, 265);
       } else {
         const swing = sign5 * cos60(k - 0.275) * drive;
         const lift = sign5 < 0 ? wave + hail : 0;
@@ -87735,7 +87782,7 @@ void main(){
         elbow.rotation.set(
           -0.333 + 0.159 * swing - 1.03 * run2 - lift * 1.18 - 1.73 * watch - 0.43 * stretch,
           0,
-          lift * (0.36 + 0.21 * sin60(t2 * 6))
+          lift * (0.36 + 0.21 * sin60(t * 6))
         );
       }
     }
@@ -87749,12 +87796,12 @@ void main(){
       ({ min: min12, max: max18 }) => x > min12.x - 0.249 && x < max18.x + 0.249 && z > min12.z - 0.249 && z < max18.z + 0.249
     );
   }
-  function animateNeighbor(r4, t2) {
-    if (r4.id === 0) write(r4, t2);
-    else if (r4.id === 1) breakTime(r4, t2);
-    else if (r4.id === 2) read(r4, t2);
-    else if (r4.id === 7) puzzle(r4, t2);
-    else walk(r4, t2);
+  function animateNeighbor(r4, t) {
+    if (r4.id === 0) write(r4, t);
+    else if (r4.id === 1) breakTime(r4, t);
+    else if (r4.id === 2) read(r4, t);
+    else if (r4.id === 7) puzzle(r4, t);
+    else walk(r4, t);
   }
   function neighbor(id, x, z, height3, yaw2, start) {
     const [skin, hair, shirt, pants] = looks[id];
@@ -87908,12 +87955,12 @@ void main(){
             }
         }
         const phase = seed6 * 2.068;
-        const peck = (m, t2) => {
-          const u = (t2 * (1 + seed6 * 0.047) + phase) % 5.74;
+        const peck = (m, t) => {
+          const u = (t * (1 + seed6 * 0.047) + phase) % 5.74;
           const dip = exp5(-((u - 1.17) ** 2) / 0.059) + exp5(-((u - 1.85) ** 2) / 0.031);
-          const turn2 = (1 - dip) * (0.149 * sin61(t2 * 1.72 + phase) + 0.63 * exp5(-((u - 3.65) ** 2) / 0.56));
+          const turn2 = (1 - dip) * (0.149 * sin61(t * 1.72 + phase) + 0.63 * exp5(-((u - 3.65) ** 2) / 0.56));
           m.makeRotationFromEuler(
-            euler2.set(0.04 * sin61(t2 * 3 + phase) * (1 - dip) + 1.306 * dip, turn2, 0, "YXZ")
+            euler2.set(0.04 * sin61(t * 3 + phase) * (1 - dip) + 1.306 * dip, turn2, 0, "YXZ")
           );
         };
         const euler2 = new Euler();
@@ -88356,8 +88403,8 @@ void main(){
         line2(0, 0, 0, 0, -0.092, 0, 3e-3, cream);
         add("ball", 0, -0.097 - length3 / 2, 0, 0.119, length3, 0.118, hue, "stone");
         for (let j = 0; j < 10; j++) {
-          const t2 = (j - 4.5) / 5;
-          ring(0, -0.097 - (1 + t2) * length3 * 0.5, 0, 0.061 * Math.sqrt(1 - t2 * t2), 28e-4, 13150074, pi / 2);
+          const t = (j - 4.5) / 5;
+          ring(0, -0.097 - (1 + t) * length3 * 0.5, 0, 0.061 * Math.sqrt(1 - t * t), 28e-4, 13150074, pi / 2);
         }
         pole(0, -0.11 - length3 * 0.5, 0, 0.061, 0.096, cream);
         paperOnWall("salameMer", "FELINO|CASA", 0, -0.111 - length3 * 0.5, 0.062, 0.081, 0.071, null, "#a3391f");
@@ -88518,9 +88565,9 @@ void main(){
       );
     }
     for (let j = 0; j < 42; j++) {
-      const t2 = j / 42, v = (j + 1) / 42;
+      const t = j / 42, v = (j + 1) / 42;
       const at2 = (q3) => [0.804 + 0.282 * q3, 1.569 - 0.073 * sin62(q3 * pi), -0.376 + 0.073 * q3];
-      line2(...at2(t2), ...at2(v), 21e-4, j % 2 ? red18 : cream);
+      line2(...at2(t), ...at2(v), 21e-4, j % 2 ? red18 : cream);
     }
     box(-0.317, 1.483, -0.736, 0.673, 6e-3, 0.211, 15325622);
   }
@@ -88622,8 +88669,8 @@ void main(){
         c.moveTo(16, 172);
         c.lineTo(462, 183);
         c.stroke();
-        for (let [j, t2] of ["CUP  4    /   BOWL  6", "HEROES ON SEEDS", "ASK FOR A PICKLE"].entries())
-          ink2(c, j === 1 ? "#edb1a0" : "#e9eedf", "italic bold 36px Georgia", t2, 28, 263 + j * 69);
+        for (let [j, t] of ["CUP  4    /   BOWL  6", "HEROES ON SEEDS", "ASK FOR A PICKLE"].entries())
+          ink2(c, j === 1 ? "#edb1a0" : "#e9eedf", "italic bold 36px Georgia", t, 28, 263 + j * 69);
         stains(c, r3, 1603, w, h);
       },
       false,
@@ -88678,7 +88725,7 @@ void main(){
         0,
         0,
         0,
-        (m, t2) => m.makeScale(1, 1 + 0.022 * cos62(t2 * 2.366), 1),
+        (m, t) => m.makeScale(1, 1 + 0.022 * cos62(t * 2.366), 1),
         () => {
           fur(0.022, 0.088, -0.049, 0.493, 0.224, 0.275);
           fur(0.168, 0.079, 0.028, 0.202, 0.187, 0.249);
@@ -88709,7 +88756,7 @@ void main(){
           x,
           0.137,
           0.067,
-          (m, t2) => m.makeRotationX(0.244 * (0.5 + 0.5 * cos62(t2 * 1.96 + s * 0.719)) ** 32),
+          (m, t) => m.makeRotationX(0.244 * (0.5 + 0.5 * cos62(t * 1.96 + s * 0.719)) ** 32),
           () => {
             add("twig", x, 0.158, 0.067, 0.053, 0.07, 0.043, 13008443, "white", 0.134, 0, -s * 0.46);
             add("twig", x, 0.158, 0.076, 0.041, 0.061, 0.037, 14263435, "white", 0.134, 0, -s * 0.46);
@@ -88764,8 +88811,8 @@ void main(){
           c.quadraticCurveTo(x - 69 * s, 145, 232, 126);
           c.stroke();
           for (let j = 0; j < 14; j++) {
-            const t2 = j / 14;
-            c.fillRect(232 + s * 113 * t2, 128 - t2 * t2 * 57, 1.5, 19 + t2 * t2 * 57);
+            const t = j / 14;
+            c.fillRect(232 + s * 113 * t, 128 - t * t * 57, 1.5, 19 + t * t * 57);
           }
         }
         c.fillRect(29, 139, 408, 9);
@@ -88913,9 +88960,9 @@ void main(){
     const p = [], uv = [], ix = [];
     for (let j = 0; j <= 6; j++)
       for (let i = -1; i <= 1; i++) {
-        const t2 = j / 6, w = Math.pow(Math.sin(Math.pow(t2, leaf2 ? 0.88 : 1.46) * pi), leaf2 ? 0.76 : 0.52);
-        p.push(0.5 * i * (0.045 + w), t2 * (leaf2 ? 1 - 1.32 * t2 : 0.1 + 0.54 * t2) + i * i * w * 0.19, t2);
-        uv.push(i * 0.5 + 0.5, t2);
+        const t = j / 6, w = Math.pow(Math.sin(Math.pow(t, leaf2 ? 0.88 : 1.46) * pi), leaf2 ? 0.76 : 0.52);
+        p.push(0.5 * i * (0.045 + w), t * (leaf2 ? 1 - 1.32 * t : 0.1 + 0.54 * t) + i * i * w * 0.19, t);
+        uv.push(i * 0.5 + 0.5, t);
         const k = p.length / 3 - 1;
         if (i > -1 && j > 0) ix.push(k - 4, k - 1, k, k - 4, k, k - 3);
       }
@@ -88943,11 +88990,11 @@ void main(){
       const leaf2 = pick([4416805, 6518070, 6452521, 3888157, 3230253]);
       line2(x * 0.455, 0.418, z * 0.455, x, y, z, 4e-3, leaf2, "twig");
       for (let k = 0; k < 5; k++) {
-        const t2 = rand(0.034, 0.89), q3 = 0.455 + t2 * 0.545;
+        const t = rand(0.034, 0.89), q3 = 0.455 + t * 0.545;
         add(
           "spear",
           x * q3,
-          0.42 + (y - 0.42) * t2,
+          0.42 + (y - 0.42) * t,
           z * q3,
           rand(0.04, 0.092),
           0.102,
@@ -88987,10 +89034,10 @@ void main(){
         let d = r4 * (i % 5 === 0 ? 0.728 : 0.52);
         add("ball", 0, 0, 0, d, d * 0.62, d, center4, "white", tilt);
         for (let k = 0; k < 9; k++) {
-          const a2 = k * 2.4, t2 = 0.39 * Math.sqrt(k / 9), y2 = 0.275, z2 = t2 * Math.cos(a2);
+          const a2 = k * 2.4, t = 0.39 * Math.sqrt(k / 9), y2 = 0.275, z2 = t * Math.cos(a2);
           add(
             "pebble",
-            t2 * d * Math.sin(a2),
+            t * d * Math.sin(a2),
             d * (y2 * Math.cos(tilt) - z2 * Math.sin(tilt)),
             d * (z2 * Math.cos(tilt) + y2 * Math.sin(tilt)),
             d * 0.154,
@@ -89114,9 +89161,9 @@ void main(){
             ring(a, 0.386 + 0.039 * (i / 9) ** 2, i * 0.022, 0.0123, 26e-4, brass, 0, i % 2 ? pi / 2 : 0);
         });
       line2(-0.37, 1.057, 0, 0.37, 1.057, 0, 0.022, brass);
-      for (const t2 of [-1, 1]) {
-        ball(0.37 * t2, 1.057, 0, 0.018, 0.052, 0.052, brass);
-        for (const d of [-1, 1]) solid(0.327 * t2, 0.08, 0.295 * d, 0.058, 0.161, 0.089);
+      for (const t of [-1, 1]) {
+        ball(0.37 * t, 1.057, 0, 0.018, 0.052, 0.052, brass);
+        for (const d of [-1, 1]) solid(0.327 * t, 0.08, 0.295 * d, 0.058, 0.161, 0.089);
       }
       solid(0, 0.605, 0, 0.67, 0.936, 0.43);
     });
@@ -89838,13 +89885,13 @@ void main(){
         group(0, 0.18, 0, a, () => {
           line2(0.019, 0, 0, r4, h, 0, 23e-4, 7431229, "rod");
           for (let k = 0; k < 10; k++) {
-            const t2 = 0.18 + 0.08 * k;
-            const x = 0.019 + (r4 - 0.019) * t2;
+            const t = 0.18 + 0.08 * k;
+            const x = 0.019 + (r4 - 0.019) * t;
             for (let s of [-1, 1])
               add(
                 "seed",
                 x,
-                t2 * h + 9e-3,
+                t * h + 9e-3,
                 s * 0.012,
                 4e-3,
                 6e-3,
@@ -90481,7 +90528,7 @@ void main(){
       );
       const g2 = shapes["bundling" + k] = new PlaneGeometry(1, 1, 1, 37), p = g2.attributes.position;
       for (let j = 0; j < p.count; j++) {
-        const t2 = Math.floor(j / 2) / 37, v = path.getPoint(t2), d = path.getTangent(t2), a = p.getX(j) * 9e-3;
+        const t = Math.floor(j / 2) / 37, v = path.getPoint(t), d = path.getTangent(t), a = p.getX(j) * 9e-3;
         p.setXYZ(j, v.x + a * d.z, v.y + a * (v.y > 5e-3 ? 0.36 : 0.02), v.z - a * d.x);
       }
       g2.computeVertexNormals();
@@ -91522,7 +91569,7 @@ void main(){
               0,
               0,
               0.151,
-              (m, t2) => hands(m, t2, period),
+              (m, t) => hands(m, t, period),
               () => {
                 const d = [0.249, 0.385, 0.412][i], w = [0.026, 0.017, 5e-3][i], z = 0.15 + i * 0.014, col = i === 2 ? 11680808 : 1515547;
                 box(0, 0.5 * d - 0.031, z, w, d + 0.062, 8e-3, col);
@@ -91724,7 +91771,7 @@ void main(){
           0,
           5e-3,
           0,
-          (m, t2) => m.makeRotationZ(s * (0.189 + 0.47 * sin67(t2 * 46) * Math.max(0, cos67(t2 * 2.4)) ** 13)),
+          (m, t) => m.makeRotationZ(s * (0.189 + 0.47 * sin67(t * 46) * Math.max(0, cos67(t * 2.4)) ** 13)),
           () => {
             add(
               "seed",
@@ -91919,7 +91966,7 @@ void main(){
     });
   }
   function pearls() {
-    const thread = (t2) => [Math.sin(4.3 * t2) * 0.039, 4e-3, 0.11 * t2 - 0.048];
+    const thread = (t) => [Math.sin(4.3 * t) * 0.039, 4e-3, 0.11 * t - 0.048];
     let p = thread(0);
     for (let i = 0; i < 28; i++) {
       const r4 = 27e-4 + 16e-4 * Math.sin(pi * i / 30);
@@ -91931,12 +91978,12 @@ void main(){
     ring(0, 4e-3, -0.053, 3e-3, 65e-5, brass, pi / 2);
     box(4e-4, 2e-3, -0.059, 5e-3, 3e-3, 7e-3, brass);
     for (let i = 0; i < 15; i++) {
-      const t2 = 2.4 * i;
+      const t = 2.4 * i;
       const w = 51e-4 + 2e-3 * (1 + 0.5 * Math.cos(i));
       ball(
-        0.09 * Math.cos(t2) + 9e-4 * i * i,
+        0.09 * Math.cos(t) + 9e-4 * i * i,
         w / 2,
-        0.075 * Math.sin(t2) + 0.03,
+        0.075 * Math.sin(t) + 0.03,
         w,
         w,
         w,
@@ -91952,7 +91999,7 @@ void main(){
     const reel2 = 0.056;
     solid(0, 0.01, 0, reel2 * 2, 0.02, reel2 * 2);
     add("hub", 0, 95e-4, 0, 0.112, 0.019, 0.112, 8159869, "white", 0, 0, 0, "metal");
-    for (const t2 of [0.027, 0.048, 0.055]) ring(0, 0.019, 0, t2, 79e-5, 10329501, pi / 2);
+    for (const t of [0.027, 0.048, 0.055]) ring(0, 0.019, 0, t, 79e-5, 10329501, pi / 2);
     add("hub", 0, 0.0203, 0, 0.101, 11e-4, 0.101, 4469025);
     for (let i = 0; i < 18; i++)
       ring(0, 0.0208, 0, 0.05 - i * 15e-4, 32e-5, i % 4 ? 3153432 : 8278573, pi / 2);
@@ -92013,8 +92060,8 @@ void main(){
     const geometry2 = shapes.cutting = new PlaneGeometry(1, 1, count * 2, 1);
     const pos = geometry2.attributes.position;
     for (let k = 0; k < pos.count; k++) {
-      const t2 = pos.getX(k) + 0.5;
-      pos.setXYZ(k, 0.046 + t2 * 0.153, filmArch(t2), 0.017 + pos.getY(k) * 0.016 - 0.015 * Math.sin(5 * t2));
+      const t = pos.getX(k) + 0.5;
+      pos.setXYZ(k, 0.046 + t * 0.153, filmArch(t), 0.017 + pos.getY(k) * 0.016 - 0.015 * Math.sin(5 * t));
     }
     geometry2.computeVertexNormals();
     filmPath(point(0, 0, 0), point(1, 0, 0));
@@ -92132,7 +92179,7 @@ void main(){
           plane(0, 4e-3, 0.047, 0.694, 0.16, 16777215, map, 0, -0.091, 0, "glow");
           for (const n of [-1, 1]) {
             line2(0.346 * n, -0.081, 0.041, 0.346 * n, 0.084, 0.054, 4e-3, steel15, "rod");
-            for (const t2 of [-1, 1]) ball(n * 0.334, 0.058 * t2, 0.05 + t2 * 5e-3, 6e-3, 6e-3, 5e-3, alloy2);
+            for (const t of [-1, 1]) ball(n * 0.334, 0.058 * t, 0.05 + t * 5e-3, 6e-3, 6e-3, 5e-3, alloy2);
           }
         });
       }
@@ -92253,8 +92300,8 @@ void main(){
   function tooling() {
     const coil = [];
     for (let i = 0; i <= 54; i++) {
-      const t2 = i / 54;
-      coil.push(new Vector3(0.057 * Math.cos(5.25 * t2 * tau17), t2 * 0.156, 0.057 * Math.sin(5.25 * t2 * tau17)));
+      const t = i / 54;
+      coil.push(new Vector3(0.057 * Math.cos(5.25 * t * tau17), t * 0.156, 0.057 * Math.sin(5.25 * t * tau17)));
     }
     shapes.spring = new TubeGeometry(new CatmullRomCurve3(coil), 54, 84e-4, 6, false);
     const g2 = shapes.baffle = new PlaneGeometry(0.393, 0.717, 26, 17).rotateX(pi / 2);
@@ -92306,8 +92353,8 @@ void main(){
         0,
         0.084,
         0,
-        (m, t2) => {
-          const age = t2 % cycle;
+        (m, t) => {
+          const age = t % cycle;
           const dy = 0.073 - Math.min(0.073, 4.91 * age * age);
           const s = age < 0.126 ? 1 : Math.min(1, (age - 0.126) / 3.795);
           m.makeScale(s, 0.96 * s + 0.067 * s * s, s);
@@ -92620,10 +92667,10 @@ void main(){
       box(-0.208 * cos68(a), -0.208 * sin68(a), 0.112, 0.016, 0.036, 9e-3, 7433576, "white", 0, 0, a);
       if (s > 0 || i % 2)
         for (let k = 0; k < 5; k++) {
-          const t2 = theta + k * 0.091;
+          const t = theta + k * 0.091;
           box(
-            0.218 * cos68(t2),
-            0.218 * sin68(t2),
+            0.218 * cos68(t),
+            0.218 * sin68(t),
             0.113,
             38e-4 + 3e-3 * sin68(k * 1.7),
             0.014 + 6e-3 * cos68(k),
@@ -92632,7 +92679,7 @@ void main(){
             "white",
             0,
             0,
-            t2 + 0.072 * cos68(2 * k)
+            t + 0.072 * cos68(2 * k)
           );
         }
     });
@@ -92646,9 +92693,9 @@ void main(){
     [-2.218, 1.152, -1.904, 0.383, 1.481, 1.418],
     [-1.852, 1.123, -0.827, 0.147, 1.287, 1.292]
   ];
-  var lerp2 = (a, b, t2) => a + (b - a) * t2;
-  var sweep = (t2) => 4 * t2 * (1 - t2);
-  var saturate = (t2) => Math.min(1, Math.max(0, t2));
+  var lerp2 = (a, b, t) => a + (b - a) * t;
+  var sweep = (t) => 4 * t * (1 - t);
+  var saturate = (t) => Math.min(1, Math.max(0, t));
   function frame5(type2) {
     const [back3, front2, lo, hi, heel, toe] = forms[type2];
     const wagon = type2 === 1, coupe = type2 === 2;
@@ -92666,19 +92713,19 @@ void main(){
         lerp2(heel, toe, k) + (wagon ? 0.044 : 0.066) * sweep(k)
       ];
     }
-    const endZ2 = (rear3, t2) => rear3 ? lerp2(back3, lo, t2) - sweep(t2) * 0.018 : lerp2(front2, hi, t2) + sweep(t2) * 0.034;
-    function side(z, t2, displace = 0) {
+    const endZ2 = (rear3, t) => rear3 ? lerp2(back3, lo, t) - sweep(t) * 0.018 : lerp2(front2, hi, t) + sweep(t) * 0.034;
+    function side(z, t, displace = 0) {
       const [bx, by] = belt(z), [rx, ry] = rail3(z);
-      return [lerp2(bx, rx, t2) + 0.023 * sweep(t2) + displace, lerp2(by, ry, t2), z];
+      return [lerp2(bx, rx, t) + 0.023 * sweep(t) + displace, lerp2(by, ry, t), z];
     }
-    function wind(u, t2, rear3 = false, lift = 0) {
+    function wind(u, t, rear3 = false, lift = 0) {
       const e = rear3 ? -1 : 1;
-      const [x, y, z] = side(endZ2(rear3, t2), t2);
+      const [x, y, z] = side(endZ2(rear3, t), t);
       const bend = 1 - u * u;
       return [
         u * x,
-        y + bend * lerp2(wagon && rear3 ? 0.072 : 0.068, 0.063, t2) + 0.6 * lift,
-        z + e * (bend * (0.071 + 0.019 * t2) + lift)
+        y + bend * lerp2(wagon && rear3 ? 0.072 : 0.068, 0.063, t) + 0.6 * lift,
+        z + e * (bend * (0.071 + 0.019 * t) + lift)
       ];
     }
     function roof4(u, k) {
@@ -92711,7 +92758,7 @@ void main(){
     // A round extrusion keeps the rubber and stainless beading dimensional
     // when a player looks down the length of a sill.
     wire(n, fn, r4) {
-      const get2 = (t2) => new Vector3(...fn(saturate(t2)));
+      const get2 = (t) => new Vector3(...fn(saturate(t)));
       const path = new CatmullRomCurve3(Array.from({ length: n + 1 }, (_, j) => get2(j / n)));
       const xyz = path.computeFrenetFrames(n, false);
       const A = new Vector3(), B = new Vector3();
@@ -92758,23 +92805,23 @@ void main(){
         const limit2 = rear3 ? -2.398 : 2.347;
         const edge4 = rear3 ? wagon ? 0.078 : coupe ? 0.135 : 0.123 : 0.055;
         const half20 = 1 - edge4;
-        glass2.sheet(27, 11, (s, t2) => wind(half20 * (2 * s - 1), t2, rear3), rear3);
+        glass2.sheet(27, 11, (s, t) => wind(half20 * (2 * s - 1), t, rear3), rear3);
         for (const k of [-1, 1]) {
           painted.sheet(
             5,
             12,
-            (u, t2) => {
-              const [x, y, z] = wind(k * lerp2(half20, 1, u), t2, rear3, 7e-3 * sweep(u));
+            (u, t) => {
+              const [x, y, z] = wind(k * lerp2(half20, 1, u), t, rear3, 7e-3 * sweep(u));
               return [x + 3e-3 * k, y, z];
             },
             k * sign5 < 0
           );
-          seal.wire(15, (t2) => wind(k * half20, t2, rear3), 0.015);
-          polished.wire(15, (t2) => wind(k * (half20 + 0.017), t2, rear3, 7e-3), 37e-4);
+          seal.wire(15, (t) => wind(k * half20, t, rear3), 0.015);
+          polished.wire(15, (t) => wind(k * (half20 + 0.017), t, rear3, 7e-3), 37e-4);
         }
-        for (const t2 of [0, 1]) {
-          seal.wire(21, (s) => wind(2 * s - 1, t2, rear3), t2 ? 0.016 : 0.027);
-          if (t2) polished.wire(21, (s) => wind(2 * s - 1, t2, rear3, 0.013), 51e-4);
+        for (const t of [0, 1]) {
+          seal.wire(21, (s) => wind(2 * s - 1, t, rear3), t ? 0.016 : 0.027);
+          if (t) polished.wire(21, (s) => wind(2 * s - 1, t, rear3, 0.013), 51e-4);
         }
         const span = rear3 && wagon ? 6 : 25;
         painted.sheet(25, span, (u, v) => panel2(2 * u - 1, v), !rear3);
@@ -92783,70 +92830,70 @@ void main(){
             const [x, y, z] = panel2(s, v), [w, h] = profile4(z);
             return [lerp2(x, s * (w - 0.032), u), lerp2(y, h - 0.07, u), z];
           });
-          if (!rear3 || !wagon) seal.wire(18, (t2) => panel2(s * (0.812 + 0.025 * t2), t2 * 0.95, 9e-4), 42e-4);
+          if (!rear3 || !wagon) seal.wire(18, (t) => panel2(s * (0.812 + 0.025 * t), t * 0.95, 9e-4), 42e-4);
         }
         seal.wire(25, (u) => panel2((u - 0.5) * 1.676, 0.949, 11e-4), 45e-4);
         if (rear3)
           for (let j = 0; j < 10; j++) {
             const y = 0.071 + j * 0.079;
-            seal.wire(9, (t2) => wind((2 * t2 - 1) * (half20 - 0.021), y, true, -2e-3), 8e-4);
+            seal.wire(9, (t) => wind((2 * t - 1) * (half20 - 0.021), y, true, -2e-3), 8e-4);
           }
       }
       for (const s of [-1, 1]) {
-        let pillar = function(rear3, t2) {
-          const width2 = rear3 ? widths[0] * (1 - 0.56 * t2) : widths.at(-1);
-          return endZ2(rear3, t2) + (rear3 ? width2 : -width2);
+        let pillar = function(rear3, t) {
+          const width2 = rear3 ? widths[0] * (1 - 0.56 * t) : widths.at(-1);
+          return endZ2(rear3, t) + (rear3 ? width2 : -width2);
         };
         const mirror2 = ([x, y, z]) => [x * s, y, z];
-        const flank = (z, t2, lift) => mirror2(side(z, t2, lift));
+        const flank = (z, t, lift) => mirror2(side(z, t, lift));
         const a = coupe ? -0.542 : -0.218;
         const spans = wagon ? [
           [-1.187, -1.08],
           [-0.318, -0.191]
         ] : [[a - 0.069, a + 0.061]];
         for (const [lo, hi] of spans)
-          seal.sheet(4, 7, (u, t2) => flank(lerp2(lo, hi, u) - 0.032 * t2, t2, 4e-3 * sweep(u)), s > 0);
-        const start = (t2) => endZ2(true, t2), end2 = (t2) => endZ2(false, t2);
+          seal.sheet(4, 7, (u, t) => flank(lerp2(lo, hi, u) - 0.032 * t, t, 4e-3 * sweep(u)), s > 0);
+        const start = (t) => endZ2(true, t), end2 = (t) => endZ2(false, t);
         const widths = wagon ? [0.126, 0.104, 0.042] : coupe ? [0.304, 0.054] : [0.208, 0.055];
         for (const rear3 of [true, false]) {
           painted.sheet(
             6,
             14,
-            (u, t2) => flank(lerp2(endZ2(rear3, t2), pillar(rear3, t2), u), t2, 0.014 * sweep(u)),
+            (u, t) => flank(lerp2(endZ2(rear3, t), pillar(rear3, t), u), t, 0.014 * sweep(u)),
             s > 0 === rear3
           );
-          seal.wire(15, (t2) => flank(pillar(rear3, t2), t2), 0.014);
+          seal.wire(15, (t) => flank(pillar(rear3, t), t), 0.014);
         }
         for (let j = 0; j <= spans.length; j++) {
-          const get2 = (u, t2, d = 0) => {
-            const p = j === 0 ? pillar(true, t2) : spans[j - 1][1] - 0.032 * t2;
-            const q3 = j === spans.length ? pillar(false, t2) : spans[j][0] - 0.032 * t2;
-            return flank(lerp2(p, q3, u), t2, d);
+          const get2 = (u, t, d = 0) => {
+            const p = j === 0 ? pillar(true, t) : spans[j - 1][1] - 0.032 * t;
+            const q3 = j === spans.length ? pillar(false, t) : spans[j][0] - 0.032 * t;
+            return flank(lerp2(p, q3, u), t, d);
           };
-          glass2.sheet(12, 9, (u, t2) => get2(u, t2), s > 0);
+          glass2.sheet(12, 9, (u, t) => get2(u, t), s > 0);
           for (const e of [0, 1]) {
-            if (e ? j < spans.length : j > 0) seal.wire(6, (t2) => get2(e, t2), 96e-4);
+            if (e ? j < spans.length : j > 0) seal.wire(6, (t) => get2(e, t), 96e-4);
             seal.wire(14, (u) => get2(u, e), 0.017);
             polished.wire(12, (u) => get2(u, e, 0.014), 52e-4);
           }
         }
-        for (const t2 of [0, 1]) {
-          const rail3 = (u) => flank(lerp2(start(t2), end2(t2), u), t2);
-          painted.wire(27, rail3, t2 ? 0.027 : 0.029);
+        for (const t of [0, 1]) {
+          const rail3 = (u) => flank(lerp2(start(t), end2(t), u), t);
+          painted.wire(27, rail3, t ? 0.027 : 0.029);
           polished.wire(
             27,
             (u) => {
               const [x, y, z] = rail3(u);
-              return [x + 0.024 * s, y - (t2 ? -4e-3 : 0.013), z];
+              return [x + 0.024 * s, y - (t ? -4e-3 : 0.013), z];
             },
-            t2 ? 5e-3 : 94e-4
+            t ? 5e-3 : 94e-4
           );
         }
         painted.sheet(
           4,
           38,
-          (u, t2) => {
-            const z = lerp2(back3, front2, t2), [x, y] = belt(z), [w, h] = profile4(z);
+          (u, t) => {
+            const z = lerp2(back3, front2, t), [x, y] = belt(z), [w, h] = profile4(z);
             return [s * lerp2(w - 0.032, x, u), lerp2(h - 0.07, y, u), z];
           },
           s < 0
@@ -92854,8 +92901,8 @@ void main(){
         lining.sheet(
           2,
           19,
-          (u, t2) => {
-            const z = lerp2(back3, front2, t2), [x, y] = belt(z);
+          (u, t) => {
+            const z = lerp2(back3, front2, t), [x, y] = belt(z);
             return [s * lerp2(x, 0.774, u), y - 0.034 * u, z];
           },
           s < 0
@@ -93152,9 +93199,9 @@ void main(){
       -0.035,
       0.996,
       0.792,
-      (m, t2) => {
+      (m, t) => {
         const a = current2() - pressed;
-        const value = 32.4 + Math.floor(t2 / 46) * 0.7;
+        const value = 32.4 + Math.floor(t / 46) * 0.7;
         const state = value + "-" + (a < 6);
         if (previous !== state) {
           amount = value;
@@ -93258,7 +93305,7 @@ void main(){
       x,
       start,
       z,
-      (m, t2) => m.makeRotationZ(0.044 * Math.sin(t2 * 2.32) + 0.013 * Math.cos(4.7 * t2)),
+      (m, t) => m.makeRotationZ(0.044 * Math.sin(t * 2.32) + 0.013 * Math.cos(4.7 * t)),
       () => {
         line2(x, start + 0.034, z, x, start - 0.066, z, 18e-4, pigskin, "rod");
         add("freshener", x, start - 0.125, z, 1.05, 1.05, 1, 14931889, "white", 0, 0.52);
@@ -93621,7 +93668,7 @@ void main(){
     function profile4(z) {
       const i = Math.max(
         1,
-        stations2.findIndex(([t2]) => z <= t2)
+        stations2.findIndex(([t]) => z <= t)
       ), [u, a, b] = stations2[i - 1], [v, c, d] = stations2[i], k = (z - u) / (v - u);
       return [a + (c - a) * k, b + (d - b) * k];
     }
@@ -93773,7 +93820,7 @@ void main(){
     );
     const well = [];
     for (let i = 0; i <= 22; i++) {
-      const t2 = i * pi / 22, y = 0.318 + 0.384 * Math.sin(t2), z = 0.39 * Math.cos(t2);
+      const t = i * pi / 22, y = 0.318 + 0.384 * Math.sin(t), z = 0.39 * Math.cos(t);
       well.push([
         [0.683, 0.336, z],
         [0.689, y, z],
@@ -94146,8 +94193,8 @@ void main(){
           for (const Z of coupe ? [-0.388] : [0.035, -0.888]) {
             eased(0.943 * s, 0.798, Z, 0.019, 0.046, 0.209, 3878953, 0, 0, 0, "lit", "white", 0.234);
             eased(0.972 * s, 0.802, Z, 0.021, 0.022, 0.179, chrome5, 0, 0, 0, "alloy");
-            for (const t2 of [-1, 1])
-              ball(0.958 * s, 0.802, Z + 0.082 * t2, 0.046, 0.022, 0.027, 10789275, "white", "metal");
+            for (const t of [-1, 1])
+              ball(0.958 * s, 0.802, Z + 0.082 * t, 0.046, 0.022, 0.027, 10789275, "white", "metal");
           }
           if (wagon) {
             bits(0.939 * s, 0.487, 0.012, 0.027, 0.061, 2.129, black16);
@@ -94426,12 +94473,12 @@ void main(){
             );
         });
       for (let i = 0; i <= 23; i++) {
-        const t2 = i / 23, theta = Math.atan2(-0.88 * Math.cos(t2 * pi), 0.287);
+        const t = i / 23, theta = Math.atan2(-0.88 * Math.cos(t * pi), 0.287);
         add(
           "chain",
-          0.273 * t2,
-          0.488 - 0.275 * Math.sin(pi * t2),
-          0.283 - 0.153 * t2,
+          0.273 * t,
+          0.488 - 0.275 * Math.sin(pi * t),
+          0.283 - 0.153 * t,
           0.032,
           0.017,
           0.019,
@@ -94487,9 +94534,9 @@ void main(){
         ring(X, 0.36, 0, 0.305, 0.011, nickel6);
         ring(X, 0.36, 0, 0.317, 4e-3, cream);
         for (let i = 0; i < 28; i++) {
-          let a = pi * i / 14, t2 = i % 2 === 0 ? -1 : 1;
+          let a = pi * i / 14, t = i % 2 === 0 ? -1 : 1;
           tube3(
-            [X + 0.027 * Math.sin(a + t2 * 0.45), 0.36 + 0.027 * Math.cos(a + t2 * 0.45), 0.034 * t2],
+            [X + 0.027 * Math.sin(a + t * 0.45), 0.36 + 0.027 * Math.cos(a + t * 0.45), 0.034 * t],
             [X + 0.301 * Math.sin(a), 0.36 + 0.301 * Math.cos(a), 0],
             15e-4,
             nickel6
@@ -94607,7 +94654,7 @@ void main(){
       for (let s of [-1, 1]) {
         tube3([0.506, 0.758, 0.096 * s], [0.561, 0.36, 0.051 * s], 6e-3, nickel6);
         for (let i = 0; i < 6; i++) {
-          const t2 = i * 0.2, w = 0.11 + 0.033 * t2, d = 0.144 + 0.04 * t2, y = 0.761 + 0.244 * t2;
+          const t = i * 0.2, w = 0.11 + 0.033 * t, d = 0.144 + 0.04 * t, y = 0.761 + 0.244 * t;
           tube3([0.569 + w * s, y, -d], [0.569 + w * s, y, d], i === 5 ? 7e-3 : 4e-3, 5391155);
           tube3([0.569 - w, y, d * s], [0.569 + w, y, d * s], i === 5 ? 7e-3 : 4e-3, 5391155);
         }
@@ -94886,11 +94933,11 @@ void main(){
           return;
         }
         const a = Math.sin(lean), b = Math.cos(lean);
-        const rubber4 = (t2, h, d, c, mode) => add("hub", 0, 0.05 + b * t2, a * t2, d, h, d, c, "white", lean, 0, 0, mode);
+        const rubber4 = (t, h, d, c, mode) => add("hub", 0, 0.05 + b * t, a * t, d, h, d, c, "white", lean, 0, 0, mode);
         rubber4(0.367, 0.734, 0.079, 14868175);
         rubber4(0.739, 0.013, 0.075, 13089444);
-        for (const t2 of [0.468, 0.619]) rubber4(t2, 0.082, 0.082, 12172217, "metal");
-        for (const t2 of [0.032, 0.046, 0.06, 0.074, 0.088]) rubber4(t2, 0.012, 0.094, 12958375);
+        for (const t of [0.468, 0.619]) rubber4(t, 0.082, 0.082, 12172217, "metal");
+        for (const t of [0.032, 0.046, 0.06, 0.074, 0.088]) rubber4(t, 0.012, 0.094, 12958375);
         for (let i = 0; i < 3; i++)
           solid(
             0,
@@ -94963,8 +95010,8 @@ void main(){
             part("pole", silver22, 0.967 * side, 0.335, z, 0.397, 0.014, 0.397, 0, pi / 2);
             part("pole", dark13, 0.98 * side, 0.335, z, 0.353, 0.018, 0.353, 0, pi / 2);
             part("pole", silver22, 0.992 * side, 0.335, z, 0.117, 0.023, 0.117, 0, pi / 2);
-            for (let t2 = 0; t2 < 3; t2++) {
-              const angle = t2 * pi / 3;
+            for (let t = 0; t < 3; t++) {
+              const angle = t * pi / 3;
               box3(silver22, 0.997 * side, 0.335, z, 0.017, 0.381, 0.039, angle).spoke = true;
             }
           }
@@ -94993,10 +95040,10 @@ void main(){
       groups2.push({ mesh, parts });
     }
     const birds = flock();
-    function update(t2) {
-      birds(t2);
+    function update(t) {
+      birds(t);
       for (const car2 of cars) {
-        const p = car2.offset + t2 * car2.speed;
+        const p = car2.offset + t * car2.speed;
         const u = p - 160 * Math.floor((p + 80) / 160);
         const radius = 6.35, approach = 46.114, turn2 = Math.max(0, Math.abs(u) - approach);
         const curve = Math.min(pi / 2, turn2 / radius);
@@ -95041,7 +95088,7 @@ void main(){
     const mesh = new Mesh(geometry2, new MeshBasicMaterial({ color: 5785666, side: DoubleSide }));
     mesh.frustumCulled = false;
     scene.add(mesh);
-    return (t2) => {
+    return (t) => {
       let n = 0;
       for (let i = 0; i < count; i++) {
         let v = function(u, h, w) {
@@ -95049,11 +95096,11 @@ void main(){
           vertices[n++] = y + h + 0.33 * u;
           vertices[n++] = z - u * dx + w * dz;
         };
-        const phase = 0.54 * t2 + 0.106 * i + 2.75;
+        const phase = 0.54 * t + 0.106 * i + 2.75;
         const r4 = 8.33 + 1.69 * Math.cos(4.18 * i), sin69 = Math.sin(phase), cos69 = Math.cos(phase);
         const x = 5.8 + r4 * cos69, y = 14.83 + 1.86 * Math.sin(2.73 * i) + 1.55 * Math.cos(2 * phase), z = -48 + (r4 + 3.7) * sin69;
         const heading = Math.atan2(-r4 * sin69, (r4 + 3.7) * cos69), dx = Math.sin(heading), dz = Math.cos(heading);
-        const flap = 0.47 * Math.sin(23 * t2 + 2.43 * i) * Math.min(1, Math.max(0, 1.5 * Math.sin(t2 * 1.27 + i * 0.64) + 0.4));
+        const flap = 0.47 * Math.sin(23 * t + 2.43 * i) * Math.min(1, Math.max(0, 1.5 * Math.sin(t * 1.27 + i * 0.64) + 0.4));
         for (const sign5 of [-1, 1]) {
           v(0, 0.024, 0.32);
           v(sign5 * 0.079, 0, -0.02);
@@ -95170,9 +95217,9 @@ void main(){
     });
     canvas("mist", 128, 128, (c) => {
       for (let i = 0; i < 96; i++) {
-        const t2 = rand(0, 2 * pi), r4 = rand(0, 44), d = rand(7, 51);
+        const t = rand(0, 2 * pi), r4 = rand(0, 44), d = rand(7, 51);
         c.globalAlpha = 0.31 * (1 - r4 / 51);
-        c.drawImage(textures.pool.image, 64 + r4 * Math.cos(t2) - d / 2, 64 + r4 * Math.sin(t2) - d / 2, d, d);
+        c.drawImage(textures.pool.image, 64 + r4 * Math.cos(t) - d / 2, 64 + r4 * Math.sin(t) - d / 2, d, d);
       }
     });
   }
@@ -95324,15 +95371,15 @@ void main(){
       })
     );
     scene.add(mote);
-    return (t2, peopleTime = t2, animate = true) => {
-      traffic(t2);
-      passing(t2);
+    return (t, peopleTime = t, animate = true) => {
+      traffic(t);
+      passing(t);
       leaf2.visible = animate;
-      updatePeople(peopleTime, t2);
-      mote.position.set(Math.sin(t2 * 0.31) * 0.53, Math.cos(t2 * 0.64) * 0.15, Math.cos(t2 * 0.31) * 0.6);
-      haze.value = glints.value = t2;
+      updatePeople(peopleTime, t);
+      mote.position.set(Math.sin(t * 0.31) * 0.53, Math.cos(t * 0.64) * 0.15, Math.cos(t * 0.31) * 0.6);
+      haze.value = glints.value = t;
       origins.forEach(([x, z, v, w], j) => {
-        const r4 = t2 * v + j * 0.9, f = r4 * 0.135 % 1;
+        const r4 = t * v + j * 0.9, f = r4 * 0.135 % 1;
         motion2.position.set(
           x + 0.58 * Math.sin(1.62 * r4),
           5.4 - 5.33 * f + Math.sin(r4 * 2.56) * 0.09,
@@ -95362,9 +95409,9 @@ void main(){
       const f = tau20 * pitch(note2), bend = bass2 ? 0.011 : 1e-3;
       const release = bass2 ? 0.091 : 0.21;
       for (let i = 0; i < (length3 + release) * hz; i++) {
-        const t2 = i / hz, a = f * t2 * (1 + bend * Math.exp(-11 * t2));
-        const env = Math.min(1, t2 * 202) * Math.exp(-t2 * (bass2 ? 2.71 : 2.06)) * Math.min(1, (length3 + release - t2) / release);
-        const tone = bass2 ? 0.79 * Math.sin(a) + 0.56 * Math.sin(2.001 * a) + 0.36 * Math.exp(-5 * t2) * Math.sin(3 * a) + 0.67 * human() * Math.exp(-116 * t2) : 0.36 * Math.sin(a) + 0.31 * Math.sin(1.0018 * a) + 0.22 * Math.sin(a * 2.0022) + 0.15 * Math.sin(a * 3.0038) * Math.exp(-3 * t2) + 0.044 * Math.sin(a * 4.0329) * Math.exp(-17 * t2);
+        const t = i / hz, a = f * t * (1 + bend * Math.exp(-11 * t));
+        const env = Math.min(1, t * 202) * Math.exp(-t * (bass2 ? 2.71 : 2.06)) * Math.min(1, (length3 + release - t) / release);
+        const tone = bass2 ? 0.79 * Math.sin(a) + 0.56 * Math.sin(2.001 * a) + 0.36 * Math.exp(-5 * t) * Math.sin(3 * a) + 0.67 * human() * Math.exp(-116 * t) : 0.36 * Math.sin(a) + 0.31 * Math.sin(1.0018 * a) + 0.22 * Math.sin(a * 2.0022) + 0.15 * Math.sin(a * 3.0038) * Math.exp(-3 * t) + 0.044 * Math.sin(a * 4.0329) * Math.exp(-17 * t);
         track2[(t0 + i) % track2.length] += env * volume2 * tone;
       }
     }
@@ -95487,8 +95534,8 @@ void main(){
       for (let c = 0; c < 2; c++) {
         const data = response.getChannelData(c);
         for (let j = 0; j < data.length; j++) {
-          const t2 = j / ac.sampleRate;
-          data[j] = t2 < 0.014 ? 0 : rand6(-1, 1) * Math.exp(-5.42 * t2);
+          const t = j / ac.sampleRate;
+          data[j] = t < 0.014 ? 0 : rand6(-1, 1) * Math.exp(-5.42 * t);
         }
       }
       responseBytes = response.length * response.numberOfChannels * 4;
@@ -95516,8 +95563,8 @@ void main(){
       const sample = ac.createBuffer(1, Math.round(length3 * 22050), 22050);
       const d = sample.getChannelData(0);
       for (let j = 0; j < d.length; j++) {
-        const t2 = j / 22050, a = 6.283185 * t2 * hz;
-        d[j] = Math.min(1, 2351 * t2) * Math.exp(-decay * t2) * (0.174 * Math.sin(a) + 0.073 * Math.sin(1.7 * a) + noise * rand6(-1, 1));
+        const t = j / 22050, a = 6.283185 * t * hz;
+        d[j] = Math.min(1, 2351 * t) * Math.exp(-decay * t) * (0.174 * Math.sin(a) + 0.073 * Math.sin(1.7 * a) + noise * rand6(-1, 1));
       }
       return sample;
     }
@@ -95624,10 +95671,10 @@ void main(){
         start("dove", "bird", 0.442, point2, 4.6, rand6(0.868, 1.064));
       });
       if (previous && p.y > 10) {
-        const phase = (t + 2) % 27.72, old3 = (previous.t + 2) % 27.72;
+        const phase = (streetTime + 2) % 27.72, old3 = (previous.t + 2) % 27.72;
         if (phase >= 7.5 && old3 < 7.5 || phase >= 19.52 && old3 < 19.52)
           start("wings", "bird", 0.51, [-7.254, 14.931, 5.133], 5.165, 1.21);
-        if ((t - 0.351) % 2.419 < (previous.t - 0.351) % 2.419)
+        if ((streetTime - 0.351) % 2.419 < (previous.t - 0.351) % 2.419)
           start("drip", "bird", 0.193, [18.456, 13.557, -15.243], 1.532, 1.22);
       }
       if (vault || pipe3)
@@ -95654,14 +95701,14 @@ void main(){
         start("local", "train", 0.776, null, 1, 1, false, a);
       }
       if (previous) {
-        const { t: t2, x, z } = previous;
-        if (Math.floor(t2 * 2) !== Math.floor(streetTime * 2)) {
+        const { t, x, z } = previous;
+        if (Math.floor(t * 2) !== Math.floor(streetTime * 2)) {
           const key5 = Math.floor(streetTime * 2) % 2 ? "tick" : "tock";
           if (p.y > 10.32 && p.x < -4 && Math.hypot(p.x + 6.47, p.z - 8.19, p.y - 10.46) < 2.2)
             start(key5, "heirloom", 0.115, [-6.47, 10.46, 8.19], 0.37, rate < 0.45 ? 0.732 : 1.13);
           if (p.x > 11 && p.z < -11 && p.y < 4 && !pipe3) {
             start(key5, "watch", 0.157, [17.227, 1.418, -15.095], 1.891, rate < 0.4 ? 0.83 : 1.035);
-            if (Math.floor(t2) !== Math.floor(streetTime)) {
+            if (Math.floor(t) !== Math.floor(streetTime)) {
               const side2 = Math.floor(streetTime) % 2;
               start(
                 side2 ? "tick" : "tock",
@@ -95674,14 +95721,14 @@ void main(){
             }
           }
         }
-        if (Math.floor(t2 / 60) !== Math.floor(streetTime / 60)) {
+        if (Math.floor(t / 60) !== Math.floor(streetTime / 60)) {
           const vol = 0.042 / (1 + (Math.hypot(p.x - 20.1, p.z + 18, p.y - 1.2) / 3.15) ** 3);
           if (vol > 5e-4) [493.88, 392, 440, 293.66].forEach((n, i) => ring3(n, i * 0.385, vol, 0.18, rate));
         }
         if (vault && p.y < -3.4) {
           const distance = Math.hypot(p.x - 4.43, p.y + 4.717, p.z + 2.944);
           const phase = (streetTime + 15) % 60;
-          const lastPhase = (t2 + 15) % 60;
+          const lastPhase = (t + 15) % 60;
           if (distance < 11)
             for (const strike of [7.88, 9.03, 10.27, 12.65, 14.14, 15.33]) {
               if (lastPhase <= strike && phase > strike)
@@ -95695,7 +95742,7 @@ void main(){
             }
         }
         const side = +(p.x > 0);
-        const last3 = capsuleZ(side, t2) - z, next = capsuleZ(side, streetTime) - p.z;
+        const last3 = capsuleZ(side, t) - z, next = capsuleZ(side, streetTime) - p.z;
         if (pipe3 && Math.abs(next) < 0.181 && last3 * next <= 0 && last3 !== next && Math.abs(last3 - next) < 0.55) {
           start("catch", "water", 0.151);
           start("wand", "water", 0.099, null, 1, 1.624, false, 2.07);
@@ -95718,10 +95765,10 @@ void main(){
       }
       previous = { x: p.x, z: p.z, t: streetTime };
     }
-    function listen(p, feet3, speed, yaw2, t2, animate) {
+    function listen(p, feet3, speed, yaw2, t, animate) {
       if (!playing2 || paused2 || ac.currentTime - lastMix < 0.037) return;
       now = lastMix = ac.currentTime;
-      streetTime = t2;
+      streetTime = t;
       rate = speed;
       const depth = Math.max(0, -4 - p.x, p.x - 15.35);
       const vault = feet3 < -0.404, pipe3 = below(p.x, feet3);
@@ -95741,11 +95788,11 @@ void main(){
           side = (Math.cos(yaw2) * dx - Math.sin(yaw2) * dz) / (d + 0.17);
         }
         if (space === "road" || space === "bird") {
-          const m = key5 === "avenue" ? 0.844 + 0.228 * Math.sin(0.221 * t2) + 0.081 * Math.sin(0.809 * t2) : key5 === "motors" ? 0.83 + 0.277 * Math.sin(0.137 * t2) : 1;
+          const m = key5 === "avenue" ? 0.844 + 0.228 * Math.sin(0.221 * t) + 0.081 * Math.sin(0.809 * t) : key5 === "motors" ? 0.83 + 0.277 * Math.sin(0.137 * t) : 1;
           gain2 *= m * (quiet ? 0.041 : roof4 ? 0.698 : (1 - 0.741 * room) * (up ? 0.74 : 1)) * (1 - 0.113 * level);
           lp = quiet ? 263 : 15350 / (1 + room * (up ? 17 : 11) + level * 0.32);
           if (!point2)
-            side = key5 === "motors" ? -0.263 + 0.16 * Math.cos(0.127 * t2) : 0.229 * Math.sin(0.19 * t2);
+            side = key5 === "motors" ? -0.263 + 0.16 * Math.cos(0.127 * t) : 0.229 * Math.sin(0.19 * t);
         } else if (space === "radio") {
           gain2 *= roof4 ? 1 : 0.019;
           lp = roof4 ? 2038 : 351;
@@ -95753,7 +95800,7 @@ void main(){
           const distance = Math.hypot(p.x - 5.4, p.y + 1.53);
           gain2 *= vault ? 0.937 : pipe3 ? 0.487 : 0.239 / (1 + (distance / 8.41) ** 2);
           lp = vault ? 11570 : pipe3 ? 396 : 191;
-          side = 0.842 * Math.sin(0.215 * trainTime(t2) - 1.49) * Math.sin(yaw2);
+          side = 0.842 * Math.sin(0.215 * trainTime(t) - 1.49) * Math.sin(yaw2);
         } else if (space === "duct") {
           gain2 *= pipe3 ? 0.981 : vault ? 0.577 : 0;
           lp = 551;
@@ -95834,10 +95881,10 @@ void main(){
         chime(959, 0.423, 0.063, 4e-3, "square");
       },
       bicycle() {
-        for (let t2 of [0, 0.124]) {
-          chime(1580, t2, 1.23, 0.023);
-          chime(1591, t2, 0.835, 0.016);
-          chime(3229, t2, 0.363, 9e-3);
+        for (let t of [0, 0.124]) {
+          chime(1580, t, 1.23, 0.023);
+          chime(1591, t, 0.835, 0.016);
+          chime(3229, t, 0.363, 9e-3);
         }
       },
       keypad(row2, column, calling) {
@@ -95848,9 +95895,9 @@ void main(){
       receipt() {
         if (!playing2) return;
         for (let j = 0; j < 11; j++) {
-          const t2 = j * 0.047;
-          chime(392 + j % 3 * 101, t2, 0.023, 0.019, "triangle");
-          chime(1152, t2 + 9e-3, 0.02, 5e-3, "square");
+          const t = j * 0.047;
+          chime(392 + j % 3 * 101, t, 0.023, 0.019, "triangle");
+          chime(1152, t + 9e-3, 0.02, 5e-3, "square");
         }
         chime(316, 0.635, 0.061, 0.016, "triangle");
       },
@@ -95900,7 +95947,7 @@ void main(){
   for (const i of document.querySelectorAll("[data-icon]")) i.innerHTML = icon(i.dataset.icon);
 
   // tests/cast.js
-  function castCheck(clock3, t2) {
+  function castCheck(clock3, t) {
     const issues2 = /* @__PURE__ */ new Set();
     const group2 = [...actors, ...neighbors2];
     const point2 = (node, x, y, z) => new Vector3(x, y, z).applyMatrix4(node.matrixWorld);
@@ -95952,7 +95999,7 @@ void main(){
       if (!Number.isFinite(gap) || gap > 7e-3)
         issues2.add("Loose wrist " + i + " gap " + (gap * 1750).toFixed(1) + " mm");
     });
-    updatePeople(t2, clock3);
+    updatePeople(t, clock3);
     return [...issues2];
   }
 
@@ -96307,6 +96354,7 @@ void main(){
     syncSize();
     playing = true;
     audio.travel(step2 < 0);
+    if (step2 < 0 && $("#note").textContent.endsWith("Press E to grow.")) $("#note").hidden = true;
   }
   function look(dx, dy) {
     yaw -= dx;
@@ -96329,8 +96377,13 @@ void main(){
       feet2 = climb.travel(p, dt, stature, !reduced);
       p.y = feet2 + stature * 0.923;
       directions = null;
+      if (shrunk && !climb.active) {
+        shrunk = false;
+        if (feet2 > -0.4) notify("Back on the street. Press E to grow.", 3600);
+      }
       return;
     }
+    shrunk = false;
     const strafe = +keys4.has("KeyD") - keys4.has("KeyA") + joyX;
     const forward2 = +keys4.has("KeyW") - keys4.has("KeyS") + joyZ;
     const moving = !strideMotion.busy && !!(strafe || forward2);
@@ -96468,10 +96521,21 @@ void main(){
   }
   var ray = new Raycaster();
   var hit = new Vector3();
+  var shrunk = false;
   function use(u = 0, v = 0) {
     if (won || paused || !ready) return false;
     playing = true;
-    return climb.engage() || tag2(u, v) || activate(eye, u, v, audio, notify);
+    if (climb.engage()) {
+      if (climb.fit < heights[size3]) {
+        while (climb.fit < heights[size3]) size3++;
+        directions = null;
+        shrunk = true;
+        syncSize();
+        audio.travel(false);
+      }
+      return true;
+    }
+    return tag2(u, v) || activate(eye, u, v, audio, notify);
   }
   $("#climb").onclick = () => {
     use();
@@ -96513,44 +96577,60 @@ void main(){
     );
     renderer.setSize(innerWidth, innerHeight, false);
   }
+  var faults = /* @__PURE__ */ new Set();
+  function attempt(part, run2) {
+    try {
+      run2();
+    } catch (err) {
+      if (faults.has(part)) return;
+      faults.add(part);
+      console.error("Searching for Sal: a fault in " + part + " (reported once).", err);
+    }
+  }
   function frame6(now) {
     const dt = clamp5((now - last2) * 1e-3, 0, 0.075);
-    if (!paused && !document.hidden) {
-      if (playing && !won) seconds += clamp5((now - last2) * 1e-3, 0, 0.25);
-      const value = time();
-      if ($("#timer span").textContent !== value) $("#timer span").textContent = value;
-      if (!won) {
-        move(dt);
-        updateGuide();
-      } else if (now > celebrateUntil) show("win");
-      const rate = cityRate(stature);
-      photocells(dt, reduced);
-      if (streetMotion) clock2 += dt * rate;
-      characterTime += dt * (won ? 1 : rate);
-      audio.listen(eye.position, feet2, rate, yaw, clock2, streetMotion);
-      markRoute(
-        guide && !won && !climb.active && !below(eye.position.x, feet2) ? directions : null,
-        feet2,
-        stature,
-        footing
-      );
-      updateDetails(feet2);
-      bulletin(clock2, eye.position);
-      updateStreet(clock2, characterTime, streetMotion);
-      lens.height = stature;
-      lens.quality = quality;
-      draw(clock2);
-      if (playing && quality > 0.64) {
-        slow = Math.max(0, slow + (now - last2 > 39 ? 1 : -2));
-        if (slow > 85) {
-          quality *= 0.84;
-          resize();
-          slow = 0;
+    try {
+      if (!paused && !document.hidden) {
+        if (playing && !won) seconds += clamp5((now - last2) * 1e-3, 0, 0.25);
+        const value = time();
+        if ($("#timer span").textContent !== value) $("#timer span").textContent = value;
+        if (!won) {
+          attempt("movement", () => move(dt));
+          attempt("the guide", updateGuide);
+        } else if (now > celebrateUntil) show("win");
+        const rate = cityRate(stature);
+        attempt("the lamps", () => photocells(dt, reduced));
+        if (streetMotion) clock2 += dt * rate;
+        characterTime += dt * (won ? 1 : rate);
+        attempt("sound", () => audio.listen(eye.position, feet2, rate, yaw, clock2, streetMotion));
+        attempt(
+          "the route",
+          () => markRoute(
+            guide && !won && !climb.active && !below(eye.position.x, feet2) ? directions : null,
+            feet2,
+            stature,
+            footing
+          )
+        );
+        attempt("close detail", () => updateDetails(feet2));
+        attempt("the news", () => bulletin(clock2, eye.position));
+        attempt("street life", () => updateStreet(clock2, characterTime, streetMotion));
+        lens.height = stature;
+        lens.quality = quality;
+        draw(clock2);
+        if (playing && quality > 0.64) {
+          slow = Math.max(0, slow + (now - last2 > 39 ? 1 : -2));
+          if (slow > 85) {
+            quality *= 0.84;
+            resize();
+            slow = 0;
+          }
         }
       }
+    } finally {
+      last2 = now;
+      requestAnimationFrame(frame6);
     }
-    last2 = now;
-    requestAnimationFrame(frame6);
   }
   function clearKeys() {
     keys4.clear();
@@ -96859,7 +96939,7 @@ void main(){
       return { ...lens, reduced, near: eye.near };
     },
     stats() {
-      const images = Object.values(textures).map((t2) => t2.image);
+      const images = Object.values(textures).map((t) => t.image);
       return {
         backingBytes: images.reduce((n, img) => n + (img.data ? 0 : img.width * img.height * 4), 0),
         ...renderer.info.memory,
@@ -96882,7 +96962,7 @@ void main(){
         for (let j = 0; j <= 410; j++) if (!step2(loc(track - 0.41 + 1e-3 * j), z)) break;
         if (y !== invert || fits(loc(track), z, 0.07, y)) bad.push(id + " ramp down");
         if (id < 6) {
-          for (let t2 = z; t2 > stops[id + 2]; t2 -= 3e-3) if (!step2(loc(track), t2)) break;
+          for (let t = z; t > stops[id + 2]; t -= 3e-3) if (!step2(loc(track), t)) break;
         }
         for (let j = 0; j <= 410; j++) if (!step2(loc(track - 1e-3 * j), id < 6 ? stops[id + 2] : z)) break;
         if (y !== 0) bad.push(id + " ramp up");
@@ -96964,9 +97044,9 @@ void main(){
         if (fits(8.147, z, h, platform + 0.1395) || fits(7.369, south - 0.014, h, platform))
           failures.push("platform wall");
       }
-      for (const t2 of [53.995, 54.131, 59.947])
-        if (Math.abs(express(t2) - express(t2 + 60)) > 1e-4 || Math.abs(express(t2 + 0.01) - express(t2) - 0.18) > 1e-4)
-          failures.push("train discontinuity " + t2);
+      for (const t of [53.995, 54.131, 59.947])
+        if (Math.abs(express(t) - express(t + 60)) > 1e-4 || Math.abs(express(t + 0.01) - express(t) - 0.18) > 1e-4)
+          failures.push("train discontinuity " + t);
       return failures;
     },
     thresholds() {
@@ -96994,21 +97074,21 @@ void main(){
     state() {
       return { xyz: eye.position.toArray(), size: size3, stature, yaw, pitch: pitch2, won, spot: spot[0], guide };
     },
-    actor(id, t2, azimuth = 0, distance = 0.387, angle = 0.04, centre2 = "head", dy = -0.014, dz = 0.012, zoom = 55, recognition) {
+    actor(id, t, azimuth = 0, distance = 0.387, angle = 0.04, centre2 = "head", dy = -0.014, dz = 0.012, zoom = 55, recognition) {
       paused = this.fixed = true;
       lens.height = 1.75;
       const rig = id === 6 ? actors.find((a) => a.id === id) : neighbors2.find((a) => a.id === id);
       if (!rig) throw Error("Unknown actor " + id);
-      clock2 = characterTime = t2;
+      clock2 = characterTime = t;
       if (id === 6 && recognition !== void 0) {
-        rig.win = recognition >= 0 ? t2 - recognition : null;
-        rig.glanceAt = recognition >= 0 ? t2 - 5 : t2 + recognition;
+        rig.win = recognition >= 0 ? t - recognition : null;
+        rig.glanceAt = recognition >= 0 ? t - 5 : t + recognition;
         rig.near = true;
         rig.gaze = 0;
         rig.attention = 1;
         eye.position.set(0, 0.711, 2.3).applyQuaternion(rig.body.quaternion).add(rig.target.position);
       }
-      updateStreet(t2, t2, true);
+      updateStreet(t, t, true);
       rig.target.updateMatrixWorld(true);
       const anchor3 = centre2 === "rightShoe" ? rig.leg[1].foot : centre2 === "leftShoe" ? rig.leg[0].foot : rig[centre2] || rig.body;
       const pos = anchor3.getWorldPosition(new Vector3());
@@ -97025,7 +97105,7 @@ void main(){
       const fov2 = eye.fov;
       eye.fov = zoom;
       eye.updateProjectionMatrix();
-      draw(t2);
+      draw(t);
       eye.fov = fov2;
       return [rig.target.name, ...eye.position.toArray().map((x) => +x.toFixed(4))];
     },
@@ -97572,10 +97652,10 @@ void main(){
       ui(show2) {
         document.body.classList.toggle("claude-clean", !show2);
       },
-      time(t2) {
-        if (t2 !== void 0) {
-          clock2 = t2;
-          characterTime = t2;
+      time(t) {
+        if (t !== void 0) {
+          clock2 = t;
+          characterTime = t;
         }
         return { clock: clock2, characterTime };
       },
@@ -97810,9 +97890,9 @@ void main(){
           if (!o.isMesh) return;
           const g2 = o.geometry;
           const count = o.isInstancedMesh ? o.count : 1;
-          const t2 = g2.index ? g2.index.count / 3 : g2.attributes.position.count / 3;
+          const t = g2.index ? g2.index.count / 3 : g2.attributes.position.count / 3;
           instances += count;
-          tris += t2 * count;
+          tris += t * count;
           rows2.push({
             name: o.name || o.parent && o.parent.name || "",
             geo: g2.type + (g2.parameters ? "" : ""),
@@ -97875,10 +97955,10 @@ void main(){
       // Canvas textures and their sizes (useful for spotting reuse/duplication).
       textures() {
         return tryGet(
-          () => Object.entries(textures).map(([k, t2]) => ({
+          () => Object.entries(textures).map(([k, t]) => ({
             k,
-            w: t2.image && t2.image.width,
-            h: t2.image && t2.image.height
+            w: t.image && t.image.width,
+            h: t.image && t.image.height
           })),
           []
         );
@@ -97886,9 +97966,9 @@ void main(){
       // Read the pixels of a named canvas texture as a data URL (for reading
       // the lettering on signs, notes, book spines).
       textureURL(name, max18 = 1024) {
-        const t2 = tryGet(() => textures[name]);
-        if (!t2 || !t2.image) return null;
-        const img = t2.image;
+        const t = tryGet(() => textures[name]);
+        if (!t || !t.image) return null;
+        const img = t.image;
         const scale = Math.min(1, max18 / Math.max(img.width, img.height));
         const c = document.createElement("canvas");
         c.width = Math.max(1, Math.round(img.width * scale));
@@ -97899,6 +97979,126 @@ void main(){
         } catch (e) {
           return null;
         }
+      },
+      // The game's own stair route from one level to the next, and its doors.
+      stairsPath: (i, left, level) => stairsPath({ i, left }, level),
+      entryPaths: (i, left, level) => entryPaths({ i, left }, level),
+      // Real play. The game's own frame loop runs unpaused, exactly as for a
+      // player; this only holds W and steers toward waypoints [x, z, feet].
+      // It reports a dead loop (the picture freezes), new errors, and where
+      // the visitor stopped. keysDown lists extra keys to hold (ShiftLeft).
+      async drive(points, { timeout = 40, reach: reach3 = 0.22, keysDown = [], stuck = 3, sound = false } = {}) {
+        const before = (window.__claudeErrors || []).length;
+        if (sound) unlock();
+        const t0 = performance.now();
+        const trail = [];
+        let k = 0, sampled = 0, dead = false, blocked2 = false, frames = 0, worst = 0, seen = last2, moved = t0, from = [eye.position.x, eye.position.z, feet2];
+        paused = false;
+        playing = true;
+        last2 = performance.now();
+        try {
+          while (k < points.length) {
+            await frameOnce();
+            const now = performance.now();
+            if (now - t0 > timeout * 1e3) break;
+            if (last2 !== seen) {
+              frames++;
+              worst = Math.max(worst, last2 - seen);
+              seen = last2;
+            } else if (now - last2 > 1500) {
+              dead = true;
+              break;
+            }
+            const [tx, tz, ty] = points[k];
+            const dx = tx - eye.position.x, dz = tz - eye.position.z;
+            if (Math.hypot(dx, dz) < reach3 && (ty === void 0 || Math.abs(feet2 - ty) < 0.4)) {
+              k++;
+              continue;
+            }
+            yaw = Math.atan2(-dx, -dz);
+            eye.rotation.set(pitch2, yaw, 0, "YXZ");
+            keys4.add("KeyW");
+            for (const key5 of keysDown) keys4.add(key5);
+            if (now - sampled > 250) {
+              sampled = now;
+              trail.push([+eye.position.x.toFixed(2), +eye.position.z.toFixed(2), +feet2.toFixed(2)]);
+            }
+            if (Math.hypot(eye.position.x - from[0], eye.position.z - from[1]) > 0.04 || Math.abs(feet2 - from[2]) > 0.02) {
+              from = [eye.position.x, eye.position.z, feet2];
+              moved = now;
+            } else if (now - moved > stuck * 1e3) {
+              blocked2 = true;
+              break;
+            }
+          }
+        } finally {
+          keys4.delete("KeyW");
+          for (const key5 of keysDown) keys4.delete(key5);
+        }
+        return {
+          reached: k,
+          of: points.length,
+          dead,
+          blocked: blocked2,
+          seconds: +((performance.now() - t0) / 1e3).toFixed(1),
+          frames,
+          worstFrameMs: Math.round(worst),
+          hidden: document.hidden,
+          sound: tryGet(() => document.querySelector("#audio").title, null),
+          at: [+eye.position.x.toFixed(3), +eye.position.z.toFixed(3), +feet2.toFixed(3)],
+          next: points[k] || null,
+          errors: (window.__claudeErrors || []).slice(before),
+          trail: trail.slice(-8)
+        };
+      },
+      // What the player is being offered right now.
+      prompt() {
+        const b = document.querySelector("#climb"), g2 = document.querySelector("#guide"), n = document.querySelector("#note");
+        return {
+          climb: b.hidden ? null : b.lastElementChild.textContent,
+          guide: g2.hidden ? null : g2.textContent,
+          note: n.hidden ? null : n.textContent,
+          place: document.querySelector("h1").textContent,
+          size: document.querySelector("#ratio").textContent,
+          climbing: climb.active
+        };
+      },
+      // A real key press through the game's own handlers.
+      press(code, hold = 0) {
+        dispatchEvent(new KeyboardEvent("keydown", { code, bubbles: true }));
+        if (!hold) dispatchEvent(new KeyboardEvent("keyup", { code, bubbles: true }));
+        return this.prompt();
+      },
+      release(code) {
+        dispatchEvent(new KeyboardEvent("keyup", { code, bubbles: true }));
+      },
+      // Let the game's own loop run for some wall-clock seconds.
+      async play(seconds2 = 1, until) {
+        const before = (window.__claudeErrors || []).length;
+        const t0 = performance.now();
+        paused = false;
+        playing = true;
+        last2 = performance.now();
+        let seen = last2, dead = false, frames = 0;
+        while (performance.now() - t0 < seconds2 * 1e3) {
+          await frameOnce();
+          if (last2 !== seen) {
+            frames++;
+            seen = last2;
+          } else if (performance.now() - last2 > 1500) {
+            dead = true;
+            break;
+          }
+          if (until && until()) break;
+        }
+        return {
+          ...this.state(),
+          ...this.prompt(),
+          dead,
+          frames,
+          seconds: +((performance.now() - t0) / 1e3).toFixed(2),
+          errors: (window.__claudeErrors || []).slice(before)
+        };
       },
       // Time a few frames at the current view (ms per draw, CPU side + GPU sync).
       async perf(n = 30) {

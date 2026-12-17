@@ -175,11 +175,11 @@ export function soundscape() {
       start('dove', 'bird', 0.442, point, 4.6, rand(0.868, 1.064));
     });
     if (previous && p.y > 10) {
-      const phase = (t + 2) % 27.72,
+      const phase = (streetTime + 2) % 27.72,
         old = (previous.t + 2) % 27.72;
       if ((phase >= 7.5 && old < 7.5) || (phase >= 19.52 && old < 19.52))
         start('wings', 'bird', 0.51, [-7.254, 14.931, 5.133], 5.165, 1.21);
-      if ((t - 0.351) % 2.419 < (previous.t - 0.351) % 2.419)
+      if ((streetTime - 0.351) % 2.419 < (previous.t - 0.351) % 2.419)
         start('drip', 'bird', 0.193, [18.456, 13.557, -15.243], 1.532, 1.22);
     }
     if (vault || pipe)

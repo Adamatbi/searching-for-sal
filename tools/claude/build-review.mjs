@@ -84,6 +84,7 @@ for (const name of readdirSync(at('art')).filter((x) => x.endsWith('.webp') && !
 }
 const js = `
 window.__claudeErrors=[];
+{const ce=console.error;console.error=(...a)=>{window.__claudeErrors.push('console.error: '+a.map(x=>x&&x.stack?x.stack.split('\\n').slice(0,3).join(' / '):String(x)).join(' '));ce.apply(console,a)}}
 window.addEventListener('error',e=>{window.__claudeErrors.push(String(e.message||e));const el=document.querySelector('#loading');if(el)el.textContent='Could not start the game. '+e.message;});
 window.addEventListener('unhandledrejection',e=>window.__claudeErrors.push('rejection: '+String(e.reason&&e.reason.stack||e.reason)));
 window.art=${JSON.stringify(images)};

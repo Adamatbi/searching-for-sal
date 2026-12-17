@@ -348,6 +348,8 @@ function resizeBody(step) {
   syncSize();
   playing = true;
   audio.travel(step < 0);
+  // The reminder has done its work once the visitor grows.
+  if (step < 0 && $('#note').textContent.endsWith('Press E to grow.')) $('#note').hidden = true;
 }
 function look(dx, dy) {
   yaw -= dx;
@@ -373,8 +375,13 @@ function move(dt) {
     feet = climb.travel(p, dt, stature, !reduced);
     p.y = feet + stature * 0.923;
     directions = null;
+    if (shrunk && !climb.active) {
+      shrunk = false;
+      if (feet > -0.4) notify('Back on the street. Press E to grow.', 3600);
+    }
     return;
   }
+  shrunk = false;
   const strafe = +keys.has('KeyD') - keys.has('KeyA') + joyX;
   const forward = +keys.has('KeyW') - keys.has('KeyS') + joyZ;
   const moving = !strideMotion.busy && !!(strafe || forward);
@@ -563,10 +570,23 @@ function updateGuide() {
 }
 const ray = new T.Raycaster(),
   hit = new T.Vector3();
+// Some ways out are only wide enough for a smaller visitor. Taking one
+// shrinks a taller visitor first. Nobody is left below for being tall.
+let shrunk = false;
 function use(u = 0, v = 0) {
   if (won || paused || !ready) return false;
   playing = true;
-  return climb.engage() || tag(u, v) || activate(eye, u, v, audio, notify);
+  if (climb.engage()) {
+    if (climb.fit < heights[size]) {
+      while (climb.fit < heights[size]) size++;
+      directions = null;
+      shrunk = true;
+      syncSize();
+      audio.travel(false);
+    }
+    return true;
+  }
+  return tag(u, v) || activate(eye, u, v, audio, notify);
 }
 $('#climb').onclick = () => {
   use();
@@ -610,47 +630,64 @@ function resize() {
   );
   renderer.setSize(innerWidth, innerHeight, false);
 }
+// A fault in one part of a frame costs that part, never the picture or the
+// controls. Each part reports its first fault. The loop itself cannot stop.
+const faults = new Set();
+function attempt(part, run) {
+  try {
+    run();
+  } catch (err) {
+    if (faults.has(part)) return;
+    faults.add(part);
+    console.error('Searching for Sal: a fault in ' + part + ' (reported once).', err);
+  }
+}
 function frame(now) {
   const dt = clamp((now - last) * 0.001, 0, 0.075);
-  if (!paused && !document.hidden) {
-    if (playing && !won) seconds += clamp((now - last) * 0.001, 0, 0.25);
-    const value = time();
-    if ($('#timer span').textContent !== value) $('#timer span').textContent = value;
-    if (!won) {
-      move(dt);
-      updateGuide();
-    } else if (now > celebrateUntil) show('win');
-    // Simulated street time and perceived time separate as you shrink.
-    // Keep movement, the search timer and Sal's response in real seconds.
-    const rate = cityRate(stature);
-    photocells(dt, reduced);
-    if (streetMotion) clock += dt * rate;
-    characterTime += dt * (won ? 1 : rate);
-    audio.listen(eye.position, feet, rate, yaw, clock, streetMotion);
-    markRoute(
-      guide && !won && !climb.active && !below(eye.position.x, feet) ? directions : null,
-      feet,
-      stature,
-      footing,
-    );
-    updateDetails(feet);
-    bulletin(clock, eye.position);
-    updateStreet(clock, characterTime, streetMotion);
-    lens.height = stature;
-    lens.quality = quality;
-    draw(clock);
-    // Resolution reduction only after sustained slow frames, not during shader startup.
-    if (playing && quality > 0.64) {
-      slow = Math.max(0, slow + (now - last > 39 ? 1 : -2));
-      if (slow > 85) {
-        quality *= 0.84;
-        resize();
-        slow = 0;
+  try {
+    if (!paused && !document.hidden) {
+      if (playing && !won) seconds += clamp((now - last) * 0.001, 0, 0.25);
+      const value = time();
+      if ($('#timer span').textContent !== value) $('#timer span').textContent = value;
+      if (!won) {
+        attempt('movement', () => move(dt));
+        attempt('the guide', updateGuide);
+      } else if (now > celebrateUntil) show('win');
+      // Simulated street time and perceived time separate as you shrink.
+      // Keep movement, the search timer and Sal's response in real seconds.
+      const rate = cityRate(stature);
+      attempt('the lamps', () => photocells(dt, reduced));
+      if (streetMotion) clock += dt * rate;
+      characterTime += dt * (won ? 1 : rate);
+      attempt('sound', () => audio.listen(eye.position, feet, rate, yaw, clock, streetMotion));
+      attempt('the route', () =>
+        markRoute(
+          guide && !won && !climb.active && !below(eye.position.x, feet) ? directions : null,
+          feet,
+          stature,
+          footing,
+        ),
+      );
+      attempt('close detail', () => updateDetails(feet));
+      attempt('the news', () => bulletin(clock, eye.position));
+      attempt('street life', () => updateStreet(clock, characterTime, streetMotion));
+      lens.height = stature;
+      lens.quality = quality;
+      draw(clock);
+      // Resolution reduction only after sustained slow frames, not during shader startup.
+      if (playing && quality > 0.64) {
+        slow = Math.max(0, slow + (now - last > 39 ? 1 : -2));
+        if (slow > 85) {
+          quality *= 0.84;
+          resize();
+          slow = 0;
+        }
       }
     }
+  } finally {
+    last = now;
+    requestAnimationFrame(frame);
   }
-  last = now;
-  requestAnimationFrame(frame);
 }
 function clearKeys() {
   keys.clear();

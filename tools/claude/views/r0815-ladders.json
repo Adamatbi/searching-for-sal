@@ -1,0 +1,8 @@
+[
+  {"name": "a-175-east-ladder-from-3m", "x": 6.6, "z": -8.2, "yaw": -1.12, "pitch": 0.05, "n": 0, "level": -5.52, "settle": 1200},
+  {"name": "b-175-east-ladder-close", "x": 8.5, "z": -9.1, "yaw": -1.08, "pitch": -0.5, "n": 0, "level": -5.52, "settle": 900},
+  {"name": "c-34-east-ladder", "x": 8.6, "z": -9.2, "yaw": -1.15, "pitch": 0.1, "n": 1, "level": -5.52, "settle": 900},
+  {"name": "d-7-east-ladder", "x": 9.0, "z": -9.2, "yaw": -0.6, "pitch": 0.25, "n": 2, "level": -5.52, "settle": 900},
+  {"name": "e-175-west-ladder-from-3m", "x": 5.0, "z": 5.0, "yaw": 1.19, "pitch": 0.05, "n": 0, "level": -5.52, "settle": 1200},
+  {"name": "f-175-west-ladder-up", "x": 3.2, "z": 5.8, "yaw": 1.25, "pitch": 0.9, "n": 0, "level": -5.52, "settle": 900}
+]

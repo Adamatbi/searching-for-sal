@@ -1,4 +1,4 @@
-import { inLocal, service, stationFloor, stationRoute } from './survey.js';
+import { inLocal, reach, service, stationFloor, stationRoute } from './survey.js';
 // Centred on the middle flag of the fifth row on the east sidewalk.
 // The open square is an actual passage between the two levels.
 export const bakeLight = { x: 12.51, z: 9.55, dx: 0.689, dz: 0.583, step: 0.106, y: 0.0036 };
@@ -20,7 +20,7 @@ export function stem(z) {
 const access = [11.69, 12.38, cellarFloor],
   lid = [stem(12.38)[0], 12.38, stem(12.38)[1] + 0.021];
 export function bakeryRoute(x, z, y) {
-  if (y - cellarFloor < 0.24) return [ladder.x, ladder.z, 'Ladder · 7 cm'];
+  if (y - cellarFloor < 0.24) return [ladder.x, ladder.z, 'Ladder to the street'];
   if (z > 12.29) return [lid[0], lid[1], 'Climb off the flour bin'];
   const k = Math.max(10.436, Math.min(z + 0.18, 12.385));
   return [stem(k)[0], k, 'Along the peel'];
@@ -68,12 +68,23 @@ export function basementRoute(x, z, y) {
   return stationRoute(x, z, y) ?? bakeryRoute(x, z, y);
 }
 export function cellarLadder(p, y, h) {
-  if (h > 0.071) return;
   const transit = service(p, y, h);
   if (transit) return transit;
+  const { x, z, top, bottom } = ladder;
+  if (h > 0.071) {
+    // Grown tall in the cellar. The ladder is still the way up, at 7 cm.
+    if (Math.abs(y - bottom) > 0.006 || Math.hypot(p.x - x, p.z - z) > reach(h)) return;
+    return {
+      first: [p.x, p.z, y],
+      upper: [x, z, top],
+      lower: [x, z, bottom],
+      up: true,
+      name: 'Shrink and climb to the street',
+      fit: 0.07,
+    };
+  }
   const step = bakerySteps(p, y, h);
   if (step) return step;
-  const { x, z, top, bottom } = ladder;
   const up = inCellar(y);
   if (Math.abs(y - (up ? bottom : top)) > 0.006 || Math.hypot(p.x - x, p.z - z) > (up ? 0.184 : 0.098))
     return;

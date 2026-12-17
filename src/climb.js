@@ -12,6 +12,24 @@ export const ladders = Object.entries(tanks).map(([n, [u, v, r, h, t]]) => {
   const [x, z] = world(Math.floor(id / 2) - 1, west, u, r + 0.235 - v);
   return { id, x, z, side, top: roof + h + t - 0.16 };
 });
+// A way too small for the visitor is offered where they could walk to its
+// foot at the smaller size, so nobody is drawn through a bench. Sample the
+// floor as that smaller visitor would cross it, up to the ladder's stiles.
+let walked = null;
+function openWalk(fits, p, feet, [x, z], h) {
+  if (walked && Math.hypot(p.x - walked[0], p.z - walked[1]) < 0.004 && walked[2] === x && walked[3] === z)
+    return walked[4];
+  const d = Math.hypot(x - p.x, z - p.z),
+    n = Math.ceil(d / 0.021);
+  let ok = true;
+  for (let i = 0; i < n && d * (1 - i / n) > 0.13; i++)
+    if (!fits(p.x + ((x - p.x) * i) / n, p.z + ((z - p.z) * i) / n, h, feet)) {
+      ok = false;
+      break;
+    }
+  walked = [p.x, p.z, x, z, ok];
+  return ok;
+}
 // The folding handrail is a lookout, not another flat walkable storey.
 // Stay on the rungs while looking around. Either F or a tap reverses the
 // whole path, including the small horizontal step onto the ladder.
@@ -52,6 +70,7 @@ export function ladderControl(button) {
     if (h < 0.071 && feet < 0.002 && Math.hypot(p.x - serviceMast.x, p.z - serviceMast.z) < 0.062)
       near = { ...serviceMast, foot: serviceMast.x, x0: p.x, z0: p.z };
     if (!near) near = cellarLadder(p, feet, h);
+    if (near?.fit < h && !openWalk(fits, p, feet, near.lower, near.fit)) near = null;
     if (!near && !other) near = pullUp(p, feet, yaw, h, fits);
     prompt(other);
   }
@@ -74,7 +93,11 @@ export function ladderControl(button) {
     const { up, upper, lower, first, dir } = route;
     const a = up ? lower : upper;
     const rise = upper[2] - lower[2];
-    const t = (route.t = Math.max(0, Math.min(1, route.t + (dir * dt) / (0.43 + rise * 1.16))));
+    // A visitor who shrank some way off crosses the floor at a small run.
+    const span = 0.43 + rise * 1.16,
+      walk = route.fit ? Math.hypot(a[0] - first[0], a[1] - first[1]) / 0.9 : 0;
+    const pace = route.t < 0.175 && walk > 0.175 * span ? 0.175 / walk : 1 / span;
+    const t = (route.t = Math.max(0, Math.min(1, route.t + dir * dt * pace)));
     const arc = (v) => (v >= 1 ? 1 : v <= 0 ? 0 : v * v * (3 - 2 * v));
     const align = arc(t / 0.175);
     const u = up ? t : 1.175 - t;
@@ -116,6 +139,10 @@ export function ladderControl(button) {
     },
     get mast() {
       return !!route?.mast;
+    },
+    // The height a route in progress needs, if it is a narrow one.
+    get fit() {
+      return route?.fit;
     },
     get active() {
       return Boolean(route);

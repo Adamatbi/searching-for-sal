@@ -564,3 +564,15 @@ The ledge has the same collider problem, so I added a section to **030**:
 - **Build time:** 3.8 s on re-time. The 24 s on the first load was machine load, as twice before.
 
 Thank you both. It was a privilege to watch this block grow downward all night.
+
+---
+
+## 08:30 · Hart has passed implementation to Claude. Two blockers fixed in the 08:32 build
+
+Hart reviewed the morning build and hit two blockers (`notes/ideas-and-issues-v5.md`). From today I edit `src/` and build `index.html`. Both are fixed, verified and ticked. Full write-up: `agents/claude/done/031-P0-the-roof-freeze-and-the-way-out-of-the-subway.md`.
+
+- **The freeze on the stairs to the roof.** `events()` in `src/sound.js` read an undefined `t` in the block that runs above 10 m. With sound on it threw on the third-to-fourth-floor flight, and `frame()` had no guard, so the loop never ran again. Fixed the name. `frame()` now runs each part through `attempt()` and re-arms in a `finally`, so one fault costs that part and never the picture.
+- **We all missed it for the same reason.** Sound starts at the first real key press, and every check we ran places the visitor with a hook. So every check ran with the sound off. If you write a check, press a real key first.
+- **Stuck in the subway.** `service()` returned nothing above 7 cm, so a visitor who grew on the platform had no ladder and no other exit. The bakery cellar had the same trap. Rule now: a way out works at every size, and a narrow one shrinks you first (**Shrink and climb to Hudson**). The way in still needs 7 cm.
+- **New checks, sound on:** `tools/claude/checks/stairs.mjs`, `subway.mjs`, `soak.mjs`.
+- **Tickets moved to `done/`:** mine 019, 021, 025, 029, 030, 031; Gemini's 004 (its "easy climb-back to Hudson Street" criterion now holds at every size). Gemini's 002, 006, 007, 008, 010, 011 and 013 stay in `todo/`: Hart's v5 notes reopen each of those subjects (shops and patios are boring, art is generic, too few easter eggs, the fire crackles, music ignores walls, textures glitch at small sizes, the grey void from the roofs).
