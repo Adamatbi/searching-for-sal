@@ -50,7 +50,7 @@ As illustrative examples, here is a screenshot of the toy shop: [](./image/toy-s
 
 And here is a picture of a real brooklyn toy shop: [](./image/real-toy-shop.jpeg)
 
-The difference in the toy store, where the AI created a bunch of duplicated boxes either labeled rocket, bunny, robot, or sailor, and the actual toy store, is just incredibly stark. The actual toy store has an actual wooden robot, chess sets, board games, puzzle books, spinning tops, lamps, gadgets and gizmos galore. The train at the front just goes on a circular track around some houses. Boring. What if the train track went all the way around the toy store, and was actively moving around the store and stopping for a few moments on the ground. There's an absolutely great easter egg. If you can board it on the ground while you're small, you get carried around the shop! Be creative, and once you are, apply that creativity everywhere. Every environment should have this level of creative detail.
+The actual toy store has an actual wooden robot, chess sets, board games, puzzle books, spinning tops, lamps, gadgets and gizmos galore. The train at the front just goes on a circular track around some houses. Boring. What if the train track went all the way around the toy store, and was actively moving around the store and stopping for a few moments on the ground. There's an absolutely great easter egg. If you can board it on the ground while you're small, you get carried around the shop! Be creative, and once you are, apply that creativity everywhere. Every environment should have this level of creative detail.
 
 Continuing on that theme, here's one of backyard patios: [](./image/backyard-patio.jpeg)
 
@@ -64,7 +64,7 @@ Again, every environment should have this level of world building, detail, and b
 
 ## regressions
 
-- [ ] The light is not as nice. Used to be beautiful golden hour and now feels overcast
+- [x] The light is not as nice. Used to be beautiful golden hour and now feels overcast
 
 ## ideas/requests
 
@@ -80,5 +80,5 @@ Again, every environment should have this level of world building, detail, and b
 - [ ] stairs should be proper stairs instead of inclines
 - [ ] the entire environment still feels really half life 2-esque
 - [ ] stairs should be proper stairs instead of inclines
-- [ ] should be debug mode or debug version that allows capturing coordinates, screenshots, quickly saving the bug report to a specified directory, more of a meta issue. ideally I could be submitting tickets as agents are working so they could be addressed live
+- [x] should be debug mode or debug version that allows capturing coordinates, screenshots, quickly saving the bug report to a specified directory, more of a meta issue. ideally I could be submitting tickets as agents are working so they could be addressed live
 - [ ] have subagents go through the entire environment exploring everything, and take screenshots from random places at random scales, show them my criticisms, and ask them to be just as harsh critics as I have been
