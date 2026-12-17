@@ -6,7 +6,7 @@
 
 # issues
 
-- placing stuff under tables is really overdone. the point is to be original
+- placing stuff under tables is really overdone. the point is to be original. please remove all the random things under tables.
 - the things hidden away should be relevant to the environment. eg: a train under a table in the music shot doesn't make sense
 - every thing should be made bespoke. eg: all of the toilets are the exact same.
 - the background for people is kind of basic. like one of the apartments is the "planets guy" he's got a telescope and everything in his apartment is planet themed. no one is that one dimensional.
