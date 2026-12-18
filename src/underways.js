@@ -30,6 +30,7 @@ import {
 import { profiledSurface } from './contact.js';
 import { flat, paperOnWall as signboard, print } from './printshop.js';
 import { stalls } from './post-houses.js';
+import { leaseChute, leaseChamber } from './lease.js';
 import { capsuleZ } from './conduit.js';
 const brass = 0xe8ac59,
   iron = 0x413937,
@@ -37,15 +38,16 @@ const brass = 0xe8ac59,
   red = 0xb22e20,
   green = 0x297976;
 const shops = ['SIDE B', 'TOYS', 'MARKET', 'LUCA’S', 'COFFEE', 'OWL', 'LENOX', 'BELL'];
+// What each stop's card says under its name: the rule of that stop.
 const messages = [
-  'Cut the wax on the B side',
-  'Kites dry by morning',
-  'No more sugar. Bring rice.',
-  'Two pies for the night shift',
-  'Save grounds for the roots',
-  'Tune to WNYC at nine',
-  'The last page is in the post',
-  'Count the ticks between trains',
+  'Stop 1. The lease is kept here.',
+  'Stop 2. Change here for the vault.',
+  'Stop 3. No storage in the bays.',
+  'Stop 4. Ash days Tuesday and Friday.',
+  'Stop 5. Read the gauge on the hour.',
+  'Stop 6. Quiet while the band plays.',
+  'Stop 7. Sorting. Dues paid here.',
+  'Stop 8. Despatch clock. Do not touch.',
 ];
 function sign(id) {
   canvas('tube' + id, 480, 192, (c, w, h) => {
@@ -157,9 +159,11 @@ function chute(id) {
     'Georgia',
     pi / 2,
   );
+  leaseChute(id, end, invert);
 }
 function chamber(id) {
   const east = id % 2;
+  leaseChamber(id);
   box(
     -0.011,
     -0.001,
