@@ -23,6 +23,7 @@ import { trickOrTreat } from './cc-trick-or-treat.js';
 import { rainGauge } from './cc-rain-gauge.js';
 import { cyanotype } from './cc-cyanotype.js';
 import { theoTape } from './cc-theo-tape.js';
+import { shuttlecock } from './cc-shuttlecock.js';
 
 export function claudecode() {
   alarmClock();
@@ -37,4 +38,5 @@ export function claudecode() {
   rainGauge();
   cyanotype();
   theoTape();
+  shuttlecock();
 }
