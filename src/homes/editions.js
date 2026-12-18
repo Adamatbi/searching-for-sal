@@ -287,7 +287,9 @@ export function artFor(key, variant = 0) {
 }
 // What is printed on the top ticket of a stack, by household.
 const stubs = {
-  zoe: '#ADMISSION BY TICKET|=A recital of the music the judges missed|=44 Hudson, fourth floor',
+  zoe: '#STUDIO RECITAL • CELLO|=Room 309, 122nd St. at Broadway|=Sun. Dec. 6, 3 p.m. • No charge',
+  sun: '#P.S. 3 • GRADE 3 • ROOM 214|=Pier 46, Thurs. Nov. 5, 9:15–1|=CHAPERONE',
+  asha: '#P.S. 3 SPRING AUCTION|=Lot 16 • One hour at the telescope|=Opening bid $40',
   luis: '#GRAND CENTRAL OYSTER BAR|=Lower level, Grand Central|=Good for two',
   lights: '#ORCHESTRA   ROW K|=Seats 5 and 7|=Late seating at the first pause',
   kay: '#GOOD FOR ONE VOTE|=Short Lease Tenants’ Assn.|=Mon. Nov. 2, 7 p.m.',
@@ -355,7 +357,7 @@ function object(kind, tint, key) {
   } else {
     for (let i = 0; i < 5; i++) box(0, 0.002 + 0.004 * i, 0, 0.157, 0.003, 0.091, cream, 'white', 0.073 * i);
     if (kind === 'ticket') {
-      const [print] = sheet('stub-' + key, 'plain', stubs[key] ?? '#ADMIT ONE|=No. 0' + (key?.length ?? 4) + '17', {
+      const [print] = sheet('stub-' + key, 'plain', stubs[key] ?? '#ADMIT ONE|=Bijou Theatre|=No. 0' + (key?.length ?? 4) + '17', {
         paper: '#fbf0d8',
         print: '#2b2424',
         px: 44,

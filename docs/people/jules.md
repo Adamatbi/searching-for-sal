@@ -58,4 +58,4 @@ She called him up. He’d gone out like a light halfway through the rundown.
 
 “Pop,” she said, “you missed a hell of a wedding.”
 
-<!-- keepsake ["HUDSON STREET NIGHTS","Send the score.","I fell asleep.","radio","#21615B"] -->
+<!-- keepsake ["HUDSON STREET NIGHTS","Sleep 8 a.m. to 3 p.m.","radio off, phone in drawer","radio","#21615B"] -->

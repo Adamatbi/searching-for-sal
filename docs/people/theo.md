@@ -55,4 +55,4 @@ That night he found a slip of paper tucked into the mouth of the lady with the b
 *Sunday. Meet me upstairs.*
 
 *I know which exit.*
-<!-- keepsake ["THE PELHAM BAY HOUR","Sunday. Meet me upstairs.","I know which exit.","radio","#247575"] -->
+<!-- keepsake ["THE PELHAM BAY HOUR","Battery, Sun. before light","2 reels, spare 9V, mic sock","radio","#247575"] -->

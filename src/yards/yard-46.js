@@ -65,7 +65,7 @@ function hatch() {
 // The super's log, kept in the meter cupboard. Brannigan's hand.
 const log = [
   'METERS  —  OCT.',
-  'Thu 29   Gas 4417.2   Elec 88216   Water 31904',
+  'Thu 29   Gas 4462.8   Elec 88216   Water 31904',
   'Small meters: per S.L.T.A. slip under the door, 9 of 9 read, Pell.',
   'Boiler lit 10/15. 2 lb. OK.',
   'Hatch spring (L) weak. Order from Canal St. Do not prop with crate.',

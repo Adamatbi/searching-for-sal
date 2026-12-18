@@ -49,4 +49,4 @@ By Perry Street Evelyn had given him Beans.
 In the photograph Ken chose for the cover of his book you can read every letter of his own name in the bright new type. Across the heel of his hand there’s a deep pink groove where the leather goes.
 
 Beans pulls something awful.
-<!-- keepsake ["SIX O’CLOCK PEOPLE","Bring your coffee.","We still go at six.","letter","#38576B"] -->
+<!-- keepsake ["SIX O’CLOCK PEOPLE","Bowery Loan: redeem 1/15","$220 + 4% a month","letter","#38576B"] -->

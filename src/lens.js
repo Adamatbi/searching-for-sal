@@ -82,15 +82,40 @@ const gather =
    gl_FragColor=vec4(sqrt(sum/total),min(1.,r*.13));
  }
 `;
+// The disk above is turned by a different angle at every pixel, which
+// leaves a fine stipple in the blur: stand still and it reads as grit on
+// the lens, move a hair and it crawls. Any 3 by 3 block of pixels holds
+// nine evenly spread angles, so the mean of a block is the disk resolved.
+// The block shrinks with the blur and sharp neighbours carry no weight,
+// so nothing in focus leaks into what is not.
+const settle = `
+ uniform sampler2D defocused;
+ void main(){
+   vec4 c=texture2D(defocused,v);
+   vec2 reach=pixel*2.*clamp(c.a*2.,0.,1.);
+   vec4 sum=vec4(0.);
+   float total=0.;
+   for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+     vec4 s=texture2D(defocused,v+vec2(float(x),float(y))*reach);
+     float w=.002+s.a;
+     sum+=s*w;
+     total+=w;
+   }
+   gl_FragColor=sum/total;
+ }
+`;
 export const focused =
   optics +
   `
  uniform sampler2D defocused;
+ // How far out of focus this pixel is drawn, 0 to 1.
+ float lensBlur=0.;
  vec3 developLens(vec3 color){
    if(aperture.x==0.)return color;
    float r=abs(coc(zAt(v)));
    vec4 blur=texture2D(defocused,v);
    float strength=smoothstep(.38,1.9,r/max(.64,aperture.z));
+   lensBlur=strength;
    return mix(color,blur.rgb,strength);
  }
 `;
@@ -103,7 +128,8 @@ export function opticsPass(renderer, pass, common, camera, sampling) {
         magFilter: T.NearestFilter,
       }),
   );
-  const blur = new T.WebGLRenderTarget(1, 1, { depthBuffer: false });
+  const blur = new T.WebGLRenderTarget(1, 1, { depthBuffer: false }),
+    settled = new T.WebGLRenderTarget(1, 1, { depthBuffer: false });
   Object.assign(common, {
     ease: { value: 1 },
     subject: { value: new T.Vector4() },
@@ -113,7 +139,8 @@ export function opticsPass(renderer, pass, common, camera, sampling) {
     defocused: { value: null },
   });
   const sample = pass(sampling + reading),
-    bokeh = pass(sampling + gather);
+    bokeh = pass(sampling + gather),
+    resolve = pass(sampling + settle);
   let index = 0,
     last = 0;
   const centre = new T.Vector3();
@@ -157,9 +184,13 @@ export function opticsPass(renderer, pass, common, camera, sampling) {
     renderer.render(sample, camera);
     common.measured.value = history[index].texture;
     blur.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
+    settled.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
     renderer.setRenderTarget(blur);
     renderer.render(bokeh, camera);
     common.defocused.value = blur.texture;
+    renderer.setRenderTarget(settled);
+    renderer.render(resolve, camera);
+    common.defocused.value = settled.texture;
     last = now;
     lens.cut = false;
   };

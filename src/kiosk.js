@@ -37,7 +37,7 @@ const issues = [
   ['M O U T H', 'The square slice', 'Grandma pies, Bensonhurst to Ridgewood', 'Plus: cacio e pepe for six', '#f4d17d', '#232633'],
   ['SIXTH AVE', 'The big heads', 'Building the parade’s puppets', 'October 31  •  the route', '#603054', '#f8efd2'],
   ['FIELD NOTES', 'Night tugs', 'Crews on the 6 p.m. tide', 'Kill Van Kull to Hell Gate', '#203b4d', '#fcf6db'],
-  ['REGULATOR', 'A missing jewel', 'On the bench with Sol Bell', 'Inside the 992 B', '#e1ce9d', '#154b4a'],
+  ['REGULATOR', 'Railroad grade', 'Ninety years of the Hamilton 992', 'Plus: mainsprings by mail', '#e1ce9d', '#154b4a'],
   ['Camera Club', 'Printing by hand', 'Fiber paper is back, at $3 a sheet', 'Darkrooms for rent below 14th', '#1c1b20', '#e7e1da'],
   ['Booked', 'Seven novels', 'The fall list, read so you needn’t', 'Plus: new poems by Iris Holloway', '#c84428', '#eddaa4'],
 ];

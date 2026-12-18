@@ -55,4 +55,4 @@ For once in his life my uncle let me finish. I heard him laughing all the way th
 I’d give a dollar to have seen his face when that gun came out. Vera came down in her stockings to tell us you could see it perfectly from her place in the reflection off the windows across the way.
 
 She’s offered me the use of her room next Saturday. I’ve got a very short one about a duck.
-<!-- keepsake ["TWO FISH IN A TANK","Do you know how to","drive this thing?","pencils","#de632a"] -->
+<!-- keepsake ["TWO FISH IN A TANK","Snaps: 30. Vera 8, Lou 6","molasses, 1 jar left","pencils","#de632a"] -->

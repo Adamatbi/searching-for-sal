@@ -21,6 +21,7 @@ import { label, brass, cream, glow, iron } from './block.js';
 import { eased } from './edges.js';
 import { variation } from './street-trees.js';
 import { sheet } from './paper.js';
+import { strikers } from './brass/strikes.js';
 const { sin, cos } = Math;
 const burl = 0x723721,
   heart = 0x59291d,
@@ -382,7 +383,7 @@ function tallCase(clock) {
       }
     }
     plane(0, 2.364, 0.34, 0.481, 0.25, 0xffffff, 'lunette', 0, 0, 0, 'sign');
-    clock(0, 1.952, 0.347, 0.302);
+    clock(0, 1.952, 0.347, 0.302, 0, strikers[0].err);
     ring(0, 1.952, 0.385, 0.299, 0.011, brass);
     plane(0, 1.958, 0.474, 0.682, 0.627, 0xffffff, 'white', 0, 0, 0, 'vitrine');
     swan();

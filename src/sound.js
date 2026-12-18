@@ -1,6 +1,7 @@
 import { capsuleZ, below } from './conduit.js';
 import { trio } from './trio.js';
-import { trainTime } from './time.js';
+import { trainTime, timeOfDay } from './time.js';
+import { strikers, bench, changes, quarters } from './brass/strikes.js';
 
 // All field recordings are included in the page. See docs/field-recordings.md.
 // Separate the acoustic spaces so the listener can hear through an open
@@ -207,6 +208,47 @@ export function soundscape() {
       ['motors', 'duct', 0.252, null, 1, 0.46, true, 3.47],
     );
   }
+  // ---- Brass & Bell (51 Hudson): the striking clocks, the music box, the
+  // time signal. Each clock strikes the quarters by its own hands.
+  function brassQuarters(p, t) {
+    if (p.x < 11 || p.z > -10 || p.y > 4) return;
+    for (const c of strikers) {
+      const was = Math.floor((timeOfDay + t + c.err) / 900),
+        now = Math.floor((timeOfDay + streetTime + c.err) / 900);
+      if (was === now) continue;
+      const [x, y, z] = c.at,
+        vol = (0.05 * c.loud) / (1 + (Math.hypot(p.x - x, p.z - z, p.y - y) / 3.4) ** 3);
+      if (vol < 0.0004) continue;
+      const q = ((now % 4) + 4) % 4;
+      let at = 0;
+      if (c.ting) {
+        // Ting-tang: one pair a quarter, then the hours on the low note.
+        for (let k = 0; k < (q || 4); k++, at += 0.95) {
+          ring(c.ting[0], at, vol, 0.1, rate);
+          ring(c.ting[1], at + 0.42, vol, 0.1, rate);
+        }
+      } else
+        for (const n of quarters[q]) {
+          for (const [i, f] of changes[n].entries()) ring(f * 2 * c.scale, at + i * 0.62, vol, 0.12, rate);
+          at += 3.1;
+        }
+      if (q === 0) {
+        const hour = Math.floor((timeOfDay + streetTime + c.err) / 3600) % 12 || 12;
+        for (let k = 0; k < hour; k++) {
+          ring(c.hour, at + 0.8 + k * 1.9, vol * 1.4, 0.1, rate);
+          chime(c.hour * 0.5, at + 0.8 + k * 1.9, 3.2, vol * 0.5, 'sine', 0.1);
+        }
+      }
+    }
+    if (bench.signal && Math.floor(t) !== Math.floor(streetTime)) {
+      // The shortwave on the shelf: a tick each second, none at 29 and 59,
+      // and a long tone at the top of the minute, as the standard stations send.
+      const s = Math.floor(timeOfDay + streetTime) % 60;
+      if (s === 0) chime(1000, 0, 0.8, 0.02, 'sine', 0.3);
+      else if (s !== 29 && s !== 59) chime(1000, 0, 0.005, 0.03, 'sine', 0.3);
+      if (s === 0 || s % 10 === 0) chime(500, 0.03, 0.04, 0.005, 'triangle', 0.3);
+    }
+  }
   function occasional(key, early, late, first, fn) {
     if (!due.has(key)) due.set(key, streetTime + first);
     if (streetTime < due.get(key)) return;
@@ -271,7 +313,7 @@ export function soundscape() {
           start(key, 'heirloom', 0.115, [-6.47, 10.46, 8.19], 0.37, rate < 0.45 ? 0.732 : 1.13);
         if (p.x > 11 && p.z < -11 && p.y < 4 && !pipe) {
           // The metronome crosses four quarter beats in two seconds.
-          start(key, 'watch', 0.157, [17.227, 1.418, -15.095], 1.891, rate < 0.4 ? 0.83 : 1.035);
+          if (bench.metronome) start(key, 'watch', 0.157, [17.227, 1.418, -15.095], 1.891, rate < 0.4 ? 0.83 : 1.035);
           if (Math.floor(t) !== Math.floor(streetTime)) {
             const side = Math.floor(streetTime) % 2;
             start(
@@ -285,10 +327,7 @@ export function soundscape() {
           }
         }
       }
-      if (Math.floor(t / 60) !== Math.floor(streetTime / 60)) {
-        const vol = 0.042 / (1 + (Math.hypot(p.x - 20.1, p.z + 18, p.y - 1.2) / 3.15) ** 3);
-        if (vol > 0.0005) [493.88, 392, 440, 293.66].forEach((n, i) => ring(n, i * 0.385, vol, 0.18, rate));
-      }
+      brassQuarters(p, t);
       if (vault && p.y < -3.4) {
         const distance = Math.hypot(p.x - 4.43, p.y + 4.717, p.z + 2.944);
         const phase = (streetTime + 15) % 60;
@@ -747,6 +786,45 @@ export function soundscape() {
         chime(1223, d + 0.342, 0.323, 0.008, 'sine', -0.67);
       }
     },
+    // Brass & Bell: a cylinder music box plays its tune once through; a
+    // cuckoo pulled by its chain; the safe's bolts.
+    musicBox() {
+      if (!playing) return;
+      const D = 587.33,
+        tune = [
+          [D, 0], [D, 1], [740, 2], [880, 3], [880, 5], [1760, 7], [1760, 8], [1480, 10], [1480, 11],
+          [D, 13], [D, 14], [740, 15], [880, 16], [880, 18], [1760, 20], [1760, 21], [1568, 23], [1568, 24],
+          [554.4, 26], [554.4, 27], [659.3, 28], [987.8, 29], [987.8, 31], [1975.5, 33], [1975.5, 34], [1568, 36], [1568, 37],
+          [554.4, 39], [554.4, 40], [659.3, 41], [987.8, 42], [987.8, 44], [1975.5, 46], [1975.5, 47], [1760, 49], [1760, 50],
+        ];
+      for (const [f, beat] of tune) {
+        const at = beat * 0.2;
+        chime(f, at, 1.6, 0.016, 'sine', -0.2);
+        chime(f * 2.01, at, 0.5, 0.005, 'sine', -0.2);
+        chime(f * 1.003, at, 1.1, 0.005, 'triangle', -0.2);
+      }
+    },
+    cuckoo() {
+      if (!playing) return;
+      for (let d of [0.3, 1.5]) {
+        chime(752, d, 0.65, 0.054, 'sine', -0.4);
+        chime(1482, d, 0.34, 0.009, 'sine', -0.4);
+        chime(618, d + 0.316, 0.706, 0.049, 'sine', -0.4);
+        chime(1223, d + 0.342, 0.323, 0.008, 'sine', -0.4);
+      }
+      knock('runners', 0.08, 1.6);
+    },
+    safe(open) {
+      if (!playing) return;
+      knock('latch', 0.16, 0.6);
+      knock('latch', 0.12, 0.7, 0.14);
+      knock('landing', 0.12, open ? 0.7 : 0.6, open ? 0.25 : 0.4);
+      chime(140, 0.02, 0.5, 0.01, 'triangle');
+    },
+    dial() {
+      if (!playing) return;
+      for (let j = 0; j < 4; j++) knock('tick', 0.05, 2.1, j * 0.035);
+    },
     // The railway at Tiny Town (railway.js): the engine's two-note whistle
     // and the bell at the level crossing, as loud as the train is near.
     railway(kind, level = 1) {
@@ -815,6 +893,49 @@ export function soundscape() {
       } else if (kind === 'bell') {
         ring(1688, 0, 0.036);
         ring(1702, 0.007, 0.015);
+      }
+    },
+    // ---- Tiny Town's toys (src/toys) -----------------------------------
+    // 'notes' are [midi, beat] pairs, 'beat' the seconds of one beat.
+    toy(kind, notes = [], beat = 0.4) {
+      if (!playing) return;
+      const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+      if (kind === 'comb') {
+        // A steel tooth plucked by a pin: bright, quick, a little detuned.
+        let t = 0;
+        for (const [m, b] of notes) {
+          const f = hz(m);
+          chime(f, t, 1.6, 0.03);
+          chime(f * 2.01, t, 0.5, 0.008);
+          chime(f * 5.4, t, 0.09, 0.004, 'triangle');
+          t += b * beat;
+        }
+      } else if (kind === 'crank') {
+        let t = 0;
+        for (const [m, b] of notes) {
+          chime(hz(m), t, 0.35, 0.02, 'triangle');
+          knock('tick', 0.03, 1.4, t);
+          t += b * beat;
+        }
+      } else if (kind === 'pop') {
+        knock('landing', 0.12, 1.6);
+        creak(0.25, 300, 620, 0.01, 0.02);
+      } else if (kind === 'wind') {
+        for (let j = 0; j < 7; j++) knock('tick', 0.05, 1.3 + 0.02 * j, j * 0.09);
+      } else if (kind === 'whirr') {
+        for (let j = 0; j < 9; j++) chime(170 + 9 * j, j * 0.05, 0.9, 0.006, 'sawtooth');
+        knock('tock', 0.05, 1.9);
+      } else if (kind === 'till') {
+        for (let j = 0; j < 4; j++) knock('latch', 0.07, 1.1 + 0.1 * j, j * 0.06);
+        ring(2093, 0.28, 0.034);
+        knock('runners', 0.2, 0.9, 0.3);
+      } else if (kind === 'marble') {
+        let t = 0;
+        for (const [m, b] of notes) {
+          chime(hz(m), t, 0.25, 0.012);
+          knock('tick', 0.025, 2.2, t);
+          t += b * beat;
+        }
       }
     },
   };

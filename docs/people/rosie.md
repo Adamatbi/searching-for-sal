@@ -52,4 +52,4 @@ They’ve got a nice long route. Out one door, across the landing, in the other,
 
 At the end of each circuit the girl with the sign gets to sit down on the duck.
 
-<!-- keepsake ["HOSIERY","Thanks from the night boy","I’m sitting down to write","pencils","#B33428"] -->
+<!-- keepsake ["HOSIERY","Danny, Olympia, 8 Av. & 37","nights to 6. Write Sun.","pencils","#B33428"] -->

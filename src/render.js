@@ -21,7 +21,7 @@ import { stops, slot, end, relayLight } from './conduit.js';
 import { cellarLight } from './below-light.js';
 import { fixture, lampTable, interiorLight, adapt } from './illumination.js';
 import { floors, roof, address, headhouses, headroom } from './geography.js';
-import { cameraPass } from './photography.js';
+import { cameraPass, skinFirst } from './photography.js';
 import * as T from 'three';
 export const V = (...a) => new T.Vector3(...a),
   pi = Math.PI;
@@ -503,12 +503,13 @@ const common = {
   headhouse: { value: Array.from({ length: 8 }, () => new T.Vector3()) },
   baking: { value: false },
   time: solarTime,
+  skinFirst,
 };
 const air = closeAir(scene, daylight.sampler, common);
 const vert = `
 varying vec3 P,N,C;
 varying vec2 U;
-uniform float time;
+uniform float time,skinFirst;
 void main(){
  mat4 m=modelMatrix;
  C=vec3(1.);
@@ -534,6 +535,21 @@ void main(){
  #endif
  gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
  ${farPosition}
+ // Two faces in one plane fight for every pixel, and the winner changes
+ // as the eye moves. The face of a thin piece (a wall's skin, a kerb
+ // stone, a board, a rug) is drawn a hair nearer than the end of a deep
+ // one (a slab), so the same face always wins. The hair is a few parts in
+ // a hundred thousand of the distance, in depth alone: nothing on the
+ // screen moves.
+ if(skinFirst>0.){
+  vec3 a=abs(normal);
+  float thick=a.x>.5?length(m[0].xyz):a.y>.5?length(m[1].xyz):length(m[2].xyz);
+  float skin=clamp(.5-log2(max(thick,1.e-4))/16.,0.,1.);
+  #ifdef USE_INSTANCING
+   skin+=.08*fract(float(gl_InstanceID)*.61803+dot(C,vec3(3.1,5.3,7.7)));
+  #endif
+  gl_Position.z*=1.+6.e-5*skin;
+ }
 }`;
 const frag = `
 varying vec3 P,N,C;

@@ -21,6 +21,8 @@ import { cream, brass, iron } from './block.js';
 import { miniature } from './number45.js';
 import { editions, plate, ellipse, stains, ink, paperOnWall as sign, till } from './printshop.js';
 import { eased } from './edges.js';
+import { toyShop } from './toys/index.js';
+import { counterTop } from './toys/counter.js';
 import { railway, railControl } from './railway.js';
 const { sin, cos, atan2 } = Math;
 const red = 0xb63826,
@@ -31,46 +33,46 @@ const red = 0xb63826,
 const toys = [red, blue, gold, 0x355182, 0xd96135, 0x6c7636, 0xab5060, 0xefe1b6];
 function play(c, i, r) {
   const title = [
-    'Cross Town',
-    'SKYLARK',
-    'TIDE POOL',
-    'Monarch',
-    'BOING!',
-    'THAT WAY',
-    'THE JETTY',
-    'CIRCUIT',
-    'Bird Watch',
-    'GO WEST',
-    'MILES',
-    'Zoo Train',
-    'JUMP',
-    'ORBIT',
-    'STARSHIPS',
-    'HUBCAP',
-    'ICE AGE',
-    'HARBOR',
-    'Dino Dash',
-    'SAVE THE PIE',
-    'Cats!',
-    'THE BRIDGE',
-    'FROG LAKE',
-    'Town Hall',
-    'JAM',
-    'Barn Dance',
-    'Coyote',
-    'UP & AWAY',
-    'OCEANS',
-    'TAG',
-    'SUNDAY',
-    'Radio',
-    'PICKET',
-    'HIGH RISE',
-    'TIGER',
-    'Snow Day',
-    'LIFT',
-    'MIXTAPE',
-    'MYSTERY',
-    'After Five',
+    'Parcheesi|2 – 4 PLAYERS   •   AGES 6+',
+    'Chinese Checkers|2 – 6 PLAYERS   •   AGES 6+',
+    'Mancala|2 PLAYERS   •   48 STONES',
+    'Dominoes|DOUBLE SIX   •   28 TILES',
+    'Pick-Up Sticks|41 STICKS   •   AGES 5+',
+    'Tiddlywinks|4 COLORS   •   CUP INCLUDED',
+    'Backgammon|FOLDING BOARD   •   AGES 8+',
+    'Checkers|WOODEN MEN   •   AGES 5+',
+    'Jacks & Ball|10 JACKS   •   AGES 5+',
+    'Snakes & Ladders|2 – 4 PLAYERS   •   AGES 4+',
+    'Mah Jongg|144 TILES   •   RACKS & DICE',
+    'Go Fish|52 CARDS   •   AGES 4+',
+    'Old Maid|ILLUSTRATED DECK',
+    'Crazy Eights|2 DECKS   •   RULES INSIDE',
+    'MARBLES|60 GLASS   •   1 SHOOTER',
+    'Brooklyn Bridge|500 PIECE PUZZLE',
+    'Coney Island|750 PIECE PUZZLE',
+    'Times Square, 1945|1000 PIECE PUZZLE',
+    'S. I. Ferry|300 PIECE PUZZLE',
+    'Birds of New York|500 PIECE PUZZLE',
+    'Manhattan, 1879|1000 PIECE PUZZLE',
+    'TANGRAMS|7 PIECES   •   100 SHAPES',
+    'Pentominoes|12 PIECES   •   AGES 8+',
+    'BLOCKS|40 PIECES   •   MAPLE',
+    'Oval Railway|WOODEN SET   •   AGES 3+',
+    'Spinning Tops|SET OF 6   •   BEECH',
+    'YO-YO|ROCK MAPLE   •   COTTON STRING',
+    'Box Kite|36 IN.   •   SPRUCE & NYLON',
+    'Paint by Number|THE HUDSON AT DUSK',
+    'Magnetic Letters|UPPER & LOWER CASE',
+    'Wooden Fruit|CUTS WITH VELCRO',
+    'FARM|18 ANIMALS   •   AGES 3+',
+    'Tin Robot|WIND-UP   •   AGES 8+',
+    'Jump Rope|9 FT   •   WOOD HANDLES',
+    'Paper Dolls|4 DOLLS   •   32 OUTFITS',
+    'Kaleidoscope|BRASS   •   AGES 6+',
+    'BINGO|18 CARDS   •   CAGE & BALLS',
+    'Nine Men’s Morris|2 PLAYERS   •   AGES 7+',
+    'Chess|CLUB SET   •   3 3/4 IN. KING',
+    'Pocket Puzzles|SET OF 6   •   WIRE',
   ];
   const colors = [
     '#e7d1a1',
@@ -152,7 +154,7 @@ function play(c, i, r) {
     c,
     fg,
     i % 4 ? 'bold 42px Arial' : 'italic bold 43px Georgia',
-    title[i % title.length],
+    title[i % title.length].split('|')[0],
     120,
     53,
     207,
@@ -162,7 +164,7 @@ function play(c, i, r) {
     c,
     fg,
     'bold 12px Arial',
-    ['FAMILY   2 – 4', '500 PIECE PUZZLE', '6+    PLAY TOGETHER', 'WOODEN SET    3+'][Math.floor(i / 10) % 4],
+    title[i % title.length].split('|')[1],
     119,
     221,
     171,
@@ -384,11 +386,12 @@ function stock() {
   }
 }
 const teal = 0x265454;
-function letters() {
+function letters(full) {
   group(0.98, 0, -3.649, -0.271, () => {
     wall(0, 0.381, 0, 1.186, 0.762, 0.721, 0xc4a16f, 'wood');
     box(0, 0.793, 0, 1.252, 0.063, 0.764, 0xe1b572, 'wood');
-    till(0.324, 0.821, -0.053, 0.888, 0x394e49);
+    if (full) counterTop();
+    else till(0.324, 0.821, -0.053, 0.888, 0x394e49);
     for (let i = 0; i < 6; i++) {
       const x = -0.482 + i * 0.188;
       const letter = 'ABC123'[i];
@@ -516,7 +519,8 @@ function electrics() {
 export function tinyTown() {
   stock();
   miniature(letters);
-  letters();
+  letters(true);
+  toyShop();
   balloon(0.917, -1.354, 2.769, 0.764, 2);
   balloon(-0.53, -4.781, 2.704, 0.647, 1);
   group(-2.469, 0, -2.15, 0, electrics);

@@ -420,7 +420,7 @@ export function kitchenPost(n, s) {
       0.186,
       0.14,
       'carbon',
-      ':Nov. 2-8, 11 p.m.-7:30 a.m.|:Mon  Okafor, Reyes, J. Moss|:Tue  Okafor, Brandt, Liu|:Wed  J. Moss, Brandt, Liu|:Thu  Reyes, J. Moss, Liu|:Fri  Okafor, Reyes, Brandt||Mon 2 — jury. Pat covers?',
+      ':Nov. 2-8, 11 p.m.-7:30 a.m.|:Mon  Adeyemi, Quintero, J. Moss|:Tue  Adeyemi, Halloran, Tran|:Wed  J. Moss, Halloran, Tran|:Thu  Quintero, J. Moss, Tran|:Fri  Adeyemi, Quintero, Halloran||Mon 2 jury, 9 a.m. Centre St.|ask Tran: my Mon for her Tue?',
       { who: 'jules', pen: 'blue', head: 'ST. CLARE’S — 6 NORTH|Night staffing, nursing' },
     );
     pencil(-0.17, 0.949, -0.124, 0.051);

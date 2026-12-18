@@ -59,4 +59,4 @@ At her feet in the general muck of the gutter lay a single immaculate section of
 She looked up. The boy had both hands over his mouth.
 
 Clara opened hers.
-<!-- keepsake ["THE O IN RADIO","Save the last window","for me, please.","radio","#CE7829"] -->
+<!-- keepsake ["THE O IN RADIO","Perry St. survey, 4th fl.","sills still to measure","radio","#CE7829"] -->
