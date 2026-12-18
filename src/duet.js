@@ -57,6 +57,7 @@ import { ballgameRadio } from './duet-ballgame-radio.js';
 import { eddy } from './duet-eddy.js';
 import { tinCanPhone } from './duet-tin-can-phone.js';
 import { mosaicCrack } from './duet-mosaic-crack.js';
+import { beehives } from "./duet-beehives.js";
 
 export function duet() {
   mailboxGarden();
@@ -115,4 +116,5 @@ export function duet() {
   eddy();
   tinCanPhone();
   mosaicCrack();
+  beehives();
 }
