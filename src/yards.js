@@ -22,6 +22,16 @@ import { row } from './addresses.js';
 import { label, brass, cream, iron, glow } from './block.js';
 import { variation } from './street-trees.js';
 import { courtyard } from './court-life.js';
+import { swing, worked } from './works.js';
+import { yard44 } from './yards/yard-44.js';
+import { yard45 } from './yards/yard-45.js';
+import { yard46 } from './yards/yard-46.js';
+import { yard47 } from './yards/yard-47.js';
+import { yard48 } from './yards/yard-48.js';
+import { yard49 } from './yards/yard-49.js';
+import { yard50 } from './yards/yard-50.js';
+import { yard51 } from './yards/yard-51.js';
+const yardModules = [yard44, yard45, yard46, yard47, yard48, yard49, yard50, yard51];
 
 const wood = 0x83624b,
   slate = 0x686361,
@@ -29,7 +39,7 @@ const wood = 0x83624b,
   metal = 0x393635;
 const trim = [0x48423f, 0xd9d0b8, 0x23483f, 0x833d2c, 0x697462, 0x2f363c, 0x7e614b, 0x324745];
 const border = 17.962;
-const latch = [0.096, 0, 0.146, 0.134, 0, 0.085, 0.102, 0.204];
+const latch = [0.096, 0.088, 0.146, 0.134, 0.091, 0.085, 0.102, 0.204];
 
 function rearExit(id) {
   const x = yardDoor[id],
@@ -45,49 +55,51 @@ function rearExit(id) {
     box(0, 2.371, 0, 1.291, 0.112, 0.317, c);
     box(0, 2.482, -0.12, 1.553, 0.141, 0.51, row[id].stone);
     for (let k = -1; k <= 1; k++) box(k * 0.407, 2.584, -0.321, 0.037, 0.126, 0.097, metal);
-    const gap = latch[id];
-    group(open ? -0.567 * s : 0, 0, open ? -0.51 : 0, open ? -s * pi * 0.5 : 0, () => {
-      const low = (0.871 + gap) / 2;
-      wall(0, low, 0, 1.012, 0.871 - gap, 0.081, c, 'wood');
-      solid(0, 1.556, 0, 1.013, 1.514, 0.084);
-      for (let sign of [-1, 1]) {
-        const off = sign * 0.056;
-        box(0, low, off, 0.829, 0.72 - gap, 0.054, id % 3 === 1 ? row[id].stone : metal);
-        box(0, low, sign * 0.091, 0.755, 0.66 - gap, 0.036, c, 'wood');
-        box(sign * 0.463, 1.597, 0, 0.091, 1.447, 0.093, c);
-        box(sign * 0.393, 1.055, sign * 0.061, 0.087, 0.177, 0.038, metal);
-        ball(0.394 * s, 0.969, sign * 0.091, 0.077, 0.081, 0.096, brass);
-      }
-      box(0, 2.233, 0, 0.927, 0.173, 0.097, c);
-      for (let i = 0; i <= 3; i++) box(0, 0.882 + 0.417 * i, 0, 0.877, 0.051, 0.078, c);
-      for (let k of [-1, 1]) box(k * 0.131, 1.51, 0, 0.026, 1.28, 0.035, c);
-      plane(0, 1.51, 0, 0.881, 1.299, 0xd0e3df, 'white', 0, 0, 0, 'vitrine');
-      if (!open) {
-        box(0, 1.521, 0.057, 0.63, 0.198, 0.023, metal);
-        plane(
-          0,
-          1.521,
-          0.071,
-          0.603,
-          0.171,
-          0xffffff,
-          label(
-            'yard-' + id,
-            ['KEEP LATCHED', '', 'SORT GLASS', 'BINS OUT MON & THU', '', 'NO BIKES IN THE HALL', 'NO SMOKING', 'DON’T LET THE CAT OUT'][
-              id
-            ],
-            '#363a35',
-            '#e7d8b8',
-            'Arial',
-            3.6,
-          ),
-          0,
-          0,
-          0,
-          'sign',
-        );
-      }
-    });
+    // Every yard door is on its latch. The two that stand open in the
+    // afternoon are hooked back against the jamb; the rest are shut, with
+    // a gap under the leaf that a 7 cm visitor walks through.
+    const gap = latch[id],
+      low = (0.871 + gap) / 2,
+      foot = (gap + 2.313) / 2,
+      tall = 2.313 - gap,
+      words = ['KEEP LATCHED', '', 'SORT GLASS', 'BINS OUT MON & THU', '', 'NO BIKES IN THE HALL', 'NO SMOKING', 'DON’T LET THE CAT OUT'][id];
+    swing(
+      -0.5385 * s,
+      0,
+      0.0285,
+      s * pi * 0.5,
+      {
+        open,
+        title: ['Open door', 'Close door'],
+        sound: 'door',
+        time: 0.7,
+        reach: 1.8,
+        shut: [0, foot, 0, 1.013, tall, 0.084],
+        ajar: [-0.567 * s, foot, -0.51, 0.084, tall, 1.013],
+        then(opened) {
+          if (opened) worked.listen?.('yard-door', { id });
+        },
+      },
+      () => {
+        box(0, low, 0, 1.012, 0.871 - gap, 0.081, c, 'wood');
+        for (let sign of [-1, 1]) {
+          const off = sign * 0.056;
+          box(0, low, off, 0.829, 0.72 - gap, 0.054, id % 3 === 1 ? row[id].stone : metal);
+          box(0, low, sign * 0.091, 0.755, 0.66 - gap, 0.036, c, 'wood');
+          box(sign * 0.463, 1.597, 0, 0.091, 1.447, 0.093, c);
+          box(sign * 0.393, 1.055, sign * 0.061, 0.087, 0.177, 0.038, metal);
+          ball(0.394 * s, 0.969, sign * 0.091, 0.077, 0.081, 0.096, brass);
+        }
+        box(0, 2.233, 0, 0.927, 0.173, 0.097, c);
+        for (let i = 0; i <= 3; i++) box(0, 0.882 + 0.417 * i, 0, 0.877, 0.051, 0.078, c);
+        for (let k of [-1, 1]) box(k * 0.131, 1.51, 0, 0.026, 1.28, 0.035, c);
+        plane(0, 1.51, 0, 0.881, 1.299, 0xd0e3df, 'white', 0, 0, 0, 'vitrine');
+        if (words) {
+          box(0, 1.521, 0.057, 0.63, 0.198, 0.023, metal);
+          plane(0, 1.521, 0.071, 0.603, 0.171, 0xffffff, label('yard-' + id, words, '#363a35', '#e7d8b8', 'Arial', 3.6), 0, 0, 0, 'sign');
+        }
+      },
+    );
     box(0, -0.058, 0, 1.184, 0.116, 0.407, slate, 'stone');
     const u = s * 0.814;
     box(u, 1.862, -0.15, 0.136, 0.202, 0.111, metal);
@@ -334,5 +346,6 @@ export function backyard(id) {
     fence(id, 1);
     if (id < 2) fence(id, -1);
     courtyard(id);
+    yardModules[id]();
   });
 }
