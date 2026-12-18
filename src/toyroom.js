@@ -14,12 +14,14 @@ import {
   shapes,
   animateParts,
   plane,
+  capture,
 } from './render.js';
 import { variation } from './street-trees.js';
 import { cream, brass, iron } from './block.js';
 import { miniature } from './number45.js';
 import { editions, plate, ellipse, stains, ink, paperOnWall as sign, till } from './printshop.js';
 import { eased } from './edges.js';
+import { railway, railControl } from './railway.js';
 const { sin, cos, atan2 } = Math;
 const red = 0xb63826,
   blue = 0x287887,
@@ -29,46 +31,46 @@ const red = 0xb63826,
 const toys = [red, blue, gold, 0x355182, 0xd96135, 0x6c7636, 0xab5060, 0xefe1b6];
 function play(c, i, r) {
   const title = [
-    'Cross Town',
-    'SKYLARK',
-    'TIDE POOL',
-    'Monarch',
-    'BOING!',
-    'THAT WAY',
-    'THE JETTY',
-    'CIRCUIT',
-    'Bird Watch',
-    'GO WEST',
-    'MILES',
-    'Zoo Train',
-    'JUMP',
-    'ORBIT',
-    'STARSHIPS',
-    'HUBCAP',
-    'ICE AGE',
-    'HARBOR',
-    'Dino Dash',
-    'SAVE THE PIE',
-    'Cats!',
-    'THE BRIDGE',
-    'FROG LAKE',
-    'Town Hall',
-    'JAM',
-    'Barn Dance',
-    'Coyote',
-    'UP & AWAY',
-    'OCEANS',
-    'TAG',
-    'SUNDAY',
-    'Radio',
-    'PICKET',
-    'HIGH RISE',
-    'TIGER',
-    'Snow Day',
-    'LIFT',
-    'MIXTAPE',
-    'MYSTERY',
-    'After Five',
+    'Parcheesi|2 – 4 PLAYERS   •   AGES 6+',
+    'Chinese Checkers|2 – 6 PLAYERS   •   AGES 6+',
+    'Mancala|2 PLAYERS   •   48 STONES',
+    'Dominoes|DOUBLE SIX   •   28 TILES',
+    'Pick-Up Sticks|41 STICKS   •   AGES 5+',
+    'Tiddlywinks|4 COLORS   •   CUP INCLUDED',
+    'Backgammon|FOLDING BOARD   •   AGES 8+',
+    'Checkers|WOODEN MEN   •   AGES 5+',
+    'Jacks & Ball|10 JACKS   •   AGES 5+',
+    'Snakes & Ladders|2 – 4 PLAYERS   •   AGES 4+',
+    'Mah Jongg|144 TILES   •   RACKS & DICE',
+    'Go Fish|52 CARDS   •   AGES 4+',
+    'Old Maid|ILLUSTRATED DECK',
+    'Crazy Eights|2 DECKS   •   RULES INSIDE',
+    'MARBLES|60 GLASS   •   1 SHOOTER',
+    'Brooklyn Bridge|500 PIECE PUZZLE',
+    'Coney Island|750 PIECE PUZZLE',
+    'Times Square, 1945|1000 PIECE PUZZLE',
+    'S. I. Ferry|300 PIECE PUZZLE',
+    'Birds of New York|500 PIECE PUZZLE',
+    'Manhattan, 1879|1000 PIECE PUZZLE',
+    'TANGRAMS|7 PIECES   •   100 SHAPES',
+    'Pentominoes|12 PIECES   •   AGES 8+',
+    'BLOCKS|40 PIECES   •   MAPLE',
+    'Oval Railway|WOODEN SET   •   AGES 3+',
+    'Spinning Tops|SET OF 6   •   BEECH',
+    'YO-YO|ROCK MAPLE   •   COTTON STRING',
+    'Box Kite|36 IN.   •   SPRUCE & NYLON',
+    'Paint by Number|THE HUDSON AT DUSK',
+    'Magnetic Letters|UPPER & LOWER CASE',
+    'Wooden Fruit|CUTS WITH VELCRO',
+    'FARM|18 ANIMALS   •   AGES 3+',
+    'Tin Robot|WIND-UP   •   AGES 8+',
+    'Jump Rope|9 FT   •   WOOD HANDLES',
+    'Paper Dolls|4 DOLLS   •   32 OUTFITS',
+    'Kaleidoscope|BRASS   •   AGES 6+',
+    'BINGO|18 CARDS   •   CAGE & BALLS',
+    'Nine Men’s Morris|2 PLAYERS   •   AGES 7+',
+    'Chess|CLUB SET   •   3 3/4 IN. KING',
+    'Pocket Puzzles|SET OF 6   •   WIRE',
   ];
   const colors = [
     '#e7d1a1',
@@ -150,7 +152,7 @@ function play(c, i, r) {
     c,
     fg,
     i % 4 ? 'bold 42px Arial' : 'italic bold 43px Georgia',
-    title[i % title.length],
+    title[i % title.length].split('|')[0],
     120,
     53,
     207,
@@ -160,7 +162,7 @@ function play(c, i, r) {
     c,
     fg,
     'bold 12px Arial',
-    ['FAMILY   2 – 4', '500 PIECE PUZZLE', '6+    PLAY TOGETHER', 'WOODEN SET    3+'][Math.floor(i / 10) % 4],
+    title[i % title.length].split('|')[1],
     119,
     221,
     171,
@@ -389,7 +391,7 @@ function letters() {
     till(0.324, 0.821, -0.053, 0.888, 0x394e49);
     for (let i = 0; i < 6; i++) {
       const x = -0.482 + i * 0.188;
-      const letter = 'HUDSON'[i];
+      const letter = 'ABC123'[i];
       eased(x, 0.428, 0.381, 0.174, 0.184, 0.052, toys[i], 0, 0, 0.084 * sin(i));
       sign(
         'ABC' + letter,
@@ -465,43 +467,6 @@ function balloon(x, z, y, scale, i) {
     scale,
   );
 }
-function train() {
-  const at = (a) => [1.247 * cos(a), 0.088, 0.892 * sin(a)];
-  for (let j = 0; j < 5; j++) {
-    const lead = j === 0,
-      color = toys[j % 3];
-    animateParts(
-      0,
-      0,
-      0,
-      (m, t) => {
-        const a = t * 0.533 - 0.361 * j;
-        m.makeRotationY(atan2(-0.892 * cos(a), -1.247 * sin(a))).setPosition(...at(a));
-      },
-      () => {
-        box(0, 0.041, 0, 0.288, 0.07, 0.124, color);
-        for (let x of [-0.087, 0.087])
-          for (let s of [-1, 1]) {
-            add('pole', x, 0, 0.071 * s, 0.091, 0.018, 0.091, iron, 'white', pi / 2);
-            add('pole', x, 0, 0.081 * s, 0.047, 0.007, 0.047, brass, 'white', pi / 2);
-          }
-        if (lead) {
-          line(-0.043, 0.127, 0, 0.137, 0.127, 0, 0.059, iron);
-          add('cap', 0.092, 0.206, 0, 0.04, 0.106, 0.04, iron, 'white', pi);
-          box(-0.088, 0.139, 0, 0.094, 0.149, 0.127, red);
-          box(-0.088, 0.217, 0, 0.127, 0.015, 0.148, iron);
-          ball(0.153, 0.143, 0, 0.041, 0.041, 0.041, 0xfcedac, 'white', 'glow');
-        } else {
-          box(0, 0.106, 0, 0.28, 0.116, 0.129, color);
-          for (let k = -2; k <= 2; k++)
-            box(0.052 * k, 0.129, 0, 0.034, 0.048, 0.131, 0xffc572, 'white', 0, 0, 0, 'glow');
-          box(0, 0.177, 0, 0.307, 0.027, 0.156, 0x2a3331);
-        }
-      },
-      16,
-    );
-  }
-}
 function electrics() {
   // Lou's maintenance panel lives on the outside of the layout.
   // Under the plywood, the feeders lead to real rail positions above.
@@ -536,11 +501,15 @@ function electrics() {
       0,
       -0.028,
     );
+    // The three toggles work the line (railway.js): OUTER is the regulator,
+    // RETURN the points to the siding, LIGHTS the town on the table.
     for (let j = -1; j <= 1; j++) {
       const x = 0.136 * j;
       add('pole', x, 0.625, 0.039, 0.044, 0.032, 0.044, brass, 'white', pi / 2);
-      line(x, 0.625, 0.057, x, 0.625 + 0.025 * (j ? 1 : -1), 0.093, 0.0085, iron);
-      ball(x, 0.747, 0.037, 0.033, 0.033, 0.031, j ? 0xdd4425 : 0x71c74d, 'white', 'glow');
+      const lamp = capture(() =>
+        ball(x, 0.747, 0.037, 0.033, 0.033, 0.031, j ? 0xdd4425 : 0x71c74d, 'white', 'glow'),
+      );
+      railControl(j + 1, x, 0.625, 0.057, lamp);
     }
   });
 }
@@ -551,5 +520,5 @@ export function tinyTown() {
   balloon(0.917, -1.354, 2.769, 0.764, 2);
   balloon(-0.53, -4.781, 2.704, 0.647, 1);
   group(-2.469, 0, -2.15, 0, electrics);
-  group(-2.469, 0.866, -2.15, 0, train);
+  railway();
 }

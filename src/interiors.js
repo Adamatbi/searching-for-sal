@@ -4,21 +4,25 @@ import { upright } from './ivories.js';
 import { machine, pastry, bentwood, drinks, seam, board } from './espresso.js';
 import { pie, woodbox, makeLine, wallMemories, pizzaBoard, condiment } from './luca.js';
 import { tinyTown } from './toyroom.js';
+import { railTown } from './railway.js';
 import { sideB } from './side-b.js';
 import { cuckoo } from './timepieces.js';
 import { clockRoom } from './horology.js';
 import { jeweller } from './workbench.js';
+import { brassAndBell } from './brass/answers.js';
 import { shopPlaster } from './plaster.js';
 import { shopBack } from './landings.js';
 import { hands } from './time.js';
 import { shopLife } from './shop-life.js';
 import { volume } from './reading.js';
+import { gazetteFront } from './gazette.js';
 // Each ground floor is built in metres, facing the street (+Z). Keep an aisle
 // from the storefront to the door at the back, even at full player scale.
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {
   animateParts,
+  capture,
   ring,
   group,
   wall,
@@ -345,7 +349,7 @@ function makePrints() {
   leafGeometry();
   cloth();
   // Offset-printed gig posters, LP artwork and vintage book jackets.
-  ['BLUE HOUR', 'SEPTEMBER', 'THE SIXTH', 'MIDNIGHT', 'TANGERINE', 'FAR WEST', 'ECHOES', 'AUTUMN'].forEach(
+  ['BLUE HOUR', 'GANSEVOORT', 'SIXTH AVE LOCAL', 'LATE SET', 'TANGERINE', 'WEST STREET', 'NORTH RIVER DUB', 'BANK STREET'].forEach(
     (title, i) => {
       canvas('press' + i, 320, 416, (c, w, h) => {
         const col = ['#204258', '#852625', '#253630', '#22202a', '#bc562c', '#d59a52', '#306567', '#502633'][
@@ -375,7 +379,7 @@ function makePrints() {
         c.font = 'bold 40px Arial';
         c.fillText(title, 160, 56, 279);
         c.font = 'bold 15px Georgia';
-        c.fillText('THE VILLAGE SESSIONS    •    VOL. 0' + (i + 1), 160, 388, 281);
+        c.fillText('PERRY ST. RECORDS    •    PSR 11' + (i + 1) + '    •    33⅓', 160, 388, 281);
         for (let k = 0; k < 3000; k++) {
           c.fillStyle = k % 2 ? '#ffe8b627' : '#2a0f0927';
           c.fillRect(rand(0, w), rand(0, h), 1.5, 1.5);
@@ -510,7 +514,7 @@ function records() {
     speaker(x, 0, -6.72);
     solid(x, 0.65, -6.72, 0.64, 1.3, 0.53);
   }
-  print(0, 3.009, -7.82, 3.3, 0.435, type('S I D E   B   •   S T E R E O', '#1d3541', '#ffdaa1', 7));
+  print(0, 3.009, -7.82, 3.3, 0.435, type('C L E A N I N G   $ 2   A   S I D E   •   N E E D L E S   •   R E P A I R S', '#1d3541', '#ffdaa1', 7));
 }
 
 // Ceramic café counter, lever machine, hand chalked prices and chessboard.
@@ -732,30 +736,19 @@ function toys() {
   const bright = [tomato, 0x338379, gilt, 0x3379aa, 0xed7a39];
   group(cx, 0.866, cz, 0, () => {
     box(0, 0.007, 0, 3.053, 0.014, 2.351, 0x376445);
-    for (let i = 0; i < 64; i++) {
-      const t = (i * pi) / 32;
-      const r = Math.atan2(0.892 * Math.cos(t), 1.247 * Math.sin(t));
-      box(1.247 * Math.cos(t), 0.019, 0.892 * Math.sin(t), 0.031, 0.016, 0.197, walnut, 'white', r - pi / 2);
-      for (const k of [-1, 1])
-        metal(
-          (1.247 + k * 0.069) * Math.cos(t),
-          0.034,
-          (0.892 + k * 0.069) * Math.sin(t),
-          0.142,
-          0.014,
-          0.017,
-          pewter,
-          r,
-        );
-    }
+    // The oval that ran here is gone: the line now runs round the whole shop (railway.js).
     for (let j = 0; j < 14; j++) {
       const x = rand(-0.79, 0.79),
         z = rand(-0.6, -0.39);
       rod(x, 0.103, z, 0.02, 0.184, walnut);
       add('twig', x, rand(0.26, 0.35), z, 0.238, 0.378, 0.238, pick([pine, 0x557e3a, 0x31663f]));
     }
-    for (let j = 0; j < 4; j++)
-      house(-0.672 + j * 0.395, 0.089, 0.273, 0.017, pick([milk, 0xf7b47f]), pick(bright));
+    railTown(
+      capture(() => {
+        for (let j = 0; j < 4; j++)
+          house(-0.672 + j * 0.395, 0.089, 0.273, 0.017, pick([milk, 0xf7b47f]), pick(bright));
+      }),
+    );
   });
   // Wooden Ferris wheel with two outer rims, spokes, little gondolas.
   group(1.91, 0.006, -5.89, -0.34, () => {
@@ -914,7 +907,7 @@ function jazz() {
     -3.57,
     3.793,
     1.112,
-    type('THE NIGHT OWL|Live jazz   •   every night', '#160f1f', '#ffd994', 3.41),
+    type('Two-drink minimum at the tables|No talking during the ballads, please', '#160f1f', '#ffd994', 3.41),
     pi / 2,
   );
   wall(2.217, 0.536, -4.243, 0.696, 1.072, 4.335, 0xca8c54, 'wood');
@@ -935,7 +928,15 @@ function jazz() {
 }
 
 // Eli sets every working movement to the same broadcast time.
-function clock(x, y, z, r, kind = 0) {
+// Each clock keeps its own time: 'err' is how many seconds it is fast (or,
+// below nought, slow). Left out, it comes from where the clock hangs, so no
+// two in the shop agree, and the one in three that was set this week is
+// within a few seconds.
+function clock(x, y, z, r, kind = 0, err) {
+  if (err === undefined) {
+    const k = Math.abs(Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + r * 4.581) * 43758.5453) % 1;
+    err = k < 0.33 ? (k - 0.165) * 30 : (k - 0.66) * 520;
+  }
   const face = ['romanDial', 'tram', 'starburst', 'kitchen', 'diver', 'deco', 'blackforest'][kind];
   if (kind === 1) {
     box(x, y, z - 0.02, r * 2.14, r * 2.14, 0.112, greenDial);
@@ -1002,7 +1003,7 @@ function clock(x, y, z, r, kind = 0) {
       x,
       y,
       z,
-      (m, t) => hands(m, t, d > 0.6 ? 3600 : 43200),
+      (m, t) => hands(m, t + err, d > 0.6 ? 3600 : 43200),
       () =>
         box(
           x,
@@ -1019,7 +1020,7 @@ function clock(x, y, z, r, kind = 0) {
     x,
     y,
     z,
-    (m, t) => hands(m, t, 60),
+    (m, t) => hands(m, t + err, 60),
     () => {
       box(x, y + r * 0.318, z + 0.089, 0.016 * r, 0.852 * r, 0.004, tomato);
     },
@@ -1092,22 +1093,15 @@ function clocks() {
     -7.716,
     2.944,
     0.963,
-    type('BRASS & BELL|Fine watches    ·    Repairs', '#282422', '#efc56e', 3.04),
+    type('We do not fit batteries or repair quartz|Estimates $25, credited to the work', '#282422', '#efc56e', 3.04),
   );
-  for (let row = 0; row < 3; row++) {
-    const x = -3.721 + row * 0.727;
-    wall(x, 1.19, -7.202, 0.706, 2.38, 0.888, walnut, 'wood');
-    for (let j = 0; j < 12; j++) {
-      box(x, 0.134 + 0.19 * j, -6.753, 0.662, 0.167, 0.063, oak, 'wood');
-      metal(x, 0.131 + 0.19 * j, -6.708, 0.192, 0.07, 0.039);
-    }
-  }
+  brassAndBell();
 }
 
 // Screen prints in the restaurants are drawn with a reduced ink palette.
 // The bridge, the Hudson and the coast change with the printing plate.
 function travelPosters() {
-  ['BROOKLYN', 'CATSKILLS', 'HUDSON', '', '', 'NAPOLI'].forEach((title, i) => {
+  ['BROOKLYN 1883–1983', 'HUDSON RIVER DAY LINE', 'NEW YORK CENTRAL', '', '', 'NAPOLI  •  E.N.I.T.'].forEach((title, i) => {
     if (!title) return;
     canvas('travel' + i, 352, 448, (c, w, h) => {
       const warm = i > 2;
@@ -1364,31 +1358,11 @@ function palm(x, z, s, c, species = 0) {
   );
 }
 function newspaper(x, y, z, a, w = 0.427) {
-  if (!textures.gazette)
-    canvas('gazette', 352, 452, (c, w, h) => {
-      c.fillStyle = '#eee2c7';
-      c.fillRect(0, 0, w, h);
-      c.fillStyle = '#281f18';
-      c.textAlign = 'center';
-      c.font = 'bold 38px Georgia';
-      c.fillText('Village Gazette', w / 2, 51, 315);
-      c.fillRect(20, 67, w - 40, 4);
-      c.font = 'bold 17px Georgia';
-      c.fillText('MISSING CABBY SPOTTED AGAIN', w / 2, 97, 319);
-      c.fillStyle = '#4a4641';
-      c.fillRect(20, 118, 152, 106);
-      c.fillStyle = '#aaa194';
-      for (let j = 0; j < 12; j++) {
-        const t = rand(15, 85);
-        c.fillRect(26 + j * 12, 222 - t, 9, t);
-      }
-      for (let j = 0; j < 4; j++)
-        for (let k = 0; k < 48; k++) {
-          if (k < 18 && j < 2) continue;
-          c.fillStyle = '#473e33';
-          c.fillRect(20 + j * 80, 119 + k * 6.53, rand(59, 73), 2);
-        }
-    });
+  // This week's front page: src/gazette.js. The rand() calls are the
+  // ruled bars it once had, kept so what is built after stays put.
+  if (!textures.gazette) gazetteFront(() => {
+    for (let k = 0; k < 168; k++) rand();
+  });
   print(x, y, z, w, w * 1.284, 'gazette', a, -pi / 2);
 }
 function finishingTouches(n) {

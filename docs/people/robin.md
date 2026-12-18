@@ -59,4 +59,4 @@ This Wednesday a postcard came with a picture of the Cyclone on it. Robin stood 
 *He did his own bangs.*
 
 *Yours truly, Frances*
-<!-- keepsake ["DEAR ROBIN","He did his own bangs.","Yours truly, Frances","pencils","#22589B"] -->
+<!-- keepsake ["DEAR ROBIN","FUEL 2 juice boxes","helmet = the big pot","pencils","#22589B"] -->

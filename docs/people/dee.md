@@ -48,4 +48,4 @@ At the bottom he’s written a little order for Sunday.
 
 He wants to see what I look like drinking my coffee.
 
-<!-- keepsake ["BEFORE FRAME ONE","Two soft pencils for Gia.","One roll of film for me.","film","#B33829"] -->
+<!-- keepsake ["BEFORE FRAME ONE","Tri-X: 3 rolls left","mix D-76 Fri., 1 gal.","film","#B33829"] -->

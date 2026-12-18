@@ -1,7 +1,6 @@
 import { change } from './change.js';
-// The Evening Gazette is fresh. The monthlies have already spent a few
-// weeks at the front of the rack. Every printed story points to something
-// within walking distance.
+// The day's papers are fresh. The monthlies have already spent a few
+// weeks at the front of the rack.
 import * as T from 'three';
 import {
   canvas,
@@ -19,7 +18,6 @@ import {
   point,
   shapes,
   add,
-  image,
   contact,
 } from './render.js';
 import { cream, brass, iron, glow, label } from './block.js';
@@ -32,72 +30,16 @@ const teal = 0x264b48,
   edge = 0x365758,
   paper = 0xd4c4a7;
 const issues = [
-  [
-    'INDIE WEEKLY',
-    'Night Fare',
-    'On location in the West Village',
-    'Who still shoots 16 mm?',
-    '#1b2432',
-    '#ffa74b',
-  ],
-  [
-    'NY Almanac',
-    'Forgotten local',
-    'Hudson–Perry, closed since 1962',
-    'The subway under our feet',
-    '#9e3a1c',
-    '#efd9b7',
-  ],
-  [
-    'the borough',
-    'Last blooms',
-    'Fern Dalton draws the block',
-    'Plus eight tiny garden maps',
-    '#ece3ba',
-    '#8b261d',
-  ],
-  [
-    'ENDGAME',
-    'White to move',
-    'The sisters take the river title',
-    'Twelve problems for Sunday',
-    '#362123',
-    '#e8c462',
-  ],
-  [
-    'M O U T H',
-    'Supper at Luca’s',
-    'A second spring for the fig tree',
-    'Pasta for six • Cacio e pepe',
-    '#f4d17d',
-    '#232633',
-  ],
-  ['SIXTH AVE', 'Make a swan', 'The costume issue', 'October 31   •   Walk with us', '#603054', '#f8efd2'],
-  [
-    'FIELD NOTES',
-    'Night on the piers',
-    'Ferry crews tell their stories',
-    'A working harbour in pictures',
-    '#203b4d',
-    '#fcf6db',
-  ],
-  ['REGULATOR', 'A missing jewel', 'On the bench with Sol Bell', 'Inside the 992 B', '#e1ce9d', '#154b4a'],
-  [
-    'Camera Club',
-    'After the rain',
-    'A contact sheet from Charles St.',
-    'Dee Ruiz develops in her loft',
-    '#1c1b20',
-    '#e7e1da',
-  ],
-  [
-    'Booked',
-    'The long way home',
-    'Chapter seven of The Fare',
-    'Plus a new poem by Ruth Ellison',
-    '#c84428',
-    '#eddaa4',
-  ],
+  ['SPROCKET', 'The last labs', 'Who still develops 16 mm reversal', 'Plus: a week of Ozu downtown', '#1b2432', '#ffa74b'],
+  ['NY Almanac', 'Forgotten local', 'Hudson–Perry, closed since 1962', 'The subway under our feet', '#9e3a1c', '#efd9b7'],
+  ['the borough', 'Before the frost', 'Bulbs for a tree pit, and the rules', 'Plus: mums that come back', '#ece3ba', '#8b261d'],
+  ['ENDGAME', 'White to move', 'Rook endings you will actually get', 'Twelve problems for Sunday', '#362123', '#e8c462'],
+  ['M O U T H', 'The square slice', 'Grandma pies, Bensonhurst to Ridgewood', 'Plus: cacio e pepe for six', '#f4d17d', '#232633'],
+  ['SIXTH AVE', 'The big heads', 'Building the parade’s puppets', 'October 31  •  the route', '#603054', '#f8efd2'],
+  ['FIELD NOTES', 'Night tugs', 'Crews on the 6 p.m. tide', 'Kill Van Kull to Hell Gate', '#203b4d', '#fcf6db'],
+  ['REGULATOR', 'Railroad grade', 'Ninety years of the Hamilton 992', 'Plus: mainsprings by mail', '#e1ce9d', '#154b4a'],
+  ['Camera Club', 'Printing by hand', 'Fiber paper is back, at $3 a sheet', 'Darkrooms for rent below 14th', '#1c1b20', '#e7e1da'],
+  ['Booked', 'Seven novels', 'The fall list, read so you needn’t', 'Plus: new poems by Iris Holloway', '#c84428', '#eddaa4'],
 ];
 function covers() {
   issues.forEach(([name, title, by, sub, bg, fg], i) => {
@@ -124,7 +66,7 @@ function covers() {
         rect(0, 0, w, h, bg);
         c.textAlign = 'center';
         words(
-          'OCTOBER 2026    /    CITY EDITION    •   $' + (4 + (i % 4)) + '.95',
+          'NOVEMBER 2026    •    $' + (4 + (i % 4)) + '.95    •    DISPLAY UNTIL 11/30',
           142,
           18,
           'bold 11px Arial',
@@ -148,9 +90,10 @@ function covers() {
           rect(-176, -62, 358, 126, fg);
           for (let k = -7; k < 8; k++) for (const s of [-1, 1]) rect(k * 25 - 6, 52 * s - 4, 13, 8, bg);
           rect(-131, -42, 253, 85, '#181927');
-          c.drawImage(image.sal, 84, 0, 177, 156, -47, -42, 96, 85);
-          words('37 B', 82, -5, 'bold 24px Arial', 53);
-          words('TAKE 6', 81, 15, 'bold 13px Arial', 52);
+          rect(-47, -42, 96, 85, '#3a3d49');
+          rect(-47, 10, 96, 33, '#5d5a52');
+          words('7254', 82, -5, 'bold 24px Arial', 53);
+          words('16 MM', 81, 15, 'bold 13px Arial', 52);
           words('●', -77, 12, '31px Arial', 64, '#db3e2b');
         } else if (i === 1) {
           for (let k = 0; k < 16; k++) disk(13, 31, 156 - 9 * k, k % 2 ? bg : fg);
@@ -238,18 +181,14 @@ function covers() {
           rect(-4, -49, 7, 62, fg);
         } else if (i === 8) {
           rect(-140, -100, 284, 200, '#232226');
-          for (let k = 0; k < 6; k++)
-            c.drawImage(
-              image.sal,
-              66 + 14 * (k % 3),
-              k % 2 ? 13 : 2,
-              216,
-              219,
-              -135 + (k % 3) * 92,
-              -86 + Math.floor(k / 3) * 92,
-              84,
-              83,
-            );
+          // Six frames of a contact sheet: a fire escape, in six exposures.
+          for (let k = 0; k < 6; k++) {
+            const x = -135 + (k % 3) * 92,
+              y = -86 + Math.floor(k / 3) * 92;
+            rect(x, y, 84, 83, ['#8a8580', '#a49f98', '#6e6a66', '#97928b', '#5a5754', '#b5b0a8'][k]);
+            for (let j = 0; j < 5; j++) rect(x + 8, y + 10 + j * 15, 68, 3, '#2b2a29');
+            for (let j = 0; j < 4; j++) rect(x + 10 + j * 20, y + 8, 3, 68, '#2b2a29');
+          }
           c.globalCompositeOperation = 'saturation';
           rect(-155, -98, 313, 196, '#818181');
           c.globalCompositeOperation = 'source-over';
@@ -592,7 +531,7 @@ export function newsstand() {
       1.32,
       0.147,
       0xffffff,
-      label('pressCabin', 'THE  VILLAGE  PRESS   •   OPEN  5 – 7', '#213834', '#edddb6', 'Georgia', 8.99),
+      label('pressCabin', 'NEWS   •   CANDY   •   LOTTO   •   5 AM – 7 PM', '#213834', '#edddb6', 'Georgia', 8.99),
       0,
       0,
       0,

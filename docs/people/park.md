@@ -59,4 +59,4 @@ For a lovely long minute there was that orange. Then the room went dark and brig
 Mrs Park opened one eye a crack.
 
 There was Lou dashing back and forth in the narrow space he’d made between the table and the glass, both arms up over his head, working like a dog to be the bridge.
-<!-- keepsake ["TWO-MINUTE VACATION","Roll up your pants.","Have a nice trip.","spools","#C45738"] -->
+<!-- keepsake ["TWO-MINUTE VACATION","Geese: 64 cut, 32 to go","red short ½ m. Daegu silk","spools","#C45738"] -->

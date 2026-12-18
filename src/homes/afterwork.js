@@ -27,7 +27,7 @@ import { variation } from '../street-trees.js';
 import { eased } from '../edges.js';
 import { ink, photograph, framed, ellipse, flat, paperOnWall, stains } from '../printshop.js';
 import { second, artFor, keepsake } from './editions.js';
-import { pinned, envelope, cup, note, pencil } from './post.js';
+import { envelope, cup, pencil, jot, tack } from './post.js';
 import { wallBooks, stack, books, armchair, carpet, standardLamp, plaid } from './interiors.js';
 import { hearth } from './fortyeight.js';
 const half = pi / 2,
@@ -101,31 +101,48 @@ function spectacles(x, z, yaw) {
     line(-0.01, 0.006, 0, 0.01, 0.006, 0, 0.0015, brass);
   });
 }
+// What lies on each low table: [stock, what is written, options], and
+// the envelope it came in, if it came by post.
 const clubMail = [
-  ['', '', ''],
-  ['Frances,', 'No white gloves on the boat.|Bring the wool ones.   L.|PIER 46    •   DAY SAIL   06:10', 7],
+  null,
   [
-    'Please return the tray',
-    'Bring the cards on Sunday.|Your father cheats and I’m|tired of losing to him.    Eva',
-    0,
-  ],
-  ['Lucille,', 'The first cab is too long.|Can you get a hacksaw up here?|Don’t let Mr. Bell see.   S.', 3],
-  [
-    'The little red purse',
-    'Check the lining. Sometimes the|pearls roll through a hole in it.|I’ll bring a torch.    D.',
-    7,
+    'pad',
+    'SV Margaret D.   slip C-14|Replace main halyard, 3/8 x 110 ft|Two snap shackles, bronze|Whip both ends|Labor 4 1/2 hrs @ 62.00\t>279.00|Parts\t>88.40|@pier office|Owner to sign before she goes out|Sat. 7 am',
+    { head: 'PIER 46 MARINA|Hudson River Park  •  Charles St at West St|WORK ORDER', number: '0917', who: 'lou', pen: 'pencil', wide: 0.17 },
+    ['Mr. L. Byrne|45 Hudson St, Apt 2|New York NY 10014', { from: 'Hudson River Park Trust|Pier 40, 353 West St|New York NY 10014', typed: true }],
   ],
   [
-    'THE NIGHT OWL',
-    'Guest list   /   THU 29|June Lee Trio   •   S. + 1|No charge for a driver in uniform',
-    1,
+    'pad',
+    'Iris —|Gin rummy Sunday at 4.|You owe me $11.40 from the last time.|Papa says $9. He is wrong.|Bring the good cards,|not the Fifth Ave. ones.|Ma',
+    { head: 'TRATTORIA ZITA|61 West Tenth Street  •  CHelsea 3-5528', who: 'eva', pen: 'blue', wide: 0.17 },
   ],
   [
-    'READER’S REPORT',
-    'I can tell when he’s lying.|Listen to the sentence with|the kitchen clock.  It’s too long.|Please send seven again.   M.',
-    4,
+    'pad',
+    'Dad —|Six cabs: 3 done, 3 in primer.|The yellow is Rosco 5371,|not the Benjamin Moore. Don’t touch it.|Windows Friday if my eyes hold.|The twenty is in the sugar bowl.|Lu',
+    { head: 'ATLANTIC SCENIC|Bldg 92, Brooklyn Navy Yard  •  (718) 555-0192', who: 'lucy', pen: 'felt', wide: 0.17 },
+    ['Mr. S. Bell|47 Hudson Street, Apt 2|New York NY 10014', { from: 'Feldman Watch Material Co.|36 West 47th Street, Rm 1104|New York NY 10036', typed: true }],
   ],
-  ['From Dad', 'Ed, I’ve marked the seat.|You take the aisle.|I won’t be getting up this time.', 6],
+  [
+    'card',
+    'Green coat|Dinah  1979–81   red|Paulie Russo  81–82   red|Ana Ferraz  ’82   red|the Kaplan boy  ’83   purple (Thanksgiving to Jan.)|Gold: Beth, Ruthie, Sam, the Kim girl|Teddy & Jo (cleaners) alternate days|Tess  2026   pink, T-E-S-S, 1/4 in.',
+    { who: 'mina', pen: 'blue', pitch: 30 },
+  ],
+  [
+    'bond',
+    ':THE NIGHT OWL  —  GUEST LIST|:Thursday, October 29|:June Lee Trio, 9 and 11|:|:June Lee + 2|:   Mrs. H. Lee|:   Mr. & Mrs. S. Benedetto|:E. Marsh (bass) + 1|:F. Ortega (drums) + 1|:WKCR, two at the door|:No more than ten comps a set.   M.D.',
+    { who: 'june', pen: 'black' },
+  ],
+  [
+    'form',
+    ':A. North|:Readers’ reports, September|:   The Salt Marsh (Kerrigan)\t>85.00|:   Nine Winters (Oduya)\t>85.00|:   untitled, 612 pp. (Bass)\t>85.00|:\t>255.00|:Check no. 4417, enclosed|Thank you. More coming. — R.C.',
+    { head: 'FRONT STREET BOOKS|22 Front Street, Brooklyn NY 11201|REMITTANCE', who: 'clay front street', pen: 'black' },
+    ['Mr. Arthur North|50 Hudson Street, 2|New York NY 10014', { from: 'Front Street Books|22 Front Street|Brooklyn NY 11201', typed: true }],
+  ],
+  [
+    'envelope',
+    'Ed,|I’ve marked the seat.|You take the aisle.|I won’t be getting up this time.|Dad',
+    { head: 'NEW YORK METS  •  TICKET OFFICE|41 Seaver Way, Flushing NY 11368', who: 'ed senior', pen: 'blue', pitch: 32 },
+  ],
 ];
 export function teaTable(id, tint) {
   const base = [0, wood, green, blue, wood, inkBlack, birch, 0x874736][id];
@@ -197,21 +214,10 @@ export function teaTable(id, tint) {
     }
   }
   group(0, h, 0, 0, () => {
-    let [a, b, c] = clubMail[id];
+    const [stock, words, opts, post] = clubMail[id];
     let x = circular ? -0.148 : -0.24;
-    if (id === 3 || id === 6 || id === 1)
-      envelope(x, 0.001, 0.018, 0.124, ['', 'F. Perez', '', 'Lucy', '', '', 'Artie'][id]);
-    note(
-      'short' + id,
-      x,
-      id === 3 || id === 6 || id === 1 ? 0.005 : 0.001,
-      0.016,
-      0.236,
-      0.021 * sin(id) - 0.057,
-      a,
-      b,
-      c,
-    );
+    if (post) envelope(x, 0.001, 0.018, 0.124, post[0], 0xf1dcb4, post[1]);
+    jot('short' + id, x, post ? 0.005 : 0.001, 0.016, 0.236, 0.021 * sin(id) - 0.057, stock, words, opts);
     if (id === 1) {
       kettle(0.333, -0.036);
       pencil(-0.432, 0.002, 0.071, 0.94);
@@ -295,6 +301,46 @@ export function teaTable(id, tint) {
     }
   });
 }
+// What came in the post for each second-floor desk: a stock, the words
+// and their options, as for jot().
+const deskMail = [
+  [
+    'postcard',
+    ':Card 4471   R. Ellison|:4th quarter dues  $96.00|:Death benefit    $12.00\tMs. Ruth Ellison|:Remit by Nov 15.\t44 Hudson St, Apt 2|:\tNew York NY 10014||pd. Oct 27, ck. 288',
+    { who: 'ruth', head: 'LOCAL 306, I.A.T.S.E.|Motion Picture Projectionists|1650 Broadway, New York NY 10019', pen: 'blue' },
+  ],
+  [
+    'form',
+    ':Mr. L. Byrne, 45 Hudson St.|:Your order is in and held for you:|:  2 bronze cleats, 6 in.\t>$38.00|:  manila, 3/8 in., 150 ft.\t>$46.50|:  less deposit\t>- 40.00|:Balance\t>$44.50|:Held to November 7.||Sat. a.m. — take the old cleat for size',
+    { who: 'lou', head: 'KAHN’S MARINE SUPPLY|22 South Street, New York NY 10004|ORDER READY', pen: 'pencil' },
+  ],
+  [
+    'bond',
+    ':October 21, 2026||:Dear Miss Mora,||:Our check for the jacket of DEATH TAKES|:THE A TRAIN (reissue) is enclosed: $650,|:less the $150 advance, $500. Mr. Kessler|:liked the green. He would like to talk|:to you about the other four in the spring.||:Yours sincerely,|@paul ostrow, publisher|Paul Ostrow|@iris|banked Sat.',
+    { who: 'iris', loose: 1.25, head: 'VARICK STREET BOOKS|181 Varick Street|New York NY 10014', pen: 'black' },
+  ],
+  [
+    'bond',
+    ':October 22, 2026||:Mr. S. Bell, 47 Hudson Street, Apt 2||:Re: Claim 26-0331, loss in transit, Oct. 14|:One 18K minute repeater (Hall), in for repair||:We cannot go on until we have the carrier’s|:signed delivery record for October 14.|:Please send it, or have the carrier call me.||:J. Farkas, Adjuster||called 10/26 — out. Again Thurs.',
+    { who: 'sol', loose: 1.25, head: 'MERCANTILE MUTUAL INSURANCE|Inland Marine Department|80 John Street, New York NY 10038', pen: 'ballpoint' },
+  ],
+  [
+    'form',
+    ':M. Adler, 48 Hudson St., Apt 2|:3 doz. horn buttons, 24 line\t>$27.00|:2 doz. same, 18 line\t>$15.60|:2 silk twist, no. 4, black\t>$9.00|:1 yd. hair canvas\t>$22.00|:\tTotal\t>$73.60||one card of 18s short — called Tues.',
+    { who: 'mina', head: 'LEHRMAN TRIMMING CO.|1008 Sixth Avenue, New York NY 10018|INVOICE  No. 50417', pen: 'blue' },
+  ],
+  [
+    'postcard',
+    'Miss Lee — the Hamburg|is due. Last tuned|Apr. 9 at A440, two\tMs. June Lee|new bass strings.\t49 Hudson St, Apt 2|I’m on Hudson Tues.\tNew York NY 10014|Nov 3 after two.|Call if not. — Joe F.',
+    { who: 'ferraro, piano tuner', head: 'FERRARO PIANO SERVICE|Tuning • Regulation • Rebuilding|212 Bleecker St • (212) 555-0174', pen: 'black' },
+  ],
+  null,
+  [
+    'form',
+    ':Mr. E. Vega, 51 Hudson St., Apt 2|:Section 128, Row 14, Seats 3 and 4|:13 Sunday games, 2 seats @ $62.00\t>$1,612.00|:Renew by December 1 to keep these seats.||ONE SEAT? ASK — AISLE (3) ONLY',
+    { who: 'ed', head: 'NEW YORK METS|Ticket Office • 41 Seaver Way, Flushing NY 11368|2027 SUNDAY PLAN — RENEWAL', pen: 'ballpoint' },
+  ],
+];
 // The desk coordinate system for all eight windows. Unused lamp spots
 // become a place to dry slides, stretch leather or keep score.
 export function homeDesk(id) {
@@ -320,9 +366,10 @@ export function homeDesk(id) {
   group(0, 0.874, 0, 0, () => {
     const key = second[id];
     if (id) keepsake(key, -0.871, 0.002, 0.311, -0.076);
-    if (id !== 6) {
-      box(0.627, 0.002, 0.338, 0.284, 0.003, 0.178, cream, 'white', 0.056);
-      plane(0.627, 0.0037, 0.338, 0.284, 0.178, 0xffffff, 'letter' + id, 0.056, -half);
+    // The day's post, opened, each tenant's own business.
+    if (deskMail[id]) {
+      const [stock, words, opts] = deskMail[id];
+      jot('mail' + id, 0.627, 0.002, 0.338, 0.25, 0.056, stock, words, opts);
     }
     if (id === 1 || id === 6 || id === 5) {
       const list = [12, 71, 19, 5, 67, 53, 20, 61, 3, 11, 74, 49, 66, 45, 31, 32, 65, 7, 9].slice(
@@ -348,16 +395,17 @@ export function homeDesk(id) {
       }
       line(-0.637, 0.116, 0.103, -0.467, 0.128, 0.176, 0.009, inkBlack);
       ring(-0.411, 0.135, 0.192, 0.061, 0.009, inkBlack, half);
-      note(
+      // Her own short, frame by frame, on graph paper: the dope sheet.
+      jot(
         'ruthEdit',
         -0.815,
         0.002,
         0.327,
         0.276,
         -0.179,
-        'Rough cut  /  2:10',
-        'The pianist’s hand comes down.|Cut to the boy making the move.|Stay on the mother’s face.',
-        4,
+        'graph',
+        'CANARY, UPTOWN, reel 1 — cutting list|sc. 4  cab at the light\t>14 ft|sc. 5  bird cage, close\t>~9~ 6 ft|sc. 6  driver’s hands\t>11 ft|sc. 7  park, long\t>22 ft|sc. 8  the window — HOLD\t>16 ft|total 69 ft = 46 sec. at 24|new print: 12 ft leader each end',
+        { who: 'ruth', pen: 'pencil', loose: 1.3 },
       );
       cup(0.459, 0.001, -0.274, 0xd8a05e);
     }
@@ -415,16 +463,17 @@ export function homeDesk(id) {
       group(-0.312, 0, -0.081, 0.062, () => {
         box(0, 0.033, 0, 0.624, 0.064, 0.545, wood, 'wood');
         box(0, 0.071, 0, 0.573, 0.018, 0.502, 0x425346);
-        note(
+        // The appointment book, open at this week.
+        jot(
           'missingPearl',
           0,
           0.081,
           0,
           0.313,
           0.046,
-          'D —',
-          'The clasp let go in the cab.|I have counted 48 pearls.|Can you put them back the|way they were?    M.',
-          7,
+          'diary',
+          'Tess — green coat, 1st fitting|Celeste, 2 bodices, take in|Mr. Vega, cuffs (2 shirts)|Mrs. Novak — pearls, bal. $45|called Lehrman re 18s — Mon.||light the candle — Papa',
+          { who: 'mina', pen: 'blue', head: 'THURSDAY 29|October 2026 • week 44' },
         );
         pencil(0.231, 0.082, -0.016, 1.557);
       });
@@ -442,18 +491,19 @@ export function homeDesk(id) {
       cup(0.529, 0, -0.141, green, 0.218);
     }
     if (id === 6) {
-      envelope(0.051, 0.001, 0.143, 0.416, 'M. Russell,  7 Grove Street');
-      envelope(0.124, 0.004, 0.171, 0.184, 'EDITOR  /   The Gazette');
-      note(
+      envelope(0.051, 0.001, 0.143, 0.416, 'Miss Maureen Russell|7 Grove Street|New York NY 10014', 0xf1dcb4, { who: 'artie', when: null });
+      envelope(0.124, 0.004, 0.171, 0.184, 'Letters to the Editor|The Village Gazette|49 Hudson Street|New York NY 10014', 0xf6efe0, { who: 'artie', when: null });
+      // A letter to the paper, in its third draft.
+      jot(
         'artieMemo',
         -0.081,
         0.008,
         0.016,
         0.323,
         -0.143,
-        'Draft  /  for Lenox',
-        'Dear Manny,|I owe you two books and my life.|Tell your mother the man in|chapter seven is nobody she knows.',
-        0,
+        'legal',
+        'To the Editor:|Your story on the Perry Street water main|(Oct. 29) says the pipe went in in 1911.|It went in in ~1898~ 1897. I drove over the|trench every night for a month in 1981,|when they last had it open, and the year|is cast on the bell of every length.|Somebody at the D.E.P. could look.|        Arthur North, Hudson Street',
+        { who: 'artie', pen: 'ballpoint' },
       );
       brushes(0.644, 0.011, 0.077, 7);
       photograph(13, 0.617, 0.001, 0.296, 0.21, 0.238, -half);
@@ -517,7 +567,7 @@ function repair() {
   linkAt(0.307, 0.0293, 0.227);
   flat(
     'solWorks',
-    '32   19   37   16   24   18   /   LUCY + SOL',
+    '32   19   37   16   24   18     =  16 : 9',
     -0.201,
     0.03,
     -0.243,
@@ -527,16 +577,17 @@ function repair() {
     '#52432d',
     'Courier',
   );
-  note(
+  // The shop downstairs sends him its outside work, on a manila tag.
+  jot(
     'chime',
     -0.937,
     0.001,
     -0.124,
     0.228,
     0.095,
-    'B & B   //   bench 2',
-    'Quarter train, bush third arbor.|8 lb shell with Sol.|Will strike but won’t chime|till Friday.',
-    6,
+    'kraft',
+    'No. 3318   Okada, bracket clock|Winterhalder, 8-day, quarter chime|bush 3rd arbor, quarter train|strikes, won’t chime. By Fri.|@sol|done Weds. 5 1/2 hrs.  S.B.',
+    { who: 'brass and bell bench', head: 'BRASS & BELL|51 Hudson St. • outside work', pen: 'pencil' },
   );
   pencil(0.047, 0.032, 0.239, 0.117);
 }
@@ -645,16 +696,16 @@ function weights() {
         );
       }
     });
-    note(
+    jot(
       'benchTag',
       0.223,
       0.001,
       -0.057,
       0.364,
       0.169,
-      'BRASS & BELL    /    51',
-      'Tall case    •   Hudson showroom|Three weights, only two to wind.|Return chime weight to Eli.|No oil on the new carpet.',
-      6,
+      'form',
+      'No. 3290   S. Bell, 47 Hudson, 2nd fl.|Tall case, Herschede, 3 wt., Westminster|clean, bush, new chime cable|chime wt. (8 lb) out to rebalance — E.|Est. $380.   Dep. rec’d $100|Promised Nov. 6',
+      { who: 'brass and bell bench', head: 'BRASS & BELL|51 Hudson Street • CHelsea 2-6620|REPAIR DOCKET', pen: 'ballpoint', wide: 0.3 },
     );
     for (let i = 0; i < 39; i++) {
       const x = -0.057 - 0.006 * i,
@@ -674,16 +725,16 @@ function weights() {
       [16, 18, 74, 16, 66, 21, 25, 79, 5, 29, 40, 52, 54, 77, 93, 23, 19, 92, 67, 21, 33, 90, 61, 34],
     );
     framed(10, -0.671, 1.451, -0.134, 0.437);
-    pinned(
+    tack(
       'solLost',
       0.182,
       1.633,
       -0.159,
       0.246,
       0,
-      'Lucy —',
-      'You know your dad’s silver links?|One fell out hailing a taxi.|I heard it hit the curb.|Don’t tell him yet.    S.',
-      3,
+      'form',
+      ':Inquiry no. 26-88412|:Item: cuff link, silver, oval, engr. S.B.|:Lost: Oct 26, abt. 7:40 a.m., Hudson at Perry|:Medallion: not known|:Status: NOT FOUND IN VEHICLE||called again 10/28 — nothing.  L.',
+      { who: 'lucy', head: 'TAXI & LIMOUSINE COMMISSION|Lost Property Unit • City of New York|INQUIRY RECEIPT', pen: 'felt' },
       0.02,
     );
     framed(9, 0.603, 1.417, -0.127, 0.462, 0, wood, -0.062);
@@ -814,16 +865,17 @@ function artie() {
     );
     framed(13, 0.494, 1.618, -0.164, 0.671, 0, wood);
     framed(15, -0.241, 1.676, -0.164, 0.561, 0, wood, -0.027);
-    pinned(
+    // Cut from the paper in March 2017 and never taken down.
+    tack(
       'artieClip',
       -0.887,
       1.726,
       -0.163,
-      0.391,
+      0.25,
       0,
-      'HERE COMES THE 7',
-      'Every evening the apartment|goes dark for a moment.|Then seven hundred people|go past in a yellow light.|One always has a book open.',
-      5,
+      'plain',
+      '#SABO—Victor J., 71, printer, of|;Hudson Street, on March 3. For forty|;years proprietor of Sabo & Son,|;wedding stationers, Lexington Avenue.|;Husband of Arthur North. A Mets fan.|;Service private. No flowers, please.',
+      { paper: '#ebe5d3', print: '#2a2724', loose: 0.8, px: 34 },
     );
   });
   standardLamp(-4.156, -0.631, 1.558);
@@ -867,7 +919,7 @@ function ed() {
       box(-0.04, 0.419 + 0.011 * j, 0.002, 0.376, 0.008, 0.236, j % 2 ? cream : 0xcaa873, 'white', j * 0.021);
     paperOnWall(
       'railName',
-      'E.  ROONEY     /    EASTERN   DIV.',
+      'E.  VEGA     /     HUDSON   LINE',
       0,
       0.232,
       0.173,
@@ -880,23 +932,17 @@ function ed() {
     line(-0.307, 0.022, -0.11, -0.312, 0.022, 0.122, 0.012, brass);
     line(0.308, 0.022, -0.11, 0.311, 0.022, 0.116, 0.012, brass);
     for (let j = 0; j < 64; j++) box(-0.292 + j * 0.0092, 0.073, 0.172, 0.005, 0.0016, 0.002, 0xd99a71);
-    note(
+    // A train order he issued, the operator's copy, kept in the bag.
+    jot(
       'form19',
       -0.134,
       0.00071,
       -0.326,
       0.26,
       pi + 0.069,
-      'TRAIN ORDER  •  19',
-      'No. 23    /   MOTT HAVEN|Extra 201 east has right over|No. 17 Hudson to Spuyten Duyvil.|Complete   3.24 pm    SGT|Copied   E. R.',
-      4,
-      (c, r) => {
-        c.fillStyle = '#1e385728';
-        for (let i = 0; i < 1089; i++) c.fillRect(r(22, 660), r(133, 541), r(1, 5), 1);
-        c.strokeStyle = '#315078';
-        c.lineWidth = 3;
-        c.strokeRect(28, 365, 642, 129);
-      },
+      'form',
+      'To C & E Extra 201 East, at Spuyten Duyvil|Extra 201 East has right over No. 17|Spuyten Duyvil to Mott Haven.|Complete 3:24 a.m.   E. VEGA, Dispatcher|Operator   S.G.T.',
+      { who: 'ed', pen: 'blue', head: 'METRO-NORTH RAILROAD|Hudson Line • Train Dispatcher, Grand Central|FORM 19 — TRAIN ORDER No. 23' },
     );
     for (let i = 0; i < 3; i++) {
       let x = -0.206 + 0.072 * i;
@@ -944,16 +990,39 @@ function posterBoards() {
       add('twig', x, 0.012, z, 0.0017, 0.0031, 0.0017, steel);
     }
   });
-  pinned(
+  // The onion skin she worked the slogan out on, the chair's duck traced in.
+  tack(
     'rosieP',
     0.33,
     1.222,
     -2.866,
     0.268,
     half,
-    'ONE VOTE EACH',
-    'No more standing all day.|Put a chair at every till.|Let the night boys sit, too.',
-    3,
+    'plain',
+    '~ONE CHAIR AT EVERY TILL~|~LET US SIT~|^LET|^THE CASHIER|^SIT DOWN|cream on red, 22 x 28|a thumb each side, line 2',
+    {
+      who: 'rosie',
+      pen: 'pencil',
+      paper: '#eeebe2',
+      draw: (c, w, h, writing) => {
+        if (!writing) return;
+        c.save();
+        c.globalAlpha = 0.8;
+        c.lineWidth = 2.5;
+        c.strokeStyle = '#fff';
+        c.beginPath();
+        c.ellipse(470, 250, 62, 34, 0, 0, 7);
+        c.moveTo(540, 196);
+        c.arc(520, 196, 20, 0, 7);
+        c.moveTo(538, 190);
+        c.lineTo(568, 196);
+        c.lineTo(538, 204);
+        c.moveTo(430, 236);
+        c.quadraticCurveTo(470, 214, 505, 246);
+        c.stroke();
+        c.restore();
+      },
+    },
     0.041,
   );
   group(-4.631, 0, -2.651, half, () =>
@@ -987,16 +1056,16 @@ function gambit() {
     });
   });
   // The carbon is still here. The addressed card will turn up elsewhere.
-  note(
+  jot(
     'gambit',
     1.622,
     0.47,
     -3.609,
     0.213,
     0.138,
-    'POSTCARD    /    COPY',
-    'Manny Ortiz|34. Rd8+     Your move, old friend.|Come up for soup when it’s cold.|G.  +  G.',
-    4,
+    'carbon',
+    'To M. Ortiz, Lenox Ave.|Your 15. ... Nxd7 rec’d Oct. 19|My 16. Qb8+|Sent Oct. 24.  Days used: 5 (total 41)|Soup at ours the 7th?   Gia',
+    { who: 'gia', pen: '#3d2f7a', head: 'CORRESPONDENCE CHESS — COPY|Game 7. G. Bose (White) v. M. Ortiz (Black)' },
   );
   group(2.695, 0.47, -3.709, 0.158, () => {
     eased(0, 0.062, 0, 0.262, 0.119, 0.069, wood);
@@ -1093,36 +1162,37 @@ export function evenings(id, j) {
   }
 }
 export function nightMail(n, s) {
+  // Each a stock, the words and their options, as for jot().
   let content;
   if (n === 10)
     content =
       s < 0
         ? [
             'admitChair',
-            'Meeting at 7',
-            'Resolution to follow.|Good for one vote. Please bring|your own folding chair.|Kay, the other seven are coming.',
-            3,
+            'card',
+            'Job 26-114   Short Lease Tenants’ Assn.|Notice of meeting, Mon. Nov. 2, 7 p.m.|400 copies, 8 1/2 x 11, canary, 1 side|copy from O. Pell, Sec. — proof Thurs.|run Fri. a.m.   No charge',
+            { who: 'kay', pen: 'felt' },
           ]
         : [
             'picketVote',
-            'Yes, even on Sunday',
-            'The chair goes behind the hosiery|counter at once.   Rosie|P.S. Get Kay to write it up.',
-            6,
+            'pad',
+            'Miss Rosie —|Thank you for the S.|I sat down from 2 to 6 this morning|and nobody said nothing.|Danny (nights)',
+            { who: 'danny marte, counterman', pen: 'ballpoint', head: 'OLYMPIA COFFEE SHOP|Eighth Avenue at 37th Street', number: '41187', wide: 0.17 },
           ];
   if (n === 14)
     content =
       s < 0
         ? [
             'peas',
-            'Nina,',
-            'I can see her feet from the aisle.|Watch the peas slide across|the floor on the turn.|Dolly cheats.   D.',
-            7,
+            'pad',
+            'N. Evans, 51 Hudson St.|1 reel Super 8, 50 ft, color, sound|“Arlene & Howie, June 14”|1 copy, same\t>$42.00|Original returned\t>yes|Ready Thurs.  Paid',
+            { who: 'film lab clerk', pen: 'blue', head: 'WEST EIGHTH STREET FILM LAB|34 West 8th Street • (212) 555-0136', number: '7705', wide: 0.17 },
           ]
         : [
             'rehearse',
-            'UPSTAIRS   /   5 pm',
-            'Bring blue and red gels.|Tell Asha I’m sorry about|the jumping during Saturn.|Row K, seats 5 & 7    •    Late',
-            3,
+            'graph',
+            'SHOWCASE  Tues. Nov. 3, 7:30|Q1  house to half\t>5|Q2  house out\t>3|Q3  side light, blue, SR low\t>8|Q4  pink special DS\t>2|Q5  the turn — hold the shadow\t>0|Q6  black out\t>0|hold house for late seating, K',
+            { who: 'lights', pen: 'felt', loose: 1.3 },
           ];
   if (n === 14 && s > 0)
     for (let i = 0; i < 6; i++)
@@ -1138,8 +1208,8 @@ export function nightMail(n, s) {
         i * 0.293,
       );
   if (content) {
-    const [key, headline, words, style] = content;
-    note(key, 0.488, 0.802, 0.187, 0.235, 0.166, headline, words, style);
+    const [key, stock, words, opts] = content;
+    jot(key, 0.488, 0.802, 0.187, 0.235, 0.166, stock, words, opts);
     return true;
   }
 }

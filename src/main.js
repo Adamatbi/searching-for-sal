@@ -19,6 +19,7 @@ import { surfaceAt, returnVia } from './perches.js';
 import { lens } from './lens.js';
 import { stepMotion } from './footstep.js';
 import { fineFits, fineFooting } from './contact.js';
+import { railFloor, trainStep, railPrompt, railUse } from './railway.js';
 import { safeRoof, fitsAttic } from './eaves.js';
 import { additionalHides } from './beyond.js';
 import { ladderControl } from './climb.js';
@@ -294,6 +295,7 @@ function newRound(d, forced) {
 function floorAt(x, z, from, h) {
   const base =
     lineFloor(x, z, from, h) ??
+    railFloor(x, z, from, h) ??
     excavation(x, z, from, h) ??
     basementFloor(x, z, from, h) ??
     underfoot(x, z, from, h) ??
@@ -397,8 +399,9 @@ function easeZoom(dt) {
   lens.reading = ray.ray.at(Math.min(far, 9), sight);
 }
 function look(dx, dy) {
-  // An eye at a door viewer sees what the viewer shows.
-  if (peep.on) return;
+  // An eye at a door viewer sees what the viewer shows; a glass on a
+  // mount can be steered a little.
+  if (peep.on) return peep.turn(dx, dy);
   // The same sweep of the hand covers less of a magnified picture.
   dx /= lens.zoom;
   dy /= lens.zoom;
@@ -438,6 +441,13 @@ function move(dt) {
     return;
   }
   shrunk = false;
+  // The railway at 45 carries a rider and moves anyone small off the line.
+  const carried = trainStep(p, feet, cm, dt, fits, footing, audio);
+  if (carried) {
+    if (strideMotion.busy) strideMotion.cancel();
+    feet = carried.feet;
+    if (carried.turn) look(-carried.turn, 0);
+  }
   const strafe = +keys.has('KeyD') - keys.has('KeyA') + joyX;
   const forward = +keys.has('KeyW') - keys.has('KeyS') + joyZ;
   const moving = !strideMotion.busy && !!(strafe || forward);
@@ -502,7 +512,7 @@ function move(dt) {
   eye.near = Math.min(0.078, stature * 0.113);
   easeZoom(dt);
   eye.updateProjectionMatrix();
-  climb.approach(p, feet, yaw, cm, fits, withinReach(eye)?.title);
+  climb.approach(p, feet, yaw, cm, fits, withinReach(eye)?.title ?? railPrompt(p, feet, cm));
   const { depth, i, left, u } = address(p.x, p.z);
   // The heading is for finding your way and nothing else. It gives what
   // the view cannot: which house, which floor, whose door, the way you would
@@ -653,6 +663,12 @@ function use(u = 0, v = 0) {
       syncSize();
       audio.travel(false);
     }
+    return true;
+  }
+  const ridden = railUse(eye.position, feet, heights[size], fits, footing, notify);
+  if (ridden !== undefined) {
+    strideMotion.cancel();
+    feet = ridden;
     return true;
   }
   return tag(u, v) || activate(eye, u, v, audio, touched(withinReach(eye, u, v), notify));

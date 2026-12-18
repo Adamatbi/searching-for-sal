@@ -1,5 +1,8 @@
-import { add, box, group, line, pi } from '../render.js';
+import { add, box, group, line, pi, plane } from '../render.js';
 import { household } from './editions.js';
+import { jot, envelope, sheet } from './post.js';
+import { hand } from '../handwriting.js';
+import { stave } from './staves.js';
 
 const ivory = 0xffebc7,
   coal = 0x2e2727,
@@ -55,26 +58,89 @@ function bunkFort(w) {
         pi / 4,
       );
   }
-  // Frances's window envelope, airmail stamp and blue ballpoint address.
-  group(0.15, 0.666, 0.073, -0.26, () => {
-    box(0, 0.003, 0, 0.242, 0.006, 0.113, ivory);
-    box(0.087, 0.007, -0.029, 0.028, 0.002, 0.034, red);
-    box(-0.039, 0.007, 0.011, 0.103, 0.002, 0.034, 0xbeced0);
-    box(-0.039, 0.009, 0.011, 0.069, 0.002, 0.005, blue);
+  // An airmail letter from the cousin in Daegu, and its envelope.
+  envelope(0.15, 0.666, 0.073, -0.26, 'Robin & Lou Park|45 Hudson Street, Apt 3|New York NY 10014|U.S.A.', 0xe9eef2, {
+    who: 'min-ji, cousin aged 12',
+    from: 'KIM MIN-JI|Daegu, Korea',
+    when: 'OCT 13 2026',
   });
-  group(-0.097, 0.666, -0.032, 0.12, () => {
-    box(0, 0.002, 0, 0.185, 0.004, 0.236, 0xfff3de);
-    for (let i = 0; i < 6; i++)
-      box(
-        i === 5 ? 0.031 : 0,
-        0.005,
-        -0.075 + i * 0.029,
-        i === 5 ? 0.071 : 0.142 - 0.012 * (i % 3),
-        0.001,
-        0.003,
-        blue,
-      );
-  });
+  jot(
+    'twinsLetter',
+    -0.097,
+    0.666,
+    -0.032,
+    0.185,
+    0.12,
+    'bond',
+    'Dear Robin and Lou,|Halmoni’s sister says the red silk|came from the shop two doors from ours.|I am sending two stamps for Lou|(the tiger and the fish).|Robin, write back in Korean this time!|Your cousin|Min-ji',
+    { who: 'min-ji, cousin aged 12', pen: 'blue', paper: '#e9eef2', loose: 1.4 },
+  );
+}
+
+// The Blue Danube in D, three-four, as two people play it at home.
+function danube(piano) {
+  const tune = piano
+    ? [
+        ['[D] D4q D4q F4q', 'A4h.', 'A5q rq A5q', 'F5q rq F5q'],
+        ['D4q D4q F4q', 'A4h.', 'A5q rq A5q', '[A7] G5q rq G5q'],
+        ['C4q C4q E4q', 'B4h.', 'B5q rq B5q', 'G5q rq G5q'],
+        ['C4q C4q E4q', 'B4h.', 'B5q rq B5q', '[D] F5q rq F5q'],
+      ]
+    : [
+        ['D3q D3q F3q', 'A3h.', 'A3q rq A3q', 'F3q rq F3q'],
+        ['D3q D3q F3q', 'A3h.', 'A3q rq A3q', 'G3q rq G3q'],
+        ['C3q C3q E3q', 'B3h.', 'B3q rq B3q', 'G3q rq G3q'],
+        ['C3q C3q E3q', 'B3h.', 'B3q rq B3q', 'F3q rq F3q'],
+      ];
+  jot(
+    piano ? 'danubePiano' : 'danubeCello',
+    0,
+    0.006,
+    0,
+    0.199,
+    0,
+    'bond',
+    piano ? 'Blue Danube — piano (Ari)|D major, slow in|' : 'Blue Danube — cello (L.)|take the repeat 2nd time only|',
+    {
+      who: piano ? 'ari' : 'luis',
+      pen: 'black',
+      paper: '#f7f2e4',
+      draw: (c, w, h, writing) => {
+        if (!writing) return;
+        tune.forEach((bars, i) =>
+          stave(c, 30, 230 + i * 130, 540, 11, { clef: piano ? 'treble' : 'bass', key: 2, time: i ? null : [3, 4], last: i === 3, font: '20px Georgia' }, bars),
+        );
+      },
+    },
+  );
+}
+// A five-square grid from Sunnyside, GREEN across the top.
+function grid(c, w, h, writing) {
+  const x0 = 60,
+    y0 = 40,
+    k = 96;
+  const black = ['1,1', '1,3', '3,1', '3,3'];
+  if (!writing) {
+    c.lineWidth = 3;
+    for (let i = 0; i < 5; i++)
+      for (let j = 0; j < 5; j++) {
+        if (black.includes(j + ',' + i)) c.fillRect(x0 + i * k, y0 + j * k, k, k);
+        else c.strokeRect(x0 + i * k, y0 + j * k, k, k);
+      }
+    return;
+  }
+  c.font = hand('mel', 64);
+  const fill = [
+    [0, 'GREEN'],
+    [4, 'TOAST'],
+  ];
+  for (const [row, word] of fill) for (let i = 0; i < 5; i++) c.fillText(word[i], x0 + i * k + 28, y0 + row * k + 72);
+  for (const [row, ch] of [
+    [1, 'R'],
+    [2, 'A'],
+    [3, 'N'],
+  ])
+    c.fillText(ch, x0 + 28, y0 + row * k + 72);
 }
 
 function pencil(x, y, z, angle, c) {
@@ -151,6 +217,13 @@ function tuckedAway(key) {
           box(0, 0.031, 0, 0.382, 0.061, 0.483, coal);
           box(0, 0.049, 0, 0.391, 0.028, 0.493, i === 1 ? red : gold);
           box(0, 0.021, 0.243, 0.127, 0.019, 0.003, ivory);
+          // Masking tape on each box end, what is inside in marker.
+          const [, pen] = sheet('deeBox' + i, 'label', ['PIER 46 — Oct. 8x10 FB', 'GINKGO / BANK ST. 5x7', 'NEW PAPER — DON’T OPEN'][i], {
+            who: 'dee',
+            pen: 'felt',
+            paper: '#efe3c4',
+          });
+          plane(0, 0.021, 0.2447, 0.127, 0.019, 0xffffff, pen, 0, 0, 0, 'sign');
         });
   }
 }
@@ -180,6 +253,15 @@ function onSpread(key, c) {
         disk(0.037 * a, 0.029, 0, 0.009, 0.003, ivory);
       }
       box(0, 0.026, -0.028, 0.139, 0.003, 0.009, key === 'theo' ? gold : red);
+      {
+        const [, pen] = sheet(
+          'tape-' + key,
+          'label',
+          key === 'theo' ? 'Nell — FX: rain, El, door, 2 dogs' : 'Pop — Mets DH 7/5/87 WFAN side B',
+          { who: key, pen: key === 'theo' ? 'ballpoint' : 'felt', paper: '#f4ecd8' },
+        );
+        plane(0, 0.0247, 0.026, 0.126, 0.0202, 0xffffff, pen, 0, -pi / 2, 0, 'sign');
+      }
       break;
     case 'sun':
     case 'dee':
@@ -222,11 +304,9 @@ function onSpread(key, c) {
       }
       break;
     case 'ari':
+      // Their Blue Danube, written out by hand: Luis's cello, Ari's piano.
       for (const t of pair)
-        group(0.103 * t, 0, 0, 0.042 * t, () => {
-          box(0, 0.003, 0, 0.199, 0.006, 0.283, ivory);
-          for (let i = 0; i < 10; i++) box(0, 0.007, 0.02 * i - 0.09, 0.161, 0.002, 0.003, coal);
-        });
+        group(0.103 * t, 0, 0, 0.042 * t, () => danube(t > 0));
       pencil(0.244, 0, 0, 1.34, red);
       break;
     case 'celeste':
@@ -238,20 +318,32 @@ function onSpread(key, c) {
       break;
     case 'kay':
     case 'lights':
+      // Kay's ballots for the tenants' meeting; Vi's pink raffle tickets.
       for (const t of pair)
-        group(0.089 * t, 0, 0, t * 0.21, () => {
-          box(0, 0.003, 0, 0.126, 0.006, 0.069, key === 'lights' ? 0xf796aa : gold);
-          box(0.032, 0.007, 0, 0.003, 0.002, 0.067, coal);
-          for (let i = -1; i <= 1; i++) box(-0.015, 0.007, 0.011 * i, 0.061, 0.002, 0.004, coal);
-        });
+        jot(
+          key + 'Ticket' + t,
+          0.089 * t,
+          0.006,
+          0,
+          0.126,
+          t * 0.21,
+          'plain',
+          key === 'kay'
+            ? '#SHORT LEASE TENANTS’ ASSN.|=Meeting, Mon. Nov. 2, 7 p.m.|#GOOD FOR ONE VOTE|=No. ' + (t > 0 ? '0118' : '0119')
+            : '#ADMIT ONE|=KEEP THIS COUPON|#No. ' + (t > 0 ? '418702' : '418703'),
+          { paper: key === 'kay' ? '#e4a642' : '#f796aa', print: '#2e2727', px: 40, loose: 1.2 },
+        );
       break;
     case 'mel':
     case 'gia':
-      box(0, 0.005, 0, 0.322, 0.01, 0.307, ivory);
-      for (let i = -2; i <= 2; i++)
-        for (let j = -2; j <= 2; j++)
-          if (key === 'mel' ? i * j === 2 || i === j : (i + j) % 2 === 0)
-            box(i * 0.051, 0.012, j * 0.051, 0.049, 0.004, 0.049, coal);
+      if (key === 'mel') {
+        // Her mother's puzzle, half done in ink.
+        jot('melGrid', 0, 0.01, 0, 0.25, 0, 'bond', '', { who: 'mel', pen: 'black', paper: '#f7efdc', draw: grid });
+      } else {
+        box(0, 0.005, 0, 0.322, 0.01, 0.307, ivory);
+        for (let i = -2; i <= 2; i++)
+          for (let j = -2; j <= 2; j++) if ((i + j) % 2 === 0) box(i * 0.051, 0.012, j * 0.051, 0.049, 0.004, 0.049, coal);
+      }
       if (key === 'gia') disk(0.052, 0.019, 0, 0.021, 0.017, 0x62a567);
       pencil(0.19, 0, 0, 1.51, gold);
       break;

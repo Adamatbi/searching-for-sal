@@ -22,7 +22,7 @@ import { lookingGlass } from '../mirrors.js';
 import { ginkgo } from '../lenox.js';
 import { variation } from '../street-trees.js';
 import { handhold } from '../perches.js';
-import { pencil, pinned, note, envelope, cup } from './post.js';
+import { pencil, envelope, cup, jot } from './post.js';
 import { armchair, carpet, stack, books, wallBooks, standardLamp } from './interiors.js';
 const red = 0xb63937,
   ink = 0x21242a,
@@ -226,65 +226,68 @@ export function celeste() {
       );
       ball(x, 0.023, 0.115, 0.01, 0.009, 0.009, ivory);
     }
-    note(
+    jot(
       'hem812',
       -0.613,
       0.022,
       0.182,
       0.218,
       0.06,
-      'HARBOR CLEANERS',
-      '812    •   C. Lewis|Ivory silk bodice|Pick up Friday. No steam.|Paid     $14.00',
-      1,
+      'pad',
+      'C. Lewis, 48 Hudson, loft|ivory silk bodice — hand clean|NO STEAM|Fri.\t>$14.00|paid',
+      { who: 'harbor cleaners counter', pen: 'ballpoint', head: 'HARBOR CLEANERS|Tailoring • French cleaning • Hudson St.', number: '812', wide: 0.15 },
     );
-    note(
+
+    jot(
       'cornerM',
       0.248,
       0.012,
       0.133,
       0.224,
       0.074,
-      'Navy silk    •    18 in',
-      'Mina sent it up this way.|Where did the gold corner go?|Look down through the grate|after the rain.',
-      0,
+      'kraft',
+      'C. —|navy silk, 18 in., the rest of|the Novak coat lining. One corner|went to a sleeve. For your forms,|no charge.   M.',
+      { who: 'mina', pen: 'blue', head: 'ADLER|48 Hudson' },
     );
-    note(
+
+    // The late set: a bar check for a table of three.
+    jot(
       'dearA',
       -0.192,
       0.012,
       -0.143,
       0.242,
       0.174,
-      'A —',
-      'I thought I’d have time|to tell you before Thursday.|We didn’t mean for you to sit|through that set alone.    C.',
-      4,
+      'pad',
+      'Thu 10/22   tbl 9   3 guests|late set, cover x 3\t>$45.00|2 Manhattan\t>$28.00|1 club soda\t>$3.00|2 Manhattan\t>$28.00|C. Lewis   12:48\t>$104.00',
+      { who: 'night owl waiter', pen: 'black', head: 'THE NIGHT OWL|Hudson Street • The Late Set at 11', number: '0731', wide: 0.16 },
     );
-    note(
+
+    // The almanac's October page, one evening ringed.
+    jot(
       'dearM',
       0.089,
       0.013,
       -0.147,
       0.237,
       -0.166,
-      'M —',
-      'I’ll bring the thermos.|What if A comes too?||I won’t go up there unless',
-      7,
-      (c) => {
-        c.strokeStyle = '#6b372a';
-        c.lineWidth = 4;
-        c.beginPath();
-        c.moveTo(44, 410);
-        c.lineTo(581, 398);
-        c.stroke();
-        for (let i = 0; i < 12; i++) {
-          c.strokeStyle = '#57381c21';
+      'plain',
+      '.SUN AND MOON, NEW YORK — OCTOBER|;Mon 26   rises 7:19   sets 6:00|;Tue 27   rises 7:20   sets 5:59|;Wed 28   rises 7:21   sets 5:57|;Thu 29   rises 7:22   sets 5:56|Tues. — 50, up top',
+      {
+        who: 'celeste',
+        pen: 'pencil',
+        paper: '#f2ead6',
+        print: '#2d2a26',
+        draw: (c, w, h, writing) => {
+          if (!writing) return;
+          c.lineWidth = 3;
           c.beginPath();
-          c.moveTo(i * 72, 0);
-          c.lineTo(720 - i * 65, 570);
+          c.ellipse(196, 178, 178, 25, -0.02, 0, 7);
           c.stroke();
-        }
+        },
       },
     );
+
     shears(0.337, 0.012, -0.113, 0.536);
     pencil(-0.281, 0.016, 0.165, 0.041);
   });
@@ -371,28 +374,30 @@ export function mina() {
   rack(-4.743, 1.674, -3.796, half, false);
   group(-4.313, 0, -1.86, half, () => {
     handhold('pattern table', point(0, 0, 1.319), point(1, 0, 1.319), 1.994, 0.709, 0.838, false, -0.424);
-    note(
+    jot(
       'pearls',
       -0.583,
       0.844,
       1.387,
       0.297,
       0.104,
-      'Mina —',
-      'I lost my grandmother’s pearls|getting out of 8G47, at 3.55.|I left my number with you.|The clasp has our initials.    D.',
-      4,
+      'pad',
+      'Mrs. D. Novak, 61 Jane St.|pearls, restring, knot between|47 rec’d — strand was 49|silk No. 4, white|clasp: one half only (D + N)\t>$85.00|paid 40\t>bal. 45|ready Thurs. 29th',
+      { who: 'mina', pen: 'blue', head: 'ADLER ALTERATIONS|48 Hudson Street • second floor', number: '2214', wide: 0.2 },
     );
-    note(
+
+    jot(
       'repair',
       -0.625,
       0.844,
       1.108,
       0.201,
       -0.119,
-      'M. ADLER     /   355',
-      'D + N   •   shorten navy coat|Pick up by 4 on the 29th|Return spare pearl button.',
-      1,
+      'kraft',
+      'No. 355   Novak — navy coat|shorten 1 1/2 in., reline|pearl button — return spare|Thurs. 29th by 4',
+      { who: 'mina', pen: 'blue', head: 'M. ADLER|48 Hudson' },
     );
+
     shears(-0.349, 0.845, 1.409, 0.136);
     // The other half of the engraved clasp snagged inside the cuff.
     group(-0.426, 0.847, 1.16, 0.21, () => {
@@ -535,40 +540,43 @@ export function duet() {
 }
 export function firstRecital() {
   group(2.177, 0.469, -3.536, 0, () => {
-    note(
+    jot(
       'recital',
       -0.461,
       0.002,
       0.02,
       0.316,
       -0.113,
-      'SATURDAY   /   6 pm',
-      'Ari & Luis   •   Piano and cello|48 Hudson, third floor|A song our mothers sang|The Blue Danube|Repeat until the cake comes.',
-      1,
+      'plain',
+      '=ARI & LUIS, AT HOME|=48 Hudson Street, third floor|=Saturday, October 31, at six||=J. S. Bach, Suite No. 1 in G, Prelude|=Fauré, Après un rêve|=J. Strauss, The Blue Danube (arr. for two)',
+      { print: '#2c2a2e', paper: '#f8f3e6', px: 38 },
     );
-    envelope(0.36, 0.001, 0.025, -0.099, 'Sal   /   8G47');
-    note(
+
+    envelope(0.36, 0.001, 0.025, -0.099, 'Sal|cab 8G47', 0xf4eedf, { who: 'ari', when: null });
+    jot(
       'cityHallRain',
       0.361,
       0.006,
       0.044,
       0.191,
       0.069,
-      'Sal,',
-      'Thank you for driving us|to City Hall in the rain.|Two years this Saturday.|Ari & Luis',
-      0,
+      'plain',
+      'Sal —|Two years Saturday since you|drove us to City Hall in the|rain and wouldn’t take the fare.|Come at six. There’s cake.|Ari & Luis',
+      { who: 'ari', pen: 'blue', paper: '#f4eedf' },
     );
-    note(
+
+    jot(
       'apart',
       -0.122,
       0.001,
       0.056,
       0.172,
       -0.163,
-      'C —',
-      'I heard the last song.|I was still there when|you left with M.||I can’t ask you to',
-      6,
+      'card',
+      'Cello (French, c. 1890) — L.|reset soundpost, new bridge|plane fingerboard|$420 — ready Wed. 10/28',
+      { who: 'kowal luthier repair', pen: 'black' },
     );
+
     group(0.023, 0.002, -0.193, 0.079, () => {
       line(-0.369, 0.009, 0, 0.368, 0.009, 0, 0.0042, oak);
       line(-0.345, 0.009, 0.016, 0.368, 0.009, 0.016, 0.0028, ivory);

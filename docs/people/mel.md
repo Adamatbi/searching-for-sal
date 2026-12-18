@@ -50,4 +50,4 @@ On the back was a telephone number and a short note.
 
 Mel went out to the kitchen and took the chopstick off the phone.
 
-<!-- keepsake ["THURSDAY NIGHT","If you got green,","I still have it.","letter","#874362"] -->
+<!-- keepsake ["THURSDAY NIGHT","Ma, Sunnyside, Sun. 1 p.m.","7 train. bring graph pad","letter","#874362"] -->

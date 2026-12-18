@@ -225,6 +225,28 @@ export async function until(page, test, timeout = patience) {
     await new Promise((r) => setTimeout(r, 500));
   }
 }
+// Wait for the world. A page that says it could not build, or that threw
+// and then stopped moving, is given up at once: a broken build must not
+// hold a browser for a quarter of an hour.
+async function loaded(page) {
+  let last = '',
+    moved = Date.now();
+  for (const end = Date.now() + patience; ; ) {
+    const s = await page
+      .evaluate(() => {
+        const l = document.querySelector('#loading');
+        return { ready: !!(window.claude && window.claude.ready() && !l), text: l ? l.textContent : '' };
+      })
+      .catch(() => null);
+    if (s?.ready) return;
+    if (s && /Could not build/.test(s.text)) throw Error('The page could not build the world. ' + s.text.slice(0, 500));
+    if (s && s.text !== last) (last = s.text), (moved = Date.now());
+    if (page.__fault && Date.now() - Math.max(moved, page.__fault.at) > 90000)
+      throw Error('The page threw and stopped loading: ' + page.__fault.text);
+    if (Date.now() > end) throw Error('Waited ' + Math.round(patience / 1000) + ' s for the page');
+    await new Promise((r) => setTimeout(r, 500));
+  }
+}
 // Stop the browser this checkout started and wait for its port to close.
 // Its slot is given up too, unless keep is set (a reload starts a new
 // browser in the same slot).
@@ -286,12 +308,16 @@ export async function gamePage(browser, { reload = false, width = 1600, height =
     page.on('console', (m) => {
       if (['error', 'warn'].includes(m.type())) console.error('[page ' + m.type() + ']', m.text().slice(0, 400));
     });
-    page.on('pageerror', (e) => console.error('[pageerror]', String(e).slice(0, 600)));
+    page.on('pageerror', (e) => {
+      page.__fault ??= { at: Date.now(), text: String(e).slice(0, 600) };
+      console.error('[pageerror]', String(e).slice(0, 600));
+    });
   }
   if (fresh || reload) {
     const t0 = Date.now();
+    page.__fault = null;
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: patience });
-    await until(page, () => !!(window.claude && window.claude.ready() && !document.querySelector('#loading')));
+    await loaded(page);
     console.error('[claude] world built in', ((Date.now() - t0) / 1000).toFixed(1), 's');
     await page.evaluate(() => {
       window.claude.hold(true);

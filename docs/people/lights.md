@@ -54,4 +54,4 @@ When the door finally swings open, there’s Vi in the little circle of blue, on
 
 “Oh, honey,” she says, tearing them in half. “Wait till you see the beginning.”
 
-<!-- keepsake ["LATE SEATING","Row K, seats 5 and 7","Wait for the chain","ticket","#3959AC"] -->
+<!-- keepsake ["LATE SEATING","Cue 4: amber up, 2 count","gel L104, 2 sheets","ticket","#3959AC"] -->

@@ -63,4 +63,4 @@ Evelyn sat down. Down on Hudson a cab was pulling up alongside a puddle that ran
 She drew a breath. Joe settled in on the bed with a kid on either side.
 
 “Folks,” she began, “I wish you could see this.”
-<!-- keepsake ["THE LATE GAME","Visiting announcer","Please do the voices","radio","#ba522b"] -->
+<!-- keepsake ["THE LATE GAME","Tubes: 6V6 x2, 12AX7","Canal St., about $38","radio","#ba522b"] -->

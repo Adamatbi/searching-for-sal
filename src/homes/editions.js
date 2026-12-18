@@ -1,5 +1,6 @@
 import { hand } from '../handwriting.js';
 import { box, ball, pole, line, plane, ring, canvas, add, group, textures, pi } from '../render.js';
+import { sheet } from './post.js';
 const archive = RESIDENTS;
 export const second = ['ruth', 'lou', 'iris', 'sol', 'mina', 'june', 'artie', 'ed'];
 export const upper = [
@@ -268,21 +269,32 @@ export function artFor(key, variant = 0) {
       }
     }
     c.restore();
+    // Iris Mora's screenprints: numbered and signed in pencil, no title.
     const fg = dark ? paper : night;
-    word(
-      variant ? ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][variant] || '' : name,
-      i % 2 ? 'bold 32px Arial' : 'italic bold 32px Georgia',
-      180,
-      432,
-      fg,
-    );
-    if (i % 3 === 0) rect(70, 450, 220, 3, fg);
+    c.globalAlpha = 0.8;
+    c.font = hand('iris', 24, 'pencil');
+    c.fillStyle = fg;
+    c.textAlign = 'left';
+    c.fillText(((i * 7 + variant * 13) % 40) + 1 + '/40', 24, 458);
+    c.textAlign = 'right';
+    c.fillText('I. Mora', 336, 458);
+    c.textAlign = 'left';
+    c.globalAlpha = 1;
     for (let k = 0; k < 2700; k++)
       rect(rand() * 360, rand() * 480, rand() * 3, rand() * 5, k % 2 ? '#fff2' : '#0002');
   });
   return id;
 }
-function object(kind, tint) {
+// What is printed on the top ticket of a stack, by household.
+const stubs = {
+  zoe: '#STUDIO RECITAL • CELLO|=Room 309, 122nd St. at Broadway|=Sun. Dec. 6, 3 p.m. • No charge',
+  sun: '#P.S. 3 • GRADE 3 • ROOM 214|=Pier 46, Thurs. Nov. 5, 9:15–1|=CHAPERONE',
+  asha: '#P.S. 3 SPRING AUCTION|=Lot 16 • One hour at the telescope|=Opening bid $40',
+  luis: '#GRAND CENTRAL OYSTER BAR|=Lower level, Grand Central|=Good for two',
+  lights: '#ORCHESTRA   ROW K|=Seats 5 and 7|=Late seating at the first pause',
+  kay: '#GOOD FOR ONE VOTE|=Short Lease Tenants’ Assn.|=Mon. Nov. 2, 7 p.m.',
+};
+function object(kind, tint, key) {
   if (kind === 'specs') {
     for (const s of [-1, 1]) {
       ring(0.037 * s, 0.021, 0, 0.029, 0.0025, brass);
@@ -344,8 +356,14 @@ function object(kind, tint) {
     }
   } else {
     for (let i = 0; i < 5; i++) box(0, 0.002 + 0.004 * i, 0, 0.157, 0.003, 0.091, cream, 'white', 0.073 * i);
-    if (kind === 'ticket') for (let j = -2; j <= 2; j++) box(0.013 * j, 0.023, 0, 0.006, 0.001, 0.076, ink);
-    else pole(0.029, 0.023, -0.014, 0.017, 0.007, 0xb02b24);
+    if (kind === 'ticket') {
+      const [print] = sheet('stub-' + key, 'plain', stubs[key] ?? '#ADMIT ONE|=Bijou Theatre|=No. 0' + (key?.length ?? 4) + '17', {
+        paper: '#fbf0d8',
+        print: '#2b2424',
+        px: 44,
+      });
+      group(0, 0.0196, 0, 0.292, () => plane(0, 0, 0, 0.146, 0.0905, 0xffffff, print, 0, -pi / 2, 0, 'sign'));
+    } else pole(0.029, 0.023, -0.014, 0.017, 0.007, 0xb02b24);
   }
 }
 export function keepsake(key, x, y, z, yaw = 0) {
@@ -355,18 +373,17 @@ export function keepsake(key, x, y, z, yaw = 0) {
   canvas(id, 468, 248, (c, w, h) => {
     c.fillStyle = '#fdf0cf';
     c.fillRect(0, 0, w, h);
+    // The two lines as they were written, on a card in the household's colour.
     c.fillStyle = tint;
-    c.font = 'bold 24px Arial';
-    c.fillText(title, 19, 44, 398);
-    c.fillRect(20, 56, 421, 3);
+    c.fillRect(0, 0, 10, h);
     c.rotate(-0.032);
-    c.font = hand(key, 39);
+    c.font = hand(key, 42);
     c.fillStyle = '#24223a';
-    c.fillText(a, 19, 131, 411);
-    c.fillText(b, 29, 198, 401);
+    c.fillText(a, 30, 100, 411);
+    c.fillText(b, 40, 176, 401);
   });
   group(x, y, z, yaw, () => {
-    object(kind, tint);
+    object(kind, tint, key);
     group(0.007, 0.001, 0.132, -0.12, () => {
       box(0, 0.001, 0, 0.19, 0.002, 0.107, cream);
       plane(0, 0.0023, 0, 0.188, 0.104, 0xffffff, id, 0, -pi / 2, 0, 'sign');

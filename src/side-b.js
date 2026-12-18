@@ -217,12 +217,12 @@ function racks() {
         const id = j + (s < 0 ? 0 : 3),
           x = -0.784 + j * 0.739;
         const words = [
-          'A dance floor filler|Ask for the B side',
+          'Blue Note 4003, mono, ear in wax|$140 firm',
           'MINT MONO|no holds',
-          'June Lee Trio|Track 3 — Night Owl',
-          'Sal played this song|at his wedding',
-          'Local pressing|only 200 copies',
-          'Sounds better loud|ask us for headphones',
+          'Signed by June Lee, 2019|$22',
+          'Blue Train, 1957. Side 2 ticks|through Lazy Bird.  $85',
+          'Bocas, Live at the Gaslight|private press, 1971.  $60',
+          'Japanese press, obi intact|play it at the desk first',
         ][id];
         box(x, 1.007, 0.291, 0.291, 0.137, 0.007, 0xefd66a, 'white', 0, 0, 0.034);
         sign('staffLP' + id, words, x, 1.011, 0.295, 0.256, 0.107, null, '#1c2333', 'Georgia', 0, 0.034);
@@ -502,7 +502,7 @@ function tickets() {
   }
   sign(
     'jazzToLP',
-    'JUNE LEE   /   TRIO|Night Owl    •    SAT  31',
+    'JUNE LEE   /   TRIO|Night Owl  •  THURSDAYS  9 & 11',
     2.74,
     2.268,
     -7.655,
@@ -594,7 +594,7 @@ export function sideB() {
     }
     sign(
       'tradeIn',
-      'WE BUY RECORDS   •   ASK FOR JUNE',
+      'WE BUY RECORDS   •   ASK FOR THEO',
       0,
       0.841,
       0.34,
@@ -604,7 +604,7 @@ export function sideB() {
       '#f9f5da',
       'Arial',
     );
-    till(0.4, 0.986, -0.011, 1, 0x343432);
+    till(0.4, 0.986, -0.011, 1, 0x343432, '22.00');
     for (let j = 0; j < 16; j++)
       box(-0.238, 0.99 + j * 0.007, 0.035, 0.311, 0.007, 0.312, archive[j % 9], 'white', j * 0.016);
     plate(record, 0, -0.238, 1.102, 0.035, 0.311, 0.311, 0.24, -pi / 2);

@@ -474,7 +474,7 @@ export function makeLine() {
         if (k === 7)
           flat(
             'hotPie',
-            'L U C A ’ S|★       ★       ★|WEST VILLAGE|HOT • FRESH • 1967',
+            'L U C A ’ S|★       ★       ★|CHELSEA 2-0147|WE DELIVER • SINCE 1967',
             0,
             0.066,
             0,
@@ -538,12 +538,12 @@ export function wallMemories() {
   framed(0, 2.17, 2.154, -7.72, 1.435);
   sign('openLuca', 'LUCA  &  MARA      •      1967', 2.17, 1.523, -7.679, 0.832, 0.089, '#f4ebd8', '#423120');
   const guests = [
-    'Zio Carlo, ’69',
-    'To you, Ma',
-    'Grazie! — Gio',
-    'One year today',
-    'Aldo ’76',
-    'Don’t forget us!',
+    'Zio Carlo, Bari ’69',
+    'For Mara — Tony B.',
+    'Lions Club ’74',
+    'Opening night 3/9/67',
+    'Aldo, Pier 40',
+    '6th Pct. softball ’81',
   ];
   for (let i = 0; i < 6; i++) {
     let x = 2.17 + (i % 2 ? 1 : -1) * (0.896 + 0.062 * cos(i * 7)),

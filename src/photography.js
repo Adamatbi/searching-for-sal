@@ -10,19 +10,21 @@ const vert = `
 const sampling = `
  uniform sampler2D frame,depth;
  uniform vec2 planes,extent,pixel;
+ uniform float reversed;
  varying vec2 v;
- float zAt(vec2 uv){
-   float d=texture2D(depth,uv).x;
-   return planes.x/(1.-d*(1.-planes.x/planes.y));
+ // Metres from a stored depth. The camera's own picture keeps a reversed
+ // floating-point depth where the browser allows it (1 at the near plane).
+ float metres(float d){
+   return reversed>.5?planes.x*planes.y/(d*(planes.y-planes.x)+planes.x):planes.x/(1.-d*(1.-planes.x/planes.y));
  }
+ float zAt(vec2 uv){return metres(texture2D(depth,uv).x);}
  // The lighting pass is smaller than the depth texture. Reconstruct
  // each point at the centre of the texel whose depth we actually read.
  // Otherwise a grazing plane occludes itself at regular pixel intervals.
  vec3 texelAt(ivec2 p){
    ivec2 s=textureSize(depth,0);
    ivec2 i=clamp(p,ivec2(0),s-ivec2(1));
-   float d=texelFetch(depth,i,0).x;
-   float z=planes.x/(1.-d*(1.-planes.x/planes.y));
+   float z=metres(texelFetch(depth,i,0).x);
    vec2 centre=(vec2(i)+.5)/vec2(s);
    return vec3((centre-.5)*extent,-1.)*z;
  }
@@ -111,14 +113,29 @@ const develop =
   gl_FragColor=vec4(col,1.);
  }
 `;
+// Where the far plane lies in clip space while the sky is drawn.
+export const farZ = { value: 1 };
+// 1 while the camera's own picture is drawn with reversed depth. Only then
+// is there precision to let the thinner of two faces in one plane win.
+export const skinFirst = { value: 0 };
 export function cameraPass(renderer, eye, sun, shadow, sunMatrix) {
+  // A visitor 8 mm tall has a near plane under a millimetre and a street
+  // 300 m long in view: more than a 24-bit depth buffer can hold apart, and
+  // far surfaces flickered through one another. The camera's own picture
+  // is therefore drawn with depth reversed (1 near, 0 far) into 32-bit
+  // floats, which spreads the precision evenly. Every other pass (sun and
+  // lamp shadows, daylight, mirrors) keeps the usual depth, so the switch
+  // is made here and undone before anything else is drawn.
+  const reverse = renderer.extensions.has('EXT_clip_control'),
+    depthState = renderer.state.buffers.depth;
   const image = new T.WebGLRenderTarget(1, 1, { samples: 2 });
-  image.depthTexture = new T.DepthTexture(1, 1, T.UnsignedIntType);
+  image.depthTexture = new T.DepthTexture(1, 1, reverse ? T.FloatType : T.UnsignedIntType);
   const light = new T.WebGLRenderTarget(1, 1, { depthBuffer: false });
   const quad = new T.PlaneGeometry(2, 2),
     cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const common = {
     planes: { value: new T.Vector2() },
+    reversed: { value: reverse ? 1 : 0 },
     extent: { value: new T.Vector2() },
     pixel: { value: new T.Vector2() },
     toLight: { value: new T.Matrix4() },
@@ -154,8 +171,20 @@ export function cameraPass(renderer, eye, sun, shadow, sunMatrix) {
     common.extent.value.set(range * eye.aspect, range);
     common.toLight.value.multiplyMatrices(sunMatrix, eye.matrixWorld);
     common.source.value.copy(sun).transformDirection(eye.matrixWorldInverse);
+    const turn = (on) => {
+      depthState.setReversed(on);
+      eye._reversedDepth = on;
+      eye.updateProjectionMatrix();
+      farZ.value = on ? 0 : 1;
+      skinFirst.value = on ? 1 : 0;
+    };
     renderer.setRenderTarget(image);
-    renderer.render(scene, eye);
+    if (reverse) turn(true);
+    try {
+      renderer.render(scene, eye);
+    } finally {
+      if (reverse) turn(false);
+    }
     renderer.setRenderTarget(light);
     renderer.render(ambient, cam);
     focus(w, h, eye);

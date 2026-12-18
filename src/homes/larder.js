@@ -3,7 +3,7 @@
 // (groceries.js). The rest is told by a short list for each household, read
 // from the stories in docs/people: Ruth keeps film cold, Lou's mother
 // brings cookies on Mondays, Hal's pencils roll under the stove.
-import { add, ball, box, group, line, pi, pole } from '../render.js';
+import { add, ball, box, group, line, pi, pole, ring } from '../render.js';
 import { butcher, cell, chance, foil, half, lines, steel, tag, tape, ticket, tint } from './handy.js';
 import { hand } from '../handwriting.js';
 
@@ -73,7 +73,7 @@ cell('pan400', 1.5, (c, w, h) => lines(c, w, h, print, ['PAN 400', ['36 EXP   �
 // The deli man's grease pencil on butcher paper: what, how much, the sum.
 const deli = (key, what, lb, per) =>
   cell('deli-' + key, 1.5, (c, w, h) =>
-    lines(c, w, h, hand('benny at the deli counter', '#', 'grease'), [what, lb + ' lb   ' + (parseFloat(lb) * per).toFixed(2)]),
+    lines(c, w, h, (px) => hand('benny at the deli counter', px, 'grease'), [what, lb + ' lb   ' + (parseFloat(lb) * per).toFixed(2)]),
   );
 deli('turkey', 'turkey roll', '.52', 13.99);
 deli('ham', 'boiled ham', '.50', 11.49);
@@ -84,7 +84,7 @@ deli('bacon', 'slab bacon', '.75', 9.99);
 deli('liver', 'chicken livers', '.48', 4.99);
 deli('salami', 'felino', '.22', 21.99);
 // Masking tape and whoever wrote on it.
-const taped = (key, who, rows) => cell('tape-' + key, 2.6, (c, w, h) => lines(c, w, h, hand(who, '#', 'bold'), rows, 0.05));
+const taped = (key, who, rows) => cell('tape-' + key, 2.6, (c, w, h) => lines(c, w, h, (px) => hand(who, px, 'bold'), rows, 0.05));
 taped('soup', 'mina', ['chicken soup', 'Mon 10/26']);
 taped('sauce', 'ari', ['Ma’s gravy', '10/21']);
 taped('stock', 'asha', ['veal stock', 'do not ask']);
@@ -92,7 +92,7 @@ taped('punch', 'park', ['persimmon', 'made 10/25']);
 taped('seeds', 'fern', ['milkweed', 'in 10/12  out 1/11']);
 taped('starter', 'kay', ['rye starter', 'feed Sat']);
 taped('fix', 'dee', ['FIXER', 'mixed 10/19']);
-taped('buster', 'ken', ['Buster', 'liver, plain']);
+taped('buster', 'ken', ['Beans', 'liver, plain']);
 taped('ethel', 'ruth', ['Ethel', 'half at 6']);
 taped('clams', 'asha', ['Connie’s dish', 'give back']);
 taped('glaze', 'imani', ['piping gel', 'blue']);
@@ -334,17 +334,34 @@ const kit = {
 // Stand a row of things on a shelf 'w' wide and 'd' deep whose top is the
 // floor of this frame and whose front edge is at +d/2. What does not fit
 // is left out, so the first things in a list are the ones that matter.
-export function stand(list, w, d, seed = 0, y = 0) {
-  let x = -w / 2 + 0.025;
-  list.forEach((code, k) => {
-    const [name, arg] = code.split(':');
-    if (!kit[name]) throw Error('Nothing called ' + name);
-    const [wide, deep, make] = kit[name];
-    if (x + wide > w / 2 - 0.01) return;
-    const z = d / 2 - deep / 2 - 0.025 - chance(seed, k) * Math.max(0, d - deep - 0.07) * 0.55;
-    make(x + wide / 2, y, z, arg, seed * 31 + k);
-    x += wide + 0.012 + chance(seed, k + 50) * 0.018;
-  });
+export function stand(list, w, d, seed = 0, y = 0, pad = null) {
+  // A second row goes behind the first where the shelf is deep enough, and
+  // 'pad' is what fills a row out: nobody's shelf stops where the list does.
+  const rows = d > 0.3 ? 2 : 1;
+  let k = 0;
+  for (let r = 0; r < rows; r++) {
+    let x = -w / 2 + 0.02 + (r ? 0.04 : 0);
+    const items = r ? [] : [...list];
+    for (let guard = 0; guard < 30; guard++) {
+      let code = items.shift();
+      if (!code) {
+        if (!pad?.length) break;
+        code = pad[Math.floor(chance(seed, 90 + k) * pad.length)];
+      }
+      const [name, arg] = code.split(':');
+      if (!kit[name]) throw Error('Nothing called ' + name);
+      const [wide, deep, make] = kit[name];
+      if (x + wide > w / 2 - 0.01) {
+        if (items.length || !pad) continue;
+        break;
+      }
+      const room = Math.max(0, d / rows - deep - 0.04);
+      const z = r ? -d / 2 + deep / 2 + 0.02 + chance(seed, k) * room * 0.4 : d / 2 - deep / 2 - 0.025 - chance(seed, k) * room * 0.55;
+      make(x + wide / 2, y, z, arg, seed * 31 + k);
+      x += wide + 0.012 + chance(seed, k + 50) * 0.018;
+      k++;
+    }
+  }
 }
 
 // ---- Households ---------------------------------------------------------------
@@ -567,5 +584,396 @@ const larders = {
     crisp: ['greens', 'lemons', 'carrots'],
   },
 };
-export const larder = (key) => ({ ...plain, ...(larders[key] ?? {}) });
+
+// ---- Behind the cupboard doors and in the drawers ----------------------------
+// Printed labels of the things kept there, and the few words people wrote on
+// what they keep.
+cell('exciter', 1.6, (c, w, h) => lines(c, w, h, print, ['EXCITER LAMP', ['4 V   0.75 A   •   BRP', small, 0.7], ['FOR 16 MM SOUND', small, 0.6]]));
+cell('tides', 0.62, (c, w, h) =>
+  lines(c, w, h, small, [
+    ['THE BATTERY', print, 0.9],
+    ['OCTOBER 2026', print, 0.75],
+    '27 TU   H 3:10a  3:27p',
+    '28 WE   H 4:01a  4:19p',
+    '29 TH   H 4:52a  5:11p',
+    '30 FR   H 5:44a  6:02p',
+    '31 SA   H 6:37a  6:55p',
+    ['LOW WATER 6 H 13 M LATER', small, 0.7],
+  ]),
+);
+cell('crystals', 1.5, (c, w, h) => lines(c, w, h, serif, ['WATCH GLASSES', ['ASSORTED   •   28 TO 31 MM', small, 0.7], ['MADE IN SWITZERLAND', small, 0.55]]));
+cell('hooks', 1.25, (c, w, h) => lines(c, w, h, serif, ['HOOKS & EYES', ['No. 2   •   BLACK', small, 0.8], ['24 SETS', small, 0.7]]));
+cell('local802', 1.6, (c, w, h) =>
+  lines(c, w, h, small, [['LOCAL 802   A. F. of M.', print, 0.9], 'Associated Musicians of Greater New York', ['JUNE LEE', print, 0.9], 'Piano   •   Dues paid to Dec. 31, 2026']),
+);
+cell('ribbon', 1.3, (c, w, h) => lines(c, w, h, serif, ['ROYAL', ['TYPEWRITER RIBBON', small, 0.7], ['BLACK RECORD   •   NYLON', small, 0.6]]));
+cell('hudson', 0.7, (c, w, h) =>
+  lines(c, w, h, small, [
+    ['HUDSON LINE', print, 0.9],
+    ['Weekdays from Sept. 8', small, 0.7],
+    'POUGHKEEPSIE  5:12  6:20',
+    'BEACON  5:38  6:46',
+    'CROTON  6:04  7:12',
+    'YONKERS  6:31  7:39',
+    'HARLEM 125  6:47  7:55',
+    'GRAND CENTRAL  6:58  8:06',
+  ]),
+);
+cell('strings', 1.5, (c, w, h) => lines(c, w, h, serif, ['A STRING', ['STEEL CORE   •   MEDIUM', small, 0.7], ['VIOLA', small, 0.7]]));
+cell('cstring', 1.5, (c, w, h) => lines(c, w, h, serif, ['C STRING', ['TUNGSTEN WOUND   •   CELLO', small, 0.6], ['4/4   MEDIUM', small, 0.7]]));
+cell('gauge', 4.5, (c, w, h) => lines(c, w, h, small, ['PICA   •   AGATE   •   POINTS     6   12   18   24   30   36   42   48   54   60   66   72']));
+cell('peas', 1.1, (c, w, h) => lines(c, w, h, print, ['SPLIT', 'PEAS', ['GREEN   •   1 LB', small, 0.7]]));
+cell('candles', 1.6, (c, w, h) => lines(c, w, h, print, ['BIRTHDAY', 'CANDLES', ['24 WITH HOLDERS', small, 0.6]]));
+cell('ferry', 1.6, (c, w, h) => lines(c, w, h, small, [['CITY OF NEW YORK', small, 0.8], ['DEPARTMENT OF TRANSPORTATION', small, 0.55], ['DECKHAND', print, 1], 'V. LOW   No. 40417']));
+cell('pins', 1.3, (c, w, h) => lines(c, w, h, serif, ['DRESSMAKER PINS', ['No. 17   •   1 1/16 IN.', small, 0.7], ['ONE QUARTER POUND', small, 0.6]]));
+cell('gaffer', 1.8, (c, w, h) => lines(c, w, h, print, ['GAFFER TAPE', ['2 IN.  x  55 YD   •   BLACK', small, 0.7]]));
+cell('safelight', 1.6, (c, w, h) => lines(c, w, h, print, ['SAFELIGHT FILTER', ['OC  LIGHT AMBER', small, 0.75], ['FOR B&W PAPER', small, 0.6]]));
+cell('pencils', 1.6, (c, w, h) => lines(c, w, h, print, ['DRAWING PENCILS', ['2B   •   ONE DOZEN', small, 0.75]]));
+cell('tacks', 1.3, (c, w, h) => lines(c, w, h, print, ['THUMB TACKS', ['STEEL   •   100', small, 0.75]]));
+cell('seedtin', 1.7, (c, w, h) => lines(c, w, h, print, ['TWIST TIES', ['PAPER WIRE   •   4 IN.', small, 0.7]]));
+taped('ethel2', 'ruth', ['Ethel', 'vet Tues 10']);
+taped('timer', 'littlelou', ['ticks', 'upside down']);
+taped('fuses', 'sol', ['15 amp', 'kitchen']);
+taped('keys', 'mina', ['Dinah', 'spare']);
+taped('roof', 'theo', ['roof door', 'not yours']);
+taped('fixer2', 'dee', ['stop bath', 'old']);
+taped('rao', 'asha', ['red cello', 'for the eye']);
+taped('gels', 'lights', ['R26  R80', 'cut 4']);
+
+const gold = 0xc98c39,
+  china = 0xf3ecdf;
+function plates(x, y, z, a, k) {
+  const c = [china, 0xe9e0c8, 0xdde6e8][Math.floor(chance(k) * 3)];
+  for (let j = 0; j < 6; j++) pole(x, y + 0.006 + j * 0.0115, z, 0.118 - 0.003 * (j % 2), 0.011, j % 2 ? tint(c, 0.94) : c, 'white', 'porcelain');
+  ring(x, y + 0.071, z, 0.1, 0.005, a === 'gold' ? gold : 0x3b5f8a, half, 0, 'porcelain');
+}
+function bowls(x, y, z, a, k) {
+  const c = [0xe9e0c8, 0xb9cbd2, 0xe3b86c][Math.floor(chance(k) * 3)];
+  for (let j = 0; j < 3; j++) add('cap', x, y + 0.03 + j * 0.016, z, 0.15, 0.06, 0.15, c, 'white', pi, 0, 0, 'porcelain');
+}
+function cups(x, y, z, a, k) {
+  for (let j = 0; j < 3; j++) {
+    const c = [china, 0x9a3429, 0x2f5d8c, 0x3f7a4c][Math.floor(chance(k, j) * 4)];
+    pole(x + (j - 1) * 0.085, y + 0.045, z, 0.037, 0.09, c, 'white', 'porcelain');
+    ring(x + (j - 1) * 0.085 + 0.04, y + 0.05, z, 0.022, 0.004, c, 0, 0, 'porcelain');
+  }
+}
+function glasses(x, y, z, a, k) {
+  for (let j = 0; j < 4; j++) pole(x + (j - 1.5) * 0.068, y + 0.06, z + (j % 2) * 0.02, 0.032, 0.12, 0xdfe8e6, 'white', 'dew');
+}
+function pan(x, y, z, a, k) {
+  pole(x - 0.05, y + 0.02, z, 0.12, 0.04, 0x26231f, 'white', 'metal');
+  box(x + 0.13, y + 0.035, z, 0.18, 0.016, 0.03, 0x26231f, 'white', 0, 0, 0.12);
+}
+function colander(x, y, z) {
+  add('cap', x, y + 0.05, z, 0.22, 0.1, 0.22, 0xc9ccce, 'white', pi, 0, 0, 'metal');
+  for (const s of [-1, 1]) ring(x + s * 0.115, y + 0.09, z, 0.02, 0.004, steel);
+}
+function roaster(x, y, z, a, k) {
+  // Speckled enamel, the lid on.
+  const c = a === 'black' ? 0x232220 : 0x1f2e4a;
+  box(x, y + 0.04, z, 0.34, 0.08, 0.22, c, 'white', 0, 0, 0, 'porcelain');
+  add('cap', x, y + 0.095, z, 0.33, 0.04, 0.21, c, 'white', 0, 0, 0, 'porcelain');
+  pole(x, y + 0.12, z, 0.02, 0.02, c);
+}
+function sheet(x, y, z, a, k) {
+  box(x, y + 0.006, z, 0.36, 0.012, 0.25, 0x9a9c99, 'white', 0, 0, 0, 'metal');
+  if (a === 'cookies') for (let j = 0; j < 9; j++) pole(x - 0.11 + (j % 3) * 0.11, y + 0.016, z - 0.07 + Math.floor(j / 3) * 0.07, 0.028, 0.009, 0xc99a55);
+}
+function caketin(x, y, z, a, k) {
+  const c = [0xa8322a, 0x2f5d8c, 0xc9ccce][Math.floor(chance(k) * 3)];
+  pole(x, y + 0.045, z, 0.11, 0.09, c, 'white', 'metal');
+  pole(x, y + 0.093, z, 0.113, 0.01, tint(c, 0.85), 'white', 'metal');
+}
+function bucket(x, y, z, a, k) {
+  pole(x, y + 0.12, z, 0.11, 0.24, 0x9da1a3, 'white', 'metal');
+  ring(x, y + 0.24, z, 0.11, 0.005, 0x6f7375, half, 0, 'metal');
+  add('cushion', x, y + 0.235, z, 0.17, 0.04, 0.15, 0xe8d9a8);
+}
+function brush(x, y, z) {
+  box(x, y + 0.02, z, 0.2, 0.025, 0.055, 0xb98a4e, 'wood');
+  box(x, y + 0.006, z, 0.19, 0.012, 0.05, 0x2a2624);
+}
+function bleach(x, y, z) {
+  group(x, y, z, 0.3, () => {
+    pole(0, 0.11, 0, 0.042, 0.22, 0xf1ede0);
+    pole(0, 0.23, 0, 0.018, 0.02, 0x2f5d8c);
+    ticket('bleach', 0, 0.1, 0.043, 0.06, 0x2f5d8c);
+  });
+}
+function scour(x, y, z) {
+  pole(x, y + 0.07, z, 0.038, 0.14, 0x3f7a4c, 'white', 'metal');
+  ticket('scour', x, y + 0.07, z + 0.039, 0.05, 0xe6c44f);
+}
+function soda(x, y, z) {
+  box(x, y + 0.06, z, 0.09, 0.12, 0.055, 0xd23a2a);
+  ticket('soda', x, y + 0.06, z + 0.0285, 0.07, 0xe6c44f);
+}
+function matches(x, y, z) {
+  box(x, y + 0.012, z, 0.11, 0.024, 0.06, 0xe0c46a);
+  ticket('matches', x, y + 0.0245, z, 0.08, 0xb3261c, 0, -half);
+}
+function cutlery(x, y, z, a, k) {
+  // A wooden tray of four bays: forks, knives, spoons, the odd one out.
+  box(x, y + 0.004, z, 0.3, 0.008, 0.26, 0xc9a26e, 'wood');
+  for (let j = 0; j < 5; j++) box(x - 0.15 + j * 0.075, y + 0.025, z, 0.006, 0.04, 0.26, 0xc9a26e, 'wood');
+  for (let j = 0; j < 4; j++)
+    for (let n = 0; n < 4; n++)
+      box(x - 0.112 + j * 0.075 + (n - 1.5) * 0.012, y + 0.012 + n * 0.002, z, 0.012, 0.004, j === 1 ? 0.2 : 0.17, steel, 'white', 0, 0, 0, 'metal');
+}
+function towels(x, y, z, a, k) {
+  for (let j = 0; j < 3; j++) box(x, y + 0.012 + j * 0.022, z, 0.2, 0.021, 0.14, [0xe9e2cf, 0xc94f3f, 0x6c8aa8][(j + k) % 3], 'pinetwill', 0.05 * (j - 1));
+}
+function candles(x, y, z, a, k) {
+  for (let j = 0; j < 4; j++) add('pole', x, y + 0.011 + (j % 2) * 0.02, z - 0.03 + j * 0.02, 0.02, 0.24, 0.02, 0xf4efe2, 'white', 0, 0.06 * j, half);
+}
+function twine(x, y, z) {
+  ball(x, y + 0.035, z, 0.075, 0.07, 0.075, 0xc8ad7a);
+  line(x + 0.03, y + 0.02, z, x + 0.11, y + 0.002, z + 0.04, 0.0015, 0xc8ad7a);
+}
+function bands(x, y, z) {
+  ball(x, y + 0.025, z, 0.05, 0.048, 0.05, 0x9c5a3a);
+}
+function key(x, y, z, a, k) {
+  box(x, y + 0.002, z, 0.05, 0.003, 0.012, gold, 'white', 0.3, 0, 0, 'metal');
+  ring(x - 0.03, y + 0.003, z - 0.01, 0.012, 0.003, gold, half, 0, 'metal');
+  if (a) ticket('tape-' + a, x + 0.04, y + 0.002, z + 0.02, 0.05, 0xf1e8d6, 0.5, -half);
+}
+function cells(x, y, z) {
+  for (let j = 0; j < 4; j++) add('pole', x, y + 0.008, z - 0.03 + j * 0.017, 0.015, 0.05, 0.015, j % 2 ? 0xc9a23c : 0x2a2624, 'white', 0, 0, half);
+}
+function torch(x, y, z, a, k) {
+  // A flashlight; the battery is flat.
+  add('pole', x, y + 0.02, z, 0.04, 0.17, 0.04, a === 'red' ? 0x8e2219 : 0x9da1a3, 'white', 0, 0.2, half, 'metal');
+  add('pole', x + 0.09, y + 0.022, z + 0.018, 0.05, 0.03, 0.05, 0x9da1a3, 'white', 0, 0.2, half, 'metal');
+}
+function timer(x, y, z, a, k) {
+  // The egg timer that still ticks if you hold it upside down.
+  pole(x, y + 0.03, z, 0.04, 0.06, 0xf1e3b8);
+  pole(x, y + 0.062, z, 0.036, 0.006, 0xd23a2a);
+  ticket('tape-timer', x, y + 0.03, z + 0.041, 0.06);
+}
+function card(x, y, z, a, k) {
+  // A printed card or folder lying flat.
+  ticket(a, x, y + 0.002, z, 0.11, 0xf1ead2, (chance(k) - 0.5) * 0.4, -half);
+}
+function slip(x, y, z, a, k) {
+  ticket(a, x, y + 0.002, z, 0.075, 0xf1ead2, (chance(k) - 0.5) * 0.5, -half);
+}
+function carton1(x, y, z, a, k) {
+  // A small printed carton: a lamp, a ribbon, a box of pins.
+  const c = { exciter: 0xd9c38a, ribbon: 0x6b2a20, hooks: 0x2f3e57, pins: 0xb3261c, candles: 0xf0b8c0, pencils: 0x2f5d3a, tacks: 0xd9a13b, crystals: 0x3b4f6b, safelight: 0xa13b20, seedtin: 0x5f7a3a, gaffer: 0x2a2624 }[a] ?? 0xd9c38a;
+  box(x, y + 0.016, z, 0.1, 0.032, 0.065, c);
+  ticket(a, x, y + 0.0325, z, 0.085, tint(c, 1.6), 0, -half, 0, 1.04);
+}
+function spool(x, y, z, a, k) {
+  pole(x, y + 0.012, z, 0.035, 0.024, a === 'tape' ? 0x2a2624 : 0x9da1a3, 'white', 'metal');
+}
+function pencil(x, y, z, a, k) {
+  add('pole', x, y + 0.004, z, 0.008, 0.18, 0.008, a === 'green' ? 0x3d7a4c : 0xe6b33a, 'white', 0, (chance(k) - 0.5) * 0.8, half);
+}
+function lens(x, y, z) {
+  // A watchmaker's loupe.
+  add('cap', x, y + 0.018, z, 0.03, 0.036, 0.03, 0x232220, 'white', 0, 0, half);
+}
+function divider(x, y, z) {
+  line(x, y + 0.004, z, x + 0.15, y + 0.004, z - 0.02, 0.0025, gold, 'pole', 'white', 'metal');
+  line(x, y + 0.004, z, x + 0.15, y + 0.004, z + 0.02, 0.0025, gold, 'pole', 'white', 'metal');
+}
+function ticketPunch(x, y, z) {
+  // A conductor's ticket punch.
+  line(x, y + 0.008, z, x + 0.14, y + 0.008, z + 0.02, 0.006, 0x8d9193, 'pole', 'white', 'metal');
+  line(x, y + 0.008, z, x + 0.13, y + 0.008, z - 0.03, 0.006, 0x8d9193, 'pole', 'white', 'metal');
+  ring(x + 0.004, y + 0.008, z, 0.012, 0.004, 0x8d9193, half, 0, 'metal');
+}
+function stock(x, y, z) {
+  // Heavy cream card with a deckle round the edge.
+  for (let j = 0; j < 4; j++) box(x + j * 0.003, y + 0.002 + j * 0.0012, z - j * 0.002, 0.14, 0.0011, 0.09, 0xf4ead2);
+}
+function type(x, y, z) {
+  // Two pieces of foundry type, sevens.
+  for (let j = 0; j < 2; j++) box(x + j * 0.012, y + 0.0045, z, 0.008, 0.009, 0.024, 0x8b8f92, 'white', 0, 0, half, 'metal');
+}
+function tips(x, y, z) {
+  for (let j = 0; j < 6; j++) add('cap', x + (j % 3) * 0.022, y + 0.008, z + Math.floor(j / 3) * 0.024, 0.016, 0.03, 0.016, steel, 'white', 0, 0, half, 'metal');
+}
+function fittings(x, y, z) {
+  // Shackles and brass thimbles, put away again.
+  for (let j = 0; j < 5; j++) ring(x + (j % 3) * 0.026, y + 0.004, z + Math.floor(j / 3) * 0.03, 0.012, 0.0035, gold, half, 0, 'metal');
+}
+function chopstick(x, y, z) {
+  add('pole', x, y + 0.004, z, 0.007, 0.23, 0.007, 0xc49969, 'white', 0, 0.1, half);
+}
+function cones(x, y, z) {
+  // Pine nuts and cinnamon in twists of paper.
+  add('cushion', x, y + 0.02, z, 0.08, 0.04, 0.06, 0xf1e8d6);
+  for (let j = 0; j < 3; j++) add('pole', x + 0.08, y + 0.008 + j * 0.01, z, 0.012, 0.09, 0.012, 0x8a4a22, 'white', 0, 0.3, half);
+}
+function socks(x, y, z, a, k) {
+  for (let j = 0; j < 6; j++) ball(x - 0.08 + (j % 3) * 0.08, y + 0.03, z - 0.04 + Math.floor(j / 3) * 0.08, 0.08, 0.055, 0.07, [0x2a2a33, 0x6c5a48, 0x9a3429, 0xd9d2c0][(j + k) % 4]);
+}
+function folded(x, y, z, a, k) {
+  // Sweaters, or shirts, folded the way the shop folded them.
+  const c = a ? +a : [0x5f6b4a, 0x8e2219, 0x2f3e57, 0xc9b28f][k % 4];
+  for (let j = 0; j < 3; j++) box(x, y + 0.02 + j * 0.04, z, 0.3, 0.038, 0.24, j % 2 ? tint(c, 0.85) : c, 'pinetwill');
+}
+function linen(x, y, z, a, k) {
+  for (let j = 0; j < 4; j++) box(x, y + 0.012 + j * 0.022, z, 0.34, 0.021, 0.24, j % 2 ? 0xf4efe2 : 0xe9dfc9, 'pinetwill');
+}
+function letters(x, y, z, a, k) {
+  group(x, y, z, (chance(k) - 0.5) * 0.4, () => {
+    for (let j = 0; j < 7; j++) box(0, 0.003 + j * 0.004, 0, 0.16, 0.003, 0.095, [0xf4ead2, 0xdfe6ee, 0xf1e3b8][j % 3], 'white', 0.04 * (j % 3));
+    line(-0.08, 0.031, 0, 0.08, 0.031, 0, 0.002, 0xb3261c);
+    line(0, 0.031, -0.048, 0, 0.031, 0.048, 0.002, 0xb3261c);
+  });
+}
+function snaps(x, y, z, a, k) {
+  // Snapshots, loose, the top ones curling.
+  for (let j = 0; j < (a === 'many' ? 9 : 4); j++) {
+    const i = Math.floor(chance(k, j) * 16);
+    add('plane', x + (chance(k, j + 9) - 0.5) * 0.12, y + 0.002 + j * 0.0012, z + (chance(k, j + 20) - 0.5) * 0.08, 0.09, 0.09, 1, i, 'neighbours', -half, (chance(k, j + 30) - 0.5) * 1.2, 0, 'silverprint');
+  }
+}
+function game(x, y, z, a, k) {
+  // A box of chessmen, the lid off.
+  box(x, y + 0.025, z, 0.24, 0.05, 0.13, 0x6b3a22, 'wood');
+  for (let j = 0; j < 16; j++) pole(x - 0.1 + (j % 8) * 0.028, y + 0.055, z - 0.03 + Math.floor(j / 8) * 0.06, 0.009, 0.03, j < 8 ? 0xe9dfc9 : 0x2a2624);
+}
+function shoes(x, y, z, a, k) {
+  const c = a ? +a : 0x2a2220;
+  for (const s of [-1, 1]) add('cushion', x + s * 0.06, y + 0.04, z, 0.09, 0.08, 0.26, c, 'white', 0, 0.1 * s, 0);
+}
+function hat(x, y, z, a, k) {
+  pole(x, y + 0.06, z, 0.19, 0.12, a ? +a : 0xd9c8a8);
+  pole(x, y + 0.124, z, 0.192, 0.008, 0x8e2219);
+}
+function scorecard(x, y, z) {
+  box(x, y + 0.002, z, 0.2, 0.002, 0.13, 0xf4ead2, 'white', 0.2);
+  for (let j = 0; j < 6; j++) box(x, y + 0.0032, z - 0.05 + j * 0.02, 0.18, 0.0004, 0.0015, 0x2f5d8c, 'white', 0.2);
+}
+Object.assign(kit, {
+  plates: [0.25, 0.25, plates],
+  bowls: [0.16, 0.16, bowls],
+  cups: [0.26, 0.08, cups],
+  glasses: [0.27, 0.09, glasses],
+  pan: [0.38, 0.25, pan],
+  colander: [0.27, 0.22, colander],
+  roaster: [0.35, 0.23, roaster],
+  sheet: [0.37, 0.26, sheet],
+  caketin: [0.23, 0.23, caketin],
+  bucket: [0.23, 0.23, bucket],
+  brush: [0.21, 0.06, brush],
+  bleach: [0.09, 0.09, bleach],
+  scour: [0.08, 0.08, scour],
+  soda: [0.1, 0.06, soda],
+  matches: [0.12, 0.07, matches],
+  cutlery: [0.31, 0.27, cutlery],
+  towels: [0.21, 0.15, towels],
+  candles: [0.25, 0.09, candles],
+  twine: [0.13, 0.09, twine],
+  bands: [0.06, 0.06, bands],
+  key: [0.1, 0.05, key],
+  cells: [0.06, 0.07, cells],
+  torch: [0.19, 0.06, torch],
+  timer: [0.09, 0.09, timer],
+  card: [0.13, 0.12, card],
+  slip: [0.09, 0.08, slip],
+  carton: [0.11, 0.07, carton1],
+  spool: [0.08, 0.08, spool],
+  pencil: [0.19, 0.03, pencil],
+  loupe: [0.05, 0.05, lens],
+  dividers: [0.16, 0.06, divider],
+  punch: [0.15, 0.07, ticketPunch],
+  stock: [0.16, 0.1, stock],
+  type: [0.04, 0.03, type],
+  tips: [0.08, 0.06, tips],
+  fittings: [0.08, 0.07, fittings],
+  chopstick: [0.24, 0.02, chopstick],
+  cones: [0.18, 0.07, cones],
+  socks: [0.25, 0.16, socks],
+  folded: [0.31, 0.25, folded],
+  linen: [0.35, 0.25, linen],
+  letters: [0.17, 0.11, letters],
+  snaps: [0.2, 0.14, snaps],
+  game: [0.25, 0.14, game],
+  shoes: [0.22, 0.27, shoes],
+  hat: [0.4, 0.4, hat],
+  scorecard: [0.21, 0.14, scorecard],
+});
+
+// What every kitchen has, and what each household has besides. Lists follow
+// the household tables above: 'pots' the floor and shelf of the cupboard by
+// the range, 'sink' what stands round the trap, 'oven' the rack, 'junk' the
+// drawer everybody has, 'cloths' the drawer of tea towels, 'chest' four
+// drawers of a chest by the bed, 'board' the three drawers of a sideboard.
+const usual = {
+  pots: [['pot', 'pan', 'colander'], ['bowls', 'caketin', 'sheet']],
+  sink: ['bucket', 'bleach', 'scour', 'brush', 'soda'],
+  oven: ['sheet'],
+  junk: ['matches', 'twine', 'bands', 'cells', 'candles'],
+  cloths: ['towels', 'towels'],
+  chest: [['socks'], ['folded'], ['folded'], ['letters']],
+  board: [['linen', 'candles'], ['cutlery', 'matches'], ['letters', 'snaps']],
+  dishes: [['plates', 'bowls', 'plates'], ['cups', 'glasses', 'cups']],
+};
+const kept = {
+  ruth: { junk: ['carton:exciter', 'spool:tape', 'key:ethel2', 'matches', 'twine'], oven: ['roaster:black'], chest: [['socks'], ['folded'], ['folded:2236962'], ['snaps', 'letters']] },
+  lou: { junk: ['card:tides', 'dividers', 'twine', 'matches', 'bands'], oven: ['sheet:cookies'], board: [['linen'], ['cutlery'], ['letters', 'snaps']] },
+  iris: { junk: ['pencil', 'pencil', 'candles', 'matches', 'bands', 'twine'], oven: ['sheet'], chest: [['socks'], ['folded:8462114'], ['folded'], ['snaps', 'letters']] },
+  sol: { junk: ['carton:crystals', 'loupe', 'key:fuses', 'matches', 'cells'], oven: ['roaster'] },
+  mina: { junk: ['carton:hooks', 'key:keys', 'twine', 'matches', 'bands'], oven: ['roaster'], chest: [['socks'], ['folded:3826227'], ['folded:15132098'], ['letters', 'snaps']] },
+  june: { junk: ['card:local802', 'matches', 'candles', 'bands'], oven: ['sheet'], chest: [['socks'], ['folded:1710618'], ['shoes:9056800'], ['letters', 'snaps']] },
+  artie: { junk: ['carton:ribbon', 'stock', 'pencil', 'matches', 'bands'], oven: ['caketin'] },
+  ed: { junk: ['card:hudson', 'punch', 'matches', 'cells', 'twine'], oven: ['sheet'], chest: [['socks'], ['folded:2763306'], ['folded'], ['scorecard', 'letters']] },
+  0: { junk: ['carton:pencils', 'key:roof', 'matches', 'bands', 'cells'], pots: [['pot', 'pan', 'colander'], ['plates', 'carton:peas']], oven: ['caketin'] },
+  zoe: { junk: ['carton:strings', 'pencil', 'matches', 'bands'], oven: ['sheet'], board: [['linen'], ['folded:9055298', 'socks'], ['letters']] },
+  ken: { junk: ['card:gauge', 'type', 'matches', 'twine'], oven: ['roaster:black'], board: [['linen'], ['cutlery'], ['letters', 'stock']] },
+  2: { junk: ['timer', 'torch', 'matches', 'bands', 'cells'], oven: ['sheet:cookies'], board: [['linen'], ['snaps:many', 'snaps:many'], ['letters', 'pencil']] },
+  3: { junk: ['cones', 'carton:pins', 'matches', 'twine'], oven: ['roaster'], board: [['linen', 'candles'], ['folded:12884292'], ['letters', 'snaps']] },
+  jules: { junk: ['torch', 'matches', 'cells', 'bands', 'candles'], oven: ['sheet'], board: [['linen'], ['folded:4810875', 'socks'], ['letters']] },
+  imani: { junk: ['carton:candles', 'tips', 'matches', 'twine'], oven: ['caketin', 'caketin'], board: [['linen'], ['towels'], ['letters']] },
+  5: { junk: ['carton:seedtin', 'twine', 'matches', 'bands'], oven: ['sheet'] },
+  6: { junk: ['fittings', 'twine', 'matches', 'cells'], oven: ['roaster'] },
+  7: { junk: ['card:ferry', 'twine', 'matches', 'candles'], oven: ['roaster'] },
+  8: { junk: ['carton:cstring', 'matches', 'candles', 'bands'], oven: ['caketin'], board: [['linen', 'candles'], ['cutlery'], ['letters', 'snaps']] },
+  9: { junk: ['carton:pins', 'carton:hooks', 'matches', 'twine'], oven: ['sheet'] },
+  10: { junk: ['type', 'carton:tacks', 'matches', 'twine', 'bands'], oven: ['sheet'] },
+  hal: { junk: ['matches', 'pencil:green', 'twine', 'cells'], oven: ['sheet'], board: [['linen'], ['socks', 'folded'], ['letters']] },
+  mel: { junk: ['chopstick', 'pencil', 'matches', 'bands'], oven: ['sheet'], board: [['linen'], ['folded', 'scorecard'], ['letters']] },
+  12: { junk: ['carton:pencils', 'matches', 'bands', 'candles'], oven: ['caketin'], board: [['linen'], ['game'], ['letters', 'snaps']] },
+  13: { junk: ['carton:safelight', 'key:fixer2', 'matches', 'cells'], oven: ['sheet'], board: [['linen'], ['snaps:many'], ['letters']] },
+  14: { junk: ['carton:gaffer', 'key:gels', 'matches', 'bands'], oven: ['sheet'], board: [['linen'], ['shoes:15184328', 'socks'], ['letters']] },
+  15: { junk: ['torch:red', 'key:rao', 'matches', 'twine'], oven: ['sheet', 'caketin'], board: [['linen'], ['cutlery'], ['letters', 'snaps']] },
+};
+export const larder = (key) => ({ ...plain, ...usual, ...(larders[key] ?? {}), ...(kept[key] ?? {}) });
+
+// A cupboard shelf: 'what' is pots, sink, oven, dry or dishes; 'k' the shelf
+// counted from the floor of the cupboard.
+const fillers = {
+  cold: ['jar:12', 'jar:17', 'bot:61', 'takeout', 'bowl', 'cheese', 'mustard', 'plate', 'jar:21'],
+  dry: ['tin:50', 'tin:53', 'tin:56', 'box:3', 'box:31', 'jar:24', 'tins:57', 'box:7'],
+  door: ['jar:15', 'mustard', 'bot:63', 'jar:22'],
+};
+export { fillers };
+export function cupboardStock(key, what, k, w, d, seed = 0) {
+  const l = larder(key);
+  const list =
+    what === 'pots'
+      ? l.pots[k]
+      : what === 'sink'
+        ? l.sink
+        : what === 'oven'
+          ? l.oven
+          : what === 'dry'
+            ? (l.dry[1 - k] ?? l.dishes[1])
+            : (l.dishes[k] ?? l.dry[0]);
+  stand(list ?? [], w, d, seed * 7 + k, 0, what === 'dry' ? fillers.dry : null);
+}
+// What lies in a drawer whose floor is y = 0 of this frame: 'what' is
+// cutlery, junk or cloths, or a list of its own.
+export function drawerStock(key, what, w, d, h, seed = 0) {
+  const l = larder(key);
+  const list = Array.isArray(what) ? what : what === 'cutlery' ? ['cutlery', 'cutlery'] : what === 'junk' ? l.junk : l.cloths;
+  stand(list, w, d, seed * 13 + 5);
+}
 export { tin, jar, bottle, carton, kit };

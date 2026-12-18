@@ -45,4 +45,4 @@ It took me three tries to get my hands the right distance apart for the first ch
 Somewhere near the bottom of the page I felt a hand on my shoulder. Esther’s mother had come up behind me.
 
 “Give me a little nod,” she whispered, “when you want me to turn.”
-<!-- keepsake ["THE REST OF IT","Start at the pencil line.","Give me a little nod.","ticket","#9D353E"] -->
+<!-- keepsake ["THE REST OF IT","Esther: bar 41, slower in","Liang twins Tues. 4:30","ticket","#9D353E"] -->

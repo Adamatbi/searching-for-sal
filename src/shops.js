@@ -94,7 +94,7 @@ function crate(x, y, z, k) {
       0.32,
       0.142,
       0xffefd3,
-      label('cost' + k, ['MACOUN $2', 'PEARS  $1', 'PUMPKINS'][k], '#dec398', '#281d10', 'hand:benny at the deli counter:felt', 2.4),
+      label('cost' + k, ['MACOUN $2', 'PEARS  $1', 'SUGAR PIE $3'][k], '#dec398', '#281d10', 'hand:benny at the deli counter:felt', 2.4),
       pi / 2,
       0,
       -0.04,
@@ -377,6 +377,21 @@ function market() {
           'GENOA',
           'HAM',
         ][j + 3 + layer * 6];
+        // Same prices as the grease-pencil wrappers in the flats' fridges.
+        const cards = {
+          EDAM: 'EDAM|$10.99 / lb',
+          CHEDDAR: 'VERMONT CHEDDAR|$11.99 / lb',
+          BRIE: 'BRIE|$16.99 / lb',
+          GOUDA: 'AGED GOUDA|$12.99 / lb',
+          ASIAGO: 'ASIAGO|$14.99 / lb',
+          FONTINA: 'FONTINA|$15.99 / lb',
+          SALAMI: 'FELINO|$21.99 / lb',
+          TURKEY: 'TURKEY ROLL|$13.99 / lb',
+          CAPICOLA: 'HOT CAPICOLA|$17.99 / lb',
+          ROAST: 'ROAST BEEF|$16.99 / lb',
+          GENOA: 'GENOA|$13.99 / lb',
+          HAM: 'BOILED HAM|$11.49 / lb',
+        };
         box(x, y + 0.066, -0.149, 0.24, 0.118, 0.018, brass);
         plane(
           x,
@@ -385,7 +400,7 @@ function market() {
           0.223,
           0.097,
           cream,
-          label(text, text + '|$' + (7 + ((j + 4) % 5)) + '.99 / lb', '#fff0ca', '#3f2615', 'Georgia', 2.26),
+          label(text, cards[text], '#fff0ca', '#3f2615', 'Georgia', 2.26),
           0,
           0,
           0,
@@ -396,7 +411,7 @@ function market() {
     plane(0, 1.108, -0.052, 3.128, 0.641, cream, 'white', 0, 0, 0, 'vitrine');
     box(0, 1.46, -0.46, 3.29, 0.04, 0.86, brass);
     box(0, 1.955, -0.831, 1.584, 0.334, 0.039, brass);
-    plane(0, 1.955, -0.81, 1.56, 0.31, 0xffffff, label('deli', 'DELICATESSEN', '#381812'), 0, 0, 0, 'sign');
+    plane(0, 1.955, -0.81, 1.56, 0.31, 0xffffff, label('deli', 'TAKE A NUMBER   •   CARDS $10 MIN.', '#381812'), 0, 0, 0, 'sign');
     plane(
       0,
       1.955,
@@ -428,7 +443,7 @@ function market() {
       'A. North   /   50|Pastrami on rye|No pickle this time',
       'Unit truck   /   south end|12 egg sandwiches|3 extra coffees',
       'Ellison   /   44|2 turkey on rolls|Mustard on the side',
-      'Sal   /   cab stand|Half a pound of Swiss|Save the crumbs',
+      'Benedetto   /   cab|Ham & Swiss on a roll|Pick up 4:30',
     ];
     for (const [j, name] of tickets.entries()) {
       const x = 0.938 - j * 0.53,

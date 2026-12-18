@@ -47,4 +47,4 @@ Sal laid a folded twenty on the rug.
 Lucy took the twenty. She went down to the corner for coffee and came back with a paper sack of buttered rolls. Sol put out three plates on the floor.
 
 While they ate, a small red planet came round into the light. Sol borrowed a pair of Lucy’s glasses and bent close. On the far side of Mars, up to her ankles in red dust, a little girl in one sock had her arm out for a cab.
-<!-- keepsake ["AROUND THE BLOCK","Six cabs by Christmas","Windows extra. Love, Lu","specs","#BE692F"] -->
+<!-- keepsake ["AROUND THE BLOCK","Herschede: E weight, 11/6","Farkas wants delivery rec.","specs","#BE692F"] -->

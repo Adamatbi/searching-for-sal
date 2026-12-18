@@ -23,7 +23,7 @@ import { variation } from '../street-trees.js';
 import { ink, flat, paperOnWall, photograph, framed, ellipse, stains } from '../printshop.js';
 import { handhold } from '../perches.js';
 import { armchair, carpet, wallBooks, stack, standardLamp } from './interiors.js';
-import { pinned, note, pencil, envelope, cup } from './post.js';
+import { pencil, envelope, cup, jot } from './post.js';
 import { eased } from '../edges.js';
 const half = pi / 2,
   tau = pi * 2,
@@ -341,23 +341,31 @@ export function fern() {
     );
   }
   // Fern's drawing of a bench, the view from the window above.
-  note(
+  jot(
     'bench42',
     -2.217,
     0.784,
     -4.893,
     0.298,
     0.047,
-    'Anthony  /   week 8',
-    'The old man came back today.|He feeds one pigeon by name.',
-    4,
-    (c, r) => {
-      c.fillStyle = '#5f4c2a';
-      for (let i = 0; i < 5; i++) c.fillRect(138, 295 + i * 21, 386, 15);
-      for (let i = 0; i < 8; i++) ellipse(c, r(270, 560), r(421, 515), 13, 19, '#707171', i);
-      ellipse(c, 259, 331, 67, 54, '#876940');
-      ellipse(c, 259, 331, 61, 16, '#705128');
-      ellipse(c, 277, 308, 42, 37, '#b58651');
+    'spiral',
+    'Platanus x acerifolia, Hudson at Perry|wk 8 — bark off on the south side|bench, 7:40 a.m.: the same man, one pigeon',
+    {
+      who: 'fern',
+      pen: 'brown',
+      draw: (c, w, h, writing) => {
+        if (!writing) return;
+        // The bench and the bird, from the window above, in a few strokes.
+        c.lineWidth = 2.5;
+        for (let i = 0; i < 4; i++) c.strokeRect(150, 250 + i * 17, 330, 11);
+        c.beginPath();
+        c.ellipse(260, 236, 44, 30, 0, 0, 7);
+        c.moveTo(410, 336);
+        c.ellipse(400, 336, 13, 9, 0.3, 0, 7);
+        c.moveTo(414, 330);
+        c.arc(412, 326, 6, 0, 7);
+        c.stroke();
+      },
     },
   );
   group(-4.648, 0, -4.661, half, () => {
@@ -446,16 +454,17 @@ export function darkroom() {
     for (let j = 0; j < 5; j++) ring(0.104, 1.406 + j * 0.008, 0.053, 0.067, 0.002, steel, half);
     line(0.209, 1.682, -0.012, 0.338, 1.682, -0.012, 0.014, iron);
     line(0.338, 1.682, -0.012, 0.357, 1.682, -0.012, 0.063, steel);
-    note(
+    // Printing notes on the negative sleeve's envelope.
+    jot(
       'contact4',
       -0.327,
       0.855,
       0.078,
       0.23,
       0.02,
-      'DARKROOM   /   27',
-      'Before frame one.|Enlarge the elbow in 7.|Sunday   10 am|Two soft pencils for Gia.|One roll of film for me.',
-      6,
+      'kraft',
+      'Roll 27  Tri-X at 400, D-76 1:1, 9 1/2 min|fr. 7: 8x10, grade 3, 14 sec, hold back elbow 3|fr. 12: grade 2 1/2, burn sky 6|Gia: 2 of fr. 7, 5x7',
+      { who: 'dee', pen: 'pencil', head: 'NEGATIVES|do not bend' },
     );
   });
   for (let j = 0; j < 3; j++) {
@@ -472,43 +481,49 @@ export function darkroom() {
 }
 export function proofMail(n, s) {
   if (n === 5) {
-    note(
+    jot(
       'field41',
       0.494,
       0.802,
       0.144,
       0.244,
       -0.107,
-      'FIELD NOTES   /    41',
-      'Hudson, north pit. Ginkgo.|Also a small brass boat|down in the gutter.',
-      0,
-      (c) => {
-        c.fillStyle = '#ad791d';
-        c.beginPath();
-        c.moveTo(321, 508);
-        c.lineTo(355, 426);
-        c.quadraticCurveTo(226, 373, 297, 338);
-        c.lineTo(364, 328);
-        c.lineTo(369, 366);
-        c.lineTo(383, 328);
-        c.quadraticCurveTo(516, 354, 422, 391);
-        c.lineTo(355, 427);
-        c.fill();
+      'graph',
+      'No. 41   Ginkgo biloba (male), tree pit|Hudson St. north of Perry, Oct. 27|leaves 60% gold, all down by Fri.?|in the gutter by the pit: a little brass boat',
+      {
+        who: 'fern',
+        pen: 'brown',
+        loose: 1.2,
+        draw: (c, w, h, writing) => {
+          if (!writing) return;
+          c.globalAlpha = 0.7;
+          c.beginPath();
+          c.moveTo(300, 420);
+          c.lineTo(330, 350);
+          c.quadraticCurveTo(220, 305, 280, 280);
+          c.lineTo(340, 272);
+          c.lineTo(345, 304);
+          c.lineTo(357, 272);
+          c.quadraticCurveTo(470, 294, 390, 325);
+          c.lineTo(330, 351);
+          c.fill();
+          c.globalAlpha = 1;
+        },
       },
     );
     return true;
   }
   if (n === 13) {
-    note(
+    jot(
       'exposures',
       0.485,
       0.803,
       0.174,
       0.226,
       0.09,
-      'Sunday at the river',
-      'Dee, can you make two prints?|I want to send his mother one.|And the photographer will be|in the picture this time.   Gia',
-      7,
+      'kraft',
+      'G. Bose: Sunday at the river|roll 27, frame 7. Two 5x7, matte|one to Mrs. Ortiz, Lenox Ave.|paid $12',
+      { who: 'gia', pen: 'blue', head: 'PRINT ORDER|D. Ruiz, 50 Hudson, 4th fl.' },
     );
     return true;
   }

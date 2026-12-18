@@ -209,6 +209,21 @@ one-shot. Existing examples: the payphone (`payphone.js`), the counter bell
 and the cuckoo (`timepieces.js`), the piano (`ivories.js`), the parking
 meter, the flat doors (`landings.js`).
 
+Putting the eye to a thing: `scope(x, y, z, options)` in `src/peephole.js`
+(read the comment above it). It makes a place to aim at with its own
+prompt, moves the eye to the instrument while it is used, and draws what is
+seen in a round glass (`kind: 'lens'`, with `fov` in degrees: a telescope is
+4 to 8, a loupe 20), bent wide (`'fisheye'`), through a keyhole
+(`'keyhole'`), folded by mirrors (`'kaleidoscope'`), or as pictures held in
+the instrument (`'slide'`, with `slides: [texture names]`; F goes on to the
+next). `toward` or `world` says what it is aimed at, so aim it at something
+worth seeing. The flat doors' viewers and keyholes are examples
+(`landings.js`). It tells `worked.listen('scope', { id, kind })`.
+
+A find worth an achievement is reported the same way from anywhere:
+`worked.listen?.('egg', { id: 'short-id', name: 'A short title', line: 'One
+plain sentence in the past tense saying what the visitor did.' })`.
+
 People: `tests/cast.js` fails unless the actors and neighbours number
 exactly eight. Do not add a figure built on those rigs without reading it.
 

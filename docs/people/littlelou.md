@@ -63,4 +63,4 @@ I leaned over the edge of the bunk and passed down the letter.
 On the back you could see where he’d started out in pencil, pressed hard and rubbed it out.
 
 *Dear Lou, I have a job for you.*
-<!-- keepsake ["A JOB FOR LOU","Dear Lou,","Can you come down to play?","letter","#B63824"] -->
+<!-- keepsake ["A JOB FOR LOU","MISHUN 3 SATERDAY 10","Robin pilot. me enjineer","letter","#B63824"] -->

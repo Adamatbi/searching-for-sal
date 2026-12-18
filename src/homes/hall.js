@@ -17,6 +17,7 @@ import {
   animateParts,
 } from '../render.js';
 import { handhold } from '../perches.js';
+import { hand } from '../handwriting.js';
 import { hands } from '../time.js';
 import { eased } from '../edges.js';
 import { menuSheet } from '../saddles.js';
@@ -33,7 +34,7 @@ import {
   ellipse,
 } from '../printshop.js';
 import { books, stack, wallBooks } from './interiors.js';
-import { note, pinned, pencil, cup, envelope } from './post.js';
+import { pencil, cup, envelope, jot, tack, sheet } from './post.js';
 const leather = 0x743526,
   silver = 0xaba499,
   oat = 0xefe3bc,
@@ -44,23 +45,33 @@ const leather = 0x743526,
   ink = 0x232028,
   half = pi / 2;
 const { sin, cos } = Math;
-function proof(c) {
-  // One inverted 'e' in the specimen and again in the letter of apology.
+// A proof pulled from the case: the specimen in its ink, and over it in
+// red pencil the one sort cast wrong, an 'e' upside down.
+function proof(c, w, h, writing) {
+  if (writing) {
+    c.lineWidth = 3;
+    c.beginPath();
+    c.ellipse(103, 126, 20, 26, -0.28, 0, 7);
+    c.stroke();
+    c.font = hand('ken', 34);
+    c.fillText('e — recast.  K.', 300, 330);
+    return;
+  }
   c.textAlign = 'left';
-  c.font = 'bold 46px Georgia';
-  c.fillStyle = '#2a2426';
-  c.fillText('Th', 56, 198);
+  c.font = '16px Georgia';
+  c.fillText('CASLON OLD STYLE  •  36 POINT  •  CASE IV', 40, 52);
+  c.font = 'bold 40px Georgia';
+  c.fillText('Th', 40, 140);
   c.save();
-  c.translate(130, 183);
+  c.translate(103, 126);
   c.rotate(pi);
-  c.fillText('e', -13, 14);
+  c.fillText('e', -11, 12);
   c.restore();
-  c.fillText('quick brown fox jumps', 156, 198, 493);
-  c.lineWidth = 4;
-  c.strokeStyle = '#a33321';
-  c.beginPath();
-  c.ellipse(127, 183, 21, 27, -0.28, 0, 7);
-  c.stroke();
+  c.fillText(' quick brown fox jumps', 120, 140, 440);
+  c.fillText('over the lazy dog.', 40, 194);
+  c.font = 'bold 30px Georgia';
+  c.fillText('abcdefghijklmnopqrstuvwxyz', 40, 244, 520);
+  c.fillText('1234567890  &  .,;:!?', 40, 288, 520);
 }
 function locket() {
   // A hinged case, an open, engine-turned lid and a wire bail at twelve.
@@ -222,19 +233,17 @@ function specimen() {
         -0.028,
         0.04,
         () => {
-          box(0, 0.047, 0, 0.112, 0.094, 0.0015, oat);
-          paperOnWall(
+          // The shop's docket that went out with it, never signed for.
+          const [print, pen, ratio] = sheet(
             'hallSorry',
-            'Mr Bell,|I lost my nerve at the door.|I never meant to keep it.|Check your mail slot Friday.|I am sorry.',
-            0,
-            0.047,
-            0.0008,
-            0.111,
-            0.093,
-            '#fae6c7',
-            '#392114',
-            'Georgia',
+            'kraft',
+            'No. 314   Mrs. E. Hall|1 watch, 18K, min. rep.|to S. Bell, 47 Hudson, 2 fl.|out 4:10 p.m. 10/14   K.S.|rec’d by',
+            { who: 'brass and bell bench', head: 'BRASS & BELL|courier', pen: 'pencil', loose: 0.9 },
           );
+          const d = 0.112 * ratio;
+          box(0, d / 2, 0, 0.112, d, 0.0015, 0xc9a77c);
+          plane(0, d / 2, 0.0008, 0.112, d, 0xffffff, print, 0, 0, 0, 'sign');
+          plane(0, d / 2, 0.001, 0.112, d, 0xffffff, pen, 0, 0, 0, 'sign');
         },
         1,
         -0.269,
@@ -277,40 +286,29 @@ function specimen() {
 export function caseDesk(n, s) {
   if (n === 1 && s > 0) {
     // The receipts lie between the type cabinet and the wall.
-    note(
+    jot(
       'finalNotice',
       0.119,
       0.802,
       -0.265,
       0.246,
       -0.022,
-      'FINAL NOTICE   •   RENT',
-      '44 HUDSON,  APT 4B    /    K. SATO|Balance $1,450     DUE OCT 15|Extension declined|650 checking + 220 = 870|short 580',
-      1,
+      'form',
+      ':Mr. K. Sato, 44 Hudson Street, Apt 4B|:Rent, September and October\t>$2,900.00|:Received October 1\t>1,450.00|:Balance due October 15\t>$1,450.00|:Your request for an extension is declined.||650 checking + 220 = 870.  short 580',
+      { who: 'ken', head: 'CARMODY ESTATES|31 Chambers Street, New York NY 10007|NOTICE OF ARREARS', pen: 'pencil' },
     );
-    note(
+    jot(
       'appraisal',
       -0.148,
       0.802,
       -0.227,
       0.223,
       0.036,
-      'BOWERY LOAN & PAWN',
-      '15 OCT   /   APPRAISAL ONLY|18K repeater, “E.H. 1922”|DECLINED|Known piece, reported missing.|Return to owner.',
-      5,
+      'form',
+      ':October 15, 2026|:1 camera, Speed Graphic 4x5, lens,|:3 holders, case|:Loan $220.00   Interest 3% a month|:Redeem by January 15, 2027||K. Sato',
+      { who: 'ken', head: 'BOWERY LOAN & PAWN|Licensed Pawnbroker • 92 Bowery|TICKET No. 60231', pen: 'black' },
     );
-    note(
-      'kenProof',
-      0.025,
-      0.801,
-      0.286,
-      0.23,
-      0.018,
-      'OLD STYLE   /   36 pt',
-      '|over the lazy dog.|abcdefghijklmnopqrstuvwxyz|RECAST   e   e   e   e   e',
-      1,
-      proof,
-    );
+    jot('kenProof', 0.025, 0.801, 0.286, 0.23, 0.018, 'plain', '', { pen: 'red', print: '#1f1d1c', paper: '#f6f1e4', draw: proof });
     for (let j = -2; j <= 2; j++)
       flat(
         'kenBlock' + j,
@@ -325,53 +323,68 @@ export function caseDesk(n, s) {
         'Georgia',
       );
   } else if (n === 1) {
-    note(
+    // The accompanist's bookings for the winter juries.
+    jot(
       'rubato',
       -0.148,
       0.832,
       0.042,
       0.283,
       0.043,
-      'Zoe,',
-      'Watch the rubato at 42.|You rush when the radiator|starts knocking.|Try it after midnight.  N.',
-      0,
+      'card',
+      'Dec. juries, 122nd St.|Mon 7   Esther   Haydn D, 1st mvt|Mon 7   Paul R.   Elgar, 6 to end|Wed 9   Mira S.   Saint-Saëns 1|Thu 10   Liang twins   Bach double|$60 each, $80 with a run-through',
+      { who: 'zoe', pen: 'pencil' },
     );
   } else if (n === 4 && s > 0) {
-    note(
+    jot(
       'tiered',
       0.419,
       0.802,
       0.015,
       0.196,
       0.103,
-      'IMANI   •   SAT  5 pm',
-      'Ari & Luis     48 Hudson  3F|3 tiers, buckwheat honey|2 years   •   Lemon flowers|Three candles for home',
-      1,
+      'pad',
+      'Sat. Oct. 31, pick up 5 p.m.|Ari & Luis, 48 Hudson 3F|3 tiers, honey (buckwheat)\t>$140.00|lemon cream, sugared lemon flowers|on top: TWO YEARS — no names|3 candles, separate\t>dep. 40',
+      { who: 'imani', pen: 'ballpoint', head: 'LA MARGARITA BAKE SHOP|210 Bleecker Street • (212) 555-0118', number: '2208', wide: 0.17 },
     );
   } else if (n === 11 && s < 0) {
-    note(
+    // Cut from his own paper's back page forty-two years ago.
+    jot(
       'medal84',
       -0.114,
       0.834,
       0.067,
-      0.282,
+      0.2,
       0.014,
-      'Village Gazette   •   1984',
-      'CLASSIFIEDS     OCTOBER 17|LOST   /   Hudson at Perry|Silver St. Christopher medal|fell through the curb grate.|Chain broken. Sentimental value.|Ask for Hal at this paper.',
-      5,
+      'plain',
+      '.THE VILLAGE GAZETTE, WEDNESDAY, OCTOBER 17, 1984|#LOST AND FOUND|;LOST—Hudson St. at Perry, Oct. 15, a|;silver St. Christopher medal, through|;the curb grate. Chain broken. Great|;sentimental value. Reward. Ask for|;Hal at this paper, (212) 555-0190.',
+      { paper: '#e9e2cf', print: '#2a2724', loose: 0.8, px: 34 },
     );
   } else if (n === 11) {
-    envelope(0.409, 0.804, 0.092, 0.13, 'Mel   /   49 Hudson, 4F');
-    note(
+    envelope(0.409, 0.804, 0.092, 0.13, 'Mel|49 Hudson Street, Apt 4F|New York NY 10014', 0xf1dcb4, { who: 'mel mother sunnyside', when: 'OCT 21 2026' });
+    // Her mother's puzzle, drawn on graph paper, the answers not given.
+    jot(
       'green',
       0.416,
       0.81,
       0.067,
       0.182,
       0.081,
-      'Three down',
-      'If you got GREEN,|I still have it.||5 across, at the pool.',
-      4,
+      'graph',
+      'ACROSS|1. Your father’s lodge night (8)|5. What Aunt Rose called the bird (5)|DOWN|2. Clams, the summer of ’71 (8)|3. Fixed the set for nothing (5)|— Ma.  Call me Thurs.',
+      {
+        who: 'mel mother sunnyside',
+        pen: 'blue',
+        draw: (c, w, h, writing) => {
+          if (!writing) return;
+          c.globalAlpha = 0.85;
+          for (let i = 0; i < 5; i++)
+            for (let j = 0; j < 5; j++) if ((i * 3 + j * 7) % 5 === 1) c.fillRect(441 + i * 30, 21 + j * 30, 30, 30);
+          c.globalAlpha = 1;
+          c.lineWidth = 2;
+          c.strokeRect(441, 21, 150, 150);
+        },
+      },
     );
   }
 }
@@ -379,44 +392,49 @@ export function kitchenPost(n, s) {
   if (n !== 4) return;
   if (s < 0) {
     envelope(0.084, 0.948, -0.148, 0.048, 'Jules   /   46 Hudson 3A');
-    note(
+    jot(
       'jury',
       -0.077,
       0.952,
       0.039,
       0.284,
       -0.039,
-      'NEW YORK COUNTY   •   JURY',
-      'SUMMONS FOR JURY SERVICE|60 Centre Street   •   Room 452|MONDAY   NOV  2     9 AM|Juror 0473   /   Group 19|Bring this notice.',
-      2,
-      (c, r) => {
-        c.fillStyle = '#142947';
-        for (let x = 462; x < 661; x += 5) c.fillRect(x, 477, r(1, 4), 49);
+      'form',
+      ':Juror no. 0473     Group 19|:Report Monday, November 2, 2026, 9:00 a.m.|:Room 452|:Bring this summons and photo identification.||postpone? once only — online',
+      {
+        who: 'jules',
+        pen: 'blue',
+        head: 'SUPREME COURT OF THE STATE OF NEW YORK|County of New York • 60 Centre Street|SUMMONS FOR JURY SERVICE',
+        draw: (c, w, h, writing) => {
+          if (writing) return;
+          for (let i = 0, x = 380; x < 570; i++, x += 4 + ((i * 7) % 3)) c.fillRect(x, h - 80, 1 + ((i * 5) % 3), 44);
+        },
       },
     );
-    note(
+    // The ward's night rota for November, her name in it twice a week.
+    jot(
       'docket',
       0.171,
       0.95,
       0.058,
       0.186,
       0.14,
-      'Mel’s court list',
-      '26–104    K. Sato|Petty larceny. The watch?|Ken from 44?  Ask Mel|before you say a word.',
-      3,
+      'carbon',
+      ':Nov. 2-8, 11 p.m.-7:30 a.m.|:Mon  Adeyemi, Quintero, J. Moss|:Tue  Adeyemi, Halloran, Tran|:Wed  J. Moss, Halloran, Tran|:Thu  Quintero, J. Moss, Tran|:Fri  Adeyemi, Quintero, Halloran||Mon 2 jury, 9 a.m. Centre St.|ask Tran: my Mon for her Tue?',
+      { who: 'jules', pen: 'blue', head: 'ST. CLARE’S — 6 NORTH|Night staffing, nursing' },
     );
     pencil(-0.17, 0.949, -0.124, 0.051);
   } else {
-    note(
+    jot(
       'order',
       0,
       0.95,
       0.074,
       0.226,
       -0.143,
-      'Honey cake',
-      'Sift flour twice.|Walnuts separate, no nuts|in the cake this time.|48 Hudson   •   paid',
-      4,
+      'card',
+      'HONEY CAKE — for 48, 3F|3 c. flour, sifted twice|1 c. buckwheat honey, 1 c. cold coffee|4 eggs, 1 c. oil, 1 c. brown sugar|walnuts on the side this time|325° — 1 hr 10, test at 1 hr',
+      { who: 'imani', pen: 'black' },
     );
     for (let j = 0; j < 3; j++) {
       const x = 0.182 + j * 0.023;
@@ -520,28 +538,29 @@ function proofWall(s) {
     box(0, 0, 0, 1.414, 1.147, 0.057, oak, 'wood');
     box(0, 0, 0.031, 1.336, 1.07, 0.018, 0xd4a97b, 'pinetwill');
     if (mel) {
-      pinned(
+      // A galley of Thursday's story, and the photo desk's slip for it.
+      tack(
         'printSource',
         -0.279,
         0.146,
         0.047,
-        0.623,
+        0.5,
         0,
-        'VILLAGE GAZETTE    /    PROOF',
-        'GOLD REPEATER GONE|West Village family seeks heirloom|Missing October 14 after delivery|through rear of 51 Hudson. Police|ask pawn shops to hold the piece.|Mel    •    Thursday edition',
-        5,
+        'plain',
+        '.THE VILLAGE GAZETTE — GALLEY 14 — THURSDAY|#Gold Repeater Missing After Shop Errand|;A gold minute-repeating watch engraved “E. H.|;1922” has not been seen since October 14, when|;it left Brass & Bell, 51 Hudson Street, for repair.|;The Sixth Precinct has asked pawnbrokers to hold|;the piece. The owner said she would know it in the|;dark: “It strikes the minutes.”|@mel|6B here, 3 col. — M.',
+        { who: 'mel', pen: 'red', print: '#1f1d1c', paper: '#f1ecdf', px: 32 },
         0.028,
       );
-      pinned(
+      tack(
         'proofEdit',
         0.027,
         -0.295,
         0.054,
-        0.349,
+        0.3,
         0,
-        'CROP  6B',
-        'Keep his face out.|Nobody is convicted.|Call E. Hall once more.|— H',
-        3,
+        'card',
+        'CROP 6B  to 3 col. x 4 in.|lose the right third (the door)|no name till he’s charged|E. Hall to see it first — H.',
+        { who: 'hal', pen: 'pencil' },
         0.081,
       );
       const key = 'contact6b';
@@ -584,29 +603,29 @@ function proofWall(s) {
           -0.146 + j * 0.115,
         );
     } else {
-      pinned(
+      tack(
         'newDesk',
         -0.186,
         0.06,
         0.047,
-        0.75,
+        0.5,
         0,
-        'Last nights on the desk',
-        'NEWS   •   2 a.m. Oct 30|West Side water main, update|Hold page one until 11.|Do not run train rumor.|Keep the puzzle.',
-        1,
+        'bond',
+        ':NEWS BUDGET -- THURS. OCT. 29 -- NIGHT||:1A  Water main, Perry St., update   14 in.|:1A  Film crew on Hudson -- photo, cutline|:3   Brass & Bell watch -- HOLD, no name|:5   Tenants meet Nov. 2 -- brief|:9   Night Owl, June Lee Trio -- listing|:12  Crossword, Thursday solution||close 11:40.  Mel has 3.',
+        { who: 'hal', pen: 'pencil', loose: 1.2 },
         0.024,
       );
       photograph(4, 0.41, 0.094, 0.046, 0.361, 0, 0, -0.047);
-      pinned(
+      tack(
         'sixth',
         0.267,
         -0.262,
         0.048,
-        0.361,
+        0.3,
         0,
-        '6th Precinct',
-        'Case 26–104|Court list on Mel’s wall.|Did he come back?',
-        3,
+        'form',
+        ':Oct. 14, 1653 hrs.  Rear of 51 Hudson St.|:Grand larceny. Gold pocket watch, minute|:repeater, value $14,000.|:Complainant: Hall, E.|:No arrest. Investigation continuing.||who signed for it?',
+        { who: 'hal', pen: 'pencil', head: 'SIXTH PRECINCT|233 West 10th Street|COMPLAINT SUMMARY FOR PRESS' },
         -0.14,
       );
     }
