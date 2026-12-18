@@ -299,6 +299,18 @@ const stocks = {
       more.forEach((s, i) => print(c, '15px Arial', s, 24, 50 + i * 17));
     },
   },
+  // A gummed label, a strip as wide as a box's edge.
+  label: {
+    ratio: 0.16,
+    paper: '#fbf3df',
+    ink: '#222022',
+    top: 0,
+    pitch: 60,
+    left: 16,
+    right: 16,
+    rows: [68],
+    paint() {},
+  },
   // Plain card or the inside of a greeting card.
   plain: {
     ratio: 0.62,

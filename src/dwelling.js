@@ -1,4 +1,6 @@
 import { hand } from './handwriting.js';
+import { sheet } from './homes/post.js';
+import { stave } from './homes/staves.js';
 import { pendulum, pedals } from './homes/afterwork.js';
 import { seamKit } from './homes/family.js';
 import { schooner } from './homes/river.js';
@@ -347,19 +349,29 @@ function studio(id, accent, plaster) {
         if (![2, 6].includes(j % 7)) box(x + 0.018, 0.86, 0.284, 0.018, 0.042, 0.147, ink);
       }
       pedals();
-      box(0, 1.054, 0.229, 0.624, 0.409, 0.015, cream);
-      for (let j = 0; j < 4; j++)
-        for (let k = 0; k < 5; k++) box(0, 0.934 + j * 0.08 + k * 0.008, 0.239, 0.587, 0.002, 0.003, iron);
-      for (let j = 0; j < 84; j++)
-        box(
-          -0.265 + (j % 21) * 0.026,
-          0.941 + Math.floor(j / 21) * 0.08 + 0.018 * Math.sin(j),
-          0.241,
-          0.013,
-          0.009,
-          0.003,
-          ink,
-        );
+      {
+        // The waltz she wrote at fifteen for her father's sign-off, in pencil.
+        const [print, pen, ratio] = sheet('juneWaltz', 'plain', 'Good Night, Bayard Street — waltz, for Pa.   J. L., 15', {
+          who: 'june',
+          pen: 'pencil',
+          paper: '#f6efdc',
+          px: 26,
+          draw: (c, w, h, writing) => {
+            if (!writing) return;
+            [
+              ['[F] C4q F4q A4q', 'C5h A4q', '[Dm] D5q C5q A4q', 'F4h.'],
+              ['[Gm] G4q A4q B4q', 'D5h B4q', '[C7] C5q B4q G4q', 'E4h.'],
+              ['[Gm] B4q A4q G4q', '[C7] E4q G4q C5q', '[F] F4h.', 'F4h.'],
+            ].forEach((bars, i) =>
+              stave(c, 24, 150 + i * 80, 552, 8, { key: -1, time: i ? null : [3, 4], last: i === 2, font: '16px Georgia' }, bars),
+            );
+          },
+        });
+        const d = 0.624 * ratio;
+        box(0, 1.054, 0.229, 0.624, d, 0.006, cream);
+        plane(0, 1.054, 0.2324, 0.624, d, 0xffffff, print, 0, 0, 0, 'sign');
+        plane(0, 1.054, 0.2328, 0.624, d, 0xffffff, pen, 0, 0, 0, 'sign');
+      }
       stack(-0.451, 1.335, 0, id, 3);
       break;
     case 6:
