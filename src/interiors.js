@@ -346,7 +346,7 @@ function makePrints() {
   leafGeometry();
   cloth();
   // Offset-printed gig posters, LP artwork and vintage book jackets.
-  ['BLUE HOUR', 'SEPTEMBER', 'THE SIXTH', 'MIDNIGHT', 'TANGERINE', 'FAR WEST', 'ECHOES', 'AUTUMN'].forEach(
+  ['BLUE HOUR', 'SEPTEMBER', 'THE SIXTH', 'MIDNIGHT', 'TANGERINE', 'FAR WEST', 'NORTH RIVER DUB', 'AUTUMN'].forEach(
     (title, i) => {
       canvas('press' + i, 320, 416, (c, w, h) => {
         const col = ['#204258', '#852625', '#253630', '#22202a', '#bc562c', '#d59a52', '#306567', '#502633'][
@@ -376,7 +376,7 @@ function makePrints() {
         c.font = 'bold 40px Arial';
         c.fillText(title, 160, 56, 279);
         c.font = 'bold 15px Georgia';
-        c.fillText('THE VILLAGE SESSIONS    •    VOL. 0' + (i + 1), 160, 388, 281);
+        c.fillText('PERRY ST. RECORDS    •    PSR 11' + (i + 1) + '    •    33⅓', 160, 388, 281);
         for (let k = 0; k < 3000; k++) {
           c.fillStyle = k % 2 ? '#ffe8b627' : '#2a0f0927';
           c.fillRect(rand(0, w), rand(0, h), 1.5, 1.5);
