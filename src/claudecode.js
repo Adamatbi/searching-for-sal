@@ -22,6 +22,7 @@ import { payStationCup } from './cc-pay-station-cup.js';
 import { trickOrTreat } from './cc-trick-or-treat.js';
 import { rainGauge } from './cc-rain-gauge.js';
 import { cyanotype } from './cc-cyanotype.js';
+import { theoTape } from './cc-theo-tape.js';
 
 export function claudecode() {
   alarmClock();
@@ -35,4 +36,5 @@ export function claudecode() {
   trickOrTreat();
   rainGauge();
   cyanotype();
+  theoTape();
 }
