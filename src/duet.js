@@ -9,6 +9,7 @@ import { redGlove } from './duet-red-glove.js';
 import { geese } from './duet-geese.js';
 import { paperAirplane } from './duet-paper-airplane.js';
 import { gumPainting } from './duet-gum-painting.js';
+import { squirrel } from './duet-squirrel.js';
 
 export function duet() {
   mailboxGarden();
@@ -19,4 +20,5 @@ export function duet() {
   geese();
   paperAirplane();
   gumPainting();
+  squirrel();
 }
