@@ -20,7 +20,7 @@ import {
 } from '../render.js';
 import { flat, paperOnWall, framed, photograph, stains, ink } from '../printshop.js';
 import { variation } from '../street-trees.js';
-import { note, pinned, pencil, envelope, cup } from './post.js';
+import { pencil, envelope, cup, jot, tack } from './post.js';
 import { books, wallBooks, stack, armchair, standardLamp, carpet } from './interiors.js';
 import { handhold } from '../perches.js';
 import { eased } from '../edges.js';
@@ -277,7 +277,7 @@ export function schooner() {
   add('pennant', -0.134, 0, 0, 1, 1, 1, red);
   flat(
     'pondRace',
-    'PIER 46     •     JUNIOR   CLASS|NY 146     /     FRANCES   P.',
+    'CONSERVATORY  WATER  •  36 IN.  CLASS|NY 146     /     FRANCES   B.',
     -0.651,
     0.8145,
     0.204,
@@ -708,16 +708,16 @@ function vera() {
       box(-0.364, 0.061 + j * 0.061, 0.057, 0.242, 0.064, 0.248, j % 2 ? red : teal, 'velvet', j * 0.215);
     for (let i = 0; i < 4; i++)
       box(0.357, 0.061 + i * 0.093, -0.098, 0.316, 0.094, 0.223, i % 2 ? 0xc39e77 : ivory, 'wood', i * 0.06);
-    pinned(
+    tack(
       'ferryKid',
       0,
       0.164,
       -0.258,
       0.29,
       0,
-      'THE  7  O’CLOCK',
-      'I got to take the wheel|between the Statue and the fort.|Bea didn’t believe me.|Here’s the picture.   O.',
-      0,
+      'form',
+      ':Employee no. 40417. Deckhand; mate from 1996|:Entered service March 8, 1982|:Boats: Kennedy, Barberi, Newhouse, Molinari|:Retired June 27, 2014, after 32 years',
+      { head: 'CITY OF NEW YORK — DEPT. OF TRANSPORTATION|Staten Island Ferry, Whitehall Terminal|RECORD OF SERVICE' },
     );
     photograph(15, 0.007, 0.362, -0.256, 0.149, 0, 0, -0.043);
     group(
@@ -729,16 +729,16 @@ function vera() {
         wall(0, 0.021, 0.292, w + 0.02, 0.047, d + 0.019, green, 'wood');
         for (let k of [-1, 1]) box(k * 0.459, 0.049, 0.292, 0.039, 0.019, d + 0.024, brass);
         box(0, 0.048, 0.307, 0.714, 0.017, 0.391, wood, 'wood');
-        note(
+        jot(
           'homeFerry',
           0,
           0.057,
           0.329,
           0.338,
           0.066,
-          'Staten Island Ferry',
-          'PRESENTED TO VERA|For 32 years at the rail|and 76,104 safe crossings.|WHITEHALL  •  2014',
-          1,
+          'plain',
+          '=STATEN ISLAND FERRY||=PRESENTED TO VERA|=for 32 years at the rail|=and 76,104 crossings|=Whitehall, June 2014',
+          { paper: '#f4ecd6', print: '#23314f', px: 40 },
         );
       },
       1,
@@ -746,16 +746,17 @@ function vera() {
     );
   });
   // Bea's signal is still flying, but Vera has reversed it in her book.
-  note(
+  // A page of her signal book, with a private meaning pencilled in.
+  jot(
     'snaps',
     2.324,
     0.65,
     -2.074,
     0.239,
     0.054,
-    'Bea’s code',
-    'Blue, white, red in her window|means ginger snaps. Go down.|Red, white, blue in mine|means I kept the tin. Come up.',
-    0,
+    'plain',
+    '.INTERNATIONAL CODE OF SIGNALS — THREE-FLAG HOISTS|;B W R   I require a tug|;R W B   I have a pilot on board|;W B R   Keep clear, I am maneuvering|Bea’s window, B W R: snaps — go down|mine, R W B: tin kept — come up',
+    { who: 'vera', pen: 'pencil', paper: '#f1ead7', print: '#262422', px: 30 },
   );
 }
 export function waterfront(id, j) {
@@ -764,47 +765,48 @@ export function waterfront(id, j) {
   if (id === 3 && j === 3) vera();
 }
 export function riverMail(n, s) {
+  // Each a stock, the words and their options, as for jot().
   let data;
   if (n === 0)
     data =
       s < 0
         ? [
             'lease44',
-            '44 HUDSON   •   3F',
-            'RTP-8    LEASE RENEWAL|One year    $2,416 per month|Sign both copies.|                   2416 ÷ 2 = 1208|can I still keep the studio?',
-            2,
+            'form',
+            ':Tenant: C. Lin, 44 Hudson Street, Apt 3F|:Term: one year from December 1, 2026|:Legal regulated rent\t>$2,416.00|:Return both copies signed by November 15.||2416 / 2 = 1208 — and the studio?',
+            { who: 'clara', pen: 'pencil', head: 'CARMODY ESTATES|31 Chambers Street, New York NY 10007|RENEWAL LEASE FORM (RTP-8)' },
           ]
         : [
             'tides44',
-            'THE BATTERY',
-            'THU, OCT 29     /     ebb tide|Shells by the old ferry steps.|One oyster can filter a bathtub.|Clara, come down with me|before you sign anything.',
-            4,
+            'plain',
+            '.TIDES AT THE BATTERY, N.Y. — EASTERN TIME|;Wed 28   high 4:01 a 4:19 p   low 10:12 a 10:40 p|;Thu 29   high 4:52 a 5:11 p   low 11:06 a 11:31 p|;Fri 30   high 5:44 a 6:02 p   low 11:58 a|Thu., low at 11 — the old ferry steps. Bring C.',
+            { who: 'theo', pen: 'pencil', paper: '#ece6d6', print: '#262422', px: 30 },
           ];
   if (n === 6)
     data =
       s < 0
         ? [
             'otisStamp',
-            'Pier 46    10/31',
-            'O. — patch the seam at the clew.|Lou wants the boat by Friday.|I got Frances in on a wild card!|Can you take her up on the bus?',
-            6,
+            'form',
+            ':Boat: FRANCES B.   Sail no. NY 146|:Class: 36 in.   Owner: L. Byrne, 45 Hudson St.|:Entered on a wild card.|:Boats to be measured by 9:30 a.m.||patch seam at the clew. Bus Sat. 8:15',
+            { who: 'otis', pen: 'pencil', head: 'CONSERVATORY WATER — FALL REGATTA|Model yachts, Central Park • Sat. Oct. 31, 10 a.m.|ENTRY' },
           ]
         : [
             'beaSignal',
-            '8 butters, 2 molasses',
-            'Cut when cool.|Blue, white, red. Snaps are done.|Leave the kitchen door ajar.|She’ll smell them on the stairs.',
-            0,
+            'card',
+            'GINGER SNAPS (Vera’s)|2 1/4 c. flour, 2 tsp. ginger, 1 tsp. cinnamon|3/4 c. butter, 1 c. sugar, 1 egg|1/4 c. molasses — roll in sugar|350°, 10 min.  Makes 30, 8 to Vera',
+            { who: 'bea', pen: 'felt' },
           ];
   if (n === 7)
     data = [
       'veraRest',
-      'Dear Whitehall,',
-      'I dream about the turnstiles.|Still have my striped wool hat.|I’m going to teach my niece|the names of the gulls.|Yours, Vera',
-      7,
+      'plain',
+      '.STATEN ISLAND FERRY — WEEKDAYS FROM WHITEHALL|;4:30   4:40   4:50   5:00   5:10   5:20   5:30|;5:40   5:50   6:00   6:15   6:30   6:45   7:00|5:10 — Dolly’s boat. Sat., supper for 4',
+      { who: 'vera', pen: 'pencil', paper: '#f3ede0', print: '#23314f', px: 32 },
     ];
   if (data) {
-    let [key, a, b, c] = data;
-    note(key, 0.501, 0.801, 0.185, 0.238, -0.088, a, b, c);
+    const [key, stock, words, opts] = data;
+    jot(key, 0.501, 0.801, 0.185, 0.238, -0.088, stock, words, opts);
     return true;
   }
 }

@@ -19,7 +19,7 @@ import { eased } from '../edges.js';
 import { timeOfDay } from '../time.js';
 import { variation } from '../street-trees.js';
 import { ellipse, framed, paperOnWall } from '../printshop.js';
-import { pencil, note, cup } from './post.js';
+import { pencil, jot, cup } from './post.js';
 const wood = 0x714127,
   burl = 0x9b5a37,
   metal = 0xbcb7a6,
@@ -311,16 +311,16 @@ export function parkTea() {
       group(x, 0.03, z, -0.32 + i * 0.14, () => cup(0, 0, 0, 0xf5eacf), 0.79);
       ring(x, 0.109, z, 0.036, 0.00135, 0xd9af58, pi / 2, 0, 'metal');
     }
-    note(
+    jot(
       'sujeonggwa',
       -0.223,
       0.001,
       0.02,
       0.225,
       0.115,
-      '수정과     Persimmon tea',
-      'Ginger in a second pot.|Steep cinnamon 20 minutes.|Bring the sugar down a bit.|A pine nut for each of you.',
-      0,
+      'card',
+      '수정과 — for eight|ginger, 100 g, thin, in its own pot|cinnamon sticks, 50 g, 20 min.|~1~ 3/4 cup brown sugar|8 dried persimmons, soaked overnight|3 pine nuts in each cup',
+      { who: 'park', pen: 'blue' },
     );
     pencil(-0.106, 0.003, 0.028, -1.26);
     add('cap', -0.566, 0.099, -0.051, 0.233, 0.196, 0.233, 0xc5d3c7, 'white', 0, 0, 0, 'porcelain');

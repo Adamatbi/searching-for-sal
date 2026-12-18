@@ -26,6 +26,9 @@ import * as T from 'three';
 import { studioLobby } from './geography.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { add, box, wall, solid, plane, group, line, ring, shapes, canvas, textures, pi, animateParts } from './render.js';
+import { hand } from './handwriting.js';
+import { sheet } from './homes/post.js';
+import { stave } from './homes/staves.js';
 
 const walnut = 0x885432,
   birch = 0xeec488,
@@ -226,11 +229,11 @@ function sketch(title, c) {
         g.stroke();
       }
       g.restore();
+      // Titled and signed in soft pencil along the margin.
       g.fillStyle = '#3c3229';
-      g.font = 'italic 15px Georgia';
-      g.fillText(title, 24, 357, 226);
-      g.fillRect(25, 370, 205, 1);
-      g.fillRect(259, 365, 35, 6);
+      g.font = hand('iris', 19, 'pencil');
+      g.fillText(title + ', study', 24, 360, 226);
+      g.fillText('I. Mora ’26', 222, 392, 80);
     });
   return key;
 }
@@ -786,10 +789,32 @@ function project(title, c) {
       box(0.116, 0.043, 0.014, 0.409, 0.015, 0.056, walnut);
       rod(-0.211, 0.036, 0.021, 0.014, 0.071, brass);
       box(0.119, 0.189, 0, 0.392, 0.297, 0.012, enamel, 'white', 0, -0.146);
-      for (let i = 0; i < 10; i++) {
-        box(0.119, 0.082 + i * 0.024, 0.024 - i * 0.0035, 0.323, 0.004, 0.004, ink);
-        const X = 0.023 + ((i * 7) % 5) * 0.047;
-        disc(X, 0.085 + i * 0.024, 0.029 - i * 0.0035, 0.008, 0.006, ink);
+      {
+        // The first violin's part, printed, with a player's pencil in it.
+        const [print, pen] = sheet('violinPart', 'form', '', {
+          who: 'luis',
+          pen: 'pencil',
+          head: 'HAYDN — QUARTET IN D, Op. 76 No. 5|Menuetto. Violino I',
+          draw: (c, w, h, writing) => {
+            const rows = [
+              ['D5h A4q', 'F4q A4q D5q', 'F5h.', 'E5h D5q'],
+              ['C5q D5q E5q', 'A4h B4q', 'C5q E5q D5q', 'C5h.'],
+              ['B4q C5q D5q', 'G4h A4q', 'B4q D5q C5q', 'D5h.'],
+            ];
+            if (!writing) rows.forEach((bars, i) => stave(c, 24, 130 + i * 120, 552, 10, { key: 2, time: i ? null : [3, 4], last: i === 2 }, bars));
+            else {
+              c.font = hand('luis', 26);
+              c.fillText('p', 200, 220);
+              c.fillText('breathe', 420, 340);
+              c.fillText('V', 300, 120);
+            }
+          },
+        });
+        for (const [m, z] of [
+          [print, 0.0066],
+          [pen, 0.0069],
+        ])
+          plane(0.119, 0.189 - z * 0.146, z, 0.392, 0.297, 0xffffff, m, 0, -0.146, 0, 'sign');
       }
       round(-0.212, 0.133, 0.022, 0.171, 0.246, 0.086, walnut);
       round(-0.212, 0.258, 0.022, 0.138, 0.151, 0.079, walnut);
