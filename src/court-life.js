@@ -784,7 +784,6 @@ export function courtyard(id) {
       [-0.832, 0.996, 0.741, 'shirt', 0xd6d3b7],
       [0.974, 1.976, 1.241, 'check'],
     ]);
-    foldingChair(-0.041, -14.925, 1.994, iron);
     ironBed(2.986, -17.377, 2.809, id);
   } else if (id === 1) {
     littleBike();
