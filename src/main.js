@@ -61,6 +61,7 @@ import { icon } from './icons.js';
 import { fieldNotes } from './report.js';
 import { washLine, lineFloor, lineTick, lineSetup, lineReset, falling, fall } from './washline.js';
 import { featsTick, featsUI, hidingPlaces, featsPage, tally, touched, listenTo, mark } from './feats.js';
+import { duet } from './duet.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s) => document.querySelector(s),
@@ -1120,6 +1121,7 @@ async function init() {
         pigeons();
         furnishSidewalk();
         washLine();
+        duet();
       },
     ],
     [
