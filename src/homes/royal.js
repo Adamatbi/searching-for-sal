@@ -5,7 +5,7 @@ import { group, canvas, pole, line, plane, add, box, solid, ring, pi, ball } fro
 import { eased } from '../edges.js';
 import { plate, editions, stains, flat, paperOnWall } from '../printshop.js';
 import { variation } from '../street-trees.js';
-import { note, pencil, cup } from './post.js';
+import { note, pencil, cup, jot, sheet } from './post.js';
 const black = 0x212226,
   rubber = 0x101217,
   gun = 0x3d4145,
@@ -16,22 +16,23 @@ const black = 0x212226,
   half = pi * 0.5;
 const steel = (x, y, z, X, Y, Z, r, c = chrome) => line(x, y, z, X, Y, Z, r, c, 'pole', 'white', 'metal');
 function manuscript() {
+  // Not the book: the work that pays for it, a reader's report for the
+  // house that sends him manuscripts at $85 apiece.
   const page = [
-    'NORTH   /   THE OTHER SHIFT                    114',
+    'READER’S REPORT   FRONT STREET BOOKS        A.N.',
     '',
-    '             SEVEN    THE LONG BLOCK',
+    'FERRY WEATHER, by Lena Okafor.  388 pp.',
     '',
-    'At four-thirty the shadow of the water tower',
-    'crossed Hudson like a closing curtain. Sal left',
-    'the meter at $4.80 and got out. He did not even',
-    'bother to lock the door.',
+    'Two sisters run the snack bar on the Staten',
+    'Island ferry from 1979 to 1994. Nothing happens',
+    'and I could not put it down. The younger one',
+    'keeps a list of every passenger who has ever',
+    'cried on the boat, and the list is the best',
+    'thing in it. The last forty pages try to be a',
+    'thriller. Ask her to cut them and keep the list.',
     '',
-    '“Nobody walks away from a warm cab,” Vic said.',
-    '',
-    '“Unless they spot something smaller than a dime',
-    'shining by the grate.”',
-    '',
-    'The two of us got down on all fours to look.',
+    'Recommend: take it, with the ending reworked.',
+    'I would buy it in a store.',
   ];
   canvas(
     'page114',
@@ -49,12 +50,10 @@ function manuscript() {
           c.fillText(line[i], 56 + i * 15.2, 73 + j * 48 + r(-0.8, 1.1));
         }
       });
-      c.fillStyle = '#bc3b23';
-      c.font = hand('reader m', 34, 'pencil');
-      c.fillText('glittering', 56, 629);
-      c.fillRect(53, 638, 112, 3);
-      c.fillText('Why just the two?', 287, 802);
-      c.fillRect(109, 744, 49, 3);
+      c.fillStyle = '#4d4b4a';
+      c.font = hand('artie', 34, 'pencil');
+      c.fillText('ck. due Nov 15', 56, 802);
+      c.fillRect(404, 465, 306, 3);
     },
     false,
     521000,
@@ -189,15 +188,24 @@ export function artiesDesk() {
   ring(0.287, 0.815, 0.219, 0.043, 0.00079, 0x965626, half);
   pencil(-0.34, 0.814, -0.247, -0.108, 0xc23824);
   pencil(0.074, 0.814, 0.144, 0.93, 0xead065, 0.138);
-  // Sal's request is the one piece of mail still up here by the keys.
+  // The one bill still up here by the keys, waiting for January.
+  const [print, pen, ratio] = sheet(
+    'mail6',
+    'form',
+    ':Lot owner: Arthur North, 50 Hudson St.|:Section 9, Range 7, Lot 41 (one grave, 2017)|:Annual care, 2027\t>$140.00|:Planting, Memorial Day (if wanted)\t>$35.00|:Please return this stub with payment.||both. Jan.',
+    { who: 'artie', head: 'MOUNT HOPE CEMETERY ASSOCIATION|Box 112, Maspeth NY 11378|STATEMENT OF ANNUAL CARE', pen: 'blue' },
+  );
   group(
     -0.641,
     0.815,
     -0.032,
     -0.294,
     () => {
-      box(0, 0.085, -0.0025, 0.283, 0.175, 0.003, ivory);
-      plane(0, 0.085, 0, 0.283, 0.175, 0xffffff, 'letter6');
+      const w = 0.2,
+        d = w * ratio;
+      box(0, d / 2 + 0.006, -0.0025, w, d, 0.003, ivory);
+      plane(0, d / 2 + 0.006, -0.0008, w, d, 0xffffff, print, 0, 0, 0, 'sign');
+      plane(0, d / 2 + 0.006, 0, w, d, 0xffffff, pen, 0, 0, 0, 'sign');
       box(0, 0.005, -0.013, 0.219, 0.01, 0.054, 0x8c583b, 'wood');
     },
     1,
@@ -205,16 +213,17 @@ export function artiesDesk() {
   );
   for (let j = 0; j < 5; j++)
     box(-0.633, 0.816 + j * 0.002, 0.206, 0.278, 0.002, 0.177, ivory, 'white', j * 0.042);
-  note(
+  // The yellow pad he bought for the 7 train: the page he got out of it.
+  jot(
     'inning',
     -0.633,
     0.825,
     0.206,
     0.256,
     0.163,
-    'VII   •   extra innings',
-    'Queensboro Plaza. Wind.|Vic, on the platform,|tries to comb his last seven|hairs across his head.',
-    1,
+    'legal',
+    'Queensboro Plaza. Wind off the river|like a door left open. Vic on the|platform holding down the last ~six~|seven hairs with one hand and the|scorecard with the other. The 7|comes round the curve and he will not|let go of ~either~ the hairs.',
+    { who: 'artie', pen: 'ballpoint' },
   );
 }
 export function wastebasket() {
@@ -263,15 +272,16 @@ export function wastebasket() {
   }
   crumple(-4.127, 0.049, -3.472);
   crumple(-3.869, 0.049, -3.21);
-  note(
+  // A printed slip that missed the basket, with a line in ink under it.
+  jot(
     'reject',
     -3.985,
     0.0003,
     -3.604,
     0.216,
     1.133,
-    'FRONT STREET   /   Books',
-    'Dear Mr. North,|Thank you for sending Chapter Six.|We are looking for fiction.|We know who drove that cab.|Cordially,   R. Clay',
-    1,
+    'plain',
+    '#HARROW & LYLE|=11 East 36th Street, New York|=|=We thank you for letting us see your manuscript,|=which we regret we are unable to use.||Not for us. But the ballpark chapter|is the real thing. Send the next one.  E.S.',
+    { who: 'harrow editor e s', pen: 'black', print: '#38332e' },
   );
 }

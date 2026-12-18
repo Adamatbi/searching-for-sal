@@ -236,8 +236,16 @@ export function keepsakes(id, accent) {
         0.172,
         cream,
         label(
-          'programme',
-          'BIJOU|NIGHT FARE|Row M   •   16|12 October',
+          'programme' + id,
+          [
+            'BIJOU|SHORT SUBJECTS|Row M   •   16|Mon. 12 October',
+            '',
+            '',
+            'RADIO CITY|Christmas Spectacular|1st Mezz.  C 14|Sat. 17 Dec. 1988',
+            '',
+            '',
+            'SHEA STADIUM|Mets  v.  Expos|Sec. 7   Box 22|Sun. 6 June',
+          ][id],
           '#ffe2af',
           '#582c22',
           'Georgia',

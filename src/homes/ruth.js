@@ -39,7 +39,7 @@ function bird(c) {
 }
 
 function poster() {
-  canvas('ruthNightFare', 264, 384, (c) => {
+  canvas('ruthCanary', 264, 384, (c) => {
     c.fillStyle = paper;
     c.fillRect(0, 0, 264, 384);
     c.fillStyle = ink;
@@ -79,11 +79,13 @@ function poster() {
     }
     c.fillStyle = yellow;
     c.textAlign = 'center';
-    c.font = 'bold 58px Georgia';
-    c.fillText('NIGHT FARE', 132, 333, 229);
+    c.font = 'bold 46px Georgia';
+    c.fillText('CANARY,', 132, 322, 229);
+    c.font = 'bold 34px Georgia';
+    c.fillText('UPTOWN', 132, 352, 229);
     c.fillStyle = paper;
-    c.font = 'bold 12px Georgia';
-    c.fillText('A   P I C T U R E   B Y   R U T H   E L L I S O N', 132, 359, 217);
+    c.font = 'bold 11px Georgia';
+    c.fillText('A   P I C T U R E   B Y   R U T H   E L L I S O N', 132, 370, 217);
     for (let j = 1; j <= 2600; j++) {
       c.fillStyle = j % 2 ? '#fff0b533' : '#0f182529';
       c.fillRect((j * 79) % 264, (j * j * 0.859) % 384, 1.5, 1);
@@ -91,7 +93,7 @@ function poster() {
   });
   group(4.865, 1.889, -1.98, -pi / 2, () => {
     box(0, 0, 0.021, 1.108, 1.58, 0.044, dark);
-    plane(0, 0, 0.045, 1.041, 1.514, 0xffffff, 'ruthNightFare', 0, 0, 0, 'sign');
+    plane(0, 0, 0.045, 1.041, 1.514, 0xffffff, 'ruthCanary', 0, 0, 0, 'sign');
   });
 }
 

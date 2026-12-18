@@ -663,7 +663,7 @@ export function soundscape() {
     // The small sounds of hands on things. 'opening' is false on the way
     // back: a door meets its frame, a drawer its stop.
     hand(kind = 'door', opening = true) {
-      if (!playing) return;
+      if (!playing || kind === 'none') return;
       if (kind === 'switch') knock('snap', 0.11, opening ? 1.08 : 0.9);
       else if (kind === 'locked') {
         knock('latch', 0.13, 1.22);
@@ -746,6 +746,18 @@ export function soundscape() {
         chime(618, d + 0.316, 0.706, 0.049, 'sine', -0.67);
         chime(1223, d + 0.342, 0.323, 0.008, 'sine', -0.67);
       }
+    },
+    // The railway at Tiny Town (railway.js): the engine's two-note whistle
+    // and the bell at the level crossing, as loud as the train is near.
+    railway(kind, level = 1) {
+      if (!playing || level < 0.03) return;
+      if (kind === 'whistle') {
+        for (const t of [0, 0.55]) {
+          chime(659, t, 0.42, 0.02 * level, 'triangle');
+          chime(784, t, 0.42, 0.016 * level, 'triangle');
+          chime(1318, t, 0.36, 0.003 * level);
+        }
+      } else if (kind === 'bell') for (let j = 0; j < 4; j++) ring(1760, j * 0.36, 0.01 * level);
     },
     win() {
       [329, 415, 493, 659, 830].forEach((n, i) => ring(n, i * 0.122, 0.044));

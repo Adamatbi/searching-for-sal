@@ -14,20 +14,22 @@ const steel = 0x25282d,
 export const writer = [-1.94, -9.65],
   phone = [-3.452, -2.676],
   reader = [12.802, -0.044];
+// A magazine piece on medallion debt, fourth draft. The writer keeps
+// typing the same two sentences about a driver and taking them out.
 const copy = [
-  'The last time I saw Sal, he had a pocket',
-  'full of change and nowhere to go. It was',
-  'autumn on Hudson. Leaves were collecting',
-  'by the curb in little drifts of gold.',
+  'In 2013 a New York taxi medallion sold for',
+  '$1.3 million. In May one changed hands in a',
+  'Queens bankruptcy court for $162,000, and the',
+  'buyer told the judge he had overpaid.',
   '',
-  '“The fare is on me,” he said. “Just tell',
-  'me a story I haven’t heard before.”',
+  'The men who bought at the top are mostly in',
+  'their sixties now. The city’s relief program',
+  'caps what they owe at $170,000. There is a',
+  'waiting list.',
   '',
-  'I got in. He turned down the radio.',
-  '',
-  'We drove for what felt like hours. And',
-  'when I finally looked up, we had gone',
-  'exactly one block.',
+  'A driver who parks his cab on Hudson Street',
+  'has leased the same medallion since 2004. He',
+  'did not want his name used.',
 ];
 let screen,
   letters = -1;
@@ -46,7 +48,7 @@ export function typePage(t) {
   c.fillRect(0, 0, 576, 45);
   c.fillStyle = '#fff4d7';
   c.font = 'bold 14px Georgia';
-  c.fillText('The Fare   /   Chapter 3', 18, 28);
+  c.fillText('medallions-draft4.doc   •   1,842 words', 18, 28);
   c.fillStyle = '#fffbf2';
   c.fillRect(72, 56, 432, 304);
   c.fillStyle = '#3e3437';
@@ -187,13 +189,13 @@ function puzzleCorner() {
     c.fillStyle = '#292225';
     c.rotate(-0.025);
     c.font = hand('manny', 40);
-    c.fillText('Sleeping outside.', w / 2 - 6, 66);
+    c.fillText('Room wanted, near here.', w / 2 - 6, 66, w - 30);
     c.font = hand('manny', 32);
-    c.fillText('Know of a room for rent?', w / 2 - 3, 120);
-    c.fillText('Please ask for Manny.', w / 2 - 3, 165);
+    c.fillText('Can pay up to $1,150.', w / 2 - 3, 120);
+    c.fillText('Reference: Lenox Books.', w / 2 - 3, 165);
     c.fillStyle = '#573528';
     c.font = hand('manny', 27);
-    c.fillText('Thank you, neighbors.', w / 2 - 4, 218);
+    c.fillText('Manny Ortiz', w / 2 - 4, 218);
   });
   canvas('chessPage', 512, 356, (c, w, h) => {
     c.fillStyle = '#efe5ca';
@@ -224,25 +226,22 @@ function puzzleCorner() {
       c.fillText(p, 30 + x * 28, 118 + y * 28);
     c.fillRect(255, 10, 1, 335);
     c.font = 'bold 23px Georgia';
-    c.fillText('The Sunday Walk', 383, 40);
+    c.fillText('Last week', 383, 40);
     c.font = '14px Georgia';
     [
-      'At eight the paths in the park',
-      'belong to the dog walkers. By',
-      'nine, the tables by the river',
-      'have all been claimed.',
+      'Solution: 1. Qxh7+ Kxh7',
+      '2. Rh3+ Kg8 3. Rh8 mate;',
+      'the bishop on b2 guards h8.',
+      'Fourteen readers sent it in;',
+      'first was Rosalind Ash of',
+      'Bethune Street, by 9 a.m.',
       '',
-      'Manny Ortiz brings a spare set.',
-      'In the box, marbles, dice and a',
-      'bottle cap for a missing knight.',
-      'The cap came from a ginger ale',
-      'shared in a rain delay last May.',
-      '',
-      '“My grandfather played every',
-      'Sunday on these very tables,”',
-      'he tells me. “He never let me',
-      'win. I wish he’d been around',
-      'the first time I did.”',
+      'CLUB NOTES',
+      'Saturday open, Village Coffee,',
+      '3 p.m. Bring a clock. Pier 46',
+      'tables are back from Nov. 7',
+      'after the railing work.',
+      'Lessons, M. Ortiz, $15 an hour.',
     ].forEach((text, i) => c.fillText(text, 383, 65 + i * 16, 222));
   });
   group(manny[0], 0, manny[1], pi, () => {

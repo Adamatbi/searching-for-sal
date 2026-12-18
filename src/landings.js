@@ -4,7 +4,7 @@ import { notices } from './notices.js';
 import { saddle, leafEdge } from './saddles.js';
 import { canvas, box, wall, ball, plane, line, group, pi, add, pole, capture, tintPart, point, eye } from './render.js';
 import { swing, lightSwitch } from './works.js';
-import { viewer } from './peephole.js';
+import { viewer, scope } from './peephole.js';
 import { iron, brass, cream, label, glow } from './block.js';
 import {
   floors,
@@ -292,6 +292,11 @@ function flatDoor(id, j, e, number, names) {
           }
           box(-hinge * 0.396, 1.006, f * 0.044, 0.088, 0.221, 0.028, brass);
           ball(-hinge * 0.396, 1.041, f * 0.099, 0.084, 0.084, 0.095, brass);
+          // The keyhole of the old rim lock, on its own escutcheon a hand
+          // below the knob.
+          box(-hinge * 0.396, 0.845, f * 0.0345, 0.03, 0.066, 0.006, brass);
+          add('pole', -hinge * 0.396, 0.853, f * 0.0379, 0.0085, 0.0016, 0.0085, 0x0b0b0d, 'white', pi / 2);
+          box(-hinge * 0.396, 0.84, f * 0.038, 0.0048, 0.021, 0.0012, 0x0b0b0d);
         }
         // The viewer, at the height of an eye.
         add('pole', 0, 1.6, -0.019, 0.022, 0.044, 0.022, brass, 'white', pi / 2);
@@ -319,6 +324,20 @@ function flatDoor(id, j, e, number, names) {
     },
   });
   viewer(1.6, leaf);
+  // From the hall the keyhole gives a narrow piece of the room, at the
+  // height of the lock. It is the only look a bolted door allows.
+  scope(-hinge * 0.396, 0.845, -0.066, {
+    kind: 'keyhole',
+    title: ['Look through the keyhole', 'Step back'],
+    at: [-hinge * 0.396, 0.845, 0.05],
+    toward: [-hinge * 0.396 * 0.4, 0.86, 2.5],
+    box: [0.09, 0.09, 0.066],
+    reach: 1.3,
+    fine: 0.25,
+    hiddenBy: [-hinge * 0.396, 1.041, -0.099, 0.056],
+    id: 'keyhole',
+    ready: () => leaf.state.s === 0 && leaf.state.goal === 0,
+  });
   // Keep doormats flush so even the smallest camera can read the fibres.
   plane(0, 0.0006, -0.329, 0.937, 0.493, 0xc09c78, 'woven' + ((id + j + number) % 8), 0, -pi / 2);
 }
