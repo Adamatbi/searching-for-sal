@@ -301,6 +301,46 @@ export function teaTable(id, tint) {
     }
   });
 }
+// What came in the post for each second-floor desk: a stock, the words
+// and their options, as for jot().
+const deskMail = [
+  [
+    'postcard',
+    ':Card 4471   R. Ellison|:4th quarter dues  $96.00|:Death benefit    $12.00\tMs. Ruth Ellison|:Remit by Nov 15.\t44 Hudson St, Apt 2|:\tNew York NY 10014||pd. Oct 27, ck. 288',
+    { who: 'ruth', head: 'LOCAL 306, I.A.T.S.E.|Motion Picture Projectionists|1650 Broadway, New York NY 10019', pen: 'blue' },
+  ],
+  [
+    'form',
+    ':Mr. L. Byrne, 45 Hudson St.|:Your order is in and held for you:|:  2 bronze cleats, 6 in.\t>$38.00|:  manila, 3/8 in., 150 ft.\t>$46.50|:  less deposit\t>- 40.00|:Balance\t>$44.50|:Held to November 7.||Sat. a.m. — take the old cleat for size',
+    { who: 'lou', head: 'KAHN’S MARINE SUPPLY|22 South Street, New York NY 10004|ORDER READY', pen: 'pencil' },
+  ],
+  [
+    'bond',
+    ':October 21, 2026||:Dear Miss Mora,||:Our check for the jacket of DEATH TAKES|:THE A TRAIN (reissue) is enclosed: $650,|:less the $150 advance, $500. Mr. Kessler|:liked the green. He would like to talk|:to you about the other four in the spring.||:Yours sincerely,|@paul ostrow, publisher|Paul Ostrow|@iris|banked Sat.',
+    { who: 'iris', loose: 1.25, head: 'VARICK STREET BOOKS|181 Varick Street|New York NY 10014', pen: 'black' },
+  ],
+  [
+    'bond',
+    ':October 22, 2026||:Mr. S. Bell, 47 Hudson Street, Apt 2||:Re: Claim 26-0331, loss in transit, Oct. 14|:One 18K minute repeater (Hall), in for repair||:We cannot go on until we have the carrier’s|:signed delivery record for October 14.|:Please send it, or have the carrier call me.||:J. Farkas, Adjuster||called 10/26 — out. Again Thurs.',
+    { who: 'sol', loose: 1.25, head: 'MERCANTILE MUTUAL INSURANCE|Inland Marine Department|80 John Street, New York NY 10038', pen: 'ballpoint' },
+  ],
+  [
+    'form',
+    ':M. Adler, 48 Hudson St., Apt 2|:3 doz. horn buttons, 24 line\t>$27.00|:2 doz. same, 18 line\t>$15.60|:2 silk twist, no. 4, black\t>$9.00|:1 yd. hair canvas\t>$22.00|:\tTotal\t>$73.60||one card of 18s short — called Tues.',
+    { who: 'mina', head: 'LEHRMAN TRIMMING CO.|1008 Sixth Avenue, New York NY 10018|INVOICE  No. 50417', pen: 'blue' },
+  ],
+  [
+    'postcard',
+    'Miss Lee — the Hamburg|is due. Last tuned|Apr. 9 at A440, two\tMs. June Lee|new bass strings.\t49 Hudson St, Apt 2|I’m on Hudson Tues.\tNew York NY 10014|Nov 3 after two.|Call if not. — Joe F.',
+    { who: 'ferraro, piano tuner', head: 'FERRARO PIANO SERVICE|Tuning • Regulation • Rebuilding|212 Bleecker St • (212) 555-0174', pen: 'black' },
+  ],
+  null,
+  [
+    'form',
+    ':Mr. E. Vega, 51 Hudson St., Apt 2|:Section 128, Row 14, Seats 3 and 4|:13 Sunday games, 2 seats @ $62.00\t>$1,612.00|:Renew by December 1 to keep these seats.||ONE SEAT? ASK — AISLE (3) ONLY',
+    { who: 'ed', head: 'NEW YORK METS|Ticket Office • 41 Seaver Way, Flushing NY 11368|2027 SUNDAY PLAN — RENEWAL', pen: 'ballpoint' },
+  ],
+];
 // The desk coordinate system for all eight windows. Unused lamp spots
 // become a place to dry slides, stretch leather or keep score.
 export function homeDesk(id) {
@@ -326,9 +366,10 @@ export function homeDesk(id) {
   group(0, 0.874, 0, 0, () => {
     const key = second[id];
     if (id) keepsake(key, -0.871, 0.002, 0.311, -0.076);
-    if (id !== 6) {
-      box(0.627, 0.002, 0.338, 0.284, 0.003, 0.178, cream, 'white', 0.056);
-      plane(0.627, 0.0037, 0.338, 0.284, 0.178, 0xffffff, 'letter' + id, 0.056, -half);
+    // The day's post, opened, each tenant's own business.
+    if (deskMail[id]) {
+      const [stock, words, opts] = deskMail[id];
+      jot('mail' + id, 0.627, 0.002, 0.338, 0.25, 0.056, stock, words, opts);
     }
     if (id === 1 || id === 6 || id === 5) {
       const list = [12, 71, 19, 5, 67, 53, 20, 61, 3, 11, 74, 49, 66, 45, 31, 32, 65, 7, 9].slice(

@@ -7,8 +7,8 @@ import { point } from './render.js';
 import { artiesDesk, wastebasket } from './homes/royal.js';
 import { second, artFor } from './homes/editions.js';
 import { studios } from './flats.js';
-// The tenants know one another. Each has received a different handwritten
-// postcard from Sal and left work in progress along the old party wall.
+// The tenants know one another, and each has left work in progress along
+// the old party wall.
 import { box, wall, pole, plane, group, add, line, canvas, solid, pi } from './render.js';
 import { brass, cream, iron, red, green } from './block.js';
 
@@ -18,46 +18,6 @@ const oak = 0xb57c46,
   ink = 0x1d191a,
   blue = 0x35547d;
 const paint = [red, green, cream, brass, blue, 0xdd7528, 0x773c62, 0x77a999];
-const notes = [
-  ['Ruth', 'Keep me two seats in the back.', 'I finally got Saturday off.'],
-  ['Lou', 'There’s a little sailboat in my trunk.', 'Can you fix her mast again?'],
-  ['Iris', 'I sat for you all summer.', 'How come you only painted the cab?'],
-  ['Sol', 'Your old watch keeps perfect time.', 'My fares keep asking to buy it.'],
-  ['Mina', 'Found the spare button.', 'It was in the meter all along.'],
-  ['June', 'The tune you played last night', 'was our wedding song. Thank you.'],
-  ['Artie', 'You left chapter seven on the seat.', 'Please let the cabbie live.'],
-  ['Ed', 'Took the train for once.', 'You were right about the view.'],
-];
-function letter(id) {
-  const [name, a, b] = notes[id];
-  const key = 'letter' + id;
-  canvas(key, 512, 320, (c, w, h) => {
-    c.fillStyle = '#f6e3bc';
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = '#94613324';
-    for (let j = 0; j < 5100; j++) c.fillRect((j * 899) % 509, (j * j * 93) % 317, 1, 2);
-    c.fillStyle = '#93412e';
-    c.fillRect(424, 18, 67, 75);
-    c.fillStyle = '#f1dcb3';
-    c.fillRect(431, 24, 53, 53);
-    c.fillStyle = '#93412e';
-    for (let j = 0; j < 6; j++) c.fillRect(433 + j * 8, 65 - j * 6, 7, j * 6 + 12);
-    c.font = 'bold 14px Georgia';
-    c.fillText('NEW YORK    •    CITY CAB     /     8G47', 24, 32);
-    c.strokeStyle = '#553c2c';
-    c.beginPath();
-    c.arc(421, 60, 34, 0, 7);
-    c.stroke();
-    c.fillStyle = '#283148';
-    c.font = hand('sal', 30);
-    c.rotate(-0.04);
-    c.fillText('Dear ' + name + ',', 26, 101);
-    c.fillText(a, 24, 156, 440);
-    c.fillText(b, 25, 198, 440);
-    c.font = hand('sal', 40);
-    c.fillText('Sal', 337, 279);
-  });
-}
 function pot(x, y, z, s, id) {
   group(
     x,
@@ -417,7 +377,6 @@ function studio(id, accent, plaster) {
   }
 }
 export function dress(id, accent, plaster) {
-  letter(id);
   if (id === 6) wastebasket();
   entry(id, accent);
   const [, , , x, z, yaw] = studios[id];

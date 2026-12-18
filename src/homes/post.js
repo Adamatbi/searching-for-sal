@@ -261,7 +261,7 @@ const stocks = {
       const [name, ...more] = head.split('|');
       if (!name) return;
       print(c, 'bold 24px Georgia', name, w / 2, 40, 'center');
-      print(c, '14px Georgia', more.join('   •   '), w / 2, 60, 'center', 0.85);
+      print(c, '17px Georgia', more.join('  •  '), w / 2, 62, 'center', 0.85);
     },
   },
   // A printed postcard, address side: the message to the left of the
@@ -279,11 +279,22 @@ const stocks = {
       c.globalAlpha = 0.7;
       c.fillRect(334, 40, 1.6, h - 64);
       c.strokeRect(w - 92, 16, 72, 84);
+      // It came through the post: a stamp and the cancel across it.
+      c.globalAlpha = 0.45;
+      c.fillRect(w - 86, 22, 60, 72);
+      c.globalAlpha = 0.7;
+      c.lineWidth = 2;
+      for (let j = 0; j < 4; j++) {
+        c.beginPath();
+        c.moveTo(w - 170, 34 + j * 14);
+        c.quadraticCurveTo(w - 120, 24 + j * 14, w - 10, 40 + j * 14);
+        c.stroke();
+      }
       c.globalAlpha = 1;
-      for (const y of [176, 216, 256, 296]) rule(c, 352, w - 24, y, 0.45);
+      for (const y of [182, 216, 250, 284]) rule(c, 352, w - 24, y, 0.45);
       const [name, ...more] = head.split('|');
       print(c, 'bold 17px Georgia', name || 'POST CARD', 24, 30);
-      more.forEach((s, i) => print(c, '13px Arial', s, 24, 50 + i * 16));
+      more.forEach((s, i) => print(c, '15px Arial', s, 24, 50 + i * 17));
     },
   },
   // Plain card or the inside of a greeting card.
@@ -402,7 +413,10 @@ function fontFor(row, px) {
   if (row.kind === '#') return 'bold ' + Math.round(px * 0.72) + 'px Georgia';
   return hand(row.who, row.kind === '^' ? px * 1.25 : px);
 }
-const printed = (row) => '.=#'.includes(row.kind) && row.kind;
+// Typing on a bill or a letter goes down with the printing, in its black;
+// typing on a pad or a card is a tenant's own, in the pen's colour.
+const machine = ['form', 'bond', 'postcard', 'carbon'];
+
 function ink(c, row, px, s, w, opts) {
   const font = fontFor(row, px),
     tabs = s.tabs ?? [s.left, w * 0.58, w * 0.8],
@@ -458,6 +472,8 @@ export function sheet(key, stock, text, opts = {}) {
   if (!stocks[stock]) stock = 'plain';
   const { s, h, rows, px } = layout(stock, text, opts);
   if (!textures[name]) {
+    const typeset = opts.typeset ?? machine.includes(stock),
+      printed = (row) => row.kind && ('.=#'.includes(row.kind) || (typeset && ':!'.includes(row.kind)));
     // The smallest printed character, in design units: the stock's own
     // printing and any printed lines, measured on a scratch canvas.
     probe ??= document.createElement('canvas').getContext('2d');
