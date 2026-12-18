@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import * as T from 'three';
 import {
   add,
@@ -557,8 +558,8 @@ export function restock() {
     (c, w, h) => {
       c.fillStyle = '#1b2923';
       c.fillRect(0, 0, w, h);
-      ink(c, '#f2cb64', 'italic bold 64px Georgia', 'Soup today', 25, 87, 420);
-      ink(c, '#fff3da', 'bold 43px Georgia', 'LENTIL & THYME', 27, 154, 453);
+      ink(c, '#f2cb64', hand('benny at the deli counter', 64, 'chalk'), 'Soup today', 25, 87, 420);
+      ink(c, '#fff3da', hand('benny at the deli counter', 46, 'chalk'), 'LENTIL & THYME', 27, 154, 453);
       c.strokeStyle = '#e1e7ca';
       c.lineWidth = 6;
       c.beginPath();
@@ -566,7 +567,7 @@ export function restock() {
       c.lineTo(462, 183);
       c.stroke();
       for (let [j, t] of ['CUP  4    /   BOWL  6', 'HEROES ON SEEDS', 'ASK FOR A PICKLE'].entries())
-        ink(c, j === 1 ? '#edb1a0' : '#e9eedf', 'italic bold 36px Georgia', t, 28, 263 + j * 69);
+        ink(c, j === 1 ? '#edb1a0' : '#e9eedf', hand('benny at the deli counter', 38, 'chalk'), t, 28, 263 + j * 69);
       stains(c, r, 1603, w, h);
     },
     false,
@@ -802,7 +803,7 @@ export function readingRoom() {
     0.042,
     '#ae8352',
     '#503624',
-    'Georgia',
+    'hand:wm doyle plasterer 1871:pencil',
     0,
     -0.011,
   );

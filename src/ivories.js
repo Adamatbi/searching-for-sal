@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 // The player can sound the top line of June's chart. The parts on
 // either side of the action share the same key number and impulse.
 import {
@@ -36,9 +37,9 @@ export function chart() {
       c.fillRect(0, 0, w, h);
       const black = '#2f211f',
         red = '#8e2e22';
-      ink(c, black, 'bold italic 31px Georgia', 'Autumn on Hudson', 67, 51, 298);
-      ink(c, red, 'italic 24px Georgia', 'J. Lee', 535, 61, 139);
-      ink(c, black, 'italic 16px Georgia', 'Swing    ♩ = 111', 24, 77, 154);
+      ink(c, black, hand('june', 32), 'Autumn on Hudson', 67, 51, 298);
+      ink(c, red, hand('june', 24, 'pencil'), 'J. Lee', 535, 61, 139);
+      ink(c, black, hand('june', 17), 'Swing    ♩ = 111', 24, 77, 154);
       c.fillStyle = '#d6bc9a';
       c.fillRect(w / 2 - 4, 0, 7, h);
       for (let i = 0; i < 8; i++) {
@@ -70,8 +71,8 @@ export function chart() {
       c.strokeStyle = red;
       c.lineWidth = 2;
       c.strokeRect(262, 280, 69, 92);
-      ink(c, red, 'italic 24px Georgia', 'let it ring here!', 107, 403, 193);
-      ink(c, red, 'italic 19px Georgia', 'two seats   /   reprise', 497, 517, 232);
+      ink(c, red, hand('june', 24, 'pencil'), 'let it ring here!', 107, 403, 193);
+      ink(c, red, hand('june', 20, 'pencil'), 'two seats   /   reprise', 497, 517, 232);
       stains(c, r, 3588, w, h);
     },
     false,
@@ -114,7 +115,7 @@ export function upright() {
     0.049,
     '#c18e4c',
     '#40221d',
-    'cursive',
+    'hand:a rossi piano tuner 1931:pencil',
   );
   box(0, 0.69, 0.231, 1.683, 0.063, 0.399, lacquer);
   solid(0, 0.685, 0.229, 1.661, 0.061, 0.419);
@@ -230,7 +231,7 @@ export function upright() {
       0.132,
       '#f9e8c8',
       '#523025',
-      'cursive',
+      'hand:june:felt',
     );
   });
   pole(-0.558, 0.0014, 0.057, 0.015, 0.0028, brass);

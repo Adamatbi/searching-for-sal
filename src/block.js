@@ -107,7 +107,7 @@ export function prepare() {
       '~ From Red Hook ~',
     ].forEach((s, i) => {
       c.fillStyle = i === 3 || i === 8 ? '#efb667' : '#f9edda';
-      c.font = (i < 2 ? 'bold 72px' : 'italic 51px') + ' Georgia';
+      c.font = hand('benny at the deli counter', i < 2 ? 70 : 51, 'chalk');
       c.fillText(s, 256, 100 + i * 74, 458);
     });
   });
