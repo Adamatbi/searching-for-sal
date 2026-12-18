@@ -48,6 +48,7 @@ import { waitingDog } from './duet-waiting-dog.js';
 import { brickStash } from './duet-brick-stash.js';
 import { loveLock } from './duet-love-lock.js';
 import { birdFeeder } from './duet-bird-feeder.js';
+import { kiddieRide } from './duet-kiddie-ride.js';
 
 export function duet() {
   mailboxGarden();
@@ -97,4 +98,5 @@ export function duet() {
   brickStash();
   loveLock();
   birdFeeder();
+  kiddieRide();
 }
