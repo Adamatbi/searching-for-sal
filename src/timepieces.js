@@ -328,7 +328,7 @@ function regulator(clock) {
   );
   // The glazed door swings on its left stile. Inside on a hook: the crank
   // key, and the beat card the regulator is set by.
-  swing(
+  bench.regulator = swing(
     -0.3,
     1.852,
     0.322,
@@ -341,12 +341,12 @@ function regulator(clock) {
       range: 8,
       hit: [0, 1.852, 0.37, 0.62, 1.78, 0.03],
     },
-    () => {
+    () => group(-0.3, 1.852, 0.322, 0, () => {
       plane(0.3, 0, 0, 0.578, 1.757, 0xbddbec, 'white', 0, 0, 0, 'vitrine');
       for (const s of sides) box(0.3 + 0.296 * s, 0, 0.004, 0.022, 1.79, 0.02, rose, 'wood');
       for (const s of sides) box(0.3, 0.885 * s, 0.004, 0.6, 0.022, 0.02, rose, 'wood');
       ball(0.57, 0.05, 0.02, 0.022, 0.03, 0.022, brass, 'white', 'metal');
-    },
+    }),
   );
   pole(0.2, 1.3, 0.05, 0.004, 0.03, brass);
   line(0.2, 1.29, 0.08, 0.2, 1.2, 0.08, 0.005, brass);

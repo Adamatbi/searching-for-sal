@@ -172,7 +172,7 @@ function drawerBank() {
                   open && egg('bb-lantos', 'Kept as he left it', 'Opened the drawer at Brass & Bell that nobody has emptied since Dr. Lantos.')
               : undefined,
         },
-        () => {
+        () => group(x, y, -6.753, 0, () => {
           box(0, 0, 0, 0.662, 0.167, 0.063, oak, 'wood');
           box(0, 0, 0.034, 0.192, 0.07, 0.006, gilt, 'white', 0, 0, 0, 'metal');
           plane(0, 0, 0.0375, 0.15, 0.048, 0xffffff, 'bbDrawer' + i, 0, 0, 0, 'sign');
@@ -182,14 +182,13 @@ function drawerBank() {
           for (const s of [-1, 1]) box(0.306 * s, -0.035, -0.22, 0.008, 0.07, 0.4, 0x7a5434, 'wood');
           box(0, -0.035, -0.418, 0.62, 0.07, 0.008, 0x7a5434, 'wood');
           group(0, -0.068, 0, 0, () => contents(kind, i));
-          if (kind === 'odd') safeKey(-0.0, -0.068, -0.14);
-        },
+        }),
       );
     }
   }
 }
-// The safe key, on a tag, in the drawer of odds. Taken, it is gone from
-// the drawer and the safe opens to it.
+// The spare safe key, on a tag, hung on a hook inside the regulator's case
+// beside the crank. Taken, it is gone from the hook and the safe opens to it.
 function safeKey(x, y, z) {
   animateParts(
     x,
@@ -197,10 +196,11 @@ function safeKey(x, y, z) {
     z,
     (m) => (state.key ? m.makeScale(1e-4, 1e-4, 1e-4) : m.identity()),
     () => {
-      line(x - 0.03, y + 0.004, z, x + 0.03, y + 0.004, z, 0.0035, 0x8c6a35);
-      ring(x - 0.038, y + 0.004, z, 0.011, 0.003, 0x8c6a35, pi / 2, 0, 'metal');
-      box(x + 0.03, y + 0.004, z + 0.004, 0.008, 0.004, 0.012, 0x8c6a35, 'white', 0, 0, 0, 'metal');
-      box(x - 0.02, y + 0.002, z + 0.026, 0.04, 0.001, 0.024, 0xd8c38f);
+      ring(x, y, z, 0.011, 0.003, 0x8c6a35, 0, 0, 'metal');
+      line(x, y - 0.011, z, x, y - 0.07, z, 0.0035, 0x8c6a35);
+      box(x + 0.005, y - 0.066, z, 0.012, 0.009, 0.004, 0x8c6a35, 'white', 0, 0, 0, 'metal');
+      line(x, y + 0.006, z + 0.002, x - 0.012, y - 0.03, z + 0.004, 0.0006, 0xb8a888);
+      box(x - 0.016, y - 0.05, z + 0.004, 0.03, 0.045, 0.001, 0xd8c38f, 'white', 0, 0, 0.12);
     },
     6,
   );
@@ -244,11 +244,11 @@ function floorSafe() {
           audio.safe(open);
           if (open && !state.opened) {
             state.opened = true;
-            egg('bb-safe', 'Under the counter', 'Found the safe key in the drawer of odds and opened the safe at Brass & Bell.');
+            egg('bb-safe', 'Under the counter', 'Found the spare key inside the regulator and opened the floor safe at Brass & Bell.');
           }
         },
       },
-      () => {
+      () => group(-w / 2 + 0.01, 0, d / 2, 0, () => {
         box(w / 2 - 0.01, h / 2, 0.02, w - 0.02, h - 0.02, 0.04, 0x2b4036, 'white', 0, 0, 0, 'metal');
         box(w / 2 - 0.01, h / 2, 0.042, w - 0.1, h - 0.1, 0.004, 0x1f2f28, 'white', 0, 0, 0, 'metal');
         rod(w / 2 + 0.05, h / 2 + 0.07, 0.05, 0.038, 0.02, 0x9a8f78);
@@ -257,35 +257,26 @@ function floorSafe() {
         box(w / 2 + 0.05, h / 2 - 0.08, 0.078, 0.11, 0.014, 0.014, gilt, 'white', 0, 0, 0, 'metal');
         box(w / 2 + 0.05, h / 2 - 0.2, 0.044, 0.026, 0.04, 0.004, 0x111111);
         plane(w / 2 - 0.01, h - 0.07, 0.0425, 0.24, 0.035, 0xc2a35a, 'white');
-      },
+      }),
     );
-    door.locked = 'Locked. There is a keyhole under the dial.';
+    door.locked = 'Locked. A keyhole under the handle, and no key in it.';
     state.door = door;
   });
 }
-// The drawer of odds: the tag on the key and a way to take it.
+// The key's hook in the regulator, and a way to take it once the door is open.
 function keyTouch() {
-  // The drawer is column 2, row 10 from the top (index 34).
-  const x = -3.721 + 2 * 0.727,
-    y = 0.134 + 0.19 * 1;
-  const take = touchKey(
-    x,
-    y - 0.06,
-    -6.753 + 0.3 - 0.14,
-    0.1,
-    0.03,
-    0.05,
-    1.5,
-    'Take the key',
-    (audio, notify) => {
+  group(4.848, 0, -5.609, -pi / 2, () => {
+    safeKey(-0.245, 1.62, 0.1);
+    add('pole', -0.245, 1.632, 0.085, 0.006, 0.04, 0.006, brass, 'white', pi / 2);
+    const take = touchKey(-0.245, 1.58, 0.105, 0.05, 0.11, 0.04, 1.6, 'Take the key', (audio, notify) => {
       state.key = true;
       audio.hand('key', true);
       if (state.door) state.door.locked = null;
-      notify('A safe key, on a tag: “floor safe — spare”.', 3200);
-    },
-  );
-  take.available = () => !state.key && drawerOpen(34);
-  take.fine = 0.3;
+      notify('A key on a card tag: “floor safe — spare”.', 3200);
+    });
+    take.available = () => !state.key && bench.regulator?.state.goal === 1 && bench.regulator.state.s > 0.9;
+    take.fine = 0.5;
+  });
 }
 const drawerOpen = (i) => items[i]?.state.goal === 1 && items[i].state.s > 0.9;
 
@@ -334,11 +325,11 @@ function musicBox() {
           egg('bb-music', 'Waltz', 'Opened the music box on the sideboard at Brass & Bell and let it play.');
         },
       },
-      () => {
+      () => group(0, 0.09, -0.075, 0, () => {
         box(0, 0.006, 0.075, 0.262, 0.014, 0.152, 0x4a2418, 'wood');
         box(0, 0.014, 0.075, 0.16, 0.002, 0.08, 0xc09858, 'wood');
         plane(0, -0.0015, 0.075, 0.2, 0.1, 0xffffff, 'bbBoxLid', 0, pi / 2, 0);
-      },
+      }),
     );
   });
   canvas(
