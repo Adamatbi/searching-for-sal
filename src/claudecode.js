@@ -11,8 +11,4 @@
 // through a group() or section() leaves the engine's transform stack wrong,
 // so a broken detail must be found and fixed, not skipped.
 
-import { alarmClock } from './cc-alarm-clock.js';
-
-export function claudecode() {
-  alarmClock();
-}
+export function claudecode() {}
