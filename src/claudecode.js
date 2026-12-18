@@ -18,6 +18,7 @@ import { sparrows } from './cc-sparrows.js';
 import { diamondScratches } from './cc-diamond-scratches.js';
 import { windowCat } from './cc-window-cat.js';
 import { wagonDog } from './cc-wagon-dog.js';
+import { payStationCup } from './cc-pay-station-cup.js';
 
 export function claudecode() {
   alarmClock();
@@ -27,4 +28,5 @@ export function claudecode() {
   diamondScratches();
   windowCat();
   wagonDog();
+  payStationCup();
 }
