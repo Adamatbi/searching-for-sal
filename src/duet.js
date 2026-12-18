@@ -64,6 +64,7 @@ import { backSoon } from "./duet-back-soon.js";
 import { fairyLights } from "./duet-fairy-lights.js";
 import { spiderPlant } from "./duet-spider-plant.js";
 import { tireChalk } from "./duet-tire-chalk.js";
+import { wetPaint } from "./duet-wet-paint.js";
 
 export function duet() {
   mailboxGarden();
@@ -129,4 +130,5 @@ export function duet() {
   fairyLights();
   spiderPlant();
   tireChalk();
+  wetPaint();
 }
