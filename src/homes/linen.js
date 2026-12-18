@@ -1,6 +1,6 @@
-import { add, box, group, line, pi } from '../render.js';
+import { add, box, group, line, pi, plane } from '../render.js';
 import { household } from './editions.js';
-import { jot, envelope } from './post.js';
+import { jot, envelope, sheet } from './post.js';
 import { hand } from '../handwriting.js';
 import { stave } from './staves.js';
 
@@ -217,6 +217,13 @@ function tuckedAway(key) {
           box(0, 0.031, 0, 0.382, 0.061, 0.483, coal);
           box(0, 0.049, 0, 0.391, 0.028, 0.493, i === 1 ? red : gold);
           box(0, 0.021, 0.243, 0.127, 0.019, 0.003, ivory);
+          // Masking tape on each box end, what is inside in marker.
+          const [, pen] = sheet('deeBox' + i, 'label', ['PIER 46 — Oct. 8x10 FB', 'GINKGO / BANK ST. 5x7', 'NEW PAPER — DON’T OPEN'][i], {
+            who: 'dee',
+            pen: 'felt',
+            paper: '#efe3c4',
+          });
+          plane(0, 0.021, 0.2447, 0.127, 0.019, 0xffffff, pen, 0, 0, 0, 'sign');
         });
   }
 }
@@ -246,6 +253,15 @@ function onSpread(key, c) {
         disk(0.037 * a, 0.029, 0, 0.009, 0.003, ivory);
       }
       box(0, 0.026, -0.028, 0.139, 0.003, 0.009, key === 'theo' ? gold : red);
+      {
+        const [, pen] = sheet(
+          'tape-' + key,
+          'label',
+          key === 'theo' ? 'Nell — FX: rain, El, door, 2 dogs' : 'Pop — Mets DH 7/5/87 WFAN side B',
+          { who: key, pen: key === 'theo' ? 'ballpoint' : 'felt', paper: '#f4ecd8' },
+        );
+        plane(0, 0.0247, 0.026, 0.126, 0.0202, 0xffffff, pen, 0, -pi / 2, 0, 'sign');
+      }
       break;
     case 'sun':
     case 'dee':
