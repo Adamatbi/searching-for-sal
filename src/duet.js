@@ -32,6 +32,7 @@ import { stoopBook } from './duet-stoop-book.js';
 import { crossword } from './duet-crossword.js';
 import { sneakers } from './duet-sneakers.js';
 import { goldfish } from './duet-goldfish.js';
+import { yarnBomb } from './duet-yarn-bomb.js';
 
 export function duet() {
   mailboxGarden();
@@ -65,4 +66,5 @@ export function duet() {
   crossword();
   sneakers();
   goldfish();
+  yarnBomb();
 }
