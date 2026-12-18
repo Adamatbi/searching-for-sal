@@ -256,7 +256,7 @@ function hydrant(x, z) {
       0,
       -0.12,
     );
-    plane(0, 0.263, 0.16, 0.134, 0.04, cream, label('water', 'WATER • 1934', null, '#f8c374', 'Arial', 4.8));
+    plane(0, 0.263, 0.16, 0.134, 0.04, cream, label('water', 'A.P. SMITH • 1934', null, '#f8c374', 'Arial', 4.8));
   });
 }
 
