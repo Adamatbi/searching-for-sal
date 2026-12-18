@@ -454,7 +454,9 @@ function kitchen(width, accent, n, occupant = 0) {
       carcass(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink, 'white');
       // A strip of knobs over the door, and the frame round it.
       box(x, 0.819, 0.307, w - 0.019, 0.118, 0.024, steel);
-      box(x, 0.074 + opening * 0.5, 0.307, w - 0.019, 0.03 + opening, 0.024, steel);
+      // The strip under the door. Where the kick plate is off it stops at
+      // the carcass, and the gap beneath stays open to the floor.
+      box(x, (opening || 0.059) / 2 + 0.0445 + opening / 2, 0.307, w - 0.019, 0.089 + opening - (opening || 0.059), 0.024, steel);
       for (const a of sides) box(x + a * (w / 2 - 0.035), 0.42, 0.307, 0.05, 0.68, 0.024, steel);
       range(
         key,
