@@ -76,6 +76,7 @@ import { roofGlasses } from "./duet-roof-glasses.js";
 import { cricketParcel } from "./duet-cricket-parcel.js";
 import { treeSign } from "./duet-tree-sign.js";
 import { loneSock } from "./duet-lone-sock.js";
+import { dishNest } from "./duet-dish-nest.js";
 
 export function duet() {
   mailboxGarden();
@@ -153,4 +154,5 @@ export function duet() {
   cricketParcel();
   treeSign();
   loneSock();
+  dishNest();
 }
