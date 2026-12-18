@@ -44,6 +44,7 @@ export const plan = {
   // 48, third floor: Ari and Luis.
   '8:bedroom': { piece: 'mandelbrot', frame: 'gilt', mat: 0.09, light: true, why: 'Luis bought it at the benefit auction and paid too much' },
   '8:hall0': { piece: 'reaction', frame: 'oak', mat: 0.06, why: 'Ari: a coral of numbers, over the hall table' },
+  '8:hall1': { piece: 'isoblock', frame: 'metal', mat: 0.06, why: 'Ari: this corner of the block in sixty-four pixels, a present from a nephew who makes games' },
   '8:hall2': { ghost: true, wall: 0xeedac0, why: 'the third print went to Luis’s mother; the patch is still there' },
   // 48, fourth floor: Celeste dresses the benefit.
   '9:bed-1': { piece: 'voronoi', frame: 'painted', mat: 0.05, why: 'Celeste: glass colours she uses for costume' },
@@ -53,7 +54,6 @@ export const plan = {
   '12:bedroom': { piece: 'sphere', frame: 'black', mat: 0.09, why: 'Gita: a plotter study, all line and no tone' },
   // 51, third floor: Dario lights the stage.
   '14:room1': { piece: 'moire', frame: 'metal', mat: 0.05, why: 'Dario: interference, the same edition as Bea’s; they met at the fair' },
-  '12:east0': { piece: 'isoblock', frame: 'metal', mat: 0.06, why: 'Gita: this corner of the block in sixty-four pixels, a present from a nephew who makes games' },
   '12:sideboard-3': { piece: 'harmonograph', frame: 'oak', mat: 0.04, nail: false, why: 'Gia: the same edition as Zoe’s, never hung, leaning on the sideboard' },
   // 51, fourth floor: Asha watches the sky.
   '15:bed1': { piece: 'stars', frame: 'black', mat: 0.05, light: true, why: 'Asha: tonight’s sky, drawn for the roof of 51' },

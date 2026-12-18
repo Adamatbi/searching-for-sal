@@ -92,7 +92,7 @@ the old picture):
 | `studio-1`, `studio1` | the studio's side wall | 0.81 × 1.04 | 1, 4 (not 11) |
 | `bedroom` | the one-bedroom flat's bedroom partition | 0.92 × 1.17 | 3, 8, 12 |
 | `hall0`, `hall1`, `hall2` | three over the bedroom side, facing the room | 0.68 × 0.85 | 3, 8, 12 |
-| `east0`, `east1`, `east2` | three on the east wall over the sofa | 0.71 × 0.95 | 3, 12 |
+| `east0`, `east1`, `east2` | three on the east wall over the sofa; at 50/3 they hang across the windows, so do not use them until that is mended | 0.71 × 0.95 | 3, 12 |
 | `dining0`…`dining3` | four small ones over the sideboard at 44/4 | 0.37 × 0.47 | 1 (id 1 only) |
 | `sideboard<x>` | a framed piece leaning on top of a sideboard (`lean()`); x is the sideboard's rounded local x, e.g. `sideboard-3` | 0.34 × 0.44 | wherever `sideboard()` is built |
 
@@ -137,11 +137,11 @@ The rows of `plan` in `hanging.js` carry a `why` each. In short:
 | 7:bed1 | tide (Vera) | bulldog clips |
 | 8:bedroom | mandelbrot (Luis) | gilt, picture light |
 | 8:hall0 | reaction (Ari) | oak |
+| 8:hall1 | isoblock (Ari) | metal |
 | 8:hall2 | ghost of a print given away | — |
 | 9:bed-1 | voronoi (Celeste) | painted |
 | 10:room-1 | truchet (Kay) | oak |
 | 12:bedroom | sphere (Gita) | black |
-| 12:east0 | isoblock (Gita) | metal |
 | 12:sideboard-3 | harmonograph, leaning on the sideboard | oak |
 | 14:room1 | moire (Dario) | metal |
 | 15:bed1 | stars (Asha) | black, picture light |
