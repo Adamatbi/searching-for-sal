@@ -160,9 +160,29 @@ function clover(x, z, s) {
     }
   }
 }
+// The drawn earth is the loam sampled on this grid and cut into
+// triangles; anything that must sit on it (an ant, a grain) asks here.
+export function mulchHeight(u, v) {
+  const fx = Math.min(31.999, Math.max(0, (u / 1.11 + 0.5) * 32)),
+    fz = Math.min(47.999, Math.max(0, (v / 1.63 + 0.5) * 48));
+  const j = Math.floor(fx),
+    i = Math.floor(fz),
+    tx = fx - j,
+    tz = fz - i;
+  const at = (a, b) => loam((b / 32 - 0.5) * 1.11, (a / 48 - 0.5) * 1.63);
+  const A = at(i, j),
+    C = at(i + 1, j + 1);
+  if (tz >= tx) return A + tz * (at(i + 1, j) - A) + tx * (C - at(i + 1, j));
+  return A + tx * (at(i, j + 1) - A) + tz * (C - at(i, j + 1));
+}
+// What lies on each pit's earth, in the pit's own frame: [x, z, radius,
+// top] for stones and moss, [x, z, X, Z, radius, y, Y] for fallen twigs.
+export const bedLitter = [];
 export function bed(i) {
   const rand = variation(249791 + i * 137);
-  add('mulch', 0, 0, 0, 1, 1, 1, 0xffffff, 'humus', 0, i % 2 ? pi : 0);
+  const lying = (bedLitter[i] = { stones: [], twigs: [] });
+  // Unturned, so the earth drawn is the earth walked on.
+  add('mulch', 0, 0, 0, 1, 1, 1, 0xffffff, 'humus', 0, 0);
   const tint = [0xe9ddca, 0xb6bcb6, 0x828392, 0x868997, 0xe7d6ce, 0xaba097, 0xefdbb7, 0xc5b6a9][i];
   const top = [0.066, 0.095, 0.062, 0.116, 0.083, 0.058, 0.071, 0.104][i];
   function sett(x, z, l, yaw, k) {
@@ -218,10 +238,12 @@ export function bed(i) {
       const u = x + rand(-0.056, 0.082),
         v = z + rand(-0.062, 0.082);
       line(x, y + 0.002, z, u, loam(u, v) + 0.002, v, 0.0022, j % 5 ? 0x48281d : 0x906447, 'twig');
+      lying.twigs.push([x, z, u, v, 0.0022, y + 0.002, loam(u, v) + 0.002]);
       if (j % 36 === 0) line(x, y + 0.001, z, x - 0.034, y + 0.006, z + 0.041, 0.00156, 0x7c5946, 'twig');
     }
     // Grit, wood chips, flaked plane bark and the occasional acorn cup.
     const chip = j % 3 === 0 && y > 0.003;
+    lying.stones.push([x, z, (chip ? d * 2.6 : Math.max(d, d * 0.73)) * 0.5, y - 0.00026 + (chip ? d * 0.45 : d * 0.68) * 0.5]);
     add(
       'pebble',
       x,
@@ -237,7 +259,11 @@ export function bed(i) {
     );
     if (j % 27 === 0 && abs(x) < 0.44 && abs(z) < 0.65) {
       if (j % 108 === 0) clover(x, z, rand(0.56, 1.07));
-      else cushion(x, y + 0.001, z, rand(0.023, 0.058), 18);
+      else {
+        const r = rand(0.023, 0.058);
+        lying.stones.push([x, z, r * 0.8, y + r * 0.3]);
+        cushion(x, y + 0.001, z, r, 18);
+      }
     }
   }
 }

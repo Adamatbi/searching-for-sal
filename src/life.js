@@ -5,6 +5,7 @@ import * as T from 'three';
 import { scene, pi, rand, canvas, textures, plane, pick, add, shapes } from './render.js';
 import { steam, lights } from './block.js';
 import { person, updatePeople, spawnNeighbors, neighbors } from './characters.js';
+import { antSpoil, onTrail } from './ants.js';
 export { person };
 
 function leafArt() {
@@ -105,6 +106,8 @@ function leafArt() {
 }
 export function litter() {
   leafArt();
+  // The nests first, so nothing is dropped on an ant trail.
+  antSpoil();
   const colors = [0xe96617, 0xffbb25, 0xb14412, 0x8d210d, 0xec9122];
   for (let i = 0; i < 1850; i++) {
     let x = rand(-3.8, 15),
@@ -138,8 +141,9 @@ export function litter() {
   for (let i = 0; i < 2900; i++) {
     const x = rand(-3.9, 1.55),
       z = rand(-14, 11),
-      r = rand(0.001, 0.016);
-    add('pebble', x, 0.001, z, r, 0.4 * r, r, pick([0x584225, 0x654a31, 0x906d3b, 0xbc9863]));
+      r = rand(0.001, 0.016),
+      tone = pick([0x584225, 0x654a31, 0x906d3b, 0xbc9863]);
+    if (!onTrail(x, z)) add('pebble', x, 0.001, z, r, 0.4 * r, r, tone);
   }
   for (let i = 0; i < 18; i++) {
     const x = rand(-3.5, 1.3),

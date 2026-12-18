@@ -1,5 +1,6 @@
 import { striping } from './striping.js';
 import { groundLife, overSlot } from './ground-life.js';
+import { antTraffic, onTrail, smallPool } from './ants.js';
 // Build only a few metres of sub-centimetre scenery. Each square metre gets
 // its own random stream, so objects never change when a cell is revisited.
 import * as T from 'three';
@@ -55,7 +56,7 @@ export function streetScale() {
       const yaw = rng() * 2 * pi;
       // Over a letter box in a shop floor the piece is drawn for and thrown
       // away, so the rest of the square metre keeps its places.
-      const over = indoors && !level && overSlot(x, z, 0.01);
+      const over = (indoors && !level && overSlot(x, z, 0.01)) || (!indoors && !level && onTrail(x, z));
       if (k % 13 === 3) {
         (over ? skip : chip)(
           x,
@@ -94,10 +95,15 @@ export function streetScale() {
       }
     }
   }
-  const grit = groundLife(scene, shapes, material, textures);
+  const grit = groundLife(scene, shapes, material, textures, onTrail),
+    ants = antTraffic();
   return (feet) => {
     paint(eye.position, feet);
     grit(eye.position, feet);
+    const life = smallPool();
+    life.begin();
+    ants(eye.position, feet);
+    life.end();
     const p = eye.position,
       active = p.y - feet < 0.56 && feet > -0.15;
     for (const mesh of layers) mesh.visible = active;
