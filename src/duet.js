@@ -2,7 +2,9 @@
 // own duet-*.js module and is built from here, so the branch touches only
 // one line of an existing file (the call in main.js) and merges cleanly.
 import { mailboxGarden } from './duet-mailbox-garden.js';
+import { airliner } from './duet-airliner.js';
 
 export function duet() {
   mailboxGarden();
+  airliner();
 }
