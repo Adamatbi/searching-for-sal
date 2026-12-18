@@ -73,7 +73,7 @@ function rearExit(id) {
           0xffffff,
           label(
             'yard-' + id,
-            ['KEEP LATCHED', '', 'SORT GLASS', 'BACK YARD', '', 'STILL HOT', 'NO SMOKING', 'MIND THE CAT'][
+            ['KEEP LATCHED', '', 'SORT GLASS', 'BINS OUT MON & THU', '', 'NO BIKES IN THE HALL', 'NO SMOKING', 'DON’T LET THE CAT OUT'][
               id
             ],
             '#363a35',

@@ -1,5 +1,6 @@
 import { hand, typed } from './handwriting.js';
 import { touch } from './touch.js';
+import { notices } from './notices.js';
 import { saddle, leafEdge } from './saddles.js';
 import { canvas, box, wall, ball, plane, line, group, pi, add, pole, capture, tintPart, point, eye } from './render.js';
 import { swing, lightSwitch } from './works.js';
@@ -297,6 +298,7 @@ function flatDoor(id, j, e, number, names) {
         add('pole', 0, 1.6, -0.0415, 0.012, 0.002, 0.012, 0x1b1d22, 'white', pi / 2);
         add('pole', 0, 1.6, 0.0335, 0.03, 0.004, 0.03, brass, 'white', pi / 2);
         add('pole', 0, 1.6, 0.036, 0.013, 0.002, 0.013, 0x1b1d22, 'white', pi / 2);
+        notices(id, j, number, hinge);
         for (const y of [0.355, 1.82]) pole(hinge * 0.484, y, 0.018, 0.022, 0.117, brass);
         if (closed) {
           // Weatherstrip along the door bottom, polished at foot height.

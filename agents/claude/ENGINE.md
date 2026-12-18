@@ -64,11 +64,14 @@ shaders. Then:
 The machine has four processor cores and no GPU. A software renderer builds
 the world in about 45 s when the machine is quiet (several times that when
 other agents are drawing) and draws a 1600 by 900 frame in many seconds;
-480 by 270 is many times faster. Three browser slots are shared by all the
-agents (a fourth is the lead's). A slot unused for five minutes is taken by
-whoever is waiting, and a tool waits up to eight minutes for one, so finish
-a look in one sitting, write code between sittings rather than holding a
-browser, and take large pictures only to judge beauty.
+480 by 270 is many times faster. Four browser slots are shared by all the
+agents and the lead, and four pictures being drawn at once is all the
+machine can do. A browser nobody has used for a minute and a half is given
+to whoever is waiting, and a tool waits up to eight minutes for one. So a
+look is a sitting: write a good deal of code first, then reload once and
+take every picture and reading you need in a row (a views file with
+`cam.mjs views`, or several calls one after another), then `cam.mjs stop`.
+Take large pictures only to judge beauty.
 
 ```
 node tools/claude/cam.mjs reload --w 480 --h 270     build src + probes, restart the browser, load

@@ -279,7 +279,7 @@ function parcel() {
     for (let x of [-0.103, 0.103]) box(x, 0.084, 0, 0.002, 0.001, 0.313, 0x743e26);
     flat(
       'minReserve',
-      'HOLD FOR MIN|M Train    •   Patti Smith|PAID|slide under pantry after six',
+      'HOLD   M. RUSSELL|M Train    •   Patti Smith|PAID 10/27|7 Grove St., will call',
       0,
       0.085,
       0,
@@ -290,7 +290,7 @@ function parcel() {
       'Courier',
       0.068,
     );
-    sign('mtake', 'HOLD    •    MIN   /   46', 0, 0.045, 0.157, 0.222, 0.045, '#ffedd6', '#442921');
+    sign('mtake', 'HOLD    •    RUSSELL   /   GROVE', 0, 0.045, 0.157, 0.222, 0.045, '#ffedd6', '#442921');
   });
   group(0.249, 0.85, 0.346, -0.234, () => {
     box(0, 0.021, 0, 0.19, 0.042, 0.248, 0x364650);
