@@ -643,7 +643,7 @@ function marketBeds() {
     ring(0, 1.211, 0, 0.334, 0.019, iron, pi / 2);
     // Open to the sky: rainwater a hand below the rim.
     pole(0, 1.12, 0, 0.301, 0.004, 0x2a3a3a, 'white', 'dew');
-    solid(0, 0.617, 0, 0.631, 1.233, 0.635);
+    solid(0, 0.617, 0, 0.5, 1.233, 0.5);
     bent(
       [
         [0, 0.329, 0.247],

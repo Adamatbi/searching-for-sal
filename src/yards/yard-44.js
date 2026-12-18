@@ -430,6 +430,7 @@ function chime() {
       kind: 'chime',
       time: 1.6,
       reach: 2.2,
+      hit: [at[0], at[1] - 0.15, at[2], 0.3, 0.42, 0.3],
       then(_, audio) {
         audio.hand('ding');
       },
