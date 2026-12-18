@@ -32,12 +32,13 @@ import { variation } from "./street-trees.js";
 const { sin, cos, min, max } = Math;
 
 // 49 Hudson's frame (block.js: group(15.35, 0, 2 - 1 * 10, -pi / 2)). The
-// party-wall pier at 4.72 is 0.5 wide with its face at 0.28; the brass band
-// above stands proud to 0.375 from 0.1675 up, so under it the door has a
-// shallow porch of its own. The lobby jamb ends at 4.51.
+// party-wall pier (shopfronts.js pier(5, 1)) is a stack of black panels
+// centred at x 4.733 whose face is at z 0.4085, with chrome strips standing
+// proud every 0.087 m. The door sits on the bottom panel, between the gold
+// middle strip and the next chrome one, so it has a little alcove of its own.
 const frame = { x: 15.35, z: -8, yaw: -pi / 2 };
-const at = { x: 4.75, z: 0.28 }; // the door's foot, on the pier face
-// In the world: x = 15.35 - 0.28, z = -8 + 4.75.
+const at = { x: 4.7765, z: 0.409 }; // the door's foot, on the pier face
+// In the world: x = 15.35 - 0.409, z = -8 + 4.7765.
 const world = { x: frame.x - at.z, z: frame.z + at.x };
 
 const purple = 0x5d3f8f,
