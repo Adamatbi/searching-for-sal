@@ -199,7 +199,7 @@ function groceries(rand) {
   add('cap', 0, 0.586, 1.56, 2.472, 1.169, 2.472, bronze, 'white', 0, 0, 0, 'metal');
   pole(0, 1.185, 1.56, 1.086, 0.195, gold, 'white', 'metal');
   solid(0, 0.636, 1.56, 2.17, 1.272, 2.17);
-  label('balance', '10  G', 0, 0.294, 2.721, 1.141, 0.408, '#845126', '#fff0ac');
+  label('balance', '10  GR', 0, 0.294, 2.721, 1.141, 0.408, '#845126', '#fff0ac');
   for (let j = 0; j < 4; j++)
     for (let k = j; k < 4; k++)
       for (let q = 0; q < 3 && q + j < 4; q++)
@@ -475,7 +475,7 @@ function sorting(rand) {
     box(x, 0.617, 1.531, 1.596, 0.127, 1.232, cream);
     flat(
       'parcels' + j,
-      ['M. ADLER|48 – 2F', 'L. VEGA|47 – 3F', 'MRS HALL|314'][j],
+      ['M. ADLER|48 – 2F', 'E. VEGA|51 – 2F', 'MRS HALL|314'][j],
       x,
       0.686,
       1.688,
@@ -515,7 +515,7 @@ function timekeeper() {
   wall(0.046, 0.389, 1.95, 5.982, 0.778, 2.196, bronze, 'white');
   flat(
     'lastDispatch',
-    '5:04    50   —   HALL|5:05    45   —   KITES|5:06    47   —   TWO PIES',
+    'No. 4471    4.58    51 → 50    3¢|No. 4472    4.58    51 → 45    7¢|No. 4473    4.59    51 → 47    9¢',
     0,
     0.787,
     1.956,
@@ -524,7 +524,7 @@ function timekeeper() {
     '#ffeac0',
     '#78291c',
   );
-  label('dispatch', 'LOCAL  REGISTER', 0.058, 0.397, 3.052, 4.573, 0.492, '#614226', '#ffe2a2');
+  label('dispatch', 'DESPATCH  BOOK', 0.058, 0.397, 3.052, 4.573, 0.492, '#614226', '#ffe2a2');
   for (const x of [-9.973, 3.764, 9.624]) bulb(x, 2.782, 1.636, 0xff3b37, 0.322);
 }
 export function stalls(id) {

@@ -1,3 +1,4 @@
+import { hand, typed } from '../handwriting.js';
 // Artie's office machine. The carriage moves along X, the typist faces
 // -Z. The scale of a key, the paper and the two ribbons all agree.
 import { group, canvas, pole, line, plane, add, box, solid, ring, pi, ball } from '../render.js';
@@ -41,7 +42,7 @@ function manuscript() {
       c.fillStyle = '#fbf4e3';
       c.fillRect(0, 0, w, h);
       stains(c, r, 4183, w, h);
-      c.font = 'bold 25px Courier';
+      c.font = typed(26);
       page.forEach((line, j) => {
         for (let i = 0; i < line.length; i++) {
           c.fillStyle = r() > 0.31 ? '#282535' : '#453f48';
@@ -49,7 +50,7 @@ function manuscript() {
         }
       });
       c.fillStyle = '#bc3b23';
-      c.font = 'italic 34px Georgia';
+      c.font = hand('reader m', 34, 'pencil');
       c.fillText('glittering', 56, 629);
       c.fillRect(53, 638, 112, 3);
       c.fillText('Why just the two?', 287, 802);

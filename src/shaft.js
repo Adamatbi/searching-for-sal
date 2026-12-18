@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import * as T from 'three';
 import { canvas, group, pi, add, box, ball, ring, line, plane, pole, shapes, solid } from './render.js';
 import { brass, cream, iron, label } from './block.js';
@@ -60,14 +61,14 @@ export function figLetter() {
       c.font = 'bold 16px Courier';
       c.fillText('A E R O G R A M M E    •    P A R   A V I O N', 32, 44);
       c.fillStyle = '#3b4559';
-      c.font = 'italic 35px Georgia';
+      c.font = hand('aerogramme from naples 1971', 35);
       c.fillText('18 April 1971', 480, 88);
       const scrawl = (str, x, y, size, len) => {
         c.save();
         c.translate(x, y);
         c.fillStyle = '#323a51';
         c.rotate(-0.033);
-        c.font = 'italic ' + size + 'px "Snell Roundhand", Georgia, serif';
+        c.font = hand('aerogramme from naples 1971', size);
         c.fillText(str, 0, 0, len);
         c.restore();
       };

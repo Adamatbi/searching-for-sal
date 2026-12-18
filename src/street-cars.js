@@ -677,7 +677,7 @@ export function car(x, z, c, turn, taxi, index, plate) {
               0.105,
               0.019,
               0xffffff,
-              label('filmTab', 'NIGHT FARE    37B', '#ded0b9', '#382722', 'Arial', 6),
+              label('filmTab', 'NIGHT FARE    37B', '#ded0b9', '#382722', 'hand:camera assistant:felt', 6),
               pi / 2,
               0,
               -0.039,

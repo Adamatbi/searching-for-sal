@@ -504,7 +504,7 @@ function concession() {
       'Manny — saved you|Sunday’s chess page.|— Al',
       '#e6be73',
       '#30243b',
-      'Georgia',
+      'hand:al',
       1.44,
     );
     sheet(0.263, 0.00016, 0.376, 0.237, 0.157, memo, -0.131, 0.0043);

@@ -24,6 +24,7 @@ import puppeteer from 'puppeteer-core';
 import { readFileSync as read, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { fontFaces } from '../fonts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -73,7 +74,14 @@ const real = read(path.join(src, 'render.js'), 'utf8');
 const preload = real.slice(real.indexOf('export async function preload()'), real.indexOf('const batches = new Map()'));
 if (!preload.startsWith('export async function preload')) throw Error('render.js: preload() not found');
 const stub = path.join(outDir, 'sheets-render.js');
-writeFileSync(stub, read(path.join(here, 'sheets-stub.js'), 'utf8').replace('/*PRELOAD*/', preload));
+// The stand-in writes with the tree's own pen, as render.js does.
+const handwriting = path.join(src, 'handwriting.js');
+writeFileSync(
+  stub,
+  read(path.join(here, 'sheets-stub.js'), 'utf8')
+    .replace('/*PRELOAD*/', preload)
+    .replace("'../../src/handwriting.js'", () => (existsSync(handwriting) && read(handwriting, 'utf8').includes('export function pen') ? JSON.stringify(handwriting) : "'data:text/javascript,export const pen=(c)=>c'")),
+);
 
 const archive = {};
 for (const file of readdirSync(path.join(root, 'docs/people')).filter((f) => f.endsWith('.md') && f !== 'ruth.md')) {
@@ -93,6 +101,7 @@ import { stationWorks } from './station.js';
 const stages = [['preload', preload], ['block', () => block(async () => {})], ['shops', shops], ['street', street],
   ['litter', litter], ['pigeons', pigeons], ['furnishSidewalk', furnishSidewalk], ['underways', underways], ['stationWorks', stationWorks]];
 (async () => {
+  await Promise.all([...document.fonts].map((f) => f.load().catch(() => 0)));
   for (const [name, work] of stages) {
     try { await work(); } catch (e) { sheets.errors.push(name + ': ' + (e && e.stack ? e.stack.split('\\n').slice(0, 4).join(' / ') : e)); }
     sheets.stages.push([name, seedNow()]);
@@ -148,7 +157,7 @@ const images = {};
 for (const name of readdirSync(path.join(root, 'art')).filter((x) => x.endsWith('.webp') && !excluded.includes(x)))
   images[name.split('.')[0]] = 'data:image/webp;base64,' + read(path.join(root, 'art', name)).toString('base64');
 const html = read(path.join(src, 'page.html'), 'utf8')
-  .replace('/*styles*/', '')
+  .replace('/*styles*/', () => fontFaces())
   .replace(
     '/*game*/',
     () =>

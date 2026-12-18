@@ -78,7 +78,7 @@ export function onBicycle() {
       0.109,
       0.058,
       0xffffff,
-      label('rosemary', 'ROSEMARY|$4.50', '#dbb47b', '#352217', 'Georgia', 1.89),
+      label('rosemary', 'ROSEMARY|$4.50', '#dbb47b', '#352217', 'hand:curio stall:felt', 1.89),
       pi,
       -0.24,
       0.157,

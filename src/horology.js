@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import { timepieces } from './timepieces.js';
 import * as T from 'three';
 import {
@@ -181,9 +182,12 @@ function dates() {
         c.save();
         c.translate(x, y);
         c.rotate(random(-0.135, 0.052));
-        c.font = ['italic 57px Georgia', 'italic 49px Georgia', 'italic 54px Arial'][i];
+        c.font = [hand('j auerbach 1908', 57), hand('m k clock repairer 1971', 49), hand('s b clock mark', 54)][i];
         c.fillStyle = '#1b0f0c';
-        c.fillText(mark, 0, 2.6);
+        // The shadow of the scratch is the same stroke, a little lower.
+        c.translate(0, 2.6);
+        c.fillText(mark, 0, 0);
+        c.translate(0, -2.6);
         c.fillStyle = ['#ddc795ad', '#9b9c978c', '#e9dec5bd'][i];
         c.fillText(mark, 0, 0);
         c.restore();
@@ -203,7 +207,7 @@ function dates() {
       c.fillStyle = '#5a3927';
       c.translate(31, 62);
       c.rotate(-0.085);
-      c.font = 'italic bold 48px Georgia';
+      c.font = hand('brass and bell bench', 50, 'pencil');
       c.fillText('Set back 1 hr', 3, 36);
       c.fillText('Sun.  Nov  1', 5, 112);
       c.fillRect(6, 121, 207, 3);

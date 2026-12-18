@@ -1,4 +1,6 @@
+import { hand, typed } from './handwriting.js';
 import { touch } from './touch.js';
+import { notices } from './notices.js';
 import { saddle, leafEdge } from './saddles.js';
 import { canvas, box, wall, ball, plane, line, group, pi, add, pole, capture, tintPart, point, eye } from './render.js';
 import { swing, lightSwitch } from './works.js';
@@ -221,7 +223,7 @@ function flatDoor(id, j, e, number, names) {
       1344,
       (c, w, h) => {
         const names = ['Lou', 'Robin'];
-        c.font = 'italic 21px Georgia';
+        c.font = hand('joe', 22, 'pencil');
         for (let i = 0; i < 8; i++) {
           const y = 1267 - i * 151 + 27 * Math.sin(i * 11);
           const s = i % 2,
@@ -297,6 +299,7 @@ function flatDoor(id, j, e, number, names) {
         add('pole', 0, 1.6, -0.0415, 0.012, 0.002, 0.012, 0x1b1d22, 'white', pi / 2);
         add('pole', 0, 1.6, 0.0335, 0.03, 0.004, 0.03, brass, 'white', pi / 2);
         add('pole', 0, 1.6, 0.036, 0.013, 0.002, 0.013, 0x1b1d22, 'white', pi / 2);
+        notices(id, j, number, hinge);
         for (const y of [0.355, 1.82]) pole(hinge * 0.484, y, 0.018, 0.022, 0.117, brass);
         if (closed) {
           // Weatherstrip along the door bottom, polished at foot height.
@@ -649,7 +652,7 @@ export function callPanel(id) {
           c.fillStyle = ['#f7e7be', '#d2bb93', '#cfc6bb', '#e7cea7'][(id + j) % 4];
           c.fillRect(2, -14, 246, 96);
           c.fillStyle = (id + j) % 3 === 1 ? '#17335f' : '#212221';
-          c.font = (id + j) % 3 === 1 ? 'italic 43px Georgia' : 'bold 37px Courier';
+          c.font = (id + j) % 3 === 1 ? hand(directory[id][j], 43) : typed(37);
           c.fillText(j + 2 + '  ' + directory[id][j], 10, 51, 225);
           c.restore();
         }

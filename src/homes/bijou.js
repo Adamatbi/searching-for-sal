@@ -178,7 +178,7 @@ function can(x, y, z, i) {
     0.092,
     '#ded5bd',
     '#252735',
-    'Courier',
+    'hand:ruth:grease',
     i * 0.61 - 0.612,
   );
 }
@@ -204,7 +204,7 @@ function film() {
           0.081,
           '#d9caad',
           '#333332',
-          'Courier',
+          'hand:ruth:felt',
         );
         for (let j = 0; j < 5; j++)
           box(

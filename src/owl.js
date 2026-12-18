@@ -226,7 +226,7 @@ function cocktail(x, y, z, note = false) {
         0.105,
         '#efd2a6',
         '#402027',
-        'cursive',
+        'hand:napkin at the night owl bar',
       );
     });
   });
@@ -634,7 +634,7 @@ export function traps() {
     0.239,
     '#e8cc90',
     '#251b17',
-    'Courier',
+    'hand:night owl drummer:felt',
     2.842,
   );
   for (let k of [-1, 1])

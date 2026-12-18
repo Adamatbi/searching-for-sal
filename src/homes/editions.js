@@ -1,3 +1,4 @@
+import { hand } from '../handwriting.js';
 import { box, ball, pole, line, plane, ring, canvas, add, group, textures, pi } from '../render.js';
 const archive = RESIDENTS;
 export const second = ['ruth', 'lou', 'iris', 'sol', 'mina', 'june', 'artie', 'ed'];
@@ -359,7 +360,7 @@ export function keepsake(key, x, y, z, yaw = 0) {
     c.fillText(title, 19, 44, 398);
     c.fillRect(20, 56, 421, 3);
     c.rotate(-0.032);
-    c.font = 'italic 39px Georgia';
+    c.font = hand(key, 39);
     c.fillStyle = '#24223a';
     c.fillText(a, 19, 131, 411);
     c.fillText(b, 29, 198, 401);

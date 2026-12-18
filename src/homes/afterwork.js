@@ -1,3 +1,4 @@
+import { hand } from '../handwriting.js';
 // Second-floor reading corners. The work benches and these tables
 // serve different purposes. Lou is fixing a kettle, Iris plays cards,
 // and the railroad man's desk is given over to a season of baseball.
@@ -551,7 +552,7 @@ function edDesk() {
       const r = variation(2027);
       c.fillStyle = '#efe1c5';
       c.fillRect(0, 0, w, h);
-      ink(c, '#2c3e76', 'bold 42px Georgia', 'FLUSHING    •    9/26', 42, 68, 523);
+      ink(c, '#2c3e76', hand('ed', 40, 'pencil'), 'FLUSHING    •    9/26', 42, 68, 523);
       ink(
         c,
         '#aa4824',
@@ -565,7 +566,7 @@ function edDesk() {
         ink(
           c,
           '#31324c',
-          'bold 22px Georgia',
+          hand('ed', 23, 'pencil'),
           ['Soto', 'Lindor', 'Nimmo', 'Thomas', 'McNeil', 'Alvarez', 'Acuna', 'Mendoza', 'Núñez', 'R  H  E'][
             j
           ],
@@ -581,7 +582,7 @@ function edDesk() {
           ink(
             c,
             '#3c3836',
-            'italic 24px Georgia',
+            hand('ed', 24, 'pencil'),
             ['K', 'F8', '6–4', '1B', 'P3', 'BB'][Math.floor(r(0, 6))],
             189 + 42.5 * i,
             179 + j * 50,
@@ -589,7 +590,7 @@ function edDesk() {
           );
         }
       }
-      ink(c, '#7c3224', 'italic 24px Georgia', 'Dad calls it a hit.      I have it down E4.', 47, 687, 518);
+      ink(c, '#7c3224', hand('ed', 24, 'pencil'), 'Dad calls it a hit.      I have it down E4.', 47, 687, 518);
       stains(c, r, 4881, w, h);
     },
     false,

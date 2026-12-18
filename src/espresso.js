@@ -473,7 +473,7 @@ export function pastry() {
       0.114,
       '#233332',
       '#ffe2ac',
-      'cursive',
+      'hand:village coffee counter:chalk',
     );
   });
   group(-1.57, 0, -2.897, 0.917, () => {
