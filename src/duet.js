@@ -24,6 +24,7 @@ import { spaldeen } from './duet-spaldeen.js';
 import { washMe } from './duet-wash-me.js';
 import { dogBowl } from './duet-dog-bowl.js';
 import { windChime } from './duet-wind-chime.js';
+import { paperGhost } from './duet-paper-ghost.js';
 
 export function duet() {
   mailboxGarden();
@@ -49,4 +50,5 @@ export function duet() {
   washMe();
   dogBowl();
   windChime();
+  paperGhost();
 }
