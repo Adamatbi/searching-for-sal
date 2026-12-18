@@ -63,6 +63,7 @@ import { keystoneFace } from "./duet-keystone-face.js";
 import { backSoon } from "./duet-back-soon.js";
 import { fairyLights } from "./duet-fairy-lights.js";
 import { spiderPlant } from "./duet-spider-plant.js";
+import { tireChalk } from "./duet-tire-chalk.js";
 
 export function duet() {
   mailboxGarden();
@@ -127,4 +128,5 @@ export function duet() {
   backSoon();
   fairyLights();
   spiderPlant();
+  tireChalk();
 }
