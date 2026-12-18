@@ -370,7 +370,7 @@ function orderBook() {
 function checkout() {
   group(2.54, 0, -2.119, 0, () => {
     handhold('Lenox desk', point(0, 0, 0), point(1, 0, 0), 2.262, 1.153, 0.85, false, -0.268);
-    till(-0.709, 0.851, -0.171, 0.912);
+    till(-0.709, 0.851, -0.171, 0.912, undefined, '29.18');
     banker(0.869, 0.852, -0.213, 0.879);
     parcel();
     group(-0.794, 0.85, 0.277, -0.074, () => {

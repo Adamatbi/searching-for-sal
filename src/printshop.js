@@ -105,7 +105,7 @@ export function shipping(x, z, yaw, w = 0.448, d = 0.411, h = 0.359, tint = 0xad
     );
   });
 }
-export function till(x, y, z, scale = 1, tint = 0xe7dbc4) {
+export function till(x, y, z, scale = 1, tint = 0xe7dbc4, sale = '15.25') {
   group(
     x,
     y,
@@ -131,7 +131,7 @@ export function till(x, y, z, scale = 1, tint = 0xe7dbc4) {
           );
       box(0, 0.231, -0.219, 0.311, 0.062, 0.016, dark);
       box(0.104, 0.306, -0.136, 0.159, 0.084, 0.092, dark);
-      paperOnWall('cashier', '  15.25', 0.104, 0.306, -0.089, 0.147, 0.066, '#192822', '#84f8aa', 'Courier');
+      paperOnWall('cashier' + sale, '  ' + sale, 0.104, 0.306, -0.089, 0.147, 0.066, '#192822', '#84f8aa', 'Courier');
       box(-0.114, 0.264, -0.116, 0.141, 0.086, 0.091, iron);
       box(-0.115, 0.334, -0.107, 0.091, 0.074, 0.002, cream, 'white', 0, 0.083);
     },
