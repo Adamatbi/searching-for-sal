@@ -145,6 +145,12 @@ let place = null,
 const doorSide = new Map();
 // Called once a frame with where the visitor is:
 //   { x, z, eye, feet, size, h, place, yaw }
+// Sal's hardest hiding places, handed over by main once they are made.
+const haunts = [],
+  haunted = new Set();
+export function hidingPlaces(list) {
+  haunts.push(...list);
+}
 export function featsTick(s) {
   if (s.size !== size) {
     size = s.size;
@@ -160,6 +166,13 @@ export function featsTick(s) {
     mark('arrive', { place, previous, from: lastHigh, ...s });
   }
   if (s.feet > -0.4) lastHigh = [s.x, s.z, s.feet];
+  if (s.h < 0.01)
+    for (const spot of haunts)
+      if (Math.hypot(s.x - spot[1], s.z - spot[2]) < 0.12 && Math.abs(s.feet - (spot.floor ?? 0)) < 1.2 && !haunted.has(spot[0])) {
+        haunted.add(spot[0]);
+        mark('haunt', spot[0]);
+        if (haunted.size >= 3) feat('haunts');
+      }
   for (const n of nooks) {
     if (s.h > n.size || all.get(n.id).at) continue;
     if (
@@ -480,6 +493,7 @@ function finding() {
   define('quick', 'find', 'Under two minutes', 'Found Sal in less than two minutes.', 'Be quick about it.');
   define('unprompted', 'find', 'Without asking', 'Found Sal on Hard without a hint.', 'Leave the neighbors out of it.');
   define('regular', 'find', 'Five times', 'Found Sal five times in one visit.', 'Keep looking.');
+  define('haunts', 'find', 'His haunts', 'Stood at 8 mm in three of Sal’s hardest hiding places.', 'Sal keeps a few very small places. Go and stand in them.');
   define('smaller', 'find', 'Smaller than Sal', 'Tagged Sal at 8 mm.', '?');
   let finds = 0;
   on('found', ({ difficulty, seconds, hints, size }) => {

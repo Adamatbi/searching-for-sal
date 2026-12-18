@@ -59,7 +59,7 @@ import { cityRate } from './time.js';
 import { icon } from './icons.js';
 import { fieldNotes } from './report.js';
 import { washLine, lineFloor, lineTick, lineSetup, lineReset, falling, fall } from './washline.js';
-import { featsTick, featsUI, featsPage, tally, touched, listenTo, mark } from './feats.js';
+import { featsTick, featsUI, hidingPlaces, featsPage, tally, touched, listenTo, mark } from './feats.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s) => document.querySelector(s),
@@ -185,6 +185,7 @@ function indexBlock() {
   additionalHides(hides);
   hides.forEach((a, d) => pairWithWitnesses(a.slice(offset[d]), beyondWitnesses[d]));
   for (const [d, choices] of hides.entries()) for (const spot of choices) spot.clearance = heights[d];
+  hidingPlaces(hides[3]);
 }
 let notePlace;
 function notify(text, ms = 4000) {
