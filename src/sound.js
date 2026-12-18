@@ -842,6 +842,61 @@ export function soundscape() {
     win() {
       [329, 415, 493, 659, 830].forEach((n, i) => ring(n, i * 0.122, 0.044));
     },
+    // ---- Lenox Books, 50 Hudson ------------------------------------------
+    // ladder   rubber wheels on the boards, the hook on the brass rail
+    // book     cloth drawn over its neighbours, a board set down
+    // card     a small drawer on dry runners, the cards riffle
+    // key      a typebar on the platen; return: the bell and the carriage
+    // globe    a push, and the bearing running on
+    // till     the bell of no sale and the drawer on its spring
+    // bell     the desk bell, a little flat
+    books(kind, opening = true) {
+      if (!playing) return;
+      if (kind === 'ladder') {
+        knock('runners', 0.24, 0.42);
+        knock('runners', 0.18, 0.36, 0.34);
+        knock('runners', 0.12, 0.4, 0.8);
+        for (let j = 0; j < 5; j++) knock('tick', 0.02, 0.55, 0.12 + 0.24 * j);
+        knock('wood', 0.12, opening ? 0.75 : 0.68, 1.55);
+        chime(612, 1.56, 0.25, 0.004, 'triangle');
+      } else if (kind === 'book') {
+        knock('leaf', 0.16, opening ? 0.85 : 1.05);
+        knock('runners', 0.06, 1.9, 0.02);
+        knock('wood', 0.06, opening ? 1.9 : 2.2, opening ? 0.36 : 0.12);
+      } else if (kind === 'card') {
+        knock('runners', 0.15, opening ? 1.7 : 1.9);
+        for (let j = 0; j < 6; j++) knock('leaf', 0.025, 2.6 + 0.1 * j, 0.2 + 0.035 * j);
+        knock('wood', 0.08, opening ? 2.3 : 2.6, opening ? 0.33 : 0.3);
+      } else if (kind === 'key') {
+        knock('snap', 0.09, rand(0.78, 0.9));
+        knock('tock', 0.05, 1.7, 0.012);
+      } else if (kind === 'return') {
+        if (opening) ring(2794, 0, 0.014);
+        knock('runners', 0.16, 1.5, 0.06);
+        knock('latch', 0.1, 1.1, 0.4);
+      } else if (kind === 'globe') {
+        knock('runners', 0.14, 0.32);
+        for (let j = 0; j < 14; j++) knock('tick', 0.012 * (1 - j / 16), 2.8, 0.18 * j + 0.012 * j * j);
+      } else if (kind === 'till') {
+        if (opening) {
+          ring(1975, 0, 0.026);
+          knock('runners', 0.26, 0.85, 0.05);
+          knock('latch', 0.15, 0.7, 0.24);
+        } else {
+          knock('runners', 0.18, 1.0);
+          knock('latch', 0.15, 0.95, 0.16);
+        }
+      } else if (kind === 'case') {
+        // A loaded bay on piano hinges: a catch, a long dry creak, the stop.
+        knock('latch', 0.12, 0.62);
+        creak(1.3, 70, opening ? 120 : 95, 0.011, 0.05);
+        knock('wood', 0.2, 0.5, 1.4);
+        knock('leaf', 0.06, 0.6, 0.5);
+      } else if (kind === 'bell') {
+        ring(1688, 0, 0.036);
+        ring(1702, 0.007, 0.015);
+      }
+    },
     // ---- Tiny Town's toys (src/toys) -----------------------------------
     // 'notes' are [midi, beat] pairs, 'beat' the seconds of one beat.
     toy(kind, notes = [], beat = 0.4) {
