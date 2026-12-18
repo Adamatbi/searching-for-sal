@@ -2,7 +2,9 @@ import { bathroom, bathtub } from './homes/plumbing.js';
 import { flatWashroom } from './homes/washroom.js';
 import { galleyDetails, headboard } from './homes/supper.js';
 import { second } from './homes/editions.js';
-import { box, wall, add, plane, pole, ring, line, group, pi, ball, canvas } from './render.js';
+import { box, wall, add, plane, pole, ring, line, group, pi, ball, canvas, solid } from './render.js';
+import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fixtures.js';
+import { carcass } from './homes/handy.js';
 import { brass, iron, cream, label, glow, green } from './block.js';
 import { volume } from './reading.js';
 
@@ -90,36 +92,102 @@ function galley(id, s, accent) {
   }
   ball(mid * s, 2.836, z - d / 2, 0.389, 0.22, 0.389, cream, 'white', 'glow');
   const c = trim;
+  const key = second[id];
   const fridge = (4.85 - 0.343) * s;
-  wall(fridge, 0.971, z + 0.417, 0.642, 1.94, 0.664, c);
-  for (const [y, h] of [
-    [0.684, 1.26],
-    [1.638, 0.59],
-  ]) {
-    add('cushion', fridge, y, z + 0.752, 0.642, h, 0.098, china);
-    box(fridge - s * 0.219, y + 0.053, z + 0.826, 0.028, h * 0.436, 0.037, tin);
-  }
-  for (let j = 0; j < 3; j++) {
-    const x = fridge + 0.081 * s * j,
-      y = 1.734 - 0.138 * j;
-    plane(x, y, z + 0.808, 0.096, 0.115, cream, 'print' + ((id + 2 * j) % 8), 0, 0, (j - 1) * 0.109, 'sign');
-    ball(x, y + 0.041, z + 0.81, 0.023, 0.024, 0.018, accent);
-  }
+  solid(fridge, 0.971, z + 0.417, 0.642, 1.94, 0.664);
+  icebox(
+    key,
+    fridge,
+    z + 0.417,
+    0.642,
+    0.664,
+    s,
+    c,
+    [
+      [0.684, 1.26],
+      [1.638, 0.59],
+    ],
+    (k, front) => {
+      const [y, h] = k ? [1.638, 0.59] : [0.684, 1.26];
+      add('appliance', fridge, y, front + 0.03, 0.642, h - 0.012, 0.06, china);
+      box(fridge - s * 0.219, y + 0.053, front + 0.074, 0.028, h * 0.436, 0.03, tin);
+      if (!k) return;
+      for (let j = 0; j < 3; j++) {
+        const x = fridge + 0.081 * s * j,
+          y = 1.734 - 0.138 * j;
+        plane(x, y, front + 0.061, 0.096, 0.115, cream, 'print' + ((id + 2 * j) % 8), 0, 0, (j - 1) * 0.109, 'sign');
+        ball(x, y + 0.041, front + 0.064, 0.023, 0.024, 0.018, accent);
+      }
+    },
+    1.45,
+    id * 5,
+  );
   const g = (len - 0.719) / 4;
   galleyDetails(id, s, edge, z, g);
   headboard(id, second[id], accent);
+  // Four cabinets under the worktop: drawers, the range, the sink and a
+  // cupboard of pans. Each keeps the solid of the old block.
+  const front = z + 0.7;
+  const pull = (x, y, z, door) =>
+    door ? box(x, y, z + 0.012, 0.022, 0.12, 0.024, brass) : box(x, y, z + 0.012, 0.17, 0.018, 0.024, brass);
   for (let j = 0; j < 4; j++) {
     const x = s * (edge + (j + 0.5) * g);
-    wall(x, 0.452, z + 0.398, g - 0.012, 0.894, 0.608, c, 'wood');
+    solid(x, 0.452, z + 0.398, g - 0.012, 0.894, 0.608);
     if (j === 1) {
-      box(x, 0.468, z + 0.726, g, 0.729, 0.049, iron);
-      box(x, 0.419, z + 0.755, g - 0.108, 0.419, 0.021, ink);
-      box(x, 0.692, z + 0.792, g - 0.046, 0.028, 0.042, tin);
-      for (let k = -1; k <= 1; k++) ball(x + 0.123 * k, 0.784, z + 0.763, 0.053, 0.051, 0.043, tin);
-    } else {
-      box(x, 0.45, z + 0.719, g - 0.054, 0.751, 0.04, c);
-      box(x, 0.755, z + 0.756, 0.17, 0.018, 0.026, brass);
-    }
+      carcass(x, 0.452, z + 0.398, g - 0.012, 0.894, 0.608, c, 'wood');
+      // The range: a strip of knobs over a door that falls open.
+      box(x, 0.777, z + 0.726, g, 0.11, 0.049, iron);
+      box(x, 0.09, z + 0.726, g, 0.03, 0.049, iron);
+      for (const a of [-1, 1]) box(x + a * (g / 2 - 0.022), 0.41, z + 0.726, 0.044, 0.62, 0.049, iron);
+      const pot = [x + g * 0.244, z + 0.541];
+      range(
+        key,
+        x,
+        0.452,
+        z + 0.398,
+        g - 0.012,
+        0.894,
+        0.608,
+        z + 0.751,
+        0.105,
+        0.722,
+        [pot, [x - g * 0.244, z + 0.541], [x - g * 0.244, z + 0.261]],
+        0.965,
+        [-1, 0, 1].map((k) => [x + 0.123 * k, 0.784]),
+        (f) => {
+          box(x, 0.4135, f - 0.022, g - 0.088, 0.615, 0.044, iron);
+          box(x, 0.43, f + 0.002, g - 0.15, 0.3, 0.006, ink);
+          box(x, 0.66, f + 0.04, g - 0.146, 0.026, 0.03, tin);
+          for (const a of [-1, 1]) box(x + a * (g / 2 - 0.12), 0.66, f + 0.018, 0.02, 0.02, 0.03, tin);
+        },
+        (kx, ky, f) => {
+          ball(kx, ky, f + 0.012, 0.053, 0.051, 0.043, tin);
+          box(kx, ky + 0.016, f + 0.034, 0.006, 0.018, 0.004, ink);
+        },
+        kettleSteam(pot[0], 1.03, pot[1]),
+        id,
+      );
+    } else
+      baseUnit(
+        key,
+        j === 0 ? 'drawers' : j === 2 ? 'sink' : 'door',
+        x,
+        0.452,
+        z + 0.398,
+        g - 0.012,
+        0.894,
+        0.608,
+        c,
+        'wood',
+        front,
+        0.075,
+        0.826,
+        g - 0.054,
+        c,
+        j === 2 ? -s : s,
+        pull,
+        id * 4 + j,
+      );
     box(x, 0.913, z + 0.399, g, 0.067, 0.688, china, 'stone');
     if (j === 1) {
       for (const a of [-1, 1])
@@ -136,6 +204,20 @@ function galley(id, s, accent) {
       line(x, 0.951, z + 0.157, x, 1.218, z + 0.157, 0.016, tin);
       line(x, 1.218, z + 0.157, x, 1.218, z + 0.364, 0.016, tin);
       line(x, 1.218, z + 0.364, x, 1.163, z + 0.364, 0.016, tin);
+      // One cross-head valve beside the swan neck.
+      const vx = x - 0.09 * s;
+      pole(vx, 0.972, z + 0.157, 0.013, 0.03, tin);
+      taps(x, 1.155, z + 0.364, 0.185, [
+        [
+          vx,
+          0.99,
+          z + 0.157,
+          () => {
+            pole(vx, 0.995, z + 0.157, 0.009, 0.02, tin);
+            for (const r of [0, half]) box(vx, 1.006, z + 0.157, 0.075, 0.012, 0.012, china, 'white', r);
+          },
+        ],
+      ]);
     }
     if (j === 0) cup(x, 0.946, z + 0.426, accent);
     if (j === 3) {
@@ -151,11 +233,27 @@ function galley(id, s, accent) {
           id % 2 ? 0xc6a43e : 0xab3924,
         );
     }
-    if (j % 2 || id % 2) {
-      box(x, 1.948, z + 0.228, g - 0.014, 0.696, 0.336, c);
-      box(x, 1.95, z + 0.408, g - 0.055, 0.611, 0.037, c, 'wood');
-      ball(x + 0.147, 1.703, z + 0.431, 0.038, 0.038, 0.033, brass);
-    } else
+    if (j % 2 || id % 2)
+      wallUnit(
+        key,
+        j < 2 ? 'dishes' : 'dry',
+        x,
+        1.948,
+        z + 0.228,
+        g - 0.014,
+        0.696,
+        0.336,
+        c,
+        'white',
+        z + 0.392,
+        g - 0.055,
+        0.611,
+        c,
+        -1,
+        (x, y, z) => ball(x, y, z, 0.038, 0.038, 0.033, brass),
+        id * 4 + j,
+      );
+    else
       for (let row = 0; row < 2; row++) {
         const y = 1.656 + row * 0.342;
         box(x, y, z + 0.216, g, 0.034, 0.273, oak, 'wood');

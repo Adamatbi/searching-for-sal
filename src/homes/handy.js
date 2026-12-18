@@ -82,12 +82,14 @@ export function lines(c, w, h, font, rows, pad = 0.08) {
   const each = (h * (1 - 2 * pad)) / rows.length;
   rows.forEach((row, k) => {
     const [text, face = font, size = 1] = Array.isArray(row) ? row : [row];
+    // A face is a font string with '#' for the size, or a function of it.
+    const set = (px) => (c.font = typeof face === 'function' ? face(px) : face.replace('#', px.toFixed(1)));
     let px = each * 0.78 * size;
-    c.font = face.replace('#', px.toFixed(1));
+    set(px);
     const wide = c.measureText(text).width;
     if (wide > w * (1 - 2 * pad)) {
       px *= (w * (1 - 2 * pad)) / wide;
-      c.font = face.replace('#', px.toFixed(1));
+      set(px);
     }
     c.fillText(text, w / 2, h * pad + each * (k + 0.5) + px * 0.34);
   });
