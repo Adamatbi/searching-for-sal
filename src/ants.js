@@ -64,8 +64,7 @@ export function smallPool() {
   if (pool) return pool;
   const sphere = new T.SphereGeometry(0.5, 9, 6);
   pool = {
-    // A worker's cuticle is glossy: it catches the sky along every edge.
-    body: batch(sphere, 1700, 'dew'),
+    body: batch(sphere, 1700, 'forager'),
     limb: batch(shapes.box, 4400, 'forager'),
     glass: batch(sphere, 700, 'petal'),
     thread: batch(shapes.box, 1500, 'petal'),
@@ -558,12 +557,12 @@ export function antSpoil() {
 }
 
 // ---- The workers.
-const K = 0.00112; // a millimetre of the drawing, so the ant is 3.4 mm
+const K = 0.00118; // a millimetre of the drawing, so the ant is 3.4 mm
 // Tetramorium workers are brown, the gaster darkest and glossy, the legs
 // and antennae paler: dark enough on the flags, light enough on earth.
-const gasterTone = 0x3a2416,
-  bodyTone = 0x6b3d22,
-  legTone = 0x9a6a3e;
+const gasterTone = 0x2e1c12,
+  bodyTone = 0x5a321c,
+  legTone = 0x7a5232;
 function workers(nest, seed) {
   const r = variation(seed);
   const ants = [];
@@ -660,14 +659,14 @@ function worker(ox, oy, oz, walked, sc, legs, cargo, full, look, time, id) {
         lift = 0.32 * sin(PI * q);
       }
       const coxa = at(ox, oy, oz, [0.55, 0.3, 0.06][p], hb - 0.08, side * 0.2, sc);
-      const foot = at(ox, oy, oz, [1.25, 0.2, -0.9][p] + off, lift, side * [0.95, 1.28, 1.15][p], sc);
+      const foot = at(ox, oy, oz, [1.15, 0.15, -0.95][p] + off, lift, side * [0.78, 1.02, 0.92][p], sc);
       const knee = [
-        coxa[0] + (foot[0] - coxa[0]) * 0.42 + (u[0] * 0.6 + s[0] * side * 0.12) * K * sc,
-        coxa[1] + (foot[1] - coxa[1]) * 0.42 + (u[1] * 0.6 + s[1] * side * 0.12) * K * sc,
-        coxa[2] + (foot[2] - coxa[2]) * 0.42 + (u[2] * 0.6 + s[2] * side * 0.12) * K * sc,
+        coxa[0] + (foot[0] - coxa[0]) * 0.42 + (u[0] * 0.42 + s[0] * side * 0.1) * K * sc,
+        coxa[1] + (foot[1] - coxa[1]) * 0.42 + (u[1] * 0.42 + s[1] * side * 0.1) * K * sc,
+        coxa[2] + (foot[2] - coxa[2]) * 0.42 + (u[2] * 0.42 + s[2] * side * 0.1) * K * sc,
       ];
-      rod(limb, ...coxa, ...knee, 0.1 * K * sc, legTone, u);
-      rod(limb, ...knee, ...foot, 0.075 * K * sc, legTone, u);
+      rod(limb, ...coxa, ...knee, 0.075 * K * sc, legTone, u);
+      rod(limb, ...knee, ...foot, 0.05 * K * sc, legTone, u);
     }
     // Antennae: an elbowed scape and a clubbed whip that taps the ground.
     const sweep = look ? look * side * 0.25 : 0.18 * sin(time * 9 + id * 1.7 + side);
