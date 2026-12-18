@@ -56,12 +56,12 @@ async function alive() {
 // worktrees, one for each agent at work) can share one machine. A browser
 // with the world loaded takes about 3 GB, so they share a fixed number of
 // slots, each with its own debugging port. A checkout keeps its slot while
-// one of its tools is running or ran in the last five minutes. After that
+// one of its tools is running or ran in the last minute and a half. After that
 // the slot, and the browser in it, is given to whoever is waiting. Set
 // CLAUDE_CDP_PORT to go without slots.
 const slotsDir = process.env.CLAUDE_BROWSER_SLOTS || '/tmp/claude-browsers';
 const slotCount = Number(process.env.CLAUDE_BROWSERS || 4);
-const idleFor = 5 * 60000;
+const idleFor = 100000;
 const slotted = !mac && !process.env.CLAUDE_CDP_PORT;
 const slotFile = (k) => path.join(slotsDir, k + '.json');
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
