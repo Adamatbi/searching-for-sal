@@ -16,6 +16,7 @@ import { tuningFork } from './cc-tuning-fork.js';
 import { tapeMarks } from './cc-tape-marks.js';
 import { sparrows } from './cc-sparrows.js';
 import { diamondScratches } from './cc-diamond-scratches.js';
+import { windowCat } from './cc-window-cat.js';
 
 export function claudecode() {
   alarmClock();
@@ -23,4 +24,5 @@ export function claudecode() {
   tapeMarks();
   sparrows();
   diamondScratches();
+  windowCat();
 }
