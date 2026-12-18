@@ -62,4 +62,4 @@ I poured.
 
 “He’s the one who sent me up to thank you.”
 
-<!-- keepsake ["THE FIVE TEN","Supper for four.","Bring the good teapot.","teapot","#245673"] -->
+<!-- keepsake ["THE FIVE TEN","Dolly on the 5:10 Thurs.","St. George 5:35","teapot","#245673"] -->

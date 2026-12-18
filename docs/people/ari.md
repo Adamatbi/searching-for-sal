@@ -56,4 +56,4 @@ On the train home Ma found a little envelope in her coat pocket. Inside was a tw
 
 *I am. Wait by the piano.*
 
-<!-- keepsake ["SIDE B","Anyone going to Bay Ridge?","I am. Wait by the piano.","letter","#D76A54"] -->
+<!-- keepsake ["SIDE B","Sat. 6: Bach, Fauré, Danube","6 chairs from Celeste","letter","#D76A54"] -->

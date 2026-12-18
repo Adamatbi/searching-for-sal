@@ -49,4 +49,4 @@ Ed’s father looks at him over the top of the desk.
 “I used to hear you,” he says.
 
 He turns the page.
-<!-- keepsake ["THE OFFICIAL SCORER","Visitors on the left","Mets up by one","radio","#254D94"] -->
+<!-- keepsake ["THE OFFICIAL SCORER","Mets 2027: 13 Sundays","Sec. 128, Pop’s seats","radio","#254D94"] -->

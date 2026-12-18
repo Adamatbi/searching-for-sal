@@ -63,4 +63,4 @@ That night he fishes a piece of the heavy cream stock out of the drawer. It take
 *He lives to eighty.*
 
 *Kindly advise.*
-<!-- keepsake ["THE OTHER SHIFT","He lives to eighty.","Kindly advise.","letter","#872F43"] -->
+<!-- keepsake ["THE OTHER SHIFT","Front St.: 3 reports $255","Okafor 388 pp. due Mon.","letter","#872F43"] -->

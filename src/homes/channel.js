@@ -264,7 +264,7 @@ export function tv() {
     }
     for (let k = 0; k < 16; k++) box(0.306, 0.718 + 0.011 * k, 0.235, 0.136, 0.004, 0.005, metal);
     ball(0.271, 0.922, 0.236, 0.012, 0.012, 0.009, 0xff571f, 'white', 'glow');
-    paperOnWall('tuner', 'NORTH STAR', 0.304, 0.687, 0.235, 0.122, 0.024, '#272832', '#ecce9b', 'Arial');
+    paperOnWall('park-tuner', 'NORTH STAR', 0.304, 0.687, 0.235, 0.122, 0.024, '#272832', '#ecce9b', 'Arial');
     for (let s of [-1, 1]) {
       const h = 1.841 + s * 0.123;
       line(0, 1.278, -0.104, s * 0.493, h, -0.175, 0.005, metal);

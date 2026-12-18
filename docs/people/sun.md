@@ -61,4 +61,4 @@ Under the windshield wiper was a ticket in Lou’s handwriting.
 *For sitting on the car.*
 
 *One picture of me.*
-<!-- keepsake ["ACROSS THE WAY","For sitting on the car.","One picture of me.","ticket","#285689"] -->
+<!-- keepsake ["ACROSS THE WAY","Pier 46 Thurs. 9:15 at gate","slips: 3 still not back","ticket","#285689"] -->
