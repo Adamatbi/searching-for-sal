@@ -89,6 +89,7 @@ import { snowGlobe } from "./duet-snow-globe.js";
 import { walkDance } from "./duet-walk-dance.js";
 import { grateMuseum } from "./duet-grate-museum.js";
 import { cellarKnock } from "./duet-cellar-knock.js";
+import { weatherStation } from "./duet-weather-station.js";
 
 export function duet() {
   mailboxGarden();
@@ -179,4 +180,5 @@ export function duet() {
   walkDance();
   grateMuseum();
   cellarKnock();
+  weatherStation();
 }
