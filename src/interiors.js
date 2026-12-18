@@ -630,7 +630,13 @@ function books() {
       const w = n * 1.091;
       topLights(n, w);
       wall(0, 1.505, -0.155, w, 3.01, 0.173, ebony);
-      solid(0, 1.4, 0, w, 2.8, 0.455);
+      if (n === 6) {
+        // The first bay is open below the second shelf: the lending shelf
+        // behind its books is reached from the floor at 7 cm.
+        solid(0.5455, 1.4, 0, w - 1.091, 2.8, 0.455);
+        solid(0.5455 - w / 2, 1.71, 0, 1.091, 2.18, 0.455);
+        solid(0.5455 - w / 2, 0.1, 0, 1.091, 0.2, 0.455);
+      } else solid(0, 1.4, 0, w, 2.8, 0.455);
       for (let i = 0; i <= n; i++) box(i * 1.091 - w / 2, 1.545, 0, 0.066, 3.09, 0.52, oak, 'wood');
       for (let k = 0; k <= 7; k++) {
         const h = 0.212 + k * 0.392;

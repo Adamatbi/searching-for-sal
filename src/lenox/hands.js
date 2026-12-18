@@ -10,6 +10,7 @@ import { touch } from '../touch.js';
 import { brass, iron } from '../block.js';
 import { slip, tag } from './sheet.js';
 import { card, drawers, pulls } from './words.js';
+import { directory, lendingBay, underCounter } from './small.js';
 
 const oak = 0xc89a63,
   dark = 0x5a3a22,
@@ -133,6 +134,7 @@ function steady(seed) {
 }
 const cloth = [0x5c2a22, 0x2f4a3f, 0x223a52, 0x6e5a3a, 0x3a2f3d, 0x7a4a28, 0x41503a, 0x8a6a46];
 export function lenoxShelf(n, j, k, end, h) {
+  if (n === 6 && j === 0 && k === 0) return lendingBay(end, h), true;
   const which = pullAt[[n, j, k].join()];
   if (which === undefined) return false;
   const r = steady(n * 131 + j * 17 + k),
@@ -298,6 +300,7 @@ function desk() {
       0.912,
     );
     typewriter();
+    underCounter();
   });
 }
 
@@ -418,6 +421,7 @@ export function lenoxHands() {
   catalogue();
   desk();
   globe();
+  directory();
   // By the door, on the end of the lobby wall: the ceiling globes.
   lightSwitch(-3.474, 1.32, -0.36, pi / 2, { into: 3.5, within: 4.5 });
 }
