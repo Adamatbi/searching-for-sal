@@ -20,6 +20,7 @@ import { label, brass, cream, glow, iron } from './block.js';
 import { eased } from './edges.js';
 import { hands } from './time.js';
 import { variation } from './street-trees.js';
+import { strikers, bench } from './brass/strikes.js';
 
 const { sin, cos } = Math;
 const sides = [-1, 1],
@@ -88,7 +89,16 @@ export function cuckoo(x, y, z, r) {
     );
     for (let s of sides) box(0.076 * s, -0.021, 0.039, 0.047, 0.091, 0.013, rose, 'wood', s * 0.616);
   });
+  // The weights' chains: pulled, the bird comes out without the bell.
+  if (pulls++ === 0)
+    touch(x, y - r * 1.75, z + 0.02, 0.11, 1.5, 'Pull the cuckoo’s chain', (audio, notify) => {
+      const now = performance.now();
+      if (now - reply < 3760) return;
+      reply = now;
+      audio.cuckoo();
+    });
 }
+let pulls = 0;
 function chronometer() {
   // A gimballed marine chronometer. The inner box can pivot on a second
   // pair of pins at right angles to the pivots on the outside.
@@ -164,6 +174,7 @@ function carriage(clock) {
   box(0, 0.088, 0.041, 0.004, 0.014, 0.003, ink);
 }
 
+const beat = { arc: 1, last: 0 };
 function metronome() {
   const g = (shapes.pyramidTempo = new T.CylinderGeometry(0.043, 0.165, 0.359, 4, 1, false, pi / 4));
   add('pyramidTempo', 0, 0.202, 0, 1, 1, 1, rose, 'wood');
@@ -175,7 +186,15 @@ function metronome() {
     0,
     0.119,
     0.128,
-    (m, t) => m.makeRotationZ(0.426 * cos(pi * 2 * t)),
+    (m, t) => {
+      // Stopped by hand it runs down over a beat or two and stands upright;
+      // started, it swings up to its full arc again.
+      const now = performance.now() / 1000,
+        dt = Math.min(0.1, Math.max(0, now - (beat.last || now)));
+      beat.last = now;
+      beat.arc += ((bench.metronome ? 1 : 0) - beat.arc) * Math.min(1, dt * (bench.metronome ? 2.4 : 1.6));
+      m.makeRotationZ(0.426 * beat.arc * cos(pi * 2 * t));
+    },
     () => {
       box(0, 0.255, 0.13, 0.013, 0.301, 0.009, brass, 'white', 0, 0, 0, 'metal');
       eased(0, 0.233, 0.142, 0.05, 0.029, 0.022, nickel, 0, 0, 0, 'metal');
@@ -185,6 +204,10 @@ function metronome() {
   );
   add('pole', 0, 0.119, 0.128, 0.027, 0.032, 0.027, bronze, 'white', pi / 2);
   box(0, 0.405, 0, 0.071, 0.023, 0.073, gold);
+  touch(0, 0.24, 0.1, 0.12, 1.5, () => (bench.metronome ? 'Stop the metronome' : 'Start the metronome'), (audio) => {
+    bench.metronome = !bench.metronome;
+    audio.hand('key', bench.metronome);
+  });
 }
 
 function domes() {
@@ -273,7 +296,7 @@ function regulator(clock) {
     box(0, y, 0.149, 0.75, 0.11, 0.397, rose, 'wood');
     eased(0, y + 0.055, 0.154, 0.802, 0.034, 0.437, old, 0, 0, 0, 'lit', 'wood');
   }
-  clock(0, 2.371, 0.183, 0.278);
+  clock(0, 2.371, 0.183, 0.278, 0, strikers[1].err);
   animateParts(
     0,
     2.131,
@@ -454,7 +477,7 @@ function counter(clock) {
 function mantel(clock) {
   // A matched pair of bookends flank a stepped marble and nickel case.
   eased(0, 0.027, 0, 0.731, 0.052, 0.215, ink, 0, 0, 0, 'metal');
-  group(0, 0.215, 0, 0, () => clock(0, 0, 0, 0.279, 5), 0.663);
+  group(0, 0.215, 0, 0, () => clock(0, 0, 0, 0.279, 5, strikers[2].err), 0.663);
   for (let s of sides) {
     for (let k = 0; k < 3; k++)
       box(
