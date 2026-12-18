@@ -94,6 +94,7 @@ the old picture):
 | `hall0`, `hall1`, `hall2` | three over the bedroom side, facing the room | 0.68 × 0.85 | 3, 8, 12 |
 | `east0`, `east1`, `east2` | three on the east wall over the sofa | 0.71 × 0.95 | 3, 12 |
 | `dining0`…`dining3` | four small ones over the sideboard at 44/4 | 0.37 × 0.47 | 1 (id 1 only) |
+| `sideboard<x>` | a framed piece leaning on top of a sideboard (`lean()`); x is the sideboard's rounded local x, e.g. `sideboard-3` | 0.34 × 0.44 | wherever `sideboard()` is built |
 
 To hang somewhere that has no slot yet: in the builder that draws the room,
 call `hang('your-key', w, h)` inside a `group(x, y, z, yaw, …)` facing into
@@ -125,7 +126,6 @@ The rows of `plan` in `hanging.js` carry a `why` each. In short:
 | 0:room-1 | hilbert (Clara) | walnut, picture light |
 | 0:room1 | flowfield (Theo) | oak, crooked |
 | 0:bed-1 | island (Clara) | black |
-| 0:bed1 | isoblock (Theo) | metal |
 | 1:studio-1 | harmonograph (Zoe) | black |
 | 1:bed-1 | gameboy (Zoe) | black |
 | 2:bed1 | sprites (Lou and Robin) | taped up |
@@ -141,6 +141,8 @@ The rows of `plan` in `hanging.js` carry a `why` each. In short:
 | 9:bed-1 | voronoi (Celeste) | painted |
 | 10:room-1 | truchet (Kay) | oak |
 | 12:bedroom | sphere (Gita) | black |
+| 12:east0 | isoblock (Gita) | metal |
+| 12:sideboard-3 | harmonograph, leaning on the sideboard | oak |
 | 14:room1 | moire (Dario) | metal |
 | 15:bed1 | stars (Asha) | black, picture light |
 

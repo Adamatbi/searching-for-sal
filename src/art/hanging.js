@@ -26,7 +26,6 @@ export const plan = {
   '0:room-1': { piece: 'hilbert', frame: 'walnut', mat: 0.07, light: true, why: 'Clara is an architect; an atlas plate of a city that is one line' },
   '0:room1': { piece: 'flowfield', frame: 'oak', mat: 0.05, tilt: 0.035, why: 'Theo records the tide; slack water, bought at a print fair, never straightened' },
   '0:bed-1': { piece: 'island', frame: 'black', mat: 0.05, why: 'Clara again: contour lines are her trade' },
-  '0:bed1': { piece: 'isoblock', frame: 'metal', mat: 0.04, why: 'Theo: his own block in sixty-four pixels, from a friend who makes games' },
   // 44, fourth floor: Zoe plays the cello.
   '1:studio-1': { piece: 'harmonograph', frame: 'black', mat: 0.08, why: 'Zoe: a pendulum drawing of a fifth, three to two' },
   '1:bed-1': { piece: 'gameboy', frame: 'black', mat: 0.06, why: 'Zoe: four greens, from the handheld she grew up with' },
@@ -54,6 +53,7 @@ export const plan = {
   '12:bedroom': { piece: 'sphere', frame: 'black', mat: 0.09, why: 'Gita: a plotter study, all line and no tone' },
   // 51, third floor: Dario lights the stage.
   '14:room1': { piece: 'moire', frame: 'metal', mat: 0.05, why: 'Dario: interference, the same edition as Bea’s; they met at the fair' },
+  '12:east0': { piece: 'isoblock', frame: 'metal', mat: 0.06, why: 'Gita: this corner of the block in sixty-four pixels, a present from a nephew who makes games' },
   '12:sideboard-3': { piece: 'harmonograph', frame: 'oak', mat: 0.04, nail: false, why: 'Gia: the same edition as Zoe’s, never hung, leaning on the sideboard' },
   // 51, fourth floor: Asha watches the sky.
   '15:bed1': { piece: 'stars', frame: 'black', mat: 0.05, light: true, why: 'Asha: tonight’s sky, drawn for the roof of 51' },

@@ -468,8 +468,8 @@ piece('voronoi', {
 // 8. Gray–Scott reaction and diffusion, printed as a two-colour plate.
 const reaction = () =>
   keep('reaction', () => {
-    const W = 100,
-      H = 128,
+    const W = 84,
+      H = 108,
       N = W * H;
     let A = new Float32Array(N).fill(1),
       B = new Float32Array(N),
@@ -483,7 +483,7 @@ const reaction = () =>
     }
     const F = 0.037,
       K = 0.06;
-    for (let it = 0; it < 2600; it++) {
+    for (let it = 0; it < 2100; it++) {
       for (let j = 0; j < H; j++) {
         const up = ((j + H - 1) % H) * W,
           dn = ((j + 1) % H) * W,
@@ -534,8 +534,8 @@ piece('reaction', {
 // 9. The seahorse valley of the Mandelbrot set, in sepia and slate.
 const mandel = () =>
   keep('mandel', () => {
-    const W = 260,
-      H = 340,
+    const W = 230,
+      H = 300,
       f = new Float32Array(W * H),
       cx = -0.7453,
       cy = 0.1127,
@@ -547,12 +547,12 @@ const mandel = () =>
         let a = 0,
           b = 0,
           n = 0;
-        for (; n < 420 && a * a + b * b < 64; n++) {
+        for (; n < 320 && a * a + b * b < 64; n++) {
           const t = a * a - b * b + c0;
           b = 2 * a * b + c1;
           a = t;
         }
-        f[j * W + i] = n >= 420 ? -1 : n + 1 - Math.log2(Math.log2(a * a + b * b) / 2);
+        f[j * W + i] = n >= 320 ? -1 : n + 1 - Math.log2(Math.log2(a * a + b * b) / 2);
       }
     return { f, W, H };
   });

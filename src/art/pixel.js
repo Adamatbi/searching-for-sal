@@ -88,10 +88,10 @@ const block = () =>
           ox = floor(px),
           oy = floor(py),
           oz = floor(pz);
-        for (let s = 0; s < 1200; s++) {
-          px -= 0.05;
-          py -= 0.05;
-          pz -= 0.05;
+        for (let s = 0; s < 800; s++) {
+          px -= 0.075;
+          py -= 0.075;
+          pz -= 0.075;
           const fx = floor(px),
             fy = floor(py),
             fz = floor(pz);

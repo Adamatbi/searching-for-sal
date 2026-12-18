@@ -91,7 +91,7 @@ export function frame(row, w, h) {
     }
     // Backboard, mount, and the sheet floated on the mount.
     const zm = zf - 0.012;
-    plane(0, 0, zm, iw, ih, row.mount ?? 0xf3eee2);
+    plane(0, 0, zm, iw, ih, row.mount ?? 0xe9e2d2, 'white', 0, 0, 0, 'sign');
     if (mat > 0.01)
       // The bevel of the window catches light as a white core.
       for (const s of [-1, 1]) {
