@@ -89,7 +89,7 @@ function coinage() {
     box(0, 0.011, 0, 0.027, 0.022, 0.00055, 0xe7d5ae, 'white', 0, -0.264);
     tag(
       'coinMessage',
-      'If you can read this,|try the third grate|at :54 past the minute.',
+      'Grate 03, ladder side.|Express under at :54.|Off the rungs :51 – :01.',
       0,
       0.011,
       0.00052,
@@ -156,9 +156,14 @@ function keys() {
   let digits = '',
     timer = -Infinity;
   const directory = {
-    '0107': 'A recording clicks on. “Sal here. Try me at the pier after six.”',
+    '0107': '“West Side Garage, dispatch. If it’s 8G47, he hasn’t brought it in. His shift ended at five.”',
+    '0124': 'A machine: “June Lee. If it’s the bass chair, leave a number and who you’ve played with.”',
     '0141': '“It’s the single room, up three flights. I’ll hold it for Mr Ortiz till seven.”',
-    '0169': 'A can lid rattles. Someone whispers, “She’s home.”',
+    '0147': '“Luca’s. Pickup? Fifteen minutes. Name?”',
+    '0169': 'A woman answers before the first ring is over. “Is it about the cat? Which yard?”',
+    '0172': '“Pratt. Is it a piano? What floor, and is there an elevator?”',
+    '0186': '“Pimentel Express, ¿diga?” A forklift backs up behind her.',
+    '0193': 'A recording: “You have reached P.S. 3. The office is closed. Parade volunteers, call after eight tomorrow.”',
     1953: '“Hudson line. Test complete.” A train passes in the background.',
   };
   canvas('dialPad', 272, 347, (c, w, h) => {
@@ -277,7 +282,7 @@ export function callBox() {
     );
     tag(
       'dialHow',
-      'Use last four digits for local calls|* clears   •   # ends',
+      'This exchange: dial the last four digits|*  clears    •    #  hangs up',
       0.046,
       1.199,
       0.072,
