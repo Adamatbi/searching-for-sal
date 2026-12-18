@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import * as T from 'three';
 import {
   add,
@@ -119,7 +120,7 @@ function chalk() {
       c.strokeStyle = ['#e2b6b4', '#e3ddbd', '#9ecad2', '#f9ecac'][k % 4];
       c.lineWidth = 4.6;
       c.strokeRect(-52, -52, 105, 99);
-      c.font = 'italic 59px Chalkboard, Georgia';
+      c.font = hand('littlelou', 59, 'chalk');
       c.lineWidth = 2.2;
       c.strokeText(k + 1, 1, 19);
       c.restore();
@@ -129,7 +130,7 @@ function chalk() {
     c.beginPath();
     c.arc(148, 107, 103, pi, tau);
     c.stroke();
-    c.font = 'italic 27px Georgia';
+    c.font = hand('robin', 27, 'chalk');
     c.fillStyle = '#e7d398';
     c.fillText('L + R', 148, 79);
     for (let j = 0; j < 12968; j++) c.clearRect(rnd(0, w), rnd(0, h), rnd(0.3, 3.3), rnd(1, 6));

@@ -11,6 +11,7 @@ import { readFileSync as read, writeFileSync, readdirSync, mkdirSync, existsSync
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { fontFaces, fontWait } from '../fonts.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -89,12 +90,13 @@ window.addEventListener('error',e=>{window.__claudeErrors.push(String(e.message|
 window.addEventListener('unhandledrejection',e=>window.__claudeErrors.push('rejection: '+String(e.reason&&e.reason.stack||e.reason)));
 window.art=${JSON.stringify(images)};
 (async()=>{try{
+${fontWait}
 const bytes = Uint8Array.from(atob('${code}'), c=>c.charCodeAt(0));
 const source=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 const script=document.createElement('script');script.textContent=source;document.body.append(script)
 }catch(err){document.querySelector('#loading').textContent=err.message;console.error(err)}})()`;
 const html = read(at('src/page.html'), 'utf8')
-  .replace('/*styles*/', () => read(at('src/style.css'), 'utf8'))
+  .replace('/*styles*/', () => fontFaces() + read(at('src/style.css'), 'utf8'))
   .replace('/*game*/', () => js);
 const out = path.join(outDir, 'review.html');
 writeFileSync(out, html);

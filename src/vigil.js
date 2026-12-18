@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import * as T from 'three';
 import {
   box,
@@ -187,7 +188,7 @@ function card() {
     c.fillStyle = '#342232';
     c.translate(374, 88);
     c.rotate(-0.027);
-    c.font = 'italic 60px Georgia';
+    c.font = hand('pell', 60);
     const rows = [
       'For everything that slips',
       'through the grates —',

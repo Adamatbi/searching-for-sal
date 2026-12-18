@@ -1,3 +1,4 @@
+import { pen } from './handwriting.js';
 import {shelve,trimDistant,readNearby} from './prints.js';
 import { roadOpenings, passageFragment } from './transit-light.js';
 import { express, grates } from './survey.js';
@@ -75,7 +76,8 @@ export function canvas(name, w, h, paint, repeat = false, pixels, live = false, 
   function draw(measure) {
     c.width = Math.max(1, Math.round(w * scale));
     c.height = Math.max(1, Math.round(h * scale));
-    const ctx = c.getContext('2d', { willReadFrequently: mask });
+    // pen(): a hand() or typed() font is written, not set (handwriting.js).
+    const ctx = pen(c.getContext('2d', { willReadFrequently: mask }));
     ctx.scale(c.width / w, c.height / h);
     if (measure)
       for (const key of ['fillText', 'strokeText']) {

@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import * as T from 'three';
 import {
   pi,
@@ -93,7 +94,9 @@ function frescoes() {
         c.fillRect(0, 0, 294, 385);
         c.textAlign = 'center';
         c.fillStyle = j === 2 ? '#8f1c19' : '#27202a';
-        c.font = 'bold 55px Georgia';
+        // The lost cat and the lost wallet are home-made, in felt marker.
+        const made = j === 0 || j === 2 ? (px) => hand(j ? 'lost wallet' : 'lost cat', px, 'felt') : null;
+        c.font = made ? made(58) : 'bold 55px Georgia';
         c.fillText(title, 146, 78, 273);
         c.lineWidth = 2;
         c.strokeStyle = '#47382b';
@@ -128,15 +131,15 @@ function frescoes() {
             c.fill();
           }
           c.restore();
-          c.font = 'bold 23px Arial';
+          c.font = made(25);
           c.fillText('HAVE YOU SEEN HER?', 147, 288);
         } else {
-          c.font = 'bold 142px Georgia';
+          c.font = made ? made(142) : 'bold 142px Georgia';
           c.fillText(['', '!', '$', '¶', '⚓', '37 B', '31'][j], 146, 237, 227);
         }
-        c.font = 'bold 27px Arial';
+        c.font = made ? made(27) : 'bold 27px Arial';
         c.fillText(what, 147, 322, 251);
-        c.font = 'bold 21px Arial';
+        c.font = made ? made(22) : 'bold 21px Arial';
         c.fillText(contact, 147, 355, 254);
       },
       false,

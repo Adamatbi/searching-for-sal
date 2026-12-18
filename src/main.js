@@ -54,6 +54,7 @@ import { animateStreet, person, litter, setGlint } from './life.js';
 import { wire } from './works.js';
 import { peep } from './peephole.js';
 import { soundscape } from './sound.js';
+import { inkwell } from './handwriting.js';
 import { cityRate } from './time.js';
 import { icon } from './icons.js';
 import { fieldNotes } from './report.js';
@@ -1058,7 +1059,9 @@ async function init() {
   $('.avatar img').src = art.sal;
   buildTimes.push(['Unpacking', Math.round(performance.now())]);
   const stages = [
-    ['Paint and paper', 1, preload],
+    // Every handwriting face is loaded before the first canvas is painted:
+    // a sheet drawn before its face arrives keeps the fallback for good.
+    ['Paint and paper', 1, async () => (await inkwell(), preload())],
     ['Brick, glass and eight front doors', 12, (part) => block(part)],
     ['The shops', 1, shops],
     [

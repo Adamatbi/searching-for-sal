@@ -204,7 +204,7 @@ export function topLights(n, w) {
     0.096,
     '#f5da99',
     '#3f2720',
-    'cursive',
+    n === 6 ? 'hand:gita' : 'hand:lenox bookseller ' + n,
     0,
     -0.031,
   );
@@ -307,7 +307,7 @@ function parcel() {
       0.188,
       '#cddde3',
       '#203245',
-      'cursive',
+      'hand:mina:fountain',
       0.082,
     );
     ginkgo(0.098, 0.044, 0.092, 0.681, 0.754);
@@ -434,7 +434,7 @@ function atlas() {
       0.069,
       '#fff3cc',
       '#5b301a',
-      'Courier',
+      'hand:gita:felt',
     );
     box(-0.191, 0.063, 0.19, 0.119, 0.126, 0.01, 0xb58e56);
     sign('lostTag', 'LETTERS|&   SUCH', -0.192, 0.06, 0.197, 0.107, 0.069, '#ffeac7', '#462a1f');

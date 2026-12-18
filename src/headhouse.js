@@ -103,7 +103,7 @@ function exteriorDoor(id) {
         0.517,
         0.353,
         0xffffff,
-        label('pleaseLatch', 'LATCH BULKHEAD|HEAT ESCAPES!|— SUPER', '#f5e4c1', '#843622', 'Arial', 1.471),
+        label('pleaseLatch', 'LATCH BULKHEAD|HEAT ESCAPES!|— SUPER', '#f5e4c1', '#843622', 'hand:brannigan:felt', 1.471),
         0,
         0,
         -0.047,
