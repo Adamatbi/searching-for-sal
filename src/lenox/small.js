@@ -248,14 +248,14 @@ export function directory() {
         const q = 0.12 * Math.sin((t ?? performance.now() / 1000) * 1.3);
         m.makeRotationY(q);
       },
-      () => {
+      () => group(ex + 0.002, board + 0.0025, ez, 0, () => {
         for (let k = 0; k < 9; k++) {
           const a = -0.4 + k * 0.42,
             rr = 0.0022;
           ball(rr * Math.cos(a), 0.0004 * k * 0.1, rr * Math.sin(a), 0.0016 - k * 0.00005, 0.0017, 0.0016, 0xf4ecd8);
         }
         ball(0.0022 * Math.cos(3.4), 0.0004, 0.0022 * Math.sin(3.4), 0.0011, 0.001, 0.0011, 0x8a5a2a);
-      },
+      }),
       3,
     );
     touch(ex, board + 0.003, ez, 0.004, 0.02, 'Look at the larva', (audio, notify) => {

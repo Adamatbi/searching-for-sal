@@ -46,7 +46,8 @@ export function ladder() {
       ajar: [x, 1.39, z + run, 0.776, 2.81, 0.743],
       then: (open, audio) => audio.books?.('ladder', open),
     },
-    () => {
+    // A build is drawn where it stands at rest, in the frame of the call.
+    () => group(x, 0, z, 0, () => {
       for (const s of [-1, 1]) {
         box(-0.031, 1.42, s * 0.335, 0.079, 2.99, 0.065, oak, 'wood', 0, 0, 0.269);
         // The hook over the rail and the wheel at the foot.
@@ -57,7 +58,7 @@ export function ladder() {
       for (let k = 0; k < 9; k++) box(0.334 - k * 0.089, 0.131 + k * 0.321, 0, 0.139, 0.048, 0.66, oak, 'wood');
       // Worn pale where the shoes go.
       for (let k = 0; k < 5; k++) box(0.334 - k * 0.089, 0.1555 + k * 0.321, 0, 0.1, 0.002, 0.2, 0xe2c69a);
-    },
+    }),
   );
 }
 
@@ -95,7 +96,7 @@ function catalogue() {
           if (open) notify(words, 7200);
         },
       },
-      () => {
+      () => group(x, y, front, 0, () => {
         box(0, 0, 0.006, 0.254, 0.146, 0.016, 0xd2a66d, 'wood');
         // The drawer itself, hidden in the case until it runs out.
         box(0, -0.03, -0.2, 0.236, 0.08, 0.38, 0xb88b55, 'wood');
@@ -114,7 +115,7 @@ function catalogue() {
         }
         // The first card, leaning forward against the drawer front.
         group(0, 0.004, -0.035, 0, () => slip('lxCard' + i, 0, 0, 0.0008, 0.19, 0xfbf3df), 1, -0.16);
-      },
+      }),
     );
   });
 }
@@ -178,12 +179,12 @@ export function lenoxShelf(n, j, k, end, h) {
         if (open) notify(words, 9000);
       },
     },
-    () => {
+    () => group(at, h + 0.032, dd - 0.039, 0, () => {
       box(0, l / 2, -dd / 2, t, l, dd, tint);
       box(0, l / 2, -dd / 2 + 0.003, t - 0.006, l - 0.012, dd, 0xefe3c6);
       for (const y of [0.03, l - 0.03]) box(0, y, 0.0015, t + 0.001, 0.006, 0.002, 0xb08a3c);
       tag('lxSpine' + which, 0, l * 0.55, 0.0012, l * 0.62, 0, 0, pi / 2);
-    },
+    }),
   );
   return true;
 }
@@ -291,7 +292,7 @@ function desk() {
               if (open) notify('No sale. The drawer holds $212 in notes, a roll of quarters, and three call slips under the tray.', 5200);
             },
           },
-          () => {
+          () => group(0, 0.045, 0.214, 0, () => {
             box(0, 0, 0.004, 0.44, 0.09, 0.012, 0xd8ccb4);
             box(0, -0.035, -0.18, 0.42, 0.012, 0.36, 0x3a3a38);
             for (let k = 0; k < 5; k++) {
@@ -302,7 +303,7 @@ function desk() {
             }
             for (let k = 0; k < 6; k++) pole(-0.14 + k * 0.05, -0.022, -0.27, 0.011, 0.012 + 0.004 * (k % 3), k % 2 ? 0xc0c0b8 : 0xb08a50, 'white', 'metal');
             slip('lxNoSale', 0.12, 0.02, -0.28, 0.07, 0xf6f0e0, 0, -pi / 2);
-          },
+          }),
         ),
       0.912,
     );
@@ -422,7 +423,7 @@ function globe() {
         m.makeRotationZ(tilt).multiply(new T.Matrix4().makeRotationY(state.a));
         return state.v === 0;
       },
-      () => add('lenoxGlobe', 0, 0, 0, 2 * r, 2 * r, 2 * r, 0xffffff, 'lenoxGlobe'),
+      () => add('lenoxGlobe', 0, y, 0, 2 * r, 2 * r, 2 * r, 0xffffff, 'lenoxGlobe'),
       12,
     );
     touch(0, y, 0, r + 0.05, 1.6, () => (state.v > 0.3 ? 'Stop the globe' : 'Spin the globe'), (audio) => {

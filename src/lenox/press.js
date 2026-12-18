@@ -87,7 +87,7 @@ export function hiddenCase(w) {
       },
     },
     () =>
-      group(-hinge, 0, -front, 0, () => {
+      group(0, 0, 0, 0, () => {
         const mid = left + 0.5455;
         box(mid, 1.505, -0.155, 1.091, 3.01, 0.173, ebony);
         box(left, 1.545, 0, 0.066, 3.09, 0.52, oak, 'wood');
