@@ -361,7 +361,7 @@ Kitchen fronts are at z = `Zk` + 0.74; counter y 0.95; basin mirror at y 1.63, z
   - Repair bench: a velvet mat with a six-wheel brass train (32/19/37/16/24/18 teeth) that turns continuously, a tag `LUCY + SOL`, a note `B & B // bench 2 / Quarter train … won't chime till Friday.`; Sal's card "Your old watch keeps perfect time. / My fares keep asking to buy it."
   - Pinned by the books: `Lucy — … silver links? One fell out hailing a taxi …` (`afterwork.js:676-687`).
   - Tea table: three painted toy cabs and three blocks still in primer; note `Lucille, / The first cab is too long. Can you get a hacksaw up here? Don't let Mr. Bell see.  S.`
-  - Recess: chalkboard `REPAIR LOG / Slipping chain / Wind by hand / Call Mrs Hall`.
+  - Recess: chalkboard `BENCH / 3290 — chime weight / 3318 — Okada, deliver / Mutual: 26-0331`.
   - Behind the radiator: the Bijou programme (as at 44).
 - **Does nothing**: the clock case door, weights and pendulum cannot be touched, wound or stopped; it never strikes; the gear train cannot be stopped or turned by hand; the toy cabs do not roll.
 - **Responds**: handholds `repair bench`, the tea table.
@@ -419,7 +419,7 @@ Kitchen fronts are at z = `Zk` + 0.74; counter y 0.95; basin mirror at y 1.63, z
   - Bag at (-3.72, -0.88): lettered `E. ROONEY / EASTERN DIV.`, open, papers showing, a `TRAIN ORDER • 19 …`, and three ticket-punch chads on the floor (`afterwork.js:846-905`).
   - Score table: scorecards headed `FLUSHING • 9/26` with a line "Dad calls it a hit. I have it down E4.", two salt shakers; Sal's card "Took the train for once. / You were right about the view."
   - Tea table: a photograph, a baseball, a cup; note `From Dad / Ed, I've marked the seat. You take the aisle. I won't be getting up this time.`
-  - Recess: chalkboard `TRACKS 12–18 / Albany / New Haven / Poughkeepsie`, two trunks.
+  - Recess: chalkboard `DESK Hudson Line / Thu 3–11 / Fri off — Mets plan / Sat 7–3`, two trunks.
 - **Does nothing**: the lantern (always red, no wick, no shutter), trunks, the bag's flap, the baseball.
 - **Responds**: handholds `dispatch desk`, `Ed's score table`, the tea table.
 - **Small-scale**: the punch chads; hiding place "by Ed's dispatch bag" (-3.63, depth 1.22).

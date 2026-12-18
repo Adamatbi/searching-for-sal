@@ -149,25 +149,26 @@ function entry(id, accent) {
   const side = id % 2 ? -1 : 1;
   // In the recess opposite the bed are the things to take tomorrow.
   group(-4.73 * side, 0, -6.284, (side * pi) / 2, () => {
+    // Each tenant's week, chalked up by the door and rubbed out Sunday.
     const titles = [
-      'BIJOU CINEMA',
-      'WHARF 46',
-      'WINTER SALON',
-      'REPAIR LOG',
-      'ALTERATIONS',
-      'BLUE HOUR',
-      'SUBMISSIONS',
-      'TRACKS 12–18',
+      'BOOTH  wk of 26th',
+      'PIER 46  this wk',
+      'BY SAT. 31st',
+      'BENCH',
+      'TO DO  Thu',
+      'NIGHT OWL  Thu',
+      'OUT / BACK',
+      'DESK  Hudson Line',
     ];
     const jobs = [
-      ['Matinée    2 PM', 'Evening    7 PM', 'Last show 10 PM'],
-      ['Fenders', 'Dock lines', 'Check the tide'],
-      ['Hang on Friday', 'Sketch new cover', 'Pick up ochre'],
-      ['Slipping chain', 'Wind by hand', 'Call Mrs Hall'],
-      ['Hem, two inches', 'Stitch pockets', 'Sal’s buttons'],
-      ['Sound check', 'One last dance', 'Home before dawn'],
-      ['City Pages', 'The Hudson Post', 'Try again'],
-      ['Albany', 'New Haven', 'Poughkeepsie'],
+      ['Reel 4 splice — mark it', 'M16 print back Fri.', 'Local 306 dues'],
+      ['6 a.m. Tue–Sat', 'Fender line, 30 ft', 'FRANCES B. — bilge'],
+      ['Varick St. — 4 jackets', 'Ochre x2 — Blick', 'Hang the set Fri.'],
+      ['3290 — chime weight', '3318 — Okada, deliver', 'Mutual: 26-0331'],
+      ['Novak pearls — Thu.', 'Navy coat 1½ in.', 'Lehrman $73.60'],
+      ['Sound check 8:30', 'Sets 9:30 & 11', 'Ferraro Mon. — tune'],
+      ['Harrow & Lyle — no', 'Gazette — water main', 'Try Varick St.?'],
+      ['Thu 3–11', 'Fri off — Mets plan', 'Sat 7–3'],
     ];
     const key = 'schedule' + id;
     canvas(key, 384, 288, (c, w, h) => {
