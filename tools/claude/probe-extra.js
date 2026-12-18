@@ -298,6 +298,45 @@ import { stairsPath as claudeStairsPath, entryPaths as claudeEntryPaths } from '
         heapMB: performance.memory ? +(performance.memory.usedJSHeapSize / 1e6).toFixed(1) : null,
       };
     },
+    // What one frame costs from where the eye stands: every draw call and
+    // triangle of every pass, and the time with the pipeline flushed. With
+    // `top`, also the costliest batches of the main pass.
+    cost(frames = 3, top = 0) {
+      const i = renderer.info,
+        gl = renderer.getContext(),
+        was = i.autoReset;
+      redraw();
+      gl.finish();
+      i.autoReset = false;
+      let ms = Infinity,
+        calls = 0,
+        triangles = 0;
+      for (let k = 0; k < frames; k++) {
+        i.reset();
+        const began = performance.now();
+        redraw();
+        gl.finish();
+        ms = Math.min(ms, performance.now() - began);
+        calls = i.render.calls;
+        triangles = i.render.triangles;
+      }
+      i.autoReset = was;
+      const out = { ms: +ms.toFixed(1), calls, triangles };
+      if (top) {
+        const rows = [];
+        scene.traverseVisible((o) => {
+          if (!o.isMesh && !o.isLine && !o.isPoints) return;
+          const g = o.geometry;
+          const n = (g.index ? g.index.count : g.attributes.position.count) / 3;
+          const count = o.isInstancedMesh ? o.count : 1;
+          rows.push([Math.round(n * count), count, o.material.name || o.material.type, o.name || '']);
+        });
+        rows.sort((a, b) => b[0] - a[0]);
+        out.drawn = rows.length;
+        out.top = rows.slice(0, top);
+      }
+      return out;
+    },
     gpu() {
       const gl = renderer.getContext();
       const ext = gl.getExtension('WEBGL_debug_renderer_info');
