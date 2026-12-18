@@ -114,7 +114,7 @@ export function delivery() {
       0.249,
       0.144,
       0xffffff,
-      label('pumpkinLot', 'PIE PUMPKINS|3 for $10', '#efdfa7', '#713119', 'Georgia', 1.76),
+      label('pumpkinLot', 'SUGAR PIE  •  KINDERHOOK|3 for $10', '#efdfa7', '#713119', 'Georgia', 1.76),
       0,
       0,
       0.013,
@@ -246,9 +246,9 @@ function almanac() {
     c.textAlign = 'center';
     c.fillStyle = '#3d4a31';
     c.font = '900 37px Georgia';
-    c.fillText('FIELD SEEDS', 141, 48, 250);
+    c.fillText('KINGSTON SEED CO.', 141, 48, 250);
     c.font = 'italic 22px Georgia';
-    c.fillText('Autumn planting', 141, 76);
+    c.fillText('Garlic & bulbs: last call', 141, 76, 250);
     for (let n = 0; n < 8; n++) {
       c.save();
       c.translate(rand(64, 223), rand(114, 236));
@@ -287,7 +287,7 @@ export function letters() {
       0.096,
       label(
         'jpost',
-        'JURY DIVISION    •   60 CENTRE ST|JULES    /    46 HUDSON  3F|CHANGE OF DATE ENCLOSED',
+        'JURY DIVISION    •   60 CENTRE ST|JULES A. MARCHETTI   •   46 HUDSON  3F|NEW DATE OF SERVICE ENCLOSED',
         '#eee6cb',
         '#183353',
         'Courier',
@@ -317,7 +317,7 @@ export function letters() {
       0.095,
       label(
         'invite',
-        'PARK ROW TRIO|THE NIGHT OWL   8 PM|Wednesday • November 4',
+        'JUNE LEE TRIO  •  NEW RECORD|THE NIGHT OWL   8 PM|Wednesday • November 4',
         '#1e354e',
         '#efd7ae',
         'Georgia',

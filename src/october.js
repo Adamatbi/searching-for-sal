@@ -158,7 +158,7 @@ export function pot() {
       0.0538,
       0.0288,
       0xffffff,
-      label('basilSign', 'BASIL|sweet • May 11', '#e9dcc6', '#594f40', 'hand:village coffee counter:felt', 1.84),
+      label('basilSign', 'GENOVESE  5/11|pick from the top', '#e9dcc6', '#594f40', 'hand:village coffee counter:felt', 1.84),
     );
     box(-0.015, 0.075, 0.00142, 0.011, 0.00074, 0.0002, 0xe3d7b9, 'white', 0, 0, -0.218);
   });
@@ -230,7 +230,7 @@ export function bulbs() {
       0.119,
       0.058,
       0xffffff,
-      label('planted', 'BULBS • OCT 28|please don’t dig!|Ruth, 2F', '#ece6c5', '#464028', 'hand:ruth:felt', 2),
+      label('planted', 'Daffodils in 10/28|Please curb your dog|R. Ellison, 44 Hudson', '#ece6c5', '#464028', 'hand:ruth:felt', 2),
     );
     for (let z of [0.13, 0.168]) ball(0, z, 0.0076, 0.004, 0.003, 0.001, 0x8a7261, 'white', 'metal');
   });
@@ -433,13 +433,13 @@ function paperBoat() {
     c.fillRect(0, 0, w, h);
     c.fillStyle = '#973a29';
     c.font = '900 67px Georgia';
-    c.fillText('Tiny Town', 13, 72, w - 26);
+    c.fillText('P.S. 3', 13, 72, w - 26);
     c.fillStyle = '#142d39';
     c.font = 'bold 21px Georgia';
-    c.fillText('THE  HUDSON  TOY  LIBRARY', 12, 102, w - 21);
+    c.fillText('NOTICE  TO  FAMILIES   •   OCT 27', 12, 102, w - 21);
     c.fillRect(15, 111, 354, 3);
-    c.fillText('Bring one • borrow one • Saturdays at ten', 15, 144, w - 30);
-    c.fillText('45 HUDSON STREET   •   NYC', 15, 177);
+    c.fillText('Friday: costumes after 2:50 only, no masks', 15, 144, w - 30);
+    c.fillText('490 HUDSON STREET   •   NYC 10014', 15, 177, w - 30);
   });
   let p = [],
     uv = [];

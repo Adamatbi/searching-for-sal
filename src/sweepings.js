@@ -132,7 +132,7 @@ function chalk() {
     c.stroke();
     c.font = hand('robin', 27, 'chalk');
     c.fillStyle = '#e7d398';
-    c.fillText('L + R', 148, 79);
+    c.fillText('SKY', 148, 79);
     for (let j = 0; j < 12968; j++) c.clearRect(rnd(0, w), rnd(0, h), rnd(0.3, 3.3), rnd(1, 6));
   });
   plane(13.167, 0.00021, 12.902, 0.972, 2.464, 0xffffff, 'twins', -0.091, -pi * 0.5, 0, 'chalk');
