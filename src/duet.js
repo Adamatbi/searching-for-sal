@@ -80,6 +80,7 @@ import { dishNest } from "./duet-dish-nest.js";
 import { chalkWhale } from "./duet-chalk-whale.js";
 import { crossingGuard } from "./duet-crossing-guard.js";
 import { earring } from "./duet-earring.js";
+import { fireflySpare } from "./duet-firefly-spare.js";
 
 export function duet() {
   mailboxGarden();
@@ -161,4 +162,5 @@ export function duet() {
   chalkWhale();
   crossingGuard();
   earring();
+  fireflySpare();
 }
