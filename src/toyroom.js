@@ -20,6 +20,8 @@ import { cream, brass, iron } from './block.js';
 import { miniature } from './number45.js';
 import { editions, plate, ellipse, stains, ink, paperOnWall as sign, till } from './printshop.js';
 import { eased } from './edges.js';
+import { toyShop } from './toys/index.js';
+import { counterTop } from './toys/counter.js';
 const { sin, cos, atan2 } = Math;
 const red = 0xb63826,
   blue = 0x287887,
@@ -382,11 +384,12 @@ function stock() {
   }
 }
 const teal = 0x265454;
-function letters() {
+function letters(full) {
   group(0.98, 0, -3.649, -0.271, () => {
     wall(0, 0.381, 0, 1.186, 0.762, 0.721, 0xc4a16f, 'wood');
     box(0, 0.793, 0, 1.252, 0.063, 0.764, 0xe1b572, 'wood');
-    till(0.324, 0.821, -0.053, 0.888, 0x394e49);
+    if (full) counterTop();
+    else till(0.324, 0.821, -0.053, 0.888, 0x394e49);
     for (let i = 0; i < 6; i++) {
       const x = -0.482 + i * 0.188;
       const letter = 'HUDSON'[i];
@@ -547,7 +550,8 @@ function electrics() {
 export function tinyTown() {
   stock();
   miniature(letters);
-  letters();
+  letters(true);
+  toyShop();
   balloon(0.917, -1.354, 2.769, 0.764, 2);
   balloon(-0.53, -4.781, 2.704, 0.647, 1);
   group(-2.469, 0, -2.15, 0, electrics);

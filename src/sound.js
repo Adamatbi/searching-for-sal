@@ -750,5 +750,48 @@ export function soundscape() {
     win() {
       [329, 415, 493, 659, 830].forEach((n, i) => ring(n, i * 0.122, 0.044));
     },
+    // ---- Tiny Town's toys (src/toys) -----------------------------------
+    // 'notes' are [midi, beat] pairs, 'beat' the seconds of one beat.
+    toy(kind, notes = [], beat = 0.4) {
+      if (!playing) return;
+      const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+      if (kind === 'comb') {
+        // A steel tooth plucked by a pin: bright, quick, a little detuned.
+        let t = 0;
+        for (const [m, b] of notes) {
+          const f = hz(m);
+          chime(f, t, 1.6, 0.03);
+          chime(f * 2.01, t, 0.5, 0.008);
+          chime(f * 5.4, t, 0.09, 0.004, 'triangle');
+          t += b * beat;
+        }
+      } else if (kind === 'crank') {
+        let t = 0;
+        for (const [m, b] of notes) {
+          chime(hz(m), t, 0.35, 0.02, 'triangle');
+          knock('tick', 0.03, 1.4, t);
+          t += b * beat;
+        }
+      } else if (kind === 'pop') {
+        knock('landing', 0.12, 1.6);
+        creak(0.25, 300, 620, 0.01, 0.02);
+      } else if (kind === 'wind') {
+        for (let j = 0; j < 7; j++) knock('tick', 0.05, 1.3 + 0.02 * j, j * 0.09);
+      } else if (kind === 'whirr') {
+        for (let j = 0; j < 9; j++) chime(170 + 9 * j, j * 0.05, 0.9, 0.006, 'sawtooth');
+        knock('tock', 0.05, 1.9);
+      } else if (kind === 'till') {
+        for (let j = 0; j < 4; j++) knock('latch', 0.07, 1.1 + 0.1 * j, j * 0.06);
+        ring(2093, 0.28, 0.034);
+        knock('runners', 0.2, 0.9, 0.3);
+      } else if (kind === 'marble') {
+        let t = 0;
+        for (const [m, b] of notes) {
+          chime(hz(m), t, 0.25, 0.012);
+          knock('tick', 0.025, 2.2, t);
+          t += b * beat;
+        }
+      }
+    },
   };
 }
