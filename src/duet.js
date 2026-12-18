@@ -23,6 +23,7 @@ import { teaParty } from './duet-tea-party.js';
 import { spaldeen } from './duet-spaldeen.js';
 import { washMe } from './duet-wash-me.js';
 import { dogBowl } from './duet-dog-bowl.js';
+import { windChime } from './duet-wind-chime.js';
 
 export function duet() {
   mailboxGarden();
@@ -47,4 +48,5 @@ export function duet() {
   spaldeen();
   washMe();
   dogBowl();
+  windChime();
 }
