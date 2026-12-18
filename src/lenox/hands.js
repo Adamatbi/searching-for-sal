@@ -12,6 +12,7 @@ import { brass, iron } from '../block.js';
 import { slip, tag } from './sheet.js';
 import { card, drawers, pulls } from './words.js';
 import { directory, lendingBay, underCounter } from './small.js';
+import { deskWork, stock } from './stock.js';
 
 const oak = 0xc89a63,
   dark = 0x5a3a22,
@@ -302,6 +303,7 @@ function desk() {
     );
     typewriter();
     underCounter();
+    deskWork();
     // A reading glass left on the order book.
     group(-0.56, 0.851, 0.4, 0.5, () => {
       ring(0, 0.006, 0, 0.034, 0.004, brass, pi / 2, 0, 'metal');
@@ -438,6 +440,7 @@ export function lenoxHands() {
   desk();
   globe();
   directory();
+  stock();
   // By the door, on the end of the lobby wall: the ceiling globes.
   lightSwitch(-3.474, 1.32, -0.36, pi / 2, { into: 3.5, within: 4.5 });
 }
