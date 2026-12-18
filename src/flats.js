@@ -5,7 +5,7 @@ import { second } from './homes/editions.js';
 import { box, wall, add, plane, pole, ring, line, group, pi, ball, canvas, solid } from './render.js';
 import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fixtures.js';
 import { carcass, spot } from './homes/handy.js';
-import { mover } from './works.js';
+import { mover, swing, lightSwitch } from './works.js';
 import { brass, iron, cream, label, glow, green } from './block.js';
 import { volume } from './reading.js';
 
@@ -51,6 +51,36 @@ function galley(id, s, accent) {
   wall(edge * s, 1.5, z - d + 0.23, 0.117, 3, 0.477, 0xb99c76);
   box(edge * s, 2.69, z - d / 2, 0.127, 0.62, d, 0xb99c76);
   for (const a of [0.608, d - 0.469]) box(s * edge, 1.21, z - a, 0.165, 2.42, 0.071, trim);
+  // The bathroom door stands open against the bath side; its switch is
+  // inside by the latch.
+  const gap = d - 1.077;
+  swing(
+    s * edge,
+    0,
+    z - 0.645,
+    -s * 1.55,
+    {
+      open: true,
+      title: ['Open the door', 'Close the door'],
+      kind: 'door',
+      time: 0.6,
+      range: 12,
+      shut: [s * edge, 1.17, z - 0.645 - gap / 2, 0.05, 2.34, gap],
+    },
+    () => {
+      box(s * edge, 1.17, z - 0.645 - gap / 2, 0.038, 2.34, gap - 0.006, trim);
+      for (const f of [-1, 1]) {
+        for (const [y, ph] of [
+          [1.66, 0.82],
+          [0.62, 0.8],
+        ])
+          box(s * edge + f * 0.021, y, z - 0.645 - gap / 2, 0.006, ph, gap * 0.7, trim);
+        line(s * edge + f * 0.02, 1.0, z - 0.645 - gap + 0.075, s * edge + f * 0.05, 1.0, z - 0.645 - gap + 0.075, 0.013, brass);
+        ball(s * edge + f * 0.055, 1.0, z - 0.645 - gap + 0.075, 0.05, 0.05, 0.05, brass);
+      }
+    },
+  );
+  lightSwitch(s * (edge + 0.0585), 1.32, z - d + 0.24, (s * pi) / 2, { into: 1.2, within: 1.4 });
   const tubX = (4.85 - 0.51) * s;
   bathroom(second[id], s, (mid - 0.623) * s, (mid + 0.141) * s, tubX, mid * s, z - d / 2, len, d, true);
   flatWashroom((mid - 0.623) * s, tubX, s, accent, second[id]);

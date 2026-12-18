@@ -9,6 +9,7 @@ import { caseDesk, halls, kitchenPost, ovenGap } from './homes/hall.js';
 import { friday, supper, gouge } from './homes/friday.js';
 import { handhold } from './perches.js';
 import { point } from './render.js';
+import { swing, lightSwitch } from './works.js';
 import { tv, parkTea } from './homes/channel.js';
 import { bathroom, bathtub } from './homes/plumbing.js';
 import { suiteWashroom } from './homes/washroom.js';
@@ -235,7 +236,40 @@ function sketch(title, c) {
 
 // Panels are cut into solids at real openings. The baseboard and casing follow
 // the edges, avoiding decorative doors that have no room behind them.
-function partition(x, z, angle, length, c, opening) {
+// A plain four-panel door hung in an opening of width w centred on local
+// x = 0, face across z = 0. It starts open, swung through 'into' (+1 or -1:
+// which side of the wall) against the jamb at -x.
+function hungDoor(w, h, c, into, knob = brass) {
+  const leaf = w - 0.006,
+    X = -w / 2;
+  swing(
+    X,
+    0,
+    0,
+    -into * 1.55,
+    {
+      open: true,
+      title: ['Open the door', 'Close the door'],
+      kind: 'door',
+      sound: 'door',
+      time: 0.6,
+      range: 12,
+      shut: [0, h / 2, 0, w, h, 0.05],
+    },
+    () => {
+      box(0, h / 2, 0, leaf, h, 0.038, c);
+      for (const f of sides) {
+        for (const [y, ph] of [
+          [h * 0.72, h * 0.36],
+          [h * 0.27, h * 0.34],
+        ])
+          for (const a of sides) box(a * leaf * 0.22, y, f * 0.021, leaf * 0.34, ph, 0.006, c);
+        rod(w / 2 - 0.075, 1.0, f * 0.035, 0.026, 0.03, knob, half);
+      }
+    },
+  );
+}
+function partition(x, z, angle, length, c, opening, door = 0) {
   group(x, 0, z, angle, () => {
     function panel(a, b) {
       const w = b - a,
@@ -253,6 +287,7 @@ function partition(x, z, angle, length, c, opening) {
     wall(opening, 2.637, 0, 1.18, 0.726, 0.117, c);
     for (const X of [a, b]) wall(X, 1.136, 0, 0.063, 2.272, 0.154, walnut, 'wood');
     box(opening, 2.277, 0, 1.265, 0.068, 0.167, walnut, 'wood');
+    if (door) group(opening, 0, 0, 0, () => hungDoor(1.115, 2.24, c === 0xe3d0b5 ? 0xf1e6d2 : c, door));
   });
 }
 function supports(x, z, w, d, h, c = walnut) {
@@ -322,7 +357,8 @@ function roller(x, y, z, s, c) {
 function bath(s, c) {
   const X = s * 3.655;
   partition(X, -5.418, 0, 2.436, 0xe3d0b5);
-  partition(s * 2.44, -6.645, half, 2.468, 0xe3d0b5, -0.154);
+  partition(s * 2.44, -6.645, half, 2.468, 0xe3d0b5, -0.154, s);
+  lightSwitch(s * 2.5, 1.32, -7.27, (s * pi) / 2, { into: 1.0, within: 1.4 });
   const tub = s * 4.343;
   // Hollow enamel tub, soap tray, mixer taps and riser.
   bathtub(tub, -6.609, s, 1.984, 2, residence);
