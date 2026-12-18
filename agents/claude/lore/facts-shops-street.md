@@ -94,7 +94,7 @@ P.S. 3 office recording.
 
 ## The street
 
-- Hydrant H-4417, flushed 6/26. P.S. 3 is at 490 Hudson Street.
+- Hydrant H-4417 (A.P. Smith casting, 1934). P.S. 3 is at 490 Hudson Street.
 - Night Fare crew: director K. Osei, camera R. Lund; roll A112, scene 37B,
   take 6, 29 Oct 2026. Lustig & Brandt, lawyers, 1-800-555-0199 (subway).
 - Manny Ortiz wants a room, up to $1,150, reference Lenox Books; teaches
