@@ -129,6 +129,7 @@ const others = {
   ellie: ['ShadowsIntoLight', 'pen', 1, 0.04, 0.4], // Hal's daughter, grown
   dot: ['CedarvilleCursive', 'pen', 1, 0.07, 0.36], // Celeste's sister
   'lost wallet': ['Caveat', 'felt', 1, 0.03, 0.4], // the reward bill on the lamp posts
+  'farm stand': ['ArchitectsDaughter', 'felt', 1, 0.02, 0.3], // the pumpkin card at the market
   'lost cat': ['PermanentMarker', 'felt', 0.96, 0.02, 0.45],
   clara: 'architect',
   dario: 'lights',
