@@ -17,7 +17,8 @@ import { linen } from './homes/linen.js';
 import { diningWall } from './homes/dining.js';
 import { pantry, rack, sharedMeal } from './homes/supper.js';
 import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fixtures.js';
-import { carcass } from './homes/handy.js';
+import { carcass, drawer, lost, pencilled } from './homes/handy.js';
+import { larder, stand } from './homes/larder.js';
 import { household, upper, artFor, keepsake } from './homes/editions.js';
 // Full floors use metres, +Z towards Hudson Street and the windows.
 // Entries are grouped by building. See docs/residents.md for the design notes.
@@ -647,6 +648,9 @@ function bed(x, z, s, w, c, n, bunk = false) {
   group(x, 0, z, -s * half, () => {
     supports(0, 0, w, 2.134, 0.321);
     solid(0, 0.418, 0, w, 0.316, 2.123);
+    // Under the bed: what rolled there, and the joiner's pencil overhead.
+    lost(0, -0.45, w * 0.7, 0.9, residence * 31 + n * 7 + s, 3);
+    pencilled(w * 0.2, 0.2565, 0.3, 0.2, residence + n + (s > 0 ? 1 : 0));
     box(0, 0.621, -1.046, w + 0.1, 1.216, 0.094, walnut, 'wood');
     for (let j = 0; j < 1 + Number(bunk); j++) {
       const y = j * 1.288;
@@ -678,19 +682,36 @@ function bed(x, z, s, w, c, n, bunk = false) {
 }
 function sideboard(x, z, r, c, n) {
   group(x, 0, z, r, () => {
-    wall(0, 0.458, 0, 1.182, 0.916, 0.433, walnut, 'wood');
-    for (let j = 0; j < 3; j++) {
-      box(0, 0.176 + 0.292 * j, 0.227, 1.127, 0.263, 0.042, c);
-      for (const t of sides) disc(t * 0.334, 0.176 + 0.292 * j, 0.264, 0.029, 0.043, brass);
-    }
+    solid(0, 0.458, 0, 1.182, 0.916, 0.433);
+    carcass(0, 0.458, 0, 1.182, 0.916, 0.433, walnut, 'wood');
+    const stock = larder(n).board;
+    for (let j = 0; j < 3; j++)
+      drawer(
+        0,
+        0.176 + 0.292 * j,
+        0.206,
+        1.127,
+        0.263,
+        0.4,
+        c,
+        'white',
+        { kind: 'drawer', title: ['Open the drawer', 'Close the drawer'], front: 0.042 },
+        (w, d) => stand(stock[2 - j] ?? [], w, d, n * 7 + j),
+        (px, py, pz) => {
+          for (const t of sides) disc(t * 0.334, py, pz + 0.0215, 0.029, 0.043, brass);
+        },
+      );
     books(-0.488, 0.921, 0.036, 9);
     lamp(0.291, 0.926, 0.023, brass);
+    // Down the back, against the skirting.
+    lost(0, -0.27, 1.0, 0.04, n * 11 + 5, 2);
   });
 }
 function sofa(x, z, s, c) {
   group(x, 0, z, s * half, () => {
     supports(0, 0, 2.44, 0.78, 0.26);
     solid(0, 0.443, 0, 2.476, 0.448, 0.862);
+    lost(0, 0.05, 2.0, 0.5, residence * 17 + Math.round(x * 13 + z * 7), 3);
     pad(0, 0.377, 0, 2.475, 0.317, 0.841, c);
     pad(0, 0.77, -0.328, 2.421, 0.76, 0.233, c, 0, -0.106);
     for (const t of sides) {

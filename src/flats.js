@@ -4,7 +4,8 @@ import { galleyDetails, headboard } from './homes/supper.js';
 import { second } from './homes/editions.js';
 import { box, wall, add, plane, pole, ring, line, group, pi, ball, canvas, solid } from './render.js';
 import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fixtures.js';
-import { carcass, spot } from './homes/handy.js';
+import { carcass, drawer, lost, spot } from './homes/handy.js';
+import { larder, stand } from './homes/larder.js';
 import { mover, swing, lightSwitch } from './works.js';
 import { brass, iron, cream, label, glow, green } from './block.js';
 import { volume } from './reading.js';
@@ -331,12 +332,25 @@ function galley(id, s, accent) {
   }
 }
 function newel(x, z, id) {
-  wall(x, 0.279, z, 0.494, 0.553, 0.546, oak, 'wood');
-  for (let k = 0; k < 4; k++) {
-    const y = 0.084 + 0.129 * k;
-    box(x, y, z + 0.281, 0.457, 0.113, 0.028, 0xa16c42, 'wood');
-    ball(x, y, z + 0.311, 0.04, 0.04, 0.027, brass);
-  }
+  solid(x, 0.279, z, 0.494, 0.553, 0.546);
+  carcass(x, 0.279, z, 0.494, 0.553, 0.546, oak, 'wood');
+  // Four drawers: the top one keeps letters and photographs, the rest clothes.
+  const stock = larder(second[id]).chest;
+  for (let k = 0; k < 4; k++)
+    drawer(
+      x,
+      0.084 + 0.129 * k,
+      z + 0.267,
+      0.457,
+      0.113,
+      0.48,
+      0xa16c42,
+      'wood',
+      { kind: 'drawer', title: ['Open the drawer', 'Close the drawer'], front: 0.028 },
+      (w, d) => stand(stock[k] ?? [], w, d, id * 5 + k),
+      (px, py, pz) => ball(px, py, pz + 0.016, 0.04, 0.04, 0.027, brass),
+    );
+  lost(x, z - 0.36, 0.4, 0.1, id * 19 + 3, 2);
   pole(x, 0.711, z, 0.018, 0.322, brass);
   add('cap', x, 0.902, z, 0.356, 0.246, 0.356, id % 3 ? china : green);
   ball(x, 0.784, z, 0.094, 0.081, 0.094, cream, 'white', 'glow');

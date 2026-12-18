@@ -29,6 +29,7 @@ import { light, mover, slide, swing } from '../works.js';
 import { lamps } from '../illumination.js';
 import { address } from '../geography.js';
 import { brass } from '../block.js';
+import { hand } from '../handwriting.js';
 
 export const half = pi / 2;
 export const enamel = 0xf2eee0,
@@ -275,3 +276,79 @@ export function cord(x, top, z, drop = 1.05, c = 0xe8dfc6) {
   pole(x, top - 0.006, z, 0.022, 0.012, 0xf4ecd9);
 }
 export { brass, capture, tintPart, lamps };
+
+// ---- Under and behind ---------------------------------------------------
+// What has rolled under a bed or a sofa or slipped down behind a chest:
+// a few small things on the floor of a footprint w by d centred at (x, z).
+const strays = [
+  // a dime and a penny
+  (x, z, a) => {
+    pole(x, 0.0009, z, 0.009, 0.0018, 0xb9bcb8, 'white', 'metal');
+    pole(x + 0.03 * Math.cos(a), 0.0009, z + 0.03 * Math.sin(a), 0.0095, 0.0018, 0xa8673a, 'white', 'metal');
+  },
+  // a coat button
+  (x, z) => {
+    pole(x, 0.0018, z, 0.011, 0.0036, 0x3b2a22);
+    for (const [u, v] of [
+      [1, 1],
+      [-1, 1],
+      [1, -1],
+      [-1, -1],
+    ])
+      pole(x + u * 0.003, 0.0037, z + v * 0.003, 0.0012, 0.0004, 0x120c0a);
+  },
+  // a hairpin
+  (x, z, a) => {
+    const c = Math.cos(a) * 0.05,
+      s = Math.sin(a) * 0.05;
+    line(x, 0.0008, z, x + c, 0.0008, z + s, 0.0007, 0x1c1a1a, 'tenon');
+    line(x, 0.0008, z + 0.003, x + c * 0.9, 0.0008, z + s * 0.9 + 0.003, 0.0007, 0x1c1a1a, 'tenon');
+  },
+  // a marble
+  (x, z) => ball(x, 0.008, z, 0.016, 0.016, 0.016, 0x3e7fb0, 'white', 'glass'),
+  // a sock, balled
+  (x, z, a) => add('cushion', x, 0.018, z, 0.11, 0.036, 0.08, [0x8c3b32, 0x5b6f8a, 0xd6d0c2][Math.floor(a * 3) % 3], 'velvet', 0, a),
+  // a playing card, face up: the seven of hearts
+  (x, z, a) =>
+    group(x, 0.0006, z, a, () => {
+      box(0, 0, 0, 0.063, 0.0012, 0.088, 0xf4f0e6);
+      for (let k = 0; k < 7; k++) box(((k % 2) - 0.5) * 0.024, 0.0007, (Math.floor(k / 2) - 1.5) * 0.019, 0.008, 0.0004, 0.008, 0xb3261c);
+    }),
+  // a pencil stub
+  (x, z, a) => line(x, 0.0035, z, x + 0.09 * Math.cos(a), 0.0035, z + 0.09 * Math.sin(a), 0.0036, 0xd9a72f, 'pole'),
+  // grey fluff
+  (x, z, a) => {
+    add('cushion', x, 0.014, z, 0.07, 0.028, 0.05, 0x8d8780, 'velvet', 0, a);
+    add('cushion', x + 0.04, 0.01, z + 0.02, 0.045, 0.02, 0.035, 0x958f88, 'velvet', 0, -a);
+  },
+  // somebody's larder: seeds and a crust heaped by a bottle cap
+  (x, z) => {
+    pole(x, 0.003, z, 0.014, 0.006, 0xb3261c, 'white', 'metal');
+    for (let k = 0; k < 9; k++) ball(x + 0.03 + 0.012 * Math.cos(k * 2.4), 0.003, z + 0.012 * Math.sin(k * 2.4), 0.007, 0.005, 0.005, k % 3 ? 0xcaa36a : 0x6a4a2a);
+    box(x + 0.065, 0.006, z - 0.01, 0.03, 0.012, 0.02, 0xc58c4a, 'white', 0.4);
+  },
+  // a paper clip
+  (x, z, a) => add('loop', x, 0.0008, z, 0.03, 0.012, 0.0016, 0xb4b6b3, 'white', half, a),
+];
+export function lost(x, z, w, d, seed, n = 3) {
+  const used = new Set();
+  for (let k = 0; k < n; k++) {
+    let pick = Math.floor(chance(seed, k) * strays.length);
+    while (used.has(pick)) pick = (pick + 1) % strays.length;
+    used.add(pick);
+    const u = (chance(seed, k + 10) - 0.5) * w,
+      v = (chance(seed, k + 20) - 0.5) * d;
+    strays[pick](x + u, z + v, chance(seed, k + 30) * pi * 2);
+  }
+}
+// The underside of a bed or a drawer: what the joiner pencilled there.
+const sums = [
+  ['2′ 6 + 4′ 3', '= 6′ 9'],
+  ['74½ less ⅝', '73⅞  ✓'],
+  ['No 7  head end', '14 × ¾ = 10½'],
+  ['rail 6′ 4½', 'slats 11 @ 3½'],
+];
+sums.forEach((rows, k) => cell('sum' + k, 2, (c, w, h) => lines(c, w, h, (px) => hand('joiner', px, 'pencil'), rows, 0.06)));
+export function pencilled(x, y, z, w, seed) {
+  tag('sum' + (seed % sums.length), x, y, z, w, chance(seed, 3) * 0.6 - 0.3, half);
+}
