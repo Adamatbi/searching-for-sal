@@ -18,7 +18,8 @@ and Just Me Again Down Here (c) 2011 Kimberly Geswein. Kalam (c) 2014 Indian
 Type Foundry. Caveat (c) 2014 The Caveat Project Authors. Playwrite US Trad
 (c) 2023 The Playwrite Project Authors. Square Peg (c) 1995-2021 The Square
 Peg Project Authors. Solitreo (c) 2019 The Solitreo Project Authors. Patrick
-Hand (c) 2012 Patrick Wagesreiter. Under the Apache License 2.0
+Hand (c) 2012 Patrick Wagesreiter. Nanum Pen Script (c) 2010 NHN
+Corporation, seven Korean syllables only. Under the Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0): Permanent Marker and
 Schoolbell (c) 2010 Font Diner, Inc. Special Elite (c) 2010 Brian J.
 Bonislawsky DBA Astigmatic. Both licences are at the end of this file. */

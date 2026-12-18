@@ -60,4 +60,4 @@ In the bottom corner Anthony had drawn the top of her head.
 
 *Also seen this way.*
 
-<!-- keepsake ["BROADLEAF PLANTAIN","Miss Fern from above.","Also seen this way.","plant","#426D40"] -->
+<!-- keepsake ["BROADLEAF PLANTAIN","Plantain, Perry pit 10/27","press 3 wks, then card","plant","#426D40"] -->

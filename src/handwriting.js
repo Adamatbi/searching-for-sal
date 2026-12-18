@@ -43,6 +43,7 @@ const faces = {
   ShadowsIntoLight: [0.98, 0, 0.004], // tall narrow printing
   PatrickHand: [1.12, 0, 0], // careful separate letters
   SpecialElite: [0.98, 0, 0], // the typewriter
+  NanumPenScript: [1.3, 0, 0], // Korean, only the syllables the block writes (art/fonts)
 };
 const keys = 'SpecialElite';
 
@@ -147,7 +148,7 @@ const notes = {
   gambit: 'gia', sujeonggwa: 'park', bday: 'littlelou', parksRoof: 'robin', selvedge: 'park', rubberBand: 'lou',
   cornerM: 'celeste', dearA: 'celeste', cityHallRain: 'ari', birdFriday: 'asha', docket: 'jules', order: 'imani',
   proofEdit: 'hal', sixth: 'mel', green: 'hal', contact4: 'dee', exposures: 'gia', ferryKid: 'otis', snaps: 'bea',
-  rubato: 'nina', short1: 'lou', short2: 'eva', short3: 'sol', short4: 'dot', short7: 'ed senior', tides44: 'theo',
+  rubato: 'nina', tides44: 'theo',
   veraRest: 'vera', peas: 'lights', rehearse: 'nina', picketVote: 'rosie', pearls: 'dot',
 };
 // Signatures and salutations name the writer: the resident whose first
@@ -235,7 +236,7 @@ export function hand(who, px, style = '') {
     .replace(/\b(pen|fountain|felt|pencil|chalk|grease|crayon)\b/g, (t) => ((tool = t), ''))
     .replace(/\s+/g, ' ')
     .trim();
-  return `${style ? style + ' ' : ''}${size(px, faces[p[0]][0] * p[2])} ${p[0]}, "by ${mark(who)}"${tool ? `, "in ${tool}"` : ''}, cursive`;
+  return `${style ? style + ' ' : ''}${size(px, faces[p[0]][0] * p[2])} ${p[0]}, "by ${mark(who)}"${tool ? `, "in ${tool}"` : ''}, NanumPenScript, cursive`;
 }
 export function typed(px, style = '') {
   return `${style ? style + ' ' : ''}${size(px, faces[keys][0])} ${keys}, "by typewriter", Courier, monospace`;
@@ -548,9 +549,13 @@ export function write(c, text, x, y, options = {}) {
   if (color) c.fillStyle = color;
   c.textAlign = 'left';
   const em = f.px,
-    measure = (s) => c.measureText(p[5] ? s.toUpperCase() : s).width,
+    plain = (s) => c.measureText(p[5] ? s.toUpperCase() : s).width,
+    // A word as wide as scribe() draws it, so a strike, an insert or an
+    // underline lands on the word it belongs to.
+    measure = (s) =>
+      !fill || f.typing || !s ? plain(s) : Math.max(plain(s), em * 0.3 * s.length) + (f.face[1] ? em * 0.1 * s.length : 0),
     // The gap the pen leaves between words (see scribe).
-    space = f.typing ? measure(' ') : Math.max(measure(' '), em * 0.3) + (f.face[1] ? em * 0.1 : 0),
+    space = f.typing ? plain(' ') : Math.max(plain(' '), em * 0.3) + (f.face[1] ? em * 0.1 : 0),
     added = list(options.insert),
     rows = [];
   for (const paragraph of String(text).split(/\n|\|/)) {

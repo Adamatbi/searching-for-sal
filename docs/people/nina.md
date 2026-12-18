@@ -58,4 +58,4 @@ They stayed to supper. Vi gave Nina both platters and wrote a little warning on 
 
 *Dolly cheats. Watch her feet.*
 
-<!-- keepsake ["THE PEAS","Dolly cheats.","Watch her feet.","film","#DB7892"] -->
+<!-- keepsake ["THE PEAS","Lab 7705 ready Fri. after 2","$42. bring the empty reel","film","#DB7892"] -->

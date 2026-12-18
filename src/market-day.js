@@ -287,7 +287,7 @@ export function letters() {
       0.096,
       label(
         'jpost',
-        'JURY DIVISION    •   60 CENTRE ST|JULES A. MARCHETTI   •   46 HUDSON  3F|NEW DATE OF SERVICE ENCLOSED',
+        'JURY DIVISION    •   60 CENTRE ST|JULES A. MOSS   •   46 HUDSON  3F|NEW DATE OF SERVICE ENCLOSED',
         '#eee6cb',
         '#183353',
         'Courier',

@@ -19,6 +19,7 @@ import {
   animateParts,
 } from '../render.js';
 import { flat, paperOnWall, framed, photograph, stains, ink } from '../printshop.js';
+import { hand } from '../handwriting.js';
 import { variation } from '../street-trees.js';
 import { pencil, envelope, cup, jot, tack } from './post.js';
 import { books, wallBooks, stack, armchair, standardLamp, carpet } from './interiors.js';
@@ -137,8 +138,14 @@ function oldChart() {
       c.strokeStyle = '#473a29';
       c.strokeRect(27, 385, 294, 96);
       ink(c, '#393229', 'bold 36px Georgia', 'NORTH RIVER', 35, 424, 277);
-      ink(c, '#453d2d', '20px Georgia', '1 ... 4800     •     1939', 53, 452, 234);
-      ink(c, '#453d2d', 'italic 16px Georgia', 'Soundings in feet', 89, 474, 211);
+      ink(c, '#453d2d', '20px Georgia', 'Scale 1:4,800     •     1939', 53, 452, 234);
+      ink(c, '#453d2d', 'italic 16px Georgia', 'Soundings in feet at mean low water', 49, 474, 262);
+      // Lou Byrne's pencil: the slip the marina gave the Margaret D.
+      c.save();
+      c.globalAlpha = 0.92;
+      ink(c, '#1d1d22', hand('lou', 27, 'pencil'), 'slip C-14: 9 ft at the end', 300, 176, 300);
+      ink(c, '#1d1d22', hand('lou', 25, 'pencil'), 'dredged since?', 330, 204, 200);
+      c.restore();
       stains(c, r, 16400, W, H);
     },
     false,
@@ -528,7 +535,7 @@ function survey() {
     wall(0.272, 0.015, 0, 0.264, 0.03, 0.725, green);
     paperOnWall(
       'drawingBag',
-      'C. LIN|LAND   SURVEY',
+      'C. LIN|44 HUDSON  3F',
       0.129,
       0.199,
       -0.036,

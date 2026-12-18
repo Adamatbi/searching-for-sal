@@ -92,7 +92,7 @@ taped('punch', 'park', ['persimmon', 'made 10/25']);
 taped('seeds', 'fern', ['milkweed', 'in 10/12  out 1/11']);
 taped('starter', 'kay', ['rye starter', 'feed Sat']);
 taped('fix', 'dee', ['FIXER', 'mixed 10/19']);
-taped('buster', 'ken', ['Buster', 'liver, plain']);
+taped('buster', 'ken', ['Beans', 'liver, plain']);
 taped('ethel', 'ruth', ['Ethel', 'half at 6']);
 taped('clams', 'asha', ['Connie’s dish', 'give back']);
 taped('glaze', 'imani', ['piping gel', 'blue']);
@@ -593,11 +593,11 @@ cell('tides', 0.62, (c, w, h) =>
   lines(c, w, h, small, [
     ['THE BATTERY', print, 0.9],
     ['OCTOBER 2026', print, 0.75],
-    '27 TU   H 2:41a  3:02p',
-    '28 WE   H 3:24a  3:48p',
-    '29 TH   H 4:09a  4:36p',
-    '30 FR   H 4:57a  5:27p',
-    '31 SA   H 5:48a  6:21p',
+    '27 TU   H 3:10a  3:27p',
+    '28 WE   H 4:01a  4:19p',
+    '29 TH   H 4:52a  5:11p',
+    '30 FR   H 5:44a  6:02p',
+    '31 SA   H 6:37a  6:55p',
     ['LOW WATER 6 H 13 M LATER', small, 0.7],
   ]),
 );
@@ -624,7 +624,7 @@ cell('cstring', 1.5, (c, w, h) => lines(c, w, h, serif, ['C STRING', ['TUNGSTEN 
 cell('gauge', 4.5, (c, w, h) => lines(c, w, h, small, ['PICA   •   AGATE   •   POINTS     6   12   18   24   30   36   42   48   54   60   66   72']));
 cell('peas', 1.1, (c, w, h) => lines(c, w, h, print, ['SPLIT', 'PEAS', ['GREEN   •   1 LB', small, 0.7]]));
 cell('candles', 1.6, (c, w, h) => lines(c, w, h, print, ['BIRTHDAY', 'CANDLES', ['24 WITH HOLDERS', small, 0.6]]));
-cell('ferry', 1.6, (c, w, h) => lines(c, w, h, small, [['CITY OF NEW YORK', small, 0.8], ['DEPARTMENT OF MARINE AND AVIATION', small, 0.55], ['DECKHAND', print, 1], 'V. LOW   No. 2117']));
+cell('ferry', 1.6, (c, w, h) => lines(c, w, h, small, [['CITY OF NEW YORK', small, 0.8], ['DEPARTMENT OF TRANSPORTATION', small, 0.55], ['DECKHAND', print, 1], 'V. LOW   No. 40417']));
 cell('pins', 1.3, (c, w, h) => lines(c, w, h, serif, ['DRESSMAKER PINS', ['No. 17   •   1 1/16 IN.', small, 0.7], ['ONE QUARTER POUND', small, 0.6]]));
 cell('gaffer', 1.8, (c, w, h) => lines(c, w, h, print, ['GAFFER TAPE', ['2 IN.  x  55 YD   •   BLACK', small, 0.7]]));
 cell('safelight', 1.6, (c, w, h) => lines(c, w, h, print, ['SAFELIGHT FILTER', ['OC  LIGHT AMBER', small, 0.75], ['FOR B&W PAPER', small, 0.6]]));
