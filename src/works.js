@@ -14,9 +14,32 @@ import { touch, touchBox } from './touch.js';
 
 const movers = [],
   plates = [];
-// What has been worked this visit, for anything that keeps count.
-export const worked = { listen: null };
-const tell = (kind, detail) => worked.listen?.(kind, detail);
+// What has been worked this visit, for anything that keeps count. Call
+// worked.listen(kind, detail) to say a thing was used. Assigning a function
+// to worked.listen, or passing one to worked.hear, adds a listener; every
+// listener hears every use, and a fault in one does not reach the others.
+const listeners = new Set();
+function dispatch(kind, detail) {
+  for (const fn of listeners)
+    try {
+      fn(kind, detail);
+    } catch (err) {
+      console.error('Searching for Sal: a fault in a listener for ' + kind, err);
+    }
+}
+export const worked = {
+  get listen() {
+    return dispatch;
+  },
+  set listen(fn) {
+    if (typeof fn === 'function') listeners.add(fn);
+  },
+  hear(fn) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  },
+};
+const tell = (kind, detail) => worked.listen(kind, detail);
 
 const hidden = 1e9;
 // Is the visitor standing where this box is about to be?

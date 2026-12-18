@@ -16,6 +16,7 @@ import {
   studioLobby,
   stairPortal,
 } from './geography.js';
+import { doorways } from './feats.js';
 
 const paint = [0x614131, 0x41604d, 0x1c5149, 0x47575c, 0x713425, 0x39455d, 0x452d2a, 0x264b43];
 const wood = [0xc78753, 0xdebb84, 0xbc976b, 0x997249];
@@ -316,6 +317,7 @@ function flatDoor(id, j, e, number, names) {
     },
   });
   viewer(1.6, leaf);
+  doorways.push({ origin, inward, across: point(1, 0, 0).sub(origin), leaf, bolted: () => bolted });
   // Keep doormats flush so even the smallest camera can read the fibres.
   plane(0, 0.0006, -0.329, 0.937, 0.493, 0xc09c78, 'woven' + ((id + j + number) % 8), 0, -pi / 2);
 }

@@ -57,6 +57,7 @@ import { soundscape } from './sound.js';
 import { cityRate } from './time.js';
 import { icon } from './icons.js';
 import { fieldNotes } from './report.js';
+import { featsTick, featsUI, featsPage, tally, touched, listenTo, mark } from './feats.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s) => document.querySelector(s),
@@ -633,7 +634,7 @@ function use(u = 0, v = 0) {
     }
     return true;
   }
-  return tag(u, v) || activate(eye, u, v, audio, notify);
+  return tag(u, v) || activate(eye, u, v, audio, touched(withinReach(eye, u, v), notify));
 }
 $('#climb').onclick = () => {
   use();
@@ -700,6 +701,7 @@ function tag(u = 0, v = 0) {
     return true;
   }
   won = true;
+  mark('found', { difficulty, seconds, hints, size });
   $('#note').hidden = $('#guide').hidden = true;
   climb.cancel();
   firstEvening();
@@ -739,6 +741,9 @@ function frame(now) {
       if (!won) {
         attempt('movement', () => move(dt));
         attempt('the guide', updateGuide);
+        attempt('achievements', () =>
+          featsTick({ x: eye.position.x, z: eye.position.z, feet, size, h: heights[size], place: $('h1').textContent, yaw, clock }),
+        );
       } else if (now > celebrateUntil) show('win');
       // Simulated street time and perceived time separate as you shrink.
       // Keep movement, the search timer and Sal's response in real seconds.
@@ -808,6 +813,7 @@ function show(which) {
       row('new', 'New hiding place', 'shuffle') +
       row('level', 'Difficulty · ' + modes[difficulty], 'levels') +
       row('home', 'Back to where you started', 'back') +
+      row('feats', 'Achievements · ' + tally().join(' of '), 'scroll') +
       row('motion', 'Street motion · ' + (streetMotion ? 'On' : 'Off'), 'clock') +
       row('lens', 'Close focus · ' + (lens.enabled ? 'On' : 'Off'), 'focus') +
       row('help', 'How to play', 'question');
@@ -828,6 +834,8 @@ function show(which) {
             '</small></span></button>',
         )
         .join('');
+  } else if (which === 'feats') {
+    content.innerHTML = featsPage() + primary('menu', 'Back');
   } else if (which === 'help') {
     content.innerHTML =
       '<h2>Searching for Sal</h2><p>Sal drives the yellow cab at the curb outside the coffee shop. He is somewhere on this block, in a yellow checked shirt and a flat cap. ' +
@@ -881,7 +889,7 @@ menu.onclick = (e) => {
   } else if (a === 'home') {
     reset();
     resume();
-  } else if (a === 'help' || a === 'level') show(a);
+  } else if (a === 'help' || a === 'level' || a === 'feats' || a === 'menu') show(a);
   else if (a !== undefined) newRound(+a);
 };
 $('#close').onclick = resume;
@@ -1056,6 +1064,8 @@ const breathe = () =>
 const buildTimes = [];
 async function init() {
   $('.avatar img').src = art.sal;
+  listenTo(audio);
+  featsUI(document, audio);
   buildTimes.push(['Unpacking', Math.round(performance.now())]);
   const stages = [
     ['Paint and paper', 1, preload],

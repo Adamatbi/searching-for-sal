@@ -18,6 +18,8 @@ export function soundscape() {
     rate = 1,
     streetTime = 0,
     previous = null;
+  // The wind on the line across the street (see wind() below).
+  let gale = null;
   const samples = {},
     voices = new Set(),
     beds = [],
@@ -749,6 +751,46 @@ export function soundscape() {
     },
     win() {
       [329, 415, 493, 659, 830].forEach((n, i) => ring(n, i * 0.122, 0.044));
+    },
+    // ---- Achievements and the line across the street ----
+    // An achievement: two soft struck notes, a fourth apart, well under
+    // the street.
+    feat() {
+      if (!playing) return;
+      ring(587.3, 0, 0.012, 0.18, 0.5);
+      ring(784, 0.16, 0.009, -0.12, 0.5);
+    },
+    // Wind at height. 'level' 0 is still air, 1 a gust on the line; it
+    // eases there. A filtered noise loop, made on first use.
+    wind(level) {
+      if (!ac) return;
+      if (!gale) {
+        const length = 4 * 22050,
+          sample = ac.createBuffer(1, length, 22050),
+          d = sample.getChannelData(0);
+        let low = 0;
+        for (let j = 0; j < length; j++) {
+          low += 0.05 * (rand(-1, 1) - low);
+          // A slow swell, so the loop does not drone.
+          d[j] = low * (0.7 + 0.3 * Math.sin((6.283185 * j) / length));
+        }
+        const source = ac.createBufferSource(),
+          band = ac.createBiquadFilter(),
+          gain = ac.createGain();
+        source.buffer = sample;
+        source.loop = true;
+        band.type = 'bandpass';
+        band.frequency.value = 520;
+        band.Q.value = 0.7;
+        gain.gain.value = 0;
+        source.connect(band).connect(gain).connect(master);
+        source.start();
+        gale = { band, gain };
+      }
+      const t = ac.currentTime,
+        on = playing && !paused ? clamp(level) : 0;
+      gale.gain.gain.setTargetAtTime(on * 0.34, t, 0.6);
+      gale.band.frequency.setTargetAtTime(380 + 520 * on, t, 0.8);
     },
   };
 }
