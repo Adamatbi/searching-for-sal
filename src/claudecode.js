@@ -31,6 +31,7 @@ import { shipsBell } from './cc-ships-bell.js';
 import { printWash } from './cc-print-wash.js';
 import { irisSketch } from './cc-iris-sketch.js';
 import { zoeRug } from './cc-zoe-rug.js';
+import { beansNose } from './cc-beans-nose.js';
 
 export function claudecode() {
   alarmClock();
@@ -53,4 +54,5 @@ export function claudecode() {
   printWash();
   irisSketch();
   zoeRug();
+  beansNose();
 }
