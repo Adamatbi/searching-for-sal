@@ -52,6 +52,7 @@ import { kiddieRide } from './duet-kiddie-ride.js';
 import { leafRubbings } from './duet-leaf-rubbings.js';
 import { buzzerNote } from './duet-buzzer-note.js';
 import { honestyFlowers } from './duet-honesty-flowers.js';
+import { stencil } from './duet-stencil.js';
 
 export function duet() {
   mailboxGarden();
@@ -105,4 +106,5 @@ export function duet() {
   leafRubbings();
   buzzerNote();
   honestyFlowers();
+  stencil();
 }
