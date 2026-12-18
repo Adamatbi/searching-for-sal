@@ -16,5 +16,5 @@ export function toyShop() {
   penguin(-0.35, -3.3);
   topShelf();
   // By the door, on the left wall, for the chandelier.
-  lightSwitch(-4.925, 1.405, -0.45, pi / 2, { into: 2.5, within: 4 });
+  lightSwitch(-4.87, 1.405, -0.45, pi / 2, { into: 2.5, within: 4 });
 }

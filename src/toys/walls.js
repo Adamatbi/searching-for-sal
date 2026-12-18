@@ -96,7 +96,7 @@ export function animalWall() {
     let z = -1.02;
     while (z > -4.18) {
       const kind = floor(r(0, 8)),
-        u = r(0.1, 0.24) * (kind === 1 ? 0.75 : 1),
+        u = r(0.13, 0.3) * (kind === 1 ? 0.62 : 1),
         long = kind === 1 || kind === 4 || kind === 7 ? 0.5 : 0.95;
       const half = (long * u) / 2 + 0.01;
       if (z - 2 * half < -4.18) break;
@@ -105,7 +105,7 @@ export function animalWall() {
         animal(kind, u, woods[floor(r(0, woods.length))], dyes[floor(r(0, dyes.length))]),
       );
       // Smaller ones walk in pairs behind the big.
-      if (u > 0.18 && r() < 0.5)
+      if (u > 0.22 && r() < 0.5)
         group(x - 0.05, y, z + 0.03, pi / 2, () => animal(kind, u * 0.45, woods[floor(r(0, 5))], dyes[floor(r(0, 6))]));
       z -= half + r(0.01, 0.05);
     }

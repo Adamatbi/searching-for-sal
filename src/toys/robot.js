@@ -137,5 +137,5 @@ function body() {
 }
 
 export function robot() {
-  group(0.8, 0, -1.98, -pi / 4, body);
+  group(0.8, 0, -1.98, -pi / 2, body);
 }

@@ -76,7 +76,7 @@ export function penguin(x, z) {
     key.start();
     target.at.copy(ends[st.dir > 0 ? 1 : 0]);
     audio.toy?.('wind');
-  });
+  }, 2.1);
 }
 let tmp = null;
 
