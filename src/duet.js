@@ -95,6 +95,7 @@ import { knotholeGarden } from "./duet-knothole-garden.js";
 import { catStaircase } from "./duet-cat-staircase.js";
 import { ceilingStars } from "./duet-ceiling-stars.js";
 import { stoopCarvings } from "./duet-stoop-carvings.js";
+import { dollLaundry } from "./duet-doll-laundry.js";
 
 export function duet() {
   mailboxGarden();
@@ -191,4 +192,5 @@ export function duet() {
   catStaircase();
   ceilingStars();
   stoopCarvings();
+  dollLaundry();
 }
