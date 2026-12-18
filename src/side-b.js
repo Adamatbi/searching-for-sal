@@ -502,7 +502,7 @@ function tickets() {
   }
   sign(
     'jazzToLP',
-    'JUNE LEE   /   TRIO|Night Owl    •    SAT  31',
+    'JUNE LEE   /   TRIO|Night Owl  •  THURSDAYS  9 & 11',
     2.74,
     2.268,
     -7.655,

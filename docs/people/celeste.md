@@ -52,4 +52,4 @@ Celeste had to wait for the applause to die down before she could deliver her on
 
 Dot lifted her pocketbook.
 
-<!-- keepsake ["THE OTHER SWAN","Save me a seat.","Love, Celeste","spools","#89364D"] -->
+<!-- keepsake ["THE OTHER SWAN","Harbor 812 back 10/28","2 seed pearls in lining","spools","#89364D"] -->

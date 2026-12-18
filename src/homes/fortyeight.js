@@ -282,7 +282,7 @@ export function celeste() {
           if (!writing) return;
           c.lineWidth = 3;
           c.beginPath();
-          c.ellipse(190, 176, 170, 24, -0.02, 0, 7);
+          c.ellipse(196, 178, 178, 25, -0.02, 0, 7);
           c.stroke();
         },
       },

@@ -51,4 +51,4 @@ His mother puts on her glasses to inspect the stitching at the foot of the sail.
 On the back of Sal’s card she writes *Bigger loop works fine* and underneath it *Come uptown Monday.*
 
 Lou puts in for the day off.
-<!-- keepsake ["THE MONDAY WASH","Bigger loop works fine","Come uptown Monday.","pencils","#165D77"] -->
+<!-- keepsake ["THE MONDAY WASH","Margaret D. halyard 4½ h","Kahn’s $44.50 by Nov. 7","pencils","#165D77"] -->

@@ -59,4 +59,4 @@ Connie read it twice.
 “I’d like to know one thing before I accept,” she said. “Can you cook?”
 
 *Good for dinner Friday. In any weather.*
-<!-- keepsake ["LOT 16","Good for dinner Friday.","In any weather.","ticket","#B65D2D"] -->
+<!-- keepsake ["LOT 16","Saturn 8 p.m., SE, 31°","Jupiter after 11, east","ticket","#B65D2D"] -->

@@ -56,4 +56,4 @@ I opened out the last fold. I’d been so careful that Saturday to pass it to hi
 
 *Let her help this once. It’s her birthday.*
 
-<!-- keepsake ["ADVICE IN WRITING","Let her help this once.","It’s her birthday.","teapot","#4F9E92"] -->
+<!-- keepsake ["ADVICE IN WRITING","Darjeeling, Porto Rico Co.","201 Bleecker, ½ lb $14","teapot","#4F9E92"] -->

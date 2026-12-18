@@ -43,4 +43,4 @@ Her mother drew out a chair. “I’ll sit here and watch you print it.”
 Kay keeps a row of wooden printing blocks in an old cigar box. The twins from down the street like to ink them with a stamp pad and make tickets for the morning meeting. Admission is one piece of toast. For years now the first ticket off the line has gone to the chair of the tenants’ association.
 
 She likes hers burnt.
-<!-- keepsake ["THE OTHER SEVEN","Good for one vote","Admit the chair","ticket","#B44726"] -->
+<!-- keepsake ["THE OTHER SEVEN","26-114: 400 canary, Fri.","Pell pays on collection","ticket","#B44726"] -->

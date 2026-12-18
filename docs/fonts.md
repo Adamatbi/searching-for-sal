@@ -25,6 +25,7 @@ Sixteen hands and one typewriter, all from [Google Fonts](https://fonts.google.c
 | [Shadows Into Light](https://fonts.google.com/specimen/Shadows+Into+Light) | ShadowsIntoLight | Kimberly Geswein | OFL 1.1 | tall narrow printing | Sun Park, Bea, Nina, Ellie |
 | [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) | PatrickHand | Patrick Wagesreiter | OFL 1.1 | careful separate letters | Mrs Park, Ken |
 | [Special Elite](https://fonts.google.com/specimen/Special+Elite) | SpecialElite | Brian J. Bonislawsky (Astigmatic) | Apache 2.0 | a worn manual typewriter | anything typed |
+| [Nanum Pen Script](https://fonts.google.com/specimen/Nanum+Pen+Script) | NanumPenScript | Sandoll Communications for NHN | OFL 1.1 | a felt pen; subset to the seven Korean syllables the block writes | Korean words in any hand (a fallback after the writer's own face) |
 
 The table of writers is `residents` and `others` in [src/handwriting.js](../src/handwriting.js), with the reason for each choice beside it: age first (the oldest tenants learned a school cursive, the children print), then trade. A writer who is not in the table takes a hand from the words of the key: a year before 1935 gives an old hand, one before 1975 a mid-century one, a trade gives a tradesman’s, a child gives Schoolbell, and the same key always gives the same hand.
 
@@ -47,6 +48,7 @@ Fourteen faces are under the [SIL Open Font License 1.1](../art/fonts/OFL.txt) a
 | Patrick Hand | Copyright (c) 2012 Patrick Wagesreiter (mail@patrickwagesreiter.at) |
 | Permanent Marker, Schoolbell | Copyright (c) 2010 by Font Diner, Inc. |
 | Special Elite | Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI) |
+| Nanum Pen Script | Copyright (c) 2010 NHN Corporation. Font designed by Sandoll Communications Inc. |
 
 ## What is in each file
 

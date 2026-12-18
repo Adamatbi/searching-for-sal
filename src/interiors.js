@@ -9,6 +9,7 @@ import { sideB } from './side-b.js';
 import { cuckoo } from './timepieces.js';
 import { clockRoom } from './horology.js';
 import { jeweller } from './workbench.js';
+import { brassAndBell } from './brass/answers.js';
 import { shopPlaster } from './plaster.js';
 import { shopBack } from './landings.js';
 import { hands } from './time.js';
@@ -348,7 +349,7 @@ function makePrints() {
   leafGeometry();
   cloth();
   // Offset-printed gig posters, LP artwork and vintage book jackets.
-  ['BLUE HOUR', 'SEPTEMBER', 'THE SIXTH', 'MIDNIGHT', 'TANGERINE', 'FAR WEST', 'NORTH RIVER DUB', 'AUTUMN'].forEach(
+  ['BLUE HOUR', 'GANSEVOORT', 'SIXTH AVE LOCAL', 'LATE SET', 'TANGERINE', 'WEST STREET', 'NORTH RIVER DUB', 'BANK STREET'].forEach(
     (title, i) => {
       canvas('press' + i, 320, 416, (c, w, h) => {
         const col = ['#204258', '#852625', '#253630', '#22202a', '#bc562c', '#d59a52', '#306567', '#502633'][
@@ -927,7 +928,15 @@ function jazz() {
 }
 
 // Eli sets every working movement to the same broadcast time.
-function clock(x, y, z, r, kind = 0) {
+// Each clock keeps its own time: 'err' is how many seconds it is fast (or,
+// below nought, slow). Left out, it comes from where the clock hangs, so no
+// two in the shop agree, and the one in three that was set this week is
+// within a few seconds.
+function clock(x, y, z, r, kind = 0, err) {
+  if (err === undefined) {
+    const k = Math.abs(Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + r * 4.581) * 43758.5453) % 1;
+    err = k < 0.33 ? (k - 0.165) * 30 : (k - 0.66) * 520;
+  }
   const face = ['romanDial', 'tram', 'starburst', 'kitchen', 'diver', 'deco', 'blackforest'][kind];
   if (kind === 1) {
     box(x, y, z - 0.02, r * 2.14, r * 2.14, 0.112, greenDial);
@@ -994,7 +1003,7 @@ function clock(x, y, z, r, kind = 0) {
       x,
       y,
       z,
-      (m, t) => hands(m, t, d > 0.6 ? 3600 : 43200),
+      (m, t) => hands(m, t + err, d > 0.6 ? 3600 : 43200),
       () =>
         box(
           x,
@@ -1011,7 +1020,7 @@ function clock(x, y, z, r, kind = 0) {
     x,
     y,
     z,
-    (m, t) => hands(m, t, 60),
+    (m, t) => hands(m, t + err, 60),
     () => {
       box(x, y + r * 0.318, z + 0.089, 0.016 * r, 0.852 * r, 0.004, tomato);
     },
@@ -1086,14 +1095,7 @@ function clocks() {
     0.963,
     type('We do not fit batteries or repair quartz|Estimates $25, credited to the work', '#282422', '#efc56e', 3.04),
   );
-  for (let row = 0; row < 3; row++) {
-    const x = -3.721 + row * 0.727;
-    wall(x, 1.19, -7.202, 0.706, 2.38, 0.888, walnut, 'wood');
-    for (let j = 0; j < 12; j++) {
-      box(x, 0.134 + 0.19 * j, -6.753, 0.662, 0.167, 0.063, oak, 'wood');
-      metal(x, 0.131 + 0.19 * j, -6.708, 0.192, 0.07, 0.039);
-    }
-  }
+  brassAndBell();
 }
 
 // Screen prints in the restaurants are drawn with a reduced ink palette.

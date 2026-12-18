@@ -48,4 +48,4 @@ He got Mel over to help him move the bed back six inches.
 
 At nine on Friday morning he walked into the bank on Sheridan Square and asked the young man at the desk how long they’d been using pens.
 
-<!-- keepsake ["PENCIL CUP","Dad, roll up the rug.","I told him about Soup.","pencils","#28594F"] -->
+<!-- keepsake ["PENCIL CUP","Feeney: water main 14 in.","Board 2 vote, 7 to 2","pencils","#28594F"] -->

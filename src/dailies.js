@@ -167,7 +167,7 @@ const papers = [
         align: 'center',
       });
       rule(c, 14, 85, w - 28, 2);
-      set(c, 'Weather: Clear tonight, low 48. Rain by midday tomorrow, high 57. Sunset 5:53 p.m. High water at the Battery 7:41 p.m.', 14, 99, w - 28, 11, serif(9.5, 'italic'));
+      set(c, 'Weather: Clear tonight, low 48. Rain by midday tomorrow, high 57. Sunset 5:56 p.m. High water at the Battery 5:11 p.m.', 14, 99, w - 28, 11, serif(9.5, 'italic'));
       rule(c, 14, 116, w - 28, 1);
       // Lead story across two columns, photo above.
       set(c, 'Sandhogs Hole Through on', 14, 140, 236, 0, 'bold 21px "Times New Roman", Georgia');

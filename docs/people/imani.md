@@ -49,4 +49,4 @@ It took a while for the boys to catch on, even with the sheet of paper Imani had
 Imani had put herself last. She wanted to hear what the boys would do with all that room.
 
 On the second syllable her brothers split into harmony. Somewhere in the long, lovely stretch of the third, she heard her own voice join in.
-<!-- keepsake ["THREE TIMES THROUGH","Sunday. Come hungry.","Learn the words.","candle","#BD3658"] -->
+<!-- keepsake ["THREE TIMES THROUGH","Ari & Luis cake Sat. 5","bal. $100, honey 2 jars","candle","#BD3658"] -->

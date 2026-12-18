@@ -50,4 +50,4 @@ Yours,
 
 Gia
 
-<!-- keepsake ["THE SECOND ROOK","Bring two soft pencils.","I want him to show me.","pencils","#A44832"] -->
+<!-- keepsake ["THE SECOND ROOK","16. Qb8+ sent 10/24","if Nxb8 then Rd8 mate","pencils","#A44832"] -->

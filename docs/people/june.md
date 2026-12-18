@@ -53,4 +53,4 @@ On Wednesday she leaves the invitation downstairs at the door. Inside she’s wr
 At a quarter past eight she sees Sal bend down to undo the straps on his wife’s good shoes.
 
 June holds the first chord till he gets back up.
-<!-- keepsake ["EVERYBODY HOME","Bring the slippers.","We’ll move the tables.","radio","#6C345F"] -->
+<!-- keepsake ["EVERYBODY HOME","Marsh bass, Ortega drums","Ferraro tunes Tues. 11/3","radio","#6C345F"] -->
