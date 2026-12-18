@@ -19,8 +19,8 @@ import { define, feat, mark } from './feats.js';
 // The two pulley wheels (centre of the wheel, metres) and the cord.
 const wheel = 0.045,
   cord = 0.0032;
-const west = new T.Vector3(-2.47, 11.665, 10.6),
-  east = new T.Vector3(14.93, 11.06, 10.6);
+const west = new T.Vector3(-2.47, 11.665, 10.8),
+  east = new T.Vector3(14.93, 11.06, 10.8);
 // The upper strand leaves the top of each wheel, the lower its foot.
 const A = west.clone().setY(west.y + wheel),
   B = east.clone().setY(east.y + wheel);
@@ -34,7 +34,7 @@ const deck = { y: 10.694, x0: -3.66, x1: -2.58, z0: 9.36, z1: 14.64 },
 const ladderZ = 9.687,
   parapet = { x: -4.124, half: 0.13, z: ladderZ, along: 0.16 };
 // Mrs Park's window sill, fourth floor of 45: stone, its outer edge.
-const sill = { y: 10.835, x0: 14.99, x1: 15.31, z0: 10.5, z1: 12.1 };
+const sill = { y: 10.835, x0: 14.99, x1: 15.27, z0: 10.69, z1: 11.92 };
 // A visitor may step off the front of the sill, and falls.
 const brink = 0.03;
 
@@ -208,9 +208,10 @@ function kite() {
     false,
     24000,
   );
-  const x = 15.28,
-    y = east.y - 0.36,
-    z = east.z + 0.42;
+  // Propped on the sill against the lower sash, where it was put to wait.
+  const x = 15.24,
+    y = sill.y + 0.37,
+    z = 11.45;
   // A paper diamond, red over green, on two sticks, flat to the brick.
   const sail = (dy, c) => box(x, y + dy, z, 0.004, 0.25, 0.25, c, 'white', 0, pi / 4, 0);
   sail(0.12, 0xb4302a);
@@ -219,13 +220,16 @@ function kite() {
   line(x - 0.004, y + 0.08, z - 0.25, x - 0.004, y + 0.08, z + 0.25, 0.003, 0xb59366);
   plane(x - 0.007, y - 0.12, z, 0.15, 0.056, 0xffffff, 'lineKite', -pi / 2, 0, 0, 'label');
   // The string up to the arm, and the tail of paper bows down the wall.
-  line(x - 0.004, y + 0.08, z, 15.3, east.y - 0.06, east.z + 0.01, 0.0012, 0xe7e1d2);
+  // Its string wound on a stick on the sill; the tail of paper bows along it.
+  line(x - 0.004, y + 0.08, z, 15.12, sill.y + 0.012, 11.12, 0.0012, 0xe7e1d2);
+  line(15.12, sill.y + 0.012, 11.05, 15.12, sill.y + 0.012, 11.19, 0.007, 0xb59366);
+  ball(15.12, sill.y + 0.012, 11.12, 0.03, 0.022, 0.06, 0xe7e1d2);
   let a = [x - 0.004, y - 0.36, z];
   for (let k = 1; k <= 7; k++) {
-    const b = [x - 0.006, y - 0.36 - 0.11 * k, z + 0.035 * Math.sin(k * 1.3)];
+    const b = [x - 0.03 - 0.018 * k, sill.y + 0.004, z + 0.062 * k];
     line(...a, ...b, 0.0011, 0xe7e1d2);
     for (const s of [-1, 1])
-      box(b[0], b[1], b[2] + s * 0.018, 0.003, 0.02, 0.032, k % 2 ? 0xb4302a : 0xe7c94a, 'white', 0, 0, s * 0.6);
+      box(b[0] + s * 0.016, b[1], b[2], 0.03, 0.002, 0.02, k % 2 ? 0xb4302a : 0xe7c94a, 'white', s * 0.6);
     a = b;
   }
 }
@@ -289,7 +293,7 @@ export function lineWays(p, feet, h, roofY) {
   return (
     passage(p, feet, h, [parapet.x, ladderZ, top()], [-3.27, ladderZ, deck.y], 'Down the fire escape', 'Up the fire escape', 0.12) ??
     passage(p, feet, h, [rail.x, A.z + 0.06, rail.y], [-2.74, A.z + 0.06, deck.y], 'Down the railing', 'Climb the railing', 0.12) ??
-    passage(p, feet, h, [B.x - 0.004, B.z, B.y + cord], [15.06, B.z + 0.06, sill.y], 'Up onto the pulley', 'Down onto the sill', 0.1)
+    passage(p, feet, h, [B.x - 0.004, B.z, B.y + cord], [15.08, B.z + 0.06, sill.y], 'Up onto the pulley', 'Down onto the sill', 0.1)
   );
 }
 
