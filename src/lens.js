@@ -108,11 +108,14 @@ export const focused =
   optics +
   `
  uniform sampler2D defocused;
+ // How far out of focus this pixel is drawn, 0 to 1.
+ float lensBlur=0.;
  vec3 developLens(vec3 color){
    if(aperture.x==0.)return color;
    float r=abs(coc(zAt(v)));
    vec4 blur=texture2D(defocused,v);
    float strength=smoothstep(.38,1.9,r/max(.64,aperture.z));
+   lensBlur=strength;
    return mix(color,blur.rgb,strength);
  }
 `;

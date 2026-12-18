@@ -36,6 +36,18 @@ const sampling = `
   if(db<1.e-24)return a;
   return abs(a.z)<abs(b.z)?a:b;
  }
+ // How sharply one surface turns through a pixel along one axis of the
+ // screen: above zero where two faces meet in an outward edge, below where
+ // they meet in a crease, zero on a flat face and at an outline (a step
+ // longer than 'reach' squared is a jump to something behind).
+ float turnAlong(ivec2 c,ivec2 stepBy,vec3 p,float reach){
+  vec3 a=texelAt(c+stepBy)-p,b=p-texelAt(c-stepBy);
+  float da=dot(a,a),db=dot(b,b);
+  float longer=max(da,db),shorter=min(da,db);
+  if(shorter<1.e-24||longer>16.*shorter||longer>reach)return 0.;
+  float turn=length(cross(a,b))*inversesqrt(da*db);
+  return sign(dot(a-b,p))*smoothstep(.5,.9,turn);
+ }
  float random(vec2 p){return fract(52.982*fract(dot(p,vec2(.06711,.00583715))));}
 `;
 // Evaluate contact shading and light scattering at reduced resolution.
@@ -91,6 +103,7 @@ const develop =
   focused +
   `
  uniform sampler2D light;
+ uniform vec2 edges;
  void main(){
   vec3 base=developLens(texture2D(frame,v).rgb);
   vec3 lightSum=texture2D(light,v).rgb*2.;
@@ -104,6 +117,19 @@ const develop =
   vec3 masks=lightSum/12.;
   vec3 warm=vec3(1.,.695,.377);
   vec3 col=base*(1.-masks.r*vec3(.88,.95,.989));
+  // A box drawn with hard corners has no bevel to catch the light. A worn
+  // edge is a little lighter than its faces, and a corner where dust
+  // gathers a little darker. Far off, or out of focus, there is no edge
+  // to see.
+  ivec2 here=ivec2(gl_FragCoord.xy);
+  vec3 p=texelAt(here);
+  if(-p.z<22.&&lensBlur<.98){
+    float reach=-p.z*extent.y*pixel.y*4.5;
+    reach*=reach;
+    float edge=clamp(turnAlong(here,ivec2(1,0),p,reach)+turnAlong(here,ivec2(0,1),p,reach),-1.,1.);
+    edge*=(1.-smoothstep(9.,22.,-p.z))*(1.-lensBlur);
+    col*=1.+edges.x*max(edge,0.)+edges.y*min(edge,0.);
+  }
   col+=warm*(masks.g+.067*masks.b+halo*.01)*(1.-.49*col);
   // Curve the mid-tones and keep a hint of cool skylight in the shadows.
   col=clamp(col,0.,1.);
@@ -144,6 +170,8 @@ export function cameraPass(renderer, eye, sun, shadow, sunMatrix) {
     frame: { value: image.texture },
     depth: { value: image.depthTexture },
     light: { value: light.texture },
+    // How much lighter an outward edge is drawn, and how much darker a crease.
+    edges: { value: new T.Vector2(0.34, 0.4) },
   };
   function pass(fragmentShader) {
     const m = new T.Mesh(
