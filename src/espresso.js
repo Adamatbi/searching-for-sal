@@ -265,8 +265,8 @@ export function board() {
     let r = variation(4839);
     const items = [
       ['TEACHING|CELLO   &   PIANO|Beginners welcome|48 HUDSON     3F', '#ffe6c7', '#6d2420'],
-      ['BIJOU|NIGHT FARE|SATURDAY|last show 11 pm', '#1e3a3e', '#fad98d'],
-      ['SEEKING A ROOM?|Ask Manny|at the pier.', '#fff086', '#542613'],
+      ['BIJOU|THE THIRD MAN|Fri  &  Sat   7 • 9:30|$9  •  cash only', '#1e3a3e', '#fad98d'],
+      ['CHESS LESSONS|$15 the hour|any level|Manny, Pier 46', '#fff086', '#542613'],
       ['LOST   /   SILVER|oval cufflink|two initials|Reward at no. 51', '#a5d8cb', '#322226'],
       ['FRESH NO. 1|O A X A C A|cupping     nov. 3', '#91392d', '#efc782'],
       ['VILLAGE OPEN|Saturdays|3 pm   /   Chess|Bring a clock', '#eb9c4d', '#3b271b'],
@@ -274,11 +274,11 @@ export function board() {
       ['THURSDAY|Guess the move|black to play|Lenox Books', '#fcf0c7', '#352544'],
       ['JUNE  LEE|T R I O|TONIGHT   •   9|49 Hudson', '#1d263b', '#e9a474'],
       ['Saturday only|ALTERATIONS|48   •   4th floor', '#f2d6e7', '#57395e'],
-      ['Returning gloves?|Leave with Lou|45 Hudson', '#afd5e5', '#22273b'],
+      ['FOUND  10/26|child’s glove, red|on the hydrant|ask at the counter', '#afd5e5', '#22273b'],
       ['VILLAGE GAZETTE|press tours|Friday       4 pm', '#ffebd0', '#8c280e'],
-      ['What grows in|your tree pit?|Meet Ruth 10AM', '#254735', '#ffeda2'],
+      ['TREE PIT CLEAN-UP|Sat 10 AM|bring gloves|Hudson St. Block Assn.', '#254735', '#ffeda2'],
       ['WANTED|used slide projector|Ask at Side B', '#ebcc6c', '#422f17'],
-      ['HAVE YOU SEEN|a red scarf?|I left it outside.', '#eadfd0', '#ab281b'],
+      ['SUBLET  Dec–Feb|studio, Bank St.|$1,900 incl. heat|no pets', '#eadfd0', '#ab281b'],
     ];
     for (let [i, [words, bg, fg]] of items.entries()) {
       let x = (i % 5) * 0.633 - 1.265 + r(-0.068, 0.068),
@@ -292,14 +292,14 @@ export function board() {
         0,
         () => {
           sign('postHere' + i, words, 0, 0, 0, w, h, bg, fg, i % 3 ? 'Georgia' : 'Courier');
-          if (i === 3 || i === 6 || i === 13)
+          if (i === 3 || i === 6 || i === 13 || i === 14)
             for (let k = 0; k < 10; k++) {
               if (i === 3 && (k === 2 || k === 3)) continue;
               let X = (k - 4.5) * w * 0.1;
               box(X, -h * 0.5 - 0.039, 0.002, w * 0.09, 0.084, 0.005, white);
               sign(
-                'callBells',
-                '212 • 0147',
+                'callBells' + i,
+                { 3: '212 • 0163', 6: '212 • 0158', 13: '212 • 0131', 14: '212 • 0176' }[i],
                 X,
                 -h * 0.5 - 0.039,
                 0.005,
