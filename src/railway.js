@@ -186,7 +186,7 @@ function stations() {
   // The waiting room: four walls, a door to the platform, a lit window.
   const r = room,
     wy = H + 0.055,
-    wc = 0x6f8a6a;
+    wc = 0xd8c9a0;
   box((r.x0 + r.x1) / 2, wy, r.z0, r.x1 - r.x0, 0.11, 0.008, wc, 'wood');
   box((r.x0 + r.x1) / 2, wy, r.z1, r.x1 - r.x0, 0.11, 0.008, wc, 'wood');
   box(r.x1, wy, (r.z0 + r.z1) / 2, 0.008, 0.11, r.z1 - r.z0, wc, 'wood');
@@ -194,7 +194,11 @@ function stations() {
   box(r.x0, wy, (r.door[1] + r.z1) / 2, 0.008, 0.11, r.z1 - r.door[1], wc, 'wood');
   box(r.x0, H + 0.1, (r.door[0] + r.door[1]) / 2, 0.008, 0.02, r.door[1] - r.door[0], wc, 'wood');
   box((r.x0 + r.x1) / 2, H + 0.116, (r.z0 + r.z1) / 2, r.x1 - r.x0 + 0.04, 0.008, r.z1 - r.z0 + 0.04, 0x7b2f24, 'wood');
-  box(r.x0 - 0.002, H + 0.06, r.z1 - 0.05, 0.003, 0.03, 0.04, 0xffd690, 'white', 0, 0, 0, 'glow');
+  for (const z of [r.z1 - 0.05, r.z0 + 0.05]) {
+    box(r.x0 - 0.002, H + 0.062, z, 0.003, 0.034, 0.05, 0xffd690, 'white', 0, 0, 0, 'glow');
+    box(r.x0 - 0.004, H + 0.062, z, 0.002, 0.04, 0.004, 0x2f5a3c);
+  }
+  box(r.x0 - 0.003, H + 0.005, (r.z0 + r.z1) / 2, 0.004, 0.01, r.z1 - r.z0, 0x2f5a3c);
   box((r.x0 + r.x1) / 2, H + 0.013, r.z0 + 0.03, 0.12, 0.012, 0.025, 0x5a3a24, 'wood');
   ball(r.x1 - 0.03, H + 0.02, r.z1 - 0.04, 0.025, 0.035, 0.025, 0x2a2826, 'white', 'metal');
   ball(r.x1 - 0.03, H + 0.03, r.z1 - 0.04, 0.012, 0.012, 0.012, 0xff9a40, 'white', 'glow');
@@ -462,7 +466,7 @@ export function railFloor(x, z, from, h) {
 const standing = () => train.v < 0.004;
 function nearCar(p, feet, h) {
   const [xs, zs] = shop(p),
-    reach = max(0.035, 1.3 * h);
+    reach = max(0.07, 1.3 * h);
   let best = null;
   consist.forEach((c, i) => {
     if (!c.ride) return;
