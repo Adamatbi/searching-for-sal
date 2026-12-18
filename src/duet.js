@@ -25,6 +25,7 @@ import { washMe } from './duet-wash-me.js';
 import { dogBowl } from './duet-dog-bowl.js';
 import { windChime } from './duet-wind-chime.js';
 import { paperGhost } from './duet-paper-ghost.js';
+import { mantis } from './duet-mantis.js';
 
 export function duet() {
   mailboxGarden();
@@ -51,4 +52,5 @@ export function duet() {
   dogBowl();
   windChime();
   paperGhost();
+  mantis();
 }
