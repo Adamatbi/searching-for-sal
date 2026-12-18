@@ -24,6 +24,7 @@ import { rainGauge } from './cc-rain-gauge.js';
 import { cyanotype } from './cc-cyanotype.js';
 import { theoTape } from './cc-theo-tape.js';
 import { shuttlecock } from './cc-shuttlecock.js';
+import { louTooth } from './cc-lou-tooth.js';
 
 export function claudecode() {
   alarmClock();
@@ -39,4 +40,5 @@ export function claudecode() {
   cyanotype();
   theoTape();
   shuttlecock();
+  louTooth();
 }
