@@ -70,6 +70,7 @@ import { skeletonBike } from "./duet-skeleton-bike.js";
 import { pigeonCoop } from "./duet-pigeon-coop.js";
 import { geocache } from "./duet-geocache.js";
 import { snailRace } from "./duet-snail-race.js";
+import { treeKite } from "./duet-tree-kite.js";
 
 export function duet() {
   mailboxGarden();
@@ -141,4 +142,5 @@ export function duet() {
   pigeonCoop();
   geocache();
   snailRace();
+  treeKite();
 }
