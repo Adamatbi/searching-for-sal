@@ -8,7 +8,7 @@ const cloth = [0x5c2a22, 0x2f4a3f, 0x223a52, 0x6e5a3a, 0x3a2f3d, 0x7a4a28, 0x415
 const r = (k) => ((Math.sin(k * 78.233 + 1.7) * 43758.5453) % 1 + 1) % 1;
 
 function trolley() {
-  group(-1.3, 0, -6.72, 0.05, () => {
+  group(4.02, 0, -0.98, pi / 2 + 0.05, () => {
     solid(0, 0.45, 0, 0.84, 0.9, 0.44);
     for (const a of [-1, 1])
       for (const b of [-1, 1]) {

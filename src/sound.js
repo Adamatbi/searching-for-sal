@@ -806,6 +806,12 @@ export function soundscape() {
           knock('runners', 0.18, 1.0);
           knock('latch', 0.15, 0.95, 0.16);
         }
+      } else if (kind === 'case') {
+        // A loaded bay on piano hinges: a catch, a long dry creak, the stop.
+        knock('latch', 0.12, 0.62);
+        creak(1.3, 70, opening ? 120 : 95, 0.011, 0.05);
+        knock('wood', 0.2, 0.5, 1.4);
+        knock('leaf', 0.06, 0.6, 0.5);
       } else if (kind === 'bell') {
         ring(1688, 0, 0.036);
         ring(1702, 0.007, 0.015);

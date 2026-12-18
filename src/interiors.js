@@ -1,5 +1,6 @@
 import { jackets, topLights, shelfRow, newYork } from './lenox.js';
 import { ladder, lenoxHands, lenoxShelf } from './lenox/hands.js';
+import { hiddenCase } from './lenox/press.js';
 import { club, traps } from './owl.js';
 import { upright } from './ivories.js';
 import { machine, pastry, bentwood, drinks, seam, board } from './espresso.js';
@@ -631,20 +632,26 @@ function books() {
     group(x, 0, z, r, () => {
       const w = n * 1.091;
       topLights(n, w);
-      wall(0, 1.505, -0.155, w, 3.01, 0.173, ebony);
+      // The left bay of the small-press case swings open (lenox/press.js):
+      // the case's own back, solid, uprights and rails stop at its hinge.
+      const half = n === 2,
+        a0 = half ? 0 : -w / 2,
+        span = half ? w / 2 : w,
+        mid = a0 + span / 2;
+      wall(mid, 1.505, -0.155, span, 3.01, 0.173, ebony);
       if (n === 6) {
         // The first bay is open below the second shelf: the lending shelf
         // behind its books is reached from the floor at 7 cm.
         solid(0.5455, 1.4, 0, w - 1.091, 2.8, 0.455);
         solid(0.5455 - w / 2, 1.71, 0, 1.091, 2.18, 0.455);
         solid(0.5455 - w / 2, 0.1, 0, 1.091, 0.2, 0.455);
-      } else solid(0, 1.4, 0, w, 2.8, 0.455);
-      for (let i = 0; i <= n; i++) box(i * 1.091 - w / 2, 1.545, 0, 0.066, 3.09, 0.52, oak, 'wood');
+      } else solid(mid, 1.4, 0, span, 2.8, 0.455);
+      for (let i = half ? 1 : 0; i <= n; i++) box(i * 1.091 - w / 2, 1.545, 0, 0.066, 3.09, 0.52, oak, 'wood');
       for (let k = 0; k <= 7; k++) {
         const h = 0.212 + k * 0.392;
-        rail(0, h, 0, w, 0.508);
+        rail(mid, h, 0, span, 0.508);
         if (k === 7) break;
-        for (let j = 0; j < n; j++) {
+        for (let j = half ? 1 : 0; j < n; j++) {
           const end = (j + 1) * 1.091 - w / 2 - 0.043;
           if ((k === 2 || k === 3) && j === 0 && n === 6) {
             for (let t = 0; t < 11; t++)
@@ -682,7 +689,8 @@ function books() {
           }
         }
       }
-      rail(0, 3.11, 0, w + 0.139, 0.604);
+      rail(mid + (half ? 0.035 : 0), 3.11, 0, span + (half ? 0.07 : 0.139), 0.604);
+      if (half) hiddenCase(w);
     });
   table(2.54, -2.119, 2.262, 1.153, 0.85);
   newYork();
