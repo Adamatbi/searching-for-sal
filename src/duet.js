@@ -45,6 +45,7 @@ import { bat } from './duet-bat.js';
 import { raccoon } from './duet-raccoon.js';
 import { cicadaShell } from './duet-cicada-shell.js';
 import { waitingDog } from './duet-waiting-dog.js';
+import { brickStash } from './duet-brick-stash.js';
 
 export function duet() {
   mailboxGarden();
@@ -91,4 +92,5 @@ export function duet() {
   raccoon();
   cicadaShell();
   waitingDog();
+  brickStash();
 }
