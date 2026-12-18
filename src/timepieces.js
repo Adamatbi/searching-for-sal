@@ -476,36 +476,6 @@ function mantel(clock) {
     pole(0.443 * s, 0.103, 0, 0.055, 0.023, nickel, 'white', 'metal');
   }
 }
-// A twin-bell alarm clock. The dial is drawn at unit size and scaled down,
-// the way the carriage clock does it. The alarm hand is set to seven.
-function alarm(clock) {
-  const y = 0.093;
-  for (const s of sides) {
-    add('pole', 0.043 * s, 0.01, -0.006, 0.014, 0.024, 0.014, nickel, 'white', 0, 0, 0.5 * s, 'metal');
-    add('pole', 0.019 * s, 0.158, -0.008, 0.006, 0.026, 0.006, nickel, 'white', 0, 0, 0.35 * s, 'metal');
-    ball(0.034 * s, 0.168, -0.008, 0.066, 0.04, 0.066, brass, 'white', 'metal');
-    ball(0.034 * s, 0.186, -0.008, 0.01, 0.008, 0.01, gold, 'white', 'metal');
-    ball(0.031 * s, 0.062, -0.049, 0.016, 0.016, 0.01, brass, 'white', 'metal');
-  }
-  add('pole', 0, y, -0.019, 0.138, 0.046, 0.138, nickel, 'white', pi / 2, 0, 0, 'metal');
-  add('pole', 0, y, 0.004, 0.126, 0.004, 0.126, brass, 'white', pi / 2, 0, 0, 'metal');
-  ring(0, y, 0.0062, 0.0615, 0.0035, gold);
-  group(0, y, 0.003, 0, () => clock(0, 0, 0, 1, 7), 0.056);
-  box(-0.0095, y - 0.0165, 0.0036, 0.003, 0.038, 0.0008, gold, 'white', 0, 0, 2.618);
-  box(0, 0.157, -0.008, 0.1, 0.004, 0.012, nickel, 'white', 0, 0, 0, 'metal');
-  box(0, 0.075, -0.053, 0.018, 0.006, 0.01, brass, 'white', 0, 0, 0.4, 'metal');
-  animateParts(
-    0,
-    0.172,
-    -0.008,
-    (m, t) => m.makeRotationZ(0.02 * sin(pi * 14 * t)),
-    () => {
-      box(0, 0.178, -0.008, 0.003, 0.03, 0.003, nickel, 'white', 0, 0, 0, 'metal');
-      ball(0, 0.194, -0.008, 0.013, 0.013, 0.013, nickel, 'white', 'metal');
-    },
-    13,
-  );
-}
 function walnutWall(clock) {
   group(-4.873, 0, -3.971, pi / 2, () => {
     const r = variation(120346);
@@ -588,7 +558,6 @@ export function timepieces(clock) {
     eased(0, 1.08, 0, 3.762, 0.087, 0.769, old, 0, 0, 0, 'lit', 'wood');
     group(-0.284, 1.124, 0.01, 0, () => mantel(clock));
     group(0.891, 1.124, 0.056, -0.238, () => carriage(clock));
-    group(0.52, 1.124, 0.075, 0.2, () => alarm(clock));
     for (let k = 0; k < 4; k++) {
       const w = 0.319 + 0.005 * k;
       eased(
