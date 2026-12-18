@@ -38,6 +38,7 @@ export const families = [
   ['hand', 'Things worked'],
   ['read', 'Reading'],
   ['find', 'Finding Sal'],
+  ['egg', 'Found by chance'],
 ];
 export function define(id, family, name, line, hint = '?', options = {}) {
   if (all.has(id)) return all.get(id);
@@ -129,7 +130,7 @@ export function listenTo(audio) {
 }
 function hearWorks() {
   worked.hear((kind, detail) => {
-    if (kind === 'lift' || kind === 'peephole') offer(kind);
+    if (kind === 'lift' || kind === 'peephole' || kind === 'scope') offer(kind);
     mark(kind, detail);
     mark('worked', [kind, detail]);
   });
@@ -387,6 +388,24 @@ function hands() {
     if (kind === 'radio' && item?.state?.goal === 1) feat('radio');
     if (kind === 'lamp' || kind === 'switch' || kind === 'cord') lightsOut();
   });
+  // Easter eggs, reported by whoever built them: worked.listen('egg',
+  // { id, name, line }). Each is listed only once it is found.
+  on('egg', (d) => {
+    if (!d?.id) return;
+    const id = 'egg:' + d.id;
+    define(id, 'egg', d.name ?? 'Found', d.line ?? '', '?', { needs: id });
+    feat(id);
+  });
+  // Things looked through: keyholes, telescopes, loupes, kaleidoscopes.
+  define('scope', 'hand', 'Keyhole', 'Looked through a keyhole.', 'Some doors still have a keyhole.', { needs: 'scope' });
+  define('scopes', 'hand', 'Three ways of looking', 'Looked through three different kinds of glass or hole.', 'There is more than one way to look through something.', { needs: 'scope' });
+  const looked = new Set();
+  on('scope', (d) => {
+    offer('scope');
+    if (d?.id === 'keyhole' || d?.kind === 'keyhole') feat('scope');
+    looked.add(d?.kind ?? d?.id);
+    if (looked.size >= 3) feat('scopes');
+  });
   on('peephole', (view) => {
     feat('peephole');
     if (view?.back) feat('peephole-back');
@@ -530,7 +549,7 @@ export function featsPage() {
   for (const [key, title] of families) {
     const rows = list.filter((f) => f.family === key);
     if (!rows.length) continue;
-    html += '<h3>' + title + '</h3>';
+    html += '<h3>' + title + (key === 'egg' ? ' · ' + rows.length : '') + '</h3>';
     for (const f of rows)
       html +=
         '<div class="feat' +
