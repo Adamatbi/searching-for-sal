@@ -116,7 +116,8 @@ function kiteShape() {
   if (shapes.toyKiteHalf) return;
   // Half a diamond: the spine from (0, 1) to (0, -1.6), out to (1, 0).
   const g = new T.BufferGeometry();
-  const p = [0, 1, 0, 0, -1.6, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, -1.6, 0];
+  // Both faces, so it reads from the floor and from the stairs.
+  const p = [0, 1, 0, 0, -1.6, 0, 1, 0, 0, 0, 1, 0.002, 1, 0, 0.002, 0, -1.6, 0.002];
   g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
   g.setAttribute('uv', new T.Float32BufferAttribute([0.5, 1, 0.5, 0, 1, 0.6, 0.5, 1, 1, 0.6, 0.5, 0], 2));
   g.computeVertexNormals();
