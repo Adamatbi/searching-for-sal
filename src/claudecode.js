@@ -21,6 +21,7 @@ import { wagonDog } from './cc-wagon-dog.js';
 import { payStationCup } from './cc-pay-station-cup.js';
 import { trickOrTreat } from './cc-trick-or-treat.js';
 import { rainGauge } from './cc-rain-gauge.js';
+import { cyanotype } from './cc-cyanotype.js';
 
 export function claudecode() {
   alarmClock();
@@ -33,4 +34,5 @@ export function claudecode() {
   payStationCup();
   trickOrTreat();
   rainGauge();
+  cyanotype();
 }
