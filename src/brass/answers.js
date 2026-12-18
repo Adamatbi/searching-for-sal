@@ -237,7 +237,7 @@ function floorSafe() {
         title: ['Open the safe', 'Close the safe', 'Try the safe'],
         sound: 'none',
         time: 0.9,
-        reach: 1.5,
+        reach: 1.9,
         range: 6,
         hit: [0, h / 2, d / 2 + 0.03, w, h, 0.04],
         then(open, audio, notify) {
@@ -268,7 +268,7 @@ function keyTouch() {
   group(4.848, 0, -5.609, -pi / 2, () => {
     safeKey(-0.245, 1.62, 0.1);
     add('pole', -0.245, 1.632, 0.085, 0.006, 0.04, 0.006, brass, 'white', pi / 2);
-    const take = touchKey(-0.245, 1.58, 0.105, 0.05, 0.11, 0.04, 1.6, 'Take the key', (audio, notify) => {
+    const take = touchKey(-0.245, 1.58, 0.375, 0.07, 0.14, 0.03, 1.6, 'Take the key', (audio, notify) => {
       state.key = true;
       audio.hand('key', true);
       if (state.door) state.door.locked = null;
