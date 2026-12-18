@@ -53,6 +53,7 @@ import { leafRubbings } from './duet-leaf-rubbings.js';
 import { buzzerNote } from './duet-buzzer-note.js';
 import { honestyFlowers } from './duet-honesty-flowers.js';
 import { stencil } from './duet-stencil.js';
+import { ballgameRadio } from './duet-ballgame-radio.js';
 
 export function duet() {
   mailboxGarden();
@@ -107,4 +108,5 @@ export function duet() {
   buzzerNote();
   honestyFlowers();
   stencil();
+  ballgameRadio();
 }
