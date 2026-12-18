@@ -33,6 +33,7 @@ import { irisSketch } from './cc-iris-sketch.js';
 import { zoeRug } from './cc-zoe-rug.js';
 import { beansNose } from './cc-beans-nose.js';
 import { moonLog } from './cc-moon-log.js';
+import { salAnts } from './cc-sal-ants.js';
 
 export function claudecode() {
   alarmClock();
@@ -57,4 +58,5 @@ export function claudecode() {
   zoeRug();
   beansNose();
   moonLog();
+  salAnts();
 }
