@@ -23,6 +23,15 @@ import { label, brass, cream, iron, glow } from './block.js';
 import { variation } from './street-trees.js';
 import { courtyard } from './court-life.js';
 import { swing, worked } from './works.js';
+import { yard44 } from './yards/yard-44.js';
+import { yard45 } from './yards/yard-45.js';
+import { yard46 } from './yards/yard-46.js';
+import { yard47 } from './yards/yard-47.js';
+import { yard48 } from './yards/yard-48.js';
+import { yard49 } from './yards/yard-49.js';
+import { yard50 } from './yards/yard-50.js';
+import { yard51 } from './yards/yard-51.js';
+const yardModules = [yard44, yard45, yard46, yard47, yard48, yard49, yard50, yard51];
 
 const wood = 0x83624b,
   slate = 0x686361,
@@ -337,5 +346,6 @@ export function backyard(id) {
     fence(id, 1);
     if (id < 2) fence(id, -1);
     courtyard(id);
+    yardModules[id]();
   });
 }
