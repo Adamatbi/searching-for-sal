@@ -2,6 +2,7 @@ import { curbFinds } from './sweepings.js';
 import { publicWorks, waterBoxes } from './street-furniture.js';
 import { benchmark, onBicycle, valveWear } from './curios.js';
 import { newsstand } from './kiosk.js';
+import { dailies } from './dailies.js';
 import { callBox } from './payphone.js';
 import { lampPedestal, bulletin, utilities } from './municipal.js';
 import { sidewalkClock } from './clockpost.js';
@@ -495,69 +496,8 @@ function bicycle(x, z) {
   });
 }
 function press() {
-  const editions = [
-    ['Village Gazette', 'WHERE DID SAL GO?', 'Meter left running on Hudson • Watch missing at 51', '#18393b'],
-    ['MUSIC WEEK', 'PARK ROW TRIO', 'June Lee talks about the Night Owl', '#912e23'],
-    ['WEST SIDE', 'NIGHT OWL', 'Inside the diner that never sleeps', '#242336'],
-  ];
-  editions.forEach(([name, head, story, ink], i) => {
-    canvas('edition' + i, 384, 576, (c, w, h) => {
-      c.fillStyle = '#efdeba';
-      c.fillRect(0, 0, w, h);
-      c.fillStyle = ink;
-      c.fillRect(13, 14, w - 26, 72);
-      c.textAlign = 'center';
-      c.fillStyle = '#efe6cd';
-      c.font = 'bold ' + (i ? 48 : 58) + 'px ' + (i ? 'Arial' : 'Georgia');
-      c.fillText(name, w / 2, 70, w - 42);
-      c.fillStyle = ink;
-      c.font = 'bold 14px Georgia';
-      c.fillText('NEW YORK      •      OCTOBER 29      •      50¢', w / 2, 105, w - 38);
-      c.fillRect(18, 111, w - 36, 2);
-      c.font = 'bold 64px Georgia';
-      c.fillText(head, w / 2, 175, w - 36);
-      c.font = 'italic 26px Georgia';
-      c.fillText(story, w / 2, 208, w - 36);
-      c.fillRect(16, 218, 352, 184);
-      c.fillStyle = '#eabb73';
-      c.beginPath();
-      c.arc(250, 302, 65, 0, 2 * pi);
-      c.fill();
-      if (i === 1) {
-        for (let k = 0; k < 3; k++) {
-          const x = 117 + 72 * k,
-            y = 268 + Math.abs(k - 1) * 27;
-          c.fillStyle = k === 2 ? '#192731' : '#eabb73';
-          c.fillRect(x - 4, y, 7, 79);
-          c.fillRect(x, y, 34, 12);
-          c.beginPath();
-          c.ellipse(x - 18, y + 77, 23, 16, -0.52, 0, pi * 2);
-          c.fill();
-        }
-      } else {
-        c.fillStyle = '#342833';
-        for (let k = 0; k < 14; k++) {
-          const n = rand(24, 119);
-          c.fillRect(16 + k * 25, 402 - n, 26, n);
-          c.fillRect(22 + k * 25, 395 - n, 15, 13);
-        }
-        c.fillRect(149, 270, 41, 121);
-        c.fillRect(155, 244, 29, 47);
-        c.fillRect(166, 219, 5, 42);
-        c.fillStyle = '#f2bd72';
-        for (let k = 0; k < 132; k++) c.fillRect(rand(20, 357), rand(329, 392), 4, 6);
-      }
-      for (let j = 0; j < 3; j++) {
-        c.fillStyle = ink;
-        c.fillRect(16 + j * 119, 419, 103, 7);
-        for (let k = 0; k < 20; k++) c.fillRect(16 + j * 119, 434 + k * 6.4, rand(70, 109), 2.6);
-      }
-      for (let k = 0; k < 7400; k++) {
-        c.fillStyle = k % 2 ? '#ffecbe44' : '#48352230';
-        c.fillRect(rand(0, w), rand(0, h), rand(0.7, 2.2), rand(0.5, 3.2));
-      }
-    });
-  });
+  // The day's three papers: src/dailies.js.
+  dailies();
 }
 function manhole() {
   for (const [index, agency] of ['C O N  E D', 'N Y C   S E W E R', 'E C S'].entries())
