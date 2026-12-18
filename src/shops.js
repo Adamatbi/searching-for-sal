@@ -94,7 +94,7 @@ function crate(x, y, z, k) {
       0.32,
       0.142,
       0xffefd3,
-      label('cost' + k, ['MACOUN $2', 'PEARS  $1', 'PUMPKINS'][k], '#dec398', '#281d10', 'Georgia', 2.4),
+      label('cost' + k, ['MACOUN $2', 'PEARS  $1', 'PUMPKINS'][k], '#dec398', '#281d10', 'hand:benny at the deli counter:felt', 2.4),
       pi / 2,
       0,
       -0.04,
