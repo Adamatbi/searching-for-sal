@@ -334,17 +334,34 @@ const kit = {
 // Stand a row of things on a shelf 'w' wide and 'd' deep whose top is the
 // floor of this frame and whose front edge is at +d/2. What does not fit
 // is left out, so the first things in a list are the ones that matter.
-export function stand(list, w, d, seed = 0, y = 0) {
-  let x = -w / 2 + 0.025;
-  list.forEach((code, k) => {
-    const [name, arg] = code.split(':');
-    if (!kit[name]) throw Error('Nothing called ' + name);
-    const [wide, deep, make] = kit[name];
-    if (x + wide > w / 2 - 0.01) return;
-    const z = d / 2 - deep / 2 - 0.025 - chance(seed, k) * Math.max(0, d - deep - 0.07) * 0.55;
-    make(x + wide / 2, y, z, arg, seed * 31 + k);
-    x += wide + 0.012 + chance(seed, k + 50) * 0.018;
-  });
+export function stand(list, w, d, seed = 0, y = 0, pad = null) {
+  // A second row goes behind the first where the shelf is deep enough, and
+  // 'pad' is what fills a row out: nobody's shelf stops where the list does.
+  const rows = d > 0.3 ? 2 : 1;
+  let k = 0;
+  for (let r = 0; r < rows; r++) {
+    let x = -w / 2 + 0.02 + (r ? 0.04 : 0);
+    const items = r ? [] : [...list];
+    for (let guard = 0; guard < 30; guard++) {
+      let code = items.shift();
+      if (!code) {
+        if (!pad?.length) break;
+        code = pad[Math.floor(chance(seed, 90 + k) * pad.length)];
+      }
+      const [name, arg] = code.split(':');
+      if (!kit[name]) throw Error('Nothing called ' + name);
+      const [wide, deep, make] = kit[name];
+      if (x + wide > w / 2 - 0.01) {
+        if (items.length || !pad) continue;
+        break;
+      }
+      const room = Math.max(0, d / rows - deep - 0.04);
+      const z = r ? -d / 2 + deep / 2 + 0.02 + chance(seed, k) * room * 0.4 : d / 2 - deep / 2 - 0.025 - chance(seed, k) * room * 0.55;
+      make(x + wide / 2, y, z, arg, seed * 31 + k);
+      x += wide + 0.012 + chance(seed, k + 50) * 0.018;
+      k++;
+    }
+  }
 }
 
 // ---- Households ---------------------------------------------------------------
@@ -932,6 +949,12 @@ export const larder = (key) => ({ ...plain, ...usual, ...(larders[key] ?? {}), .
 
 // A cupboard shelf: 'what' is pots, sink, oven, dry or dishes; 'k' the shelf
 // counted from the floor of the cupboard.
+const fillers = {
+  cold: ['jar:12', 'jar:17', 'bot:61', 'takeout', 'bowl', 'cheese', 'mustard', 'plate', 'jar:21'],
+  dry: ['tin:50', 'tin:53', 'tin:56', 'box:3', 'box:31', 'jar:24', 'tins:57', 'box:7'],
+  door: ['jar:15', 'mustard', 'bot:63', 'jar:22'],
+};
+export { fillers };
 export function cupboardStock(key, what, k, w, d, seed = 0) {
   const l = larder(key);
   const list =
@@ -944,7 +967,7 @@ export function cupboardStock(key, what, k, w, d, seed = 0) {
           : what === 'dry'
             ? (l.dry[1 - k] ?? l.dishes[1])
             : (l.dishes[k] ?? l.dry[0]);
-  stand(list ?? [], w, d, seed * 7 + k);
+  stand(list ?? [], w, d, seed * 7 + k, 0, what === 'dry' ? fillers.dry : null);
 }
 // What lies in a drawer whose floor is y = 0 of this frame: 'what' is
 // cutlery, junk or cloths, or a list of its own.

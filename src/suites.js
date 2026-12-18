@@ -15,6 +15,8 @@ import { suiteWashroom } from './homes/washroom.js';
 import { linen } from './homes/linen.js';
 import { diningWall } from './homes/dining.js';
 import { pantry, rack, sharedMeal } from './homes/supper.js';
+import { baseUnit, icebox, kettleSteam, range, wallUnit } from './homes/fixtures.js';
+import { carcass } from './homes/handy.js';
 import { household, upper, artFor, keepsake } from './homes/editions.js';
 // Full floors use metres, +Z towards Hudson Street and the windows.
 // Entries are grouped by building. See docs/residents.md for the design notes.
@@ -346,40 +348,104 @@ function kitchen(width, accent, n, occupant = 0) {
   const w = width / 5,
     k = n % 2 ? -1 : 1;
   group(w * k * 0.5, 0, 0, 0, () => rack(n, width * 0.79));
+  const key = occupant ? household(residence, occupant)[0] : residence;
+  // A panel and a bar handle on every front, drawn with the front so they
+  // go with it when it opens.
+  const pull = (px, py, pz, door, f) => {
+    box(f.x, f.y - 0.01, f.z + 0.008, f.fw * 0.83, Math.min(f.h * 0.6, f.h - 0.06), 0.017, accent);
+    if (door) box(px, py, pz + 0.03, 0.024, 0.12, 0.034, brass);
+    else box(f.x, py, pz + 0.03, f.fw * 0.46, 0.022, 0.034, brass);
+  };
   for (let j = -2; j <= 2; j++) {
     const x = j * w * k;
     if (j === -2) {
       solid(x, 1.001, 0, w - 0.024, 1.961, 0.661);
       for (let a of sides)
         for (let b of sides) rod(x + a * (w * 0.5 - 0.074), 0.014, b * 0.236, 0.016, 0.028, steel);
-      box(x, 0.993, -0.028, w - 0.036, 1.955, 0.618, 0x535555);
-      for (const [y, h] of [
-        [0.732, 1.424],
-        [1.719, 0.498],
-      ]) {
-        add('appliance', x, y, 0, w - 0.024, h, 0.666, n % 3 === 1 ? enamel : steel);
-        rod(x - w * 0.339, y, 0.36, 0.017, h * 0.387, ink);
-      }
-      for (let i = 0; i < 3; i++) {
-        const X = x + w * (i - 1) * 0.189,
-          y = 1.013 + 0.066 * (i % 2);
-        box(X, y, 0.338, 0.102, 0.151, 0.007, i === 1 ? paper : porcelain, 'white', 0, 0, i * 0.11 - 0.12);
-        disc(X, y + 0.064, 0.349, 0.019, 0.016, color());
-      }
+      const body = n % 3 === 1 ? enamel : steel,
+        notes = [0, 1, 2].map(() => color());
+      icebox(
+        key,
+        x,
+        0,
+        w - 0.024,
+        0.666,
+        1,
+        body,
+        [
+          [0.732, 1.424],
+          [1.719, 0.498],
+        ],
+        (d, front) => {
+          const [y, h] = d ? [1.719, 0.498] : [0.732, 1.424];
+          add('appliance', x, y, front + 0.024, w - 0.024, h - 0.012, 0.05, body);
+          rod(x - w * 0.339, y, front + 0.06, 0.017, h * 0.387, ink);
+          if (d) return;
+          for (let i = 0; i < 3; i++) {
+            const X = x + w * (i - 1) * 0.189,
+              y = 1.013 + 0.066 * (i % 2);
+            box(X, y, front + 0.054, 0.102, 0.151, 0.007, i === 1 ? paper : porcelain, 'white', 0, 0, i * 0.11 - 0.12);
+            disc(X, y + 0.064, front + 0.065, 0.019, 0.016, notes[i]);
+          }
+        },
+        1.45,
+        residence * 3 + occupant + 2,
+      );
       continue;
     }
     const opening = residence === 4 && occupant > 0 && j === 1 ? 0.11 : 0;
     if (opening) group(x, 0, 0, 0, () => ovenGap(w));
     if (j === -1) {
       // The bowl hangs inside this cabinet, so its carcass stops beneath it.
-      box(x, 0.38, 0, w, 0.76, 0.611, ink);
       solid(x, 0.454, 0, w, 0.908, 0.611);
-    } else wall(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink);
-    box(x, 0.473 + opening * 0.5, 0.307, w - 0.019, 0.809 - opening, 0.024, j === 1 ? steel : accent);
+      baseUnit(key, 'sink', x, 0.38, 0, w, 0.76, 0.611, ink, 'white', 0.295, 0.069, 0.878, w - 0.019, accent, -k, pull, residence * 5 + occupant);
+    } else if (j === 1) {
+      solid(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611);
+      carcass(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink, 'white');
+      // A strip of knobs over the door, and the frame round it.
+      box(x, 0.819, 0.307, w - 0.019, 0.118, 0.024, steel);
+      box(x, 0.074 + opening * 0.5, 0.307, w - 0.019, 0.03 + opening, 0.024, steel);
+      for (const a of sides) box(x + a * (w / 2 - 0.035), 0.42, 0.307, 0.05, 0.68, 0.024, steel);
+      range(
+        key,
+        x,
+        0.454 + opening * 0.5,
+        0,
+        w,
+        0.908 - opening,
+        0.611,
+        0.319,
+        0.09 + opening,
+        0.758,
+        [
+          [x - 0.136, 0.141],
+          [x + 0.136, 0.141],
+          [x + 0.136, -0.141],
+        ],
+        0.969,
+        [
+          [x - 0.145, 0.811],
+          [x + 0.145, 0.811],
+          [x, 0.811],
+        ],
+        (f) => {
+          box(x, 0.424 + opening / 2, f - 0.012, w * 0.86, 0.668 - opening, 0.024, steel);
+          box(x, 0.43 + opening / 2, f + 0.006, w * 0.822, 0.46 - opening, 0.02, ink);
+          box(x, 0.438 + opening / 2, f + 0.023, w * 0.708, 0.29 - opening, 0.017, 0x465050);
+          box(x, 0.7, f + 0.04, w * 0.46, 0.029, 0.036, brass);
+        },
+        (kx, ky, f) => {
+          disc(kx, ky, f + 0.019, 0.033, 0.058, ink);
+          box(kx, ky + 0.02, f + 0.05, 0.006, 0.022, 0.004, porcelain);
+        },
+        kettleSteam(x - 0.096, 1.21, 0.086),
+        residence * 2 + occupant,
+      );
+    } else {
+      solid(x, 0.454, 0, w, 0.908, 0.611);
+      baseUnit(key, j === 0 ? 'mixed' : 'drawers', x, 0.454, 0, w, 0.908, 0.611, ink, 'white', 0.295, 0.069, 0.878, w - 0.019, accent, k, pull, residence * 7 + j + occupant);
+    }
     if (j === 1) {
-      box(x, 0.469, 0.325, w * 0.822, 0.497, 0.02, ink);
-      box(x, 0.477, 0.342, w * 0.708, 0.307, 0.017, 0x465050);
-      for (let i = -1; i <= 1; i++) disc(x + i * 0.145, 0.811, 0.338, 0.033, 0.058, ink);
       box(x, 0.919, 0, w, 0.035, 0.623, steel);
       for (const a of sides)
         for (const b of sides) {
@@ -392,7 +458,6 @@ function kitchen(width, accent, n, occupant = 0) {
     } else {
       if (j === -1) group(x, 0, 0, 0, () => kitchenSink(w, n));
       else box(x, 0.909, 0, w, 0.074, 0.665, enamel, 'stone');
-      box(x, 0.451, 0.321, w * 0.833, 0.486, 0.017, accent);
       if (j === -1) {
         // Nothing else stands on the sink's worktop.
       } else if (j === 2) {
@@ -409,18 +474,32 @@ function kitchen(width, accent, n, occupant = 0) {
           round(x + (i - 1) * 0.119, 1.026, 0.056, 0.105, 0.1, 0.106, i % 2 ? tea : scarlet);
       }
     }
-    box(x, 0.721, 0.371, w * 0.46, 0.029, 0.036, brass);
     if (j === 0) {
       for (let i = 0; i < 2; i++) {
         const y = 1.59 + i * 0.346;
         box(x, y, -0.125, w, 0.036, 0.341, birch, 'wood');
         for (let t = -1; t <= 1; t++) rod(x + 0.166 * t, y + 0.11, -0.086, 0.051, 0.184, color());
       }
-    } else {
-      box(x, 1.986, -0.137, w - 0.01, 0.808, 0.381, accent);
-      box(x, 1.989, 0.061, w - 0.05, 0.701, 0.034, j === 1 ? steel : accent);
-      rod(x, 1.781, 0.091, 0.018, 0.119, brass);
-    }
+    } else
+      wallUnit(
+        key,
+        j < 0 ? 'dishes' : 'dry',
+        x,
+        1.986,
+        -0.137,
+        w - 0.01,
+        0.808,
+        0.381,
+        accent,
+        'white',
+        0.044,
+        w - 0.05,
+        0.701,
+        j === 1 ? steel : accent,
+        j < 0 ? -k : k,
+        (kx, ky, kz) => rod(kx, ky + 0.03, kz + 0.01, 0.018, 0.119, brass),
+        residence * 11 + j + occupant,
+      );
   }
 }
 // A bowl let into the worktop. The stone is laid as four pieces round
