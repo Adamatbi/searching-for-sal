@@ -123,8 +123,11 @@ window.__sheetURL = (name, zoom = 1) => {
     for (let i = 0; i < p.length; i += 4) {
       const k = p[i] / 255, px = (i >> 2) % c.width, py = Math.floor((i >> 2) / c.width);
       const paper = inks[0] ? hex(inks[0]) : ((px >> 4) + (py >> 4)) % 2 ? [150, 150, 150] : [120, 120, 120];
-      for (let j = 0; j < 3; j++) p[i + j] = paper[j] + (print[j] - paper[j]) * k;
-      p[i + 3] = 255;
+      // A film with no paper of its own keeps its coverage as alpha, so it
+      // can be laid over the sheet beneath (set CHECKER=1 for the old board).
+      const bare = !inks[0] && !window.__checker;
+      for (let j = 0; j < 3; j++) p[i + j] = bare ? print[j] : paper[j] + (print[j] - paper[j]) * k;
+      p[i + 3] = bare ? Math.round(k * 255) : 255;
     }
     x.putImageData(d, 0, 0);
   }

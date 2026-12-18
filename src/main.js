@@ -394,8 +394,9 @@ function easeZoom(dt) {
   lens.reading = ray.ray.at(Math.min(far, 9), sight);
 }
 function look(dx, dy) {
-  // An eye at a door viewer sees what the viewer shows.
-  if (peep.on) return;
+  // An eye at a door viewer sees what the viewer shows; a glass on a
+  // mount can be steered a little.
+  if (peep.on) return peep.turn(dx, dy);
   // The same sweep of the hand covers less of a magnified picture.
   dx /= lens.zoom;
   dy /= lens.zoom;

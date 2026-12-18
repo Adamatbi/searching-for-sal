@@ -57,7 +57,7 @@ const labels = [
     'Pear',
     'Peach',
   ],
-  ['Dark Roast', 'Assam', 'Espresso', 'Ginger', 'Café', 'Jasmine', 'Chai', 'Tea', 'Cocoa', 'Chicory'],
+  ['Dark Roast', 'Assam', 'Espresso', 'Ginger', 'Decaf', 'Jasmine', 'Chai', 'Irish Breakfast', 'Cocoa', 'Chicory'],
   [
     'Oat Bran',
     'Rice Crisps',
@@ -92,9 +92,9 @@ const labels = [
     'Anchovies',
     'Chickpeas',
     'Black Beans',
-    'Hearts',
+    'Artichokes',
   ],
-  ['Ginger Ale', 'Birch', 'Cola', 'Fizz', 'Arancia', 'Soda', 'Coffee', 'Lime', 'Sour', 'Lemon'],
+  ['Ginger Ale', 'Birch Beer', 'Cola', 'Cream Soda', 'Arancia', 'Seltzer', 'Coffee Soda', 'Lime', 'Celery Tonic', 'Lemon'],
 ];
 const cities = ['MOLINO', 'SHADY LANE', 'RAVEN', 'DAYLIGHT', 'FIORINO', 'Bella Casa', 'PIER 5'];
 const hues = [
@@ -177,7 +177,7 @@ function artwork(c, i, r) {
     c,
     '#fffce4',
     'bold 16px Arial',
-    ['IMPORTED', '12 OZ', 'FAMILY RECIPE', 'NEW YORK'][a % 4],
+    ['NET WT 16 OZ (454 g)', 'PRODUCT OF ITALY', 'STORE IN A COOL PLACE', 'PACKED IN BROOKLYN'][a % 4],
     120,
     221,
     160,
@@ -519,7 +519,7 @@ export function restock() {
       box(0, y, 0.415, 0.378, 0.191, 0.062, oak);
       plate('grocer', i + 2, 0, y, 0.448, 0.369, 0.184);
     }
-    till(0, 0.916, 0, 0.759, 0x474340);
+    till(0, 0.916, 0, 0.759, 0x474340, '6.87');
   });
   group(-10.331, 0, -1.994, 0.139, () => {
     solid(0, 0.305, 0, 0.857, 0.619, 0.486);

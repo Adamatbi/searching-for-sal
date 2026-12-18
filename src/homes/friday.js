@@ -4,7 +4,7 @@ import { eased } from '../edges.js';
 import { handhold } from '../perches.js';
 import { keepsake } from './editions.js';
 import { ellipse, framed, flat } from '../printshop.js';
-import { pencil, cup, note } from './post.js';
+import { pencil, cup, jot } from './post.js';
 const wood = 0x88522e,
   bronze = 0xc19459,
   blue = 0x1e559c,
@@ -126,40 +126,50 @@ function plate() {
 function tea() {
   group(-2.388, 0.899, -5.719, 0.056, () => {
     group(-0.271, 0.001, 0.036, -0.159, plate);
-    note(
+    // The auction ticket, gone round twice: Connie's sums, Asha's rings.
+    jot(
       'birdFriday',
       0.287,
       0.001,
       -0.018,
       0.219,
       0.071,
-      'P.S. 3   •   Spring auction',
-      'LOT  16    One hour at the telescope|Admit two   •   A. Sen|Veal   12.95 × 3 = 38.85 !|Good for dinner Friday.|In any weather.    A.',
-      7,
-      (c) => {
-        c.strokeStyle = '#374e78';
-        c.lineWidth = 5;
-        c.beginPath();
-        c.ellipse(489, 317, 176, 46, -0.264, 0, pi * 2);
-        c.stroke();
-        c.beginPath();
-        c.arc(491, 322, 69, 0, pi * 2);
-        c.stroke();
+      'plain',
+      '#P.S. 3 SPRING AUCTION    LOT 16|;One hour at the telescope, 51 Hudson St.|;Admit two.  Donated by A. Rao|@connie|veal 12.95 x 3 = 38.85 !|@asha|Good for dinner Friday. In any weather.',
+      {
+        who: 'asha',
+        pen: 'blue',
+        paper: '#f3ead3',
+        print: '#7a2f2a',
+        draw: (c, w, h, writing) => {
+          if (!writing) return;
+          c.lineWidth = 3;
+          c.beginPath();
+          c.ellipse(470, 150, 92, 24, -0.26, 0, 7);
+          c.stroke();
+          c.beginPath();
+          c.arc(470, 150, 36, 0, 7);
+          c.stroke();
+          c.beginPath();
+          c.ellipse(250, 196, 246, 50, -0.04, 0, 7);
+          c.stroke();
+        },
       },
     );
     pencil(0.45, 0.001, -0.011, 1.32);
     cup(-0.589, 0, -0.087, 0x457378, -1.8);
     cup(0.631, 0, 0.08, 0xe1cb9c);
-    note(
+    // A card from Connie's mother's recipe box.
+    jot(
       'clams',
       -0.81,
       0.001,
       0.052,
       0.18,
       -0.036,
-      'From Connie’s box',
-      '14 littlenecks • 2 lemons|Half a loaf, yesterday’s|A splash of white|Ask for extra ice',
-      0,
+      'card',
+      'BAKED CLAMS (Ma)|14 littlenecks, opened, on the half shell|1/2 c. crumbs from yesterday’s loaf|garlic, parsley, a splash of white|425°, 8 min. Lemons. Extra ice.',
+      { who: 'connie’s mother, 1958', pen: 'blue' },
     );
   });
 }

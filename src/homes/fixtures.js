@@ -20,7 +20,7 @@ import {
   tint,
   tintPart,
 } from './handy.js';
-import { cupboardStock, drawerStock, larder, stand } from './larder.js';
+import { cupboardStock, drawerStock, fillers, larder, stand } from './larder.js';
 import { mover, swing } from '../works.js';
 
 // ---- Cold ------------------------------------------------------------------
@@ -60,7 +60,7 @@ export function icebox(key, x, z, w, d, side, c, doors, face, angle = 1.9, seed 
   for (let k = 0; k < 3; k++) {
     const y = floor + bin + 0.03 + rise * k;
     box(x, y - 0.005, zs, iw, 0.01, deep, 0xcfd6d4, 'white', 0, 0, 0, 'metal');
-    group(x, y, zs, 0, () => stand(stock.cold[2 - k] ?? [], iw - 0.02, deep, seed + k));
+    group(x, y, zs, 0, () => stand(stock.cold[2 - k] ?? [], iw - 0.02, deep, seed + k, 0, fillers.cold));
   }
   group(x, mid + 0.018, zs, 0, () => stand(stock.ice[0], iw - 0.02, deep, seed + 5));
   const bulb = capture(() => ball(x, head - 0.045, back + 0.03, 0.045, 0.04, 0.045, 0xfff1cf, 'white', 'glow'));
@@ -75,6 +75,7 @@ export function icebox(key, x, z, w, d, side, c, doors, face, angle = 1.9, seed 
       w,
       side,
       {
+        title: k ? ['Open the freezer', 'Close the freezer'] : ['Open the fridge', 'Close the fridge'],
         sound: 'fridge',
         kind: 'fridge',
         time: 0.5,
@@ -92,7 +93,7 @@ export function icebox(key, x, z, w, d, side, c, doors, face, angle = 1.9, seed 
           const ry = y + h * (0.16 - 0.36 * j);
           box(x, ry - 0.006, front - 0.07, iw - 0.03, 0.012, 0.09, enamel);
           line(x - iw / 2 + 0.02, ry + 0.055, front - 0.112, x + iw / 2 - 0.02, ry + 0.055, front - 0.112, 0.004, steel);
-          group(x, ry, front - 0.07, 0, () => stand(stock.door[j] ?? [], iw - 0.05, 0.085, seed + 11 + j));
+          group(x, ry, front - 0.07, 0, () => stand(stock.door[j] ?? [], iw - 0.05, 0.085, seed + 11 + j, 0, fillers.door));
         }
       },
       angle,
@@ -118,9 +119,9 @@ export function baseUnit(key, plan, x, y, z, w, h, d, c, map, front, low, high, 
     floor = y - h / 2 + 0.018;
   const door = (lo, hi, what) => {
     const cy = (lo + hi) / 2;
-    leaf(x, cy, front, fw, side, {}, () => {
+    leaf(x, cy, front, fw, side, { title: ['Open the cupboard', 'Close the cupboard'] }, () => {
       box(x, cy, front + t / 2, fw, hi - lo, t, fc, map);
-      pull(x - side * (fw / 2 - 0.05), Math.min(hi - 0.06, cy + 0.2), front + t, true);
+      pull(x - side * (fw / 2 - 0.05), Math.min(hi - 0.06, cy + 0.2), front + t, true, { x, y: cy, fw, h: hi - lo, z: front + t });
     });
     group(x, floor, z, 0, () => cupboardStock(key, what, 0, iw, id, seed));
     if (what !== 'sink') group(x, y + 0.007, z - 0.01, 0, () => cupboardStock(key, what, 1, iw, id - 0.02, seed + 3));
@@ -135,13 +136,25 @@ export function baseUnit(key, plan, x, y, z, w, h, d, c, map, front, low, high, 
       d - 0.06,
       fc,
       map,
-      { kind: 'drawer' },
+      { kind: 'drawer', title: ['Open the drawer', 'Close the drawer'] },
       (w, d, h) => drawerStock(key, what, w, d, h, seed + k),
-      (x, y, z) => pull(x, y, z, false),
+      (px, py, pz) => pull(px, py, pz, false, { x, y: (lo + hi) / 2, fw, h: hi - lo, z: pz }),
     );
+  if (plan === 'sink') {
+    // The trap under the bowl, and the two supplies with their stops.
+    const top = y + h / 2,
+      tz = z - d / 2 + 0.16;
+    pole(x, top - 0.09, tz, 0.019, 0.18, steel, 'white', 'metal');
+    ring(x + 0.05, top - 0.19, tz, 0.05, 0.018, steel, 0, 0, 'metal');
+    line(x + 0.1, top - 0.19, tz, x + 0.1, top - 0.12, z - d / 2 + 0.02, 0.019, steel, 'pole', 'white', 'metal');
+    for (const a of [-1, 1]) {
+      line(x + a * (w / 2 - 0.08), top - 0.04, z - d / 2 + 0.03, x + a * (w / 2 - 0.08), y - h / 2 + 0.25, z - d / 2 + 0.03, 0.007, 0xb87333);
+      ball(x + a * (w / 2 - 0.08), y - h / 2 + 0.27, z - d / 2 + 0.05, 0.03, 0.03, 0.04, a < 0 ? 0xb3261c : 0x2f5d8c);
+    }
+  }
   if (plan === 'door' || plan === 'sink') door(low, high, plan === 'sink' ? 'sink' : 'pots');
   else if (plan === 'mixed') {
-    pulled(high - 0.15, high, 'junk', 1);
+    pulled(high - 0.15, high, 'cutlery', 1);
     door(low, high - 0.15 - gap, 'pots');
   } else {
     const a = 0.15,
@@ -156,7 +169,7 @@ export function baseUnit(key, plan, x, y, z, w, h, d, c, map, front, low, high, 
 // dry goods.
 export function wallUnit(key, what, x, y, z, w, h, d, c, map, front, fw, fh, fc, side, knob, seed = 1) {
   carcass(x, y, z, w, h, d, c, map, [h * 0.36, h * 0.68]);
-  leaf(x, y, front, fw, side, {}, () => {
+  leaf(x, y, front, fw, side, { title: ['Open the cupboard', 'Close the cupboard'] }, () => {
     box(x, y, front + 0.016, fw, fh, 0.032, fc, map);
     knob(x - side * (fw / 2 - 0.05), y - fh / 2 + 0.07, front + 0.032);
   });
@@ -269,7 +282,7 @@ export function kettleSteam(x, y, z) {
 // Taps and the water that falls from a spout at (sx, sy, sz) for 'fall'
 // metres. 'handles' is a list of [x, y, z, build, title, turn, axis]: each
 // is a part that turns when worked, and the water runs while any is open.
-export function taps(sx, sy, sz, fall, handles, voice = 'tap', r = 0.006) {
+export function taps(sx, sy, sz, fall, handles, voice = 'tap', r = 0.0075) {
   let open = 0;
   const at = spot(sx, sy, sz);
   const wake = appear(
@@ -356,7 +369,7 @@ export function wireless(x, y, z, yaw = 0, c = 0x7b3b2a, voice = 'radio', pitch 
     box(0.09, 0.115, 0.066, 0.07, 0.035, 0.004, 0xf1e3b8);
     box(0.09 + 0.012, 0.115, 0.069, 0.002, 0.03, 0.002, 0xb3261c);
     const at = spot(0, 0.09, 0);
-    const dial = capture(() => box(0.09, 0.115, 0.0685, 0.066, 0.031, 0.001, 0xffd27a, 'white', 0, 0, 0, 'glow'));
+    const dial = capture(() => box(0.09, 0.115, 0.0685, 0.055, 0.028, 0.001, 0xffd27a, 'white', 0, 0, 0, 'glow'));
     once(() => dial.forEach((part) => tintPart(part, 0.25)));
     swing(
       0.09,

@@ -169,7 +169,7 @@ function shoot() {
       cream,
       label(
         'scene37',
-        'NIGHT FARE   /   16 MM|SCENE 37B     TAKE 6|SAL LEAVES THE METER ON',
+        'NIGHT FARE    ROLL A112    16 MM|SCENE 37B      TAKE 6|DIR. K. OSEI   CAM. R. LUND   10 / 29 / 26',
         '#151617',
         cream,
         'hand:script supervisor:chalk',

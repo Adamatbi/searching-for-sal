@@ -663,7 +663,7 @@ export function soundscape() {
     // The small sounds of hands on things. 'opening' is false on the way
     // back: a door meets its frame, a drawer its stop.
     hand(kind = 'door', opening = true) {
-      if (!playing) return;
+      if (!playing || kind === 'none') return;
       if (kind === 'switch') knock('snap', 0.11, opening ? 1.08 : 0.9);
       else if (kind === 'locked') {
         knock('latch', 0.13, 1.22);
