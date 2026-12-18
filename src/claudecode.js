@@ -25,6 +25,7 @@ import { cyanotype } from './cc-cyanotype.js';
 import { theoTape } from './cc-theo-tape.js';
 import { shuttlecock } from './cc-shuttlecock.js';
 import { louTooth } from './cc-lou-tooth.js';
+import { kaySort } from './cc-kay-sort.js';
 
 export function claudecode() {
   alarmClock();
@@ -41,4 +42,5 @@ export function claudecode() {
   theoTape();
   shuttlecock();
   louTooth();
+  kaySort();
 }
