@@ -75,6 +75,7 @@ import { gerbilEngine } from "./duet-gerbil-engine.js";
 import { roofGlasses } from "./duet-roof-glasses.js";
 import { cricketParcel } from "./duet-cricket-parcel.js";
 import { treeSign } from "./duet-tree-sign.js";
+import { loneSock } from "./duet-lone-sock.js";
 
 export function duet() {
   mailboxGarden();
@@ -151,4 +152,5 @@ export function duet() {
   roofGlasses();
   cricketParcel();
   treeSign();
+  loneSock();
 }
