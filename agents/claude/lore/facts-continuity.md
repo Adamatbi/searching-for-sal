@@ -88,3 +88,24 @@ file is overruled, this page wins.
 - June Lee advertises for a bassist while E. Marsh plays bass tonight.
 - Manny Ortiz of Lenox Ave. asks after a room on Charles Street.
 - "Night Fare wraps tonight" on the television: still shooting today.
+
+## Evelyn Glass (added after the yards were merged)
+
+- Evelyn Glass, the former Rockette of Ken Sato's story (Christmas 1961; a
+  plate in her left ankle from a cab on Seventh Avenue, 1979), **died
+  Saturday 24 October 2026; the funeral is Saturday 31 October.** Ken (44,
+  4th floor) is drafting her eulogy on the deck behind 44; Brannigan's log
+  has "Ken asks the deck stays till after Sat." She gave Ken the dachshund
+  Beans; her other dog, Frank, goes to Ann. Her son is Danny (not the Danny
+  of the Olympia Coffee Shop who wrote to Rosie).
+- Ken's own dog Buster is dead (his story). The jar in Ken's fridge was
+  labelled "Buster / liver, plain"; it now says **Beans**. The envelope
+  "Evelyn / for Beans" on Ken's worktop stands.
+- Evelyn Soto (Joe Park's story: comes in on the R to hear her nephew sing
+  on Canal Street) is a different woman. No text in the game names her.
+- Nothing in the game has Evelyn Glass alive after the 24th.
+- Brannigan's October log (meter cupboard, yard of 46) agrees with the
+  facts: boiler lit 10/15, the small meters read by the S.L.T.A. (Pell),
+  glass on Mondays. Its gas reading was 4417.2, the fourth 4417 on the
+  block (hydrant H-4417, Artie's check, the despatch book's 4471); now
+  4462.8.

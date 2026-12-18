@@ -92,7 +92,7 @@ taped('punch', 'park', ['persimmon', 'made 10/25']);
 taped('seeds', 'fern', ['milkweed', 'in 10/12  out 1/11']);
 taped('starter', 'kay', ['rye starter', 'feed Sat']);
 taped('fix', 'dee', ['FIXER', 'mixed 10/19']);
-taped('buster', 'ken', ['Buster', 'liver, plain']);
+taped('buster', 'ken', ['Beans', 'liver, plain']);
 taped('ethel', 'ruth', ['Ethel', 'half at 6']);
 taped('clams', 'asha', ['Connie’s dish', 'give back']);
 taped('glaze', 'imani', ['piping gel', 'blue']);
