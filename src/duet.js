@@ -47,6 +47,7 @@ import { cicadaShell } from './duet-cicada-shell.js';
 import { waitingDog } from './duet-waiting-dog.js';
 import { brickStash } from './duet-brick-stash.js';
 import { loveLock } from './duet-love-lock.js';
+import { birdFeeder } from './duet-bird-feeder.js';
 
 export function duet() {
   mailboxGarden();
@@ -95,4 +96,5 @@ export function duet() {
   waitingDog();
   brickStash();
   loveLock();
+  birdFeeder();
 }
