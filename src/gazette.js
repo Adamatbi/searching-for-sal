@@ -95,11 +95,11 @@ export function gazette() {
       flow(
         c,
         [
+          'Oct. 14, 4:53 p.m., rear of 51 Hudson St.: a 1922 gold minute-repeater watch, value $14,000, taken while out for repair. No arrest. Case 26-104.',
           'Oct. 20, 3:10 a.m., Bank St. near Greenwich: catalytic converter cut from a parked 2011 Prius.',
           'Oct. 21, 6:45 p.m., Christopher St. station: a man was arrested for jumping the turnstile and found to have three open warrants.',
           'Oct. 22, Hudson St. at Charles: a bicycle locked to a lamp post since August was tagged by Sanitation and removed.',
           'Oct. 23, 1 a.m., Bleecker St.: two men argued over a parking space and one drove into the other’s car. Both were issued summonses.',
-          'Oct. 24, 51 Hudson St.: a 1922 gold repeater locket left for repair was reported taken from a workbench tray on Oct. 14. No arrest. Case 26-104.',
           'Oct. 26, Perry St.: copper pipe and a toolbox taken from a DEP truck at the water main dig. Detectives are reviewing camera footage from the corner.',
         ],
         [

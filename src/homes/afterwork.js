@@ -492,7 +492,7 @@ export function homeDesk(id) {
     }
     if (id === 6) {
       envelope(0.051, 0.001, 0.143, 0.416, 'Miss Maureen Russell|7 Grove Street|New York NY 10014', 0xf1dcb4, { who: 'artie', when: null });
-      envelope(0.124, 0.004, 0.171, 0.184, 'Letters to the Editor|The Village Gazette|30 Christopher Street|New York NY 10014', 0xf6efe0, { who: 'artie', when: null });
+      envelope(0.124, 0.004, 0.171, 0.184, 'Letters to the Editor|The Village Gazette|49 Hudson Street|New York NY 10014', 0xf6efe0, { who: 'artie', when: null });
       // A letter to the paper, in its third draft.
       jot(
         'artieMemo',
@@ -502,7 +502,7 @@ export function homeDesk(id) {
         0.323,
         -0.143,
         'legal',
-        'To the Editor:|Your story on the Perry Street water main|(Oct. 22) says the pipe went in in 1910.|It went in in ~1898~ 1897. I drove over the|trench every night for a month in 1981,|when they last had it open, and the year|is cast on the bell of every length.|Somebody at the D.E.P. could look.|        Arthur North, Hudson Street',
+        'To the Editor:|Your story on the Perry Street water main|(Oct. 29) says the pipe went in in 1911.|It went in in ~1898~ 1897. I drove over the|trench every night for a month in 1981,|when they last had it open, and the year|is cast on the bell of every length.|Somebody at the D.E.P. could look.|        Arthur North, Hudson Street',
         { who: 'artie', pen: 'ballpoint' },
       );
       brushes(0.644, 0.011, 0.077, 7);

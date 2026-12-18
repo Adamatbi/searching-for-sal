@@ -162,7 +162,7 @@ function keys() {
     '0141': '“It’s the single room, up three flights. I’ll hold it for Mr Ortiz till seven.”',
     '0147': '“Luca’s. Pickup? Fifteen minutes. Name?”',
     '0158': '“The Owl. The upright? Vic says it’s free if you take it down the stairs yourself.”',
-    '0163': 'A man, tired: “The cufflink? Oval, silver, my father’s initials on it. I’m at 51, ring the second bell.”',
+    '0163': 'A man, tired: “The cufflink? Oval, silver, my father’s initials on it. I’m at 47, second floor. The name’s Bell.”',
     '0169': 'A woman answers before the first ring is over. “Is it about the cat? Which yard?”',
     '0172': '“Pratt. Is it a piano? What floor, and is there an elevator?”',
     '0176': 'A machine: “Bank Street sublet. It’s still available. Leave a number and when you need it from.”',
