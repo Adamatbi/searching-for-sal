@@ -14,9 +14,11 @@
 import { alarmClock } from './cc-alarm-clock.js';
 import { tuningFork } from './cc-tuning-fork.js';
 import { tapeMarks } from './cc-tape-marks.js';
+import { sparrows } from './cc-sparrows.js';
 
 export function claudecode() {
   alarmClock();
   tuningFork();
   tapeMarks();
+  sparrows();
 }
