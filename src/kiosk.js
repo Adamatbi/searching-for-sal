@@ -66,7 +66,7 @@ function covers() {
         rect(0, 0, w, h, bg);
         c.textAlign = 'center';
         words(
-          'OCTOBER 2026    /    CITY EDITION    •   $' + (4 + (i % 4)) + '.95',
+          'NOVEMBER 2026    •    $' + (4 + (i % 4)) + '.95    •    DISPLAY UNTIL 11/30',
           142,
           18,
           'bold 11px Arial',
