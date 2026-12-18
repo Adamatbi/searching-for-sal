@@ -13,6 +13,7 @@ import { shopBack } from './landings.js';
 import { hands } from './time.js';
 import { shopLife } from './shop-life.js';
 import { volume } from './reading.js';
+import { gazetteFront } from './gazette.js';
 // Each ground floor is built in metres, facing the street (+Z). Keep an aisle
 // from the storefront to the door at the back, even at full player scale.
 import * as T from 'three';
@@ -1364,31 +1365,11 @@ function palm(x, z, s, c, species = 0) {
   );
 }
 function newspaper(x, y, z, a, w = 0.427) {
-  if (!textures.gazette)
-    canvas('gazette', 352, 452, (c, w, h) => {
-      c.fillStyle = '#eee2c7';
-      c.fillRect(0, 0, w, h);
-      c.fillStyle = '#281f18';
-      c.textAlign = 'center';
-      c.font = 'bold 38px Georgia';
-      c.fillText('Village Gazette', w / 2, 51, 315);
-      c.fillRect(20, 67, w - 40, 4);
-      c.font = 'bold 17px Georgia';
-      c.fillText('MISSING CABBY SPOTTED AGAIN', w / 2, 97, 319);
-      c.fillStyle = '#4a4641';
-      c.fillRect(20, 118, 152, 106);
-      c.fillStyle = '#aaa194';
-      for (let j = 0; j < 12; j++) {
-        const t = rand(15, 85);
-        c.fillRect(26 + j * 12, 222 - t, 9, t);
-      }
-      for (let j = 0; j < 4; j++)
-        for (let k = 0; k < 48; k++) {
-          if (k < 18 && j < 2) continue;
-          c.fillStyle = '#473e33';
-          c.fillRect(20 + j * 80, 119 + k * 6.53, rand(59, 73), 2);
-        }
-    });
+  // This week's front page: src/gazette.js. The rand() calls are the
+  // ruled bars it once had, kept so what is built after stays put.
+  if (!textures.gazette) gazetteFront(() => {
+    for (let k = 0; k < 168; k++) rand();
+  });
   print(x, y, z, w, w * 1.284, 'gazette', a, -pi / 2);
 }
 function finishingTouches(n) {
