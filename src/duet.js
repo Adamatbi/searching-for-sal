@@ -67,6 +67,7 @@ import { tireChalk } from "./duet-tire-chalk.js";
 import { wetPaint } from "./duet-wet-paint.js";
 import { lostTortoise } from "./duet-lost-tortoise.js";
 import { skeletonBike } from "./duet-skeleton-bike.js";
+import { pigeonCoop } from "./duet-pigeon-coop.js";
 
 export function duet() {
   mailboxGarden();
@@ -135,4 +136,5 @@ export function duet() {
   wetPaint();
   lostTortoise();
   skeletonBike();
+  pigeonCoop();
 }
