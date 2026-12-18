@@ -85,6 +85,7 @@ import { timeCapsule } from "./duet-time-capsule.js";
 import { duckArmada } from "./duet-duck-armada.js";
 import { squirrelBank } from "./duet-squirrel-bank.js";
 import { piePulley } from "./duet-pie-pulley.js";
+import { snowGlobe } from "./duet-snow-globe.js";
 
 export function duet() {
   mailboxGarden();
@@ -171,4 +172,5 @@ export function duet() {
   duckArmada();
   squirrelBank();
   piePulley();
+  snowGlobe();
 }
