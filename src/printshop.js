@@ -77,7 +77,7 @@ export function shipping(x, z, yaw, w = 0.448, d = 0.411, h = 0.359, tint = 0xad
       box(0, h + 0.006, 0, w, 0.001, 0.066, 0xdeb481);
       flat(
         'parcelRef',
-        'HANDLE WITH CARE|MERCER DISTRIBUTION|NY   10014',
+        'FROM:  MERCER DISTRIBUTION|330 W 13 ST • NY  10014|PKG  1  OF  2',
         -0.061,
         h + 0.007,
         0,
@@ -91,7 +91,7 @@ export function shipping(x, z, yaw, w = 0.448, d = 0.411, h = 0.359, tint = 0xad
     }
     paperOnWall(
       'cartonLot',
-      'L O T    1 4|CAREFUL   ↑   ↑',
+      '↑   THIS SIDE UP   ↑|DO NOT STACK OVER 4',
       w * 0.152,
       h * 0.68,
       d / 2 + 0.001,
