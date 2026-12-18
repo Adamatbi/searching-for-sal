@@ -1,6 +1,7 @@
 import { striping } from './striping.js';
 import { groundLife, overSlot } from './ground-life.js';
 import { antTraffic, onTrail, smallPool } from './ants.js';
+import { underLeaves } from './underleaf.js';
 // Build only a few metres of sub-centimetre scenery. Each square metre gets
 // its own random stream, so objects never change when a cell is revisited.
 import * as T from 'three';
@@ -103,6 +104,7 @@ export function streetScale() {
     const life = smallPool();
     life.begin();
     ants(eye.position, feet);
+    underLeaves(eye.position, feet);
     life.end();
     const p = eye.position,
       active = p.y - feet < 0.56 && feet > -0.15;

@@ -69,11 +69,12 @@ export function smallPool() {
     glass: batch(sphere, 700, 'petal'),
     thread: batch(shapes.box, 1500, 'petal'),
     wet: batch(new T.CylinderGeometry(0.5, 0.5, 1, 20), 90, 'dew'),
+    drop: batch(sphere, 260, 'dew'),
     begin() {
-      for (const k of ['body', 'limb', 'glass', 'thread', 'wet']) pool[k].mesh.count = 0;
+      for (const k of ['body', 'limb', 'glass', 'thread', 'wet', 'drop']) pool[k].mesh.count = 0;
     },
     end() {
-      for (const k of ['body', 'limb', 'glass', 'thread', 'wet']) {
+      for (const k of ['body', 'limb', 'glass', 'thread', 'wet', 'drop']) {
         const m = pool[k].mesh;
         m.visible = m.count > 0;
         if (!m.count) continue;
