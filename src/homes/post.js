@@ -158,9 +158,11 @@ const stocks = {
     right: 30,
     paint(c, w, h, head = '', number = '') {
       const [name, ...more] = head.split('|');
-      print(c, 'bold 34px Georgia', name, w / 2, 52, 'center');
+      c.font = 'bold 34px Georgia';
+      const fit = Math.min(34, (34 * (w - 60)) / c.measureText(name).width);
+      print(c, `bold ${Math.floor(fit)}px Georgia`, name, w / 2, 52, 'center');
       more.forEach((s, i) => print(c, '21px Georgia', s, w / 2, 82 + i * 22, 'center'));
-      if (number) print(c, 'bold 21px Courier', 'No. ' + number, w - 28, 30, 'right', 0.85);
+      if (number) print(c, 'bold 21px Courier', 'No. ' + number, w - 28, 120, 'right', 0.85);
       rule(c, 18, w - 18, 128, 0.8, 2);
       for (let y = 176 + 9; y < h - 12; y += 38) rule(c, 18, w - 18, y, 0.3);
       c.globalAlpha = 0.35;

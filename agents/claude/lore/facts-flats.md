@@ -43,3 +43,34 @@ writers: keep to these, or say where you differ.
   (E.S. liked the ballpark chapter). Vic died 2017.
 - Ed Vega (51/2): Mets 2027 Sunday plan, Section 128, Row 14, Seats 3 and 4,
   13 games at $62; his father's note on a Mets ticket-office envelope.
+- Ruth's own short (her relief-print poster, the dope sheet): CANARY, UPTOWN,
+  3 min 11 sec; first screened at the Bijou Mon 12 October, Dot in M16.
+- Pressed-leaf programmes: Ruth's Bijou short subjects (M16, 12 Oct); Sol's
+  Radio City Christmas Spectacular, 1st Mezz C 14, Sat 17 Dec 1988;
+  Artie's Shea Stadium Mets v. Expos, Sec 7 Box 22, Sun 6 June.
+- Mina's appointment book, Thu 29 Oct: Tess (green coat, 1st fitting),
+  Celeste (2 bodices), Mr Vega (cuffs), Mrs Novak (pearls, bal. $45).
+- Artie's letter to The Village Gazette (30 Christopher St) on the Perry
+  St water main: laid 1897, last opened 1981. His niece: Maureen Russell,
+  7 Grove Street. Vic: Victor J. Sabo, printer, of Sabo & Son, wedding
+  stationers, Lexington Ave; died March 3, 2017, at 71.
+- Sol: Brass & Bell (51 Hudson, CHelsea 2-6620) sends him outside work:
+  No. 3318 Okada's Winterhalder bracket clock; docket 3290 his own Herschede
+  tall case (chime weight out to "E."), est. $380, promised Nov 6.
+  TLC lost-property inquiry 26-88412: silver oval cuff link engraved S.B.,
+  lost Oct 26 about 7:40 a.m., Hudson at Perry; Lucy called again 10/28.
+- Ed Vega drove the 1 train out of the 240th Street Yard: line-up job
+  T/O 1-08, R62A cars 2101-2110, relief at 137 St.
+- Gia Bose plays Manny Ortiz (Lenox Ave) by post: game 7, the Opera Game
+  line; her 16. Qb8+ sent Oct 24.
+
+## Third floor
+
+- Kay (49/3): job 26-114, Hudson St. Tenants' Assn. notice of meeting
+  Mon Nov 2, 7 p.m., 400 copies canary; association secretary O. Pell.
+- Rosie (49/3): thank-you from Danny (nights), Olympia Coffee Shop,
+  Eighth Ave at 37th St, guest check 41187.
+- Nina Evans (51/3): West Eighth Street Film Lab, 34 W 8th St, order 7705,
+  copy of "Arlene & Howie, June 14" (Super 8, 50 ft), $42.
+- Dario (51/3): showcase Tues Nov 3, 7:30, six cues; holds the house for
+  late seating in row K.

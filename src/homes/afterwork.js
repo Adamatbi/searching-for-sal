@@ -27,7 +27,7 @@ import { variation } from '../street-trees.js';
 import { eased } from '../edges.js';
 import { ink, photograph, framed, ellipse, flat, paperOnWall, stains } from '../printshop.js';
 import { second, artFor, keepsake } from './editions.js';
-import { pinned, envelope, cup, note, pencil, jot, tack } from './post.js';
+import { envelope, cup, pencil, jot, tack } from './post.js';
 import { wallBooks, stack, books, armchair, carpet, standardLamp, plaid } from './interiors.js';
 import { hearth } from './fortyeight.js';
 const half = pi / 2,
@@ -404,7 +404,7 @@ export function homeDesk(id) {
         0.276,
         -0.179,
         'graph',
-        'CANARY, UPTOWN, reel 1 — cutting list|sc. 4  cab at the light\t>14 ft|sc. 5  bird cage, close\t>~9~ 6 ft|sc. 6  driver’s hands\t>11 ft|sc. 7  park, long\t>22 ft|sc. 8  the window — HOLD\t>16 ft|total 69 ft = 46 sec. at 24|ask Dot about the splicer',
+        'CANARY, UPTOWN, reel 1 — cutting list|sc. 4  cab at the light\t>14 ft|sc. 5  bird cage, close\t>~9~ 6 ft|sc. 6  driver’s hands\t>11 ft|sc. 7  park, long\t>22 ft|sc. 8  the window — HOLD\t>16 ft|total 69 ft = 46 sec. at 24|new print: 12 ft leader each end',
         { who: 'ruth', pen: 'pencil', loose: 1.3 },
       );
       cup(0.459, 0.001, -0.274, 0xd8a05e);
@@ -1162,36 +1162,37 @@ export function evenings(id, j) {
   }
 }
 export function nightMail(n, s) {
+  // Each a stock, the words and their options, as for jot().
   let content;
   if (n === 10)
     content =
       s < 0
         ? [
             'admitChair',
-            'Meeting at 7',
-            'Resolution to follow.|Good for one vote. Please bring|your own folding chair.|Kay, the other seven are coming.',
-            3,
+            'card',
+            'Job 26-114   Hudson St. Tenants’ Assn.|Notice of meeting, Mon. Nov. 2, 7 p.m.|400 copies, 8 1/2 x 11, canary, 1 side|copy from O. Pell, Sec. — proof Thurs.|run Fri. a.m.   No charge',
+            { who: 'kay', pen: 'felt' },
           ]
         : [
             'picketVote',
-            'Yes, even on Sunday',
-            'The chair goes behind the hosiery|counter at once.   Rosie|P.S. Get Kay to write it up.',
-            6,
+            'pad',
+            'Miss Rosie —|Thank you for the S.|I sat down from 2 to 6 this morning|and nobody said nothing.|Danny (nights)',
+            { who: 'danny marte, counterman', pen: 'ballpoint', head: 'OLYMPIA COFFEE SHOP|Eighth Avenue at 37th Street', number: '41187', wide: 0.17 },
           ];
   if (n === 14)
     content =
       s < 0
         ? [
             'peas',
-            'Nina,',
-            'I can see her feet from the aisle.|Watch the peas slide across|the floor on the turn.|Dolly cheats.   D.',
-            7,
+            'pad',
+            'N. Evans, 51 Hudson St.|1 reel Super 8, 50 ft, color, sound|“Arlene & Howie, June 14”|1 copy, same\t>$42.00|Original returned\t>yes|Ready Thurs.  Paid',
+            { who: 'film lab clerk', pen: 'blue', head: 'WEST EIGHTH STREET FILM LAB|34 West 8th Street • (212) 555-0136', number: '7705', wide: 0.17 },
           ]
         : [
             'rehearse',
-            'UPSTAIRS   /   5 pm',
-            'Bring blue and red gels.|Tell Asha I’m sorry about|the jumping during Saturn.|Row K, seats 5 & 7    •    Late',
-            3,
+            'graph',
+            'SHOWCASE  Tues. Nov. 3, 7:30|Q1  house to half\t>5|Q2  house out\t>3|Q3  side light, blue, SR low\t>8|Q4  pink special DS\t>2|Q5  the turn — hold the shadow\t>0|Q6  black out\t>0|hold house for late seating, K',
+            { who: 'lights', pen: 'felt', loose: 1.3 },
           ];
   if (n === 14 && s > 0)
     for (let i = 0; i < 6; i++)
@@ -1207,8 +1208,8 @@ export function nightMail(n, s) {
         i * 0.293,
       );
   if (content) {
-    const [key, headline, words, style] = content;
-    note(key, 0.488, 0.802, 0.187, 0.235, 0.166, headline, words, style);
+    const [key, stock, words, opts] = content;
+    jot(key, 0.488, 0.802, 0.187, 0.235, 0.166, stock, words, opts);
     return true;
   }
 }
