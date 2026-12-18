@@ -280,7 +280,7 @@ export function straps() {
     c.fillRect(0, 0, w, h);
     c.fillStyle = '#fedf88';
     c.font = 'italic 900 46px Times';
-    c.fillText('Lucky Five', 14, 52, w - 27);
+    c.fillText('MATCH 3 • $2', 14, 52, w - 27);
     for (let j = 0; j < 9; j++) {
       const x = (j % 3) * 82 + 19,
         y = Math.floor(j / 3) * 74 + 72;

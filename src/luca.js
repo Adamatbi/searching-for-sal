@@ -474,7 +474,7 @@ export function makeLine() {
         if (k === 7)
           flat(
             'hotPie',
-            'L U C A ’ S|★       ★       ★|WEST VILLAGE|HOT • FRESH • 1967',
+            'L U C A ’ S|★       ★       ★|CHELSEA 2-0147|WE DELIVER • SINCE 1967',
             0,
             0.066,
             0,
