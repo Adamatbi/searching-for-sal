@@ -147,3 +147,6 @@ writers: keep to these, or say where you differ.
   pit north of Perry, a little brass boat in the gutter, Oct 27.
 - Dee: roll 27, Tri-X, frame 7 for Gia; Gia's print order, one to
   Mrs. Ortiz, Lenox Ave.
+- Asha Rao (51/4): P.S. 3 spring auction lot 16, one hour at the telescope,
+  donated by A. Rao; Connie's veal sum 12.95 x 3 = 38.85; Connie's mother's
+  baked-clams card. Mrs. Park's sujeonggwa card, for eight.
