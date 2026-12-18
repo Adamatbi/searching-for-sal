@@ -6,6 +6,7 @@ import { airliner } from './duet-airliner.js';
 import { cafeChange } from './duet-cafe-change.js';
 import { bellCufflink } from './duet-bell-cufflink.js';
 import { redGlove } from './duet-red-glove.js';
+import { geese } from './duet-geese.js';
 
 export function duet() {
   mailboxGarden();
@@ -13,4 +14,5 @@ export function duet() {
   cafeChange();
   bellCufflink();
   redGlove();
+  geese();
 }
