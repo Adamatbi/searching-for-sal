@@ -39,6 +39,7 @@ import { yarnBomb } from './duet-yarn-bomb.js';
 import { monarch } from './duet-monarch.js';
 import { postcard } from './duet-postcard.js';
 import { dripMoss } from './duet-drip-moss.js';
+import { prism } from './duet-prism.js';
 
 export function duet() {
   mailboxGarden();
@@ -79,4 +80,5 @@ export function duet() {
   monarch();
   postcard();
   dripMoss();
+  prism();
 }
