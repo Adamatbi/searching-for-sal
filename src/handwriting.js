@@ -240,18 +240,32 @@ export function typed(px, style = '') {
 // Wait for every face before anything is painted. A face that is missing
 // from the page (a build without art/fonts) leaves its writers with the
 // browser's own cursive.
+//
+// The faces arrive as @font-face rules. The browser forgets a face loaded
+// from a rule whenever the page's style sheets change, and a sheet painted
+// again later (readNearby() in prints.js repaints near ones at full size)
+// would then be set in a fallback. So each face is also added to the page
+// as a FontFace of its own, from the same data, which stays loaded.
 export async function inkwell() {
   if (typeof document === 'undefined' || !document.fonts) return [];
-  const missing = [];
+  const rules = [];
+  for (const sheet of document.styleSheets)
+    try {
+      for (const rule of sheet.cssRules) if (rule.type === 5) rules.push(rule);
+    } catch {}
   await Promise.all(
-    Object.keys(faces).map(async (face) => {
+    rules.map(async (rule) => {
+      const family = rule.style.getPropertyValue('font-family').replace(/["']/g, '').trim();
+      if (!faces[family] || [...document.fonts].some((f) => f.family === family && f.held)) return;
       try {
-        await document.fonts.load(`24px ${face}`, 'Hudson 0147');
+        const face = new FontFace(family, rule.style.getPropertyValue('src'));
+        await face.load();
+        face.held = true;
+        document.fonts.add(face);
       } catch {}
-      if (!document.fonts.check(`24px ${face}`, 'Hudson 0147') || ![...document.fonts].some((f) => f.family.replace(/["']/g, '') === face && f.status === 'loaded'))
-        missing.push(face);
     }),
   );
+  const missing = Object.keys(faces).filter((face) => ![...document.fonts].some((f) => f.family.replace(/["']/g, '') === face && f.status === 'loaded'));
   if (missing.length) console.warn('Handwriting faces not in this page: ' + missing.join(', '));
   return missing;
 }
