@@ -17,6 +17,7 @@ import { canary } from './duet-canary.js';
 import { fortune } from './duet-fortune.js';
 import { moths } from './duet-moths.js';
 import { pawprints } from './duet-pawprints.js';
+import { umbrella } from './duet-umbrella.js';
 
 export function duet() {
   mailboxGarden();
@@ -35,4 +36,5 @@ export function duet() {
   fortune();
   moths();
   pawprints();
+  umbrella();
 }
