@@ -19,6 +19,7 @@ import { diamondScratches } from './cc-diamond-scratches.js';
 import { windowCat } from './cc-window-cat.js';
 import { wagonDog } from './cc-wagon-dog.js';
 import { payStationCup } from './cc-pay-station-cup.js';
+import { trickOrTreat } from './cc-trick-or-treat.js';
 
 export function claudecode() {
   alarmClock();
@@ -29,4 +30,5 @@ export function claudecode() {
   windowCat();
   wagonDog();
   payStationCup();
+  trickOrTreat();
 }
