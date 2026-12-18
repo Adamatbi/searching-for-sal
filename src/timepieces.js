@@ -370,7 +370,7 @@ function skeleton() {
         13,
       );
     add('pole', 0, 2.094, 0.195, 0.044, 0.23, 0.044, 0x92361e, 'white', pi / 2);
-    plaque('onShow', 'WEIGHT  &  ESCAPE     •     DEMONSTRATION', 0, 1.168, 0.15, 0.893, 0.071);
+    plaque('onShow', 'DEADBEAT ESCAPEMENT  •  ONE BEAT A SECOND  •  PLEASE DO NOT TOUCH', 0, 1.168, 0.15, 0.893, 0.071);
     box(0, 1.168, 0.133, 0.914, 0.104, 0.031, bronze);
   });
 }

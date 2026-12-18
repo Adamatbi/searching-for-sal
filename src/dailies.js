@@ -2,84 +2,12 @@
 // daily and a broadsheet, Thursday 29 October 2026. One ink on newsprint,
 // so each page is a lettering sheet: coverage over the paper's tint.
 import { lettering, rand } from './render.js';
-import { set, flow, rule } from './newsprint.js';
+import { set, flow, rule, photo } from './newsprint.js';
 
 const INK = '#fff',
   OFF = '#000';
-const half = (a) => `rgba(255,255,255,${a})`;
 const serif = (px, w = '') => `${w} ${px}px Georgia`.trim();
 const sans = (px, w = 'bold') => `${w} ${px}px Arial`;
-
-// A photograph in one ink: tones are coverage. Drawn from shapes, so it
-// uses no randomness.
-function photo(c, x, y, w, h, kind) {
-  c.save();
-  c.beginPath();
-  c.rect(x, y, w, h);
-  c.clip();
-  c.fillStyle = half(0.28);
-  c.fillRect(x, y, w, h);
-  if (kind === 'bqe') {
-    // Three decks of the cantilever, the bottom one jammed.
-    for (let d = 0; d < 3; d++) {
-      const top = y + 22 + d * 38;
-      c.fillStyle = half(0.82);
-      c.fillRect(x, top, w, 7);
-      c.fillStyle = half(0.55);
-      for (let p = 0; p < 7; p++) c.fillRect(x + 6 + p * 52, top + 7, 6, 31);
-      c.fillStyle = half(0.9);
-      for (let k = 0; k < (d === 2 ? 22 : 9 - d * 3); k++) {
-        const cx = x + ((k * 47 + d * 29) % (w + 20)) - 10;
-        c.fillRect(cx, top - 9, 21, 9);
-        c.fillStyle = half(0.15);
-        c.fillRect(cx + 4, top - 8, 9, 3);
-        c.fillStyle = half(0.9);
-      }
-    }
-    c.fillStyle = half(0.66);
-    c.fillRect(x, y + h - 18, w, 18);
-  } else if (kind === 'tunnel') {
-    // A bored tunnel face, two men with lamps.
-    c.fillStyle = half(0.82);
-    c.fillRect(x, y, w, h);
-    const g = c.createRadialGradient(x + w * 0.5, y + h * 0.45, 4, x + w * 0.5, y + h * 0.5, h * 0.5);
-    g.addColorStop(0, half(0.02));
-    g.addColorStop(0.7, half(0.3));
-    g.addColorStop(1, half(0.62));
-    c.fillStyle = g;
-    c.beginPath();
-    c.arc(x + w * 0.5, y + h * 0.52, h * 0.46, 0, Math.PI * 2);
-    c.fill();
-    c.fillStyle = half(0.95);
-    for (const [px, s] of [
-      [0.36, 1],
-      [0.6, 0.86],
-    ]) {
-      const bx = x + w * px,
-        by = y + h * 0.88;
-      c.fillRect(bx - 7 * s, by - 46 * s, 14 * s, 46 * s);
-      c.beginPath();
-      c.arc(bx, by - 52 * s, 7 * s, 0, Math.PI * 2);
-      c.fill();
-    }
-    c.fillStyle = OFF;
-    c.fillRect(x + w * 0.36 - 2, y + h * 0.88 - 61, 4, 3);
-    c.fillRect(x + w * 0.6 - 2, y + h * 0.88 - 53, 4, 3);
-  } else {
-    // A street of dark windows and a lineman in a bucket.
-    c.fillStyle = half(0.55);
-    for (let b = 0; b < 5; b++) c.fillRect(x + b * 72, y + 12 + (b % 2) * 16, 66, h);
-    c.fillStyle = half(0.95);
-    for (let b = 0; b < 5; b++)
-      for (let r = 0; r < 5; r++) for (let q = 0; q < 4; q++) c.fillRect(x + 8 + b * 72 + q * 14, y + 24 + (b % 2) * 16 + r * 22, 8, 12);
-    c.fillStyle = half(0.85);
-    c.fillRect(x + w * 0.62, y + 8, 5, h);
-    c.fillRect(x + w * 0.62 - 30, y + 18, 66, 3);
-    c.fillRect(x + w * 0.48, y + 40, 26, 22);
-    c.fillRect(x + w * 0.48 + 8, y + 26, 10, 14);
-  }
-  c.restore();
-}
 
 const papers = [
   {
