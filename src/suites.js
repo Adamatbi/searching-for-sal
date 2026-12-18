@@ -20,6 +20,7 @@ import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fi
 import { carcass, drawer, lost, pencilled } from './homes/handy.js';
 import { larder, stand } from './homes/larder.js';
 import { household, upper, artFor, keepsake } from './homes/editions.js';
+import { hang, lean } from './art/hanging.js';
 // Full floors use metres, +Z towards Hudson Street and the windows.
 // Entries are grouped by building. See docs/residents.md for the design notes.
 import * as T from 'three';
@@ -126,8 +127,10 @@ function hanging(x, z, c, height = 2.32) {
   add('cap', x, height, z, 0.442, 0.252, 0.442, c);
   bulb(x, height - 0.117, z, 0.161);
 }
-function picture(x, y, z, rot, map, w = 0.601, h = 0.76) {
+function picture(x, y, z, rot, map, w = 0.601, h = 0.76, slot) {
   group(x, y, z, rot, () => {
+    if (slot && hang(residence + ':' + slot, w, h)) return;
+    if (typeof map === 'function') map = map();
     box(0, 0, 0, w + 0.077, h + 0.077, 0.034, walnut, 'wood');
     box(0, 0, 0.017, w + 0.038, h + 0.038, 0.009, enamel);
     plane(0, 0, 0.023, w, h, 0xffffff, map, 0, 0, 0, 'label');
@@ -682,7 +685,7 @@ function bed(x, z, s, w, c, n, bunk = false) {
       for (const a of sides) box(a * w * 0.5, 1.984, 0, 0.053, 0.064, 2.052, birch, 'wood');
     }
     linen(residence, s, w, bunk);
-    picture(0, bunk ? 2.506 : 1.837, -1.119, 0, artFor(household(residence, s).at(-1), 1), 0.516, 0.631);
+    picture(0, bunk ? 2.506 : 1.837, -1.119, 0, () => artFor(household(residence, s).at(-1), 1), 0.516, 0.631, 'bed' + s);
   });
 }
 function sideboard(x, z, r, c, n) {
@@ -708,6 +711,7 @@ function sideboard(x, z, r, c, n) {
       );
     books(-0.488, 0.921, 0.036, 9);
     lamp(0.291, 0.926, 0.023, brass);
+    lean(residence + ':sideboard' + Math.round(x), -0.1, 0.917, -0.17);
     // Down the back, against the skirting.
     lost(0, -0.27, 1.0, 0.04, n * 11 + 5, 2);
   });
@@ -1143,7 +1147,7 @@ function studio(n, s) {
   halls(n, s);
   bed(s * 3.633, -1.632, s, 1.283, c, n + (s > 0 ? 1 : 0));
   runner(s * 2.611, -3.804, 2.683, 2.222, n + (s > 0 ? 3 : 0));
-  if (n !== 11) picture(s * 4.801, 1.895, -3.625, -s * half, artFor(household(n, s)[0]), 0.814, 1.036);
+  if (n !== 11) picture(s * 4.801, 1.895, -3.625, -s * half, () => artFor(household(n, s)[0]), 0.814, 1.036, 'studio' + s);
   coatRack(s * 4.491, -4.651, -s * half, c, 1.105);
   if (n === 1 && s === -1) {
     upright(-4.402, -3.092, half, c);
@@ -1181,7 +1185,7 @@ function twoBedrooms(id, n) {
     runner(1.854 * s, -2.674, 1.875, 1.263, n + (s > 0 ? 3 : 0));
     if ((id + (s > 0 ? 1 : 0)) % 2 === 0) sideboard(3.221 * s, -d + 0.332, 0, hue, n);
     else coatRack(3.499 * s, -d + 0.341, 0, hue);
-    picture(split + s * 0.088, 1.728, -2.028, s * half, artFor(household(n, s)[0]), 0.927, 1.17);
+    picture(split + s * 0.088, 1.728, -2.028, s * half, () => artFor(household(n, s)[0]), 0.927, 1.17, 'room' + s);
     hanging(2.458 * s, -2.314, hue);
   }
   // Pinboard on the hall side belongs to both bedrooms.
@@ -1259,7 +1263,7 @@ function twoBedrooms(id, n) {
   } else if (id === 1) {
     sideboard(3.638, -5.091, 0, c, n);
     for (let i = 0; i < 4; i++)
-      picture(2.957 + i * 0.463, 1.918 + (i % 2) * 0.203, -5.328, 0, artFor(upper[n][i]), 0.367, 0.467);
+      picture(2.957 + i * 0.463, 1.918 + (i % 2) * 0.203, -5.328, 0, () => artFor(upper[n][i]), 0.367, 0.467, 'dining' + i);
   } else {
     archive(3.655, -5.111, 0, n, rt);
   }
@@ -1278,7 +1282,7 @@ function gallery(n, c, title) {
     partition(-1.323, -2.225, half, 4.45, 0xe7ccb2, 0.965);
     partition(-3.085, -4.45, 0, 3.533, 0xe7ccb2);
     sideboard(-3.174, -3.944, 0, c, n);
-    picture(-3.182, 1.875, -4.351, 0, artFor(upper[n][0]), 0.917, 1.174);
+    picture(-3.182, 1.875, -4.351, 0, () => artFor(upper[n][0]), 0.917, 1.174, 'bedroom');
     for (let j = 0; j < 3; j++) {
       const x = -4.103 + j * 0.957;
       picture(
@@ -1286,9 +1290,10 @@ function gallery(n, c, title) {
         1.704 + (j % 2) * 0.241,
         -4.541,
         pi,
-        j % 2 ? sketch(title, c) : artFor(upper[n][0], j),
+        () => (j % 2 ? sketch(title, c) : artFor(upper[n][0], j)),
         0.678,
         0.847,
+        'hall' + j,
       );
     }
   }
@@ -1347,11 +1352,13 @@ function gallery(n, c, title) {
         1.812,
         -1.751 - 0.908 * i,
         -half,
-        i === 1
-          ? sketch(title, c)
-          : artFor(upper[n][i === 0 ? 0 : upper[n].length - 1], i === 2 && upper[n].length === 1 ? 2 : 0),
+        () =>
+          i === 1
+            ? sketch(title, c)
+            : artFor(upper[n][i === 0 ? 0 : upper[n].length - 1], i === 2 && upper[n].length === 1 ? 2 : 0),
         0.711,
         0.951,
+        'east' + i,
       );
   hanging(2.345, -3.297, brass);
   if (n === 8) upright(-0.83, -1.537, half, c);
