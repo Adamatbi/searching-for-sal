@@ -5,10 +5,12 @@ import { mailboxGarden } from './duet-mailbox-garden.js';
 import { airliner } from './duet-airliner.js';
 import { cafeChange } from './duet-cafe-change.js';
 import { bellCufflink } from './duet-bell-cufflink.js';
+import { redGlove } from './duet-red-glove.js';
 
 export function duet() {
   mailboxGarden();
   airliner();
   cafeChange();
   bellCufflink();
+  redGlove();
 }
