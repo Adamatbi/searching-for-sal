@@ -35,6 +35,7 @@ import { goldfish } from './duet-goldfish.js';
 import { yarnBomb } from './duet-yarn-bomb.js';
 import { monarch } from './duet-monarch.js';
 import { postcard } from './duet-postcard.js';
+import { dripMoss } from './duet-drip-moss.js';
 
 export function duet() {
   mailboxGarden();
@@ -71,4 +72,5 @@ export function duet() {
   yarnBomb();
   monarch();
   postcard();
+  dripMoss();
 }
