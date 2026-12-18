@@ -77,6 +77,7 @@ import { cricketParcel } from "./duet-cricket-parcel.js";
 import { treeSign } from "./duet-tree-sign.js";
 import { loneSock } from "./duet-lone-sock.js";
 import { dishNest } from "./duet-dish-nest.js";
+import { chalkWhale } from "./duet-chalk-whale.js";
 
 export function duet() {
   mailboxGarden();
@@ -155,4 +156,5 @@ export function duet() {
   treeSign();
   loneSock();
   dishNest();
+  chalkWhale();
 }
