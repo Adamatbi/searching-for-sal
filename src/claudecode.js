@@ -35,6 +35,7 @@ import { beansNose } from './cc-beans-nose.js';
 import { moonLog } from './cc-moon-log.js';
 import { salAnts } from './cc-sal-ants.js';
 import { perryTransfer } from './cc-perry-transfer.js';
+import { rustStreaks } from './cc-rust-streaks.js';
 
 export function claudecode() {
   alarmClock();
@@ -61,4 +62,5 @@ export function claudecode() {
   moonLog();
   salAnts();
   perryTransfer();
+  rustStreaks();
 }
