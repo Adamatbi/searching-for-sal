@@ -61,6 +61,7 @@ import { beehives } from "./duet-beehives.js";
 import { potholeGarden } from "./duet-pothole-garden.js";
 import { keystoneFace } from "./duet-keystone-face.js";
 import { backSoon } from "./duet-back-soon.js";
+import { fairyLights } from "./duet-fairy-lights.js";
 
 export function duet() {
   mailboxGarden();
@@ -123,4 +124,5 @@ export function duet() {
   potholeGarden();
   keystoneFace();
   backSoon();
+  fairyLights();
 }
