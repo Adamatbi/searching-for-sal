@@ -1,4 +1,5 @@
 import { jackets, topLights, shelfRow, newYork } from './lenox.js';
+import { ladder, lenoxHands, lenoxShelf } from './lenox/hands.js';
 import { club, traps } from './owl.js';
 import { upright } from './ivories.js';
 import { machine, pastry, bentwood, drinks, seam, board } from './espresso.js';
@@ -650,7 +651,7 @@ function books() {
               );
             continue;
           }
-          if (shelfRow(n, j, k, end, h)) continue;
+          if (lenoxShelf(n, j, k, end, h) || shelfRow(n, j, k, end, h)) continue;
           let a = end - 1.005;
           while (a < end - 0.066) {
             const b = rand(0.041, 0.13),
@@ -677,11 +678,7 @@ function books() {
     });
   table(2.54, -2.119, 2.262, 1.153, 0.85);
   newYork();
-  for (const s of [-1, 1])
-    box(-2.482, 1.42, -3.792 + s * 0.335, 0.079, 2.99, 0.065, oak, 'wood', 0, 0, 0.269);
-  for (let k = 0; k < 9; k++)
-    box(-2.117 - k * 0.089, 0.131 + k * 0.321, -3.792, 0.139, 0.048, 0.66, oak, 'wood');
-  solid(-2.451, 1.39, -3.792, 0.776, 2.81, 0.743);
+  ladder();
   for (let i = 0; i < 3; i++) stacks(-2.387, 0.001, -1.1 - i * 0.328, i + 3);
   solid(2.872, 0.281, -6.027, 1.4, 0.562, 1.11);
   solid(2.872, 0.817, -6.495, 1.4, 0.928, 0.231);
@@ -700,6 +697,7 @@ function books() {
   box(2.689, 0.618, -5.844, 0.432, 0.04, 0.301, navy, 'white', 0.31);
   table(1.501, -6.01, 0.537, 0.54, 0.678);
   lamp(1.496, 0.681, -6.062);
+  lenoxHands();
 }
 
 function roof(x, y, z, w, c) {
