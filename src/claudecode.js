@@ -26,6 +26,7 @@ import { theoTape } from './cc-theo-tape.js';
 import { shuttlecock } from './cc-shuttlecock.js';
 import { louTooth } from './cc-lou-tooth.js';
 import { kaySort } from './cc-kay-sort.js';
+import { salRoll } from './cc-sal-roll.js';
 
 export function claudecode() {
   alarmClock();
@@ -43,4 +44,5 @@ export function claudecode() {
   shuttlecock();
   louTooth();
   kaySort();
+  salRoll();
 }
