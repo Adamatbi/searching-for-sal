@@ -410,7 +410,13 @@ function paving() {
         if (!side && j === 1 && k === -3) bluestone();
         else if (side && k === 5 && j === 1) vaultLights(hue);
         else if (end && j === (side ? 0 : 2)) curbFlag(side, k, hue);
-        else box(base + 0.95 + 1.91 * j, -0.053, k * 1.91, 1.9, 0.106, 1.9, hue, 'stone', 0, 0, 0, 'ground');
+        else {
+          // The flag behind the west kerb stops a centimetre short of the
+          // kerb's road face, as the east one does. In one plane the two
+          // fought over every pixel of the kerb.
+          const trim = !side && j === 2 ? 0.01 : 0;
+          box(base + 0.95 + 1.91 * j - trim / 2, -0.053, k * 1.91, 1.9 - trim, 0.106, 1.9, hue, 'stone', 0, 0, 0, 'ground');
+        }
       }
       if (!end) box(side ? 9.72 : 1.58, -0.055, k * 1.91, 0.16, 0.114, 1.9, 0xdad2c1, 'stone');
     }
