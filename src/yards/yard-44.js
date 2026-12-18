@@ -34,7 +34,7 @@ export function pot(r, x, z, size, kind, y = 0, saucer = false) {
     y += 0.004;
   }
   add('cap', x, y + h / 2, z, size * 1.12, h, size * 1.12, c, 'stone', pi);
-  ring(x, y + h - 0.012, z, size * 0.56, 0.11, c, pi / 2);
+  ring(x, y + h - 0.012, z, size * 0.55, size * 0.045, c, pi / 2);
   pole(x, y + h - 0.02, z, size * 0.5, 0.012, 0x3a2b1f, 'stone');
   if (size > 0.2) solid(x, y + h / 2, z, size, h, size);
   const top = y + h - 0.02;
@@ -134,7 +134,7 @@ function deckAndTable() {
   solid(table.x + 0.02, top + 0.23, table.z - 0.72, 0.42, 0.46, 0.42);
   solid(table.x - 0.05, top + 0.23, table.z + 0.74, 0.42, 0.46, 0.42);
   // Beans's water bowl under the table.
-  pole(table.x + 0.1, top + 0.03, table.z + 0.1, 0.09, 0.06, 0x8a9aa2, 'white', 'metal');
+  pole(table.x + 0.1, top + 0.03, table.z + 0.1, 0.09, 0.06, 0x56606a, 'white', 'metal');
   pole(table.x + 0.1, top + 0.05, table.z + 0.1, 0.082, 0.002, 0x5a6a6e, 'white', 'dew');
 }
 
@@ -181,7 +181,7 @@ const eulogy = [
   'I knew Evelyn Glass for four years, and only between six and seven in the morning.',
   'For the first month I didn’t know her name. I had her down as Frank and Beans, which are her dogs, and she had me down as Buster, which was mine.',
   'Truly irreplaceable.',
-  'She was a Rockette for one Christmas, 1961. She said the kicks were nothing. The hard part was the stairs at Radio City in the dark, in heels, with the lights already down.',
+  'She was a Rockette for one Christmas, 1961. She said the kicks were nothing. The hard part was the stairs at Radio City in the dark, in heels, with the house lights already down.',
   'She had a plate in her left ankle from a cab on Seventh Avenue in 1979, and it told her rain a day out, closer than the radio.',
   'When Buster was sick she came up four flights eight six times to give him his drops, because my class ran till nine. She wouldn’t take money. She took a lemon from the bowl.',
   'She could write backward. She did the grocery list on the inside of the M20 window, and Lenny took it down from the sidewalk.',
@@ -206,7 +206,7 @@ function papers() {
       for (const para of eulogy) {
         const out = write(c, para, 68, y, {
           who: 'ken',
-          px: 19.5,
+          px: 19,
           leading: 27,
           width: 470,
           color: ink,
@@ -278,7 +278,7 @@ function tableTop() {
     // A pencil across it, and the first draft balled up.
     line(-0.19, 0.012, -0.11, -0.03, 0.012, -0.05, 0.0035, 0xd9a33a);
     line(-0.03, 0.012, -0.05, -0.018, 0.012, -0.046, 0.0034, 0x2a2622);
-    ball(0.33, 0.035, 0.3, 0.07, 0.06, 0.065, 0xe9dca0, 'white', 'paper');
+    ball(0.33, 0.03, 0.3, 0.06, 0.05, 0.055, 0xe9dca0, 'white', 'paper');
     // The card proof under the glass.
     plane(0.17, 0.003, -0.2, 0.15, 0.1, 0xffffff, 'y44card', -0.3, -pi / 2, 0, 'sign');
     // The glass of red, a third left in it.
@@ -290,9 +290,9 @@ function tableTop() {
     });
     // The bottle, its cork on the table.
     group(0.33, 0, -0.04, 0, () => {
-      pole(0, 0.11, 0, 0.038, 0.22, 0x1d2a20, 'white', 'bottleglass');
+      pole(0, 0.11, 0, 0.038, 0.22, 0x1a2a1c, 'white', 'porcelain');
       add('cap', 0, 0.245, 0, 0.076, 0.05, 0.076, 0x1d2a20, 'white', 0, 0, 0, 'bottleglass');
-      pole(0, 0.3, 0, 0.014, 0.07, 0x1d2a20, 'white', 'bottleglass');
+      pole(0, 0.3, 0, 0.014, 0.07, 0x1a2a1c, 'white', 'porcelain');
       pole(0, 0.325, 0, 0.0155, 0.045, 0x6e1a22, 'white', 'metal');
     });
     pole(0.41, 0.012, -0.09, 0.011, 0.024, 0xc7a874);
@@ -457,7 +457,7 @@ function tap() {
   // The reel, with the hose wound on it and the end trailing.
   group(0.35, 0, -11.35, 0, () => {
     for (const s of [-1, 1]) box(0.22 * s, 0.32, 0, 0.03, 0.62, 0.06, 0x2f4f3a, 'white', 0, 0, 0, 'metal');
-    for (let k = 0; k < 4; k++) ring(0, 0.42, 0, 0.17 + k * 0.012, 0.07, 0x3a6a3a, 0, pi / 2);
+    for (let k = 0; k < 4; k++) ring(0, 0.42, 0, 0.17 + k * 0.014, 0.012, 0x3a6a3a, 0, pi / 2);
   });
   solid(0.35, 0.32, -11.35, 0.5, 0.64, 0.2);
   line(0.35, 0.3, -11.45, 0.2, 0.012, -11.8, 0.012, 0x3a6a3a);
@@ -578,7 +578,7 @@ function smallWorlds() {
     const y = 0.5,
       x = 0.2 * sin(3) + 0.1;
     add('cap', x, y + 0.012, 0.01, 0.022, 0.018, 0.02, 0x8a6a4a, 'white', pi / 2, 0, 0, 'porcelain');
-    for (let k = 0; k < 6; k++) ring(x, y + 0.012, 0.012, 0.004 + k * 0.0018, 0.18, 0x5a3a2a, 0, 0, 'porcelain');
+    for (let k = 0; k < 6; k++) ring(x, y + 0.012, 0.012, 0.004 + k * 0.0018, 0.0007, 0x5a3a2a, 0, 0, 'porcelain');
     ball(x - 0.014, y + 0.002, 0.006, 0.024, 0.008, 0.009, 0x9a8a72, 'white', 'dew');
   });
   // Water standing in a record under a pot by the deck.
