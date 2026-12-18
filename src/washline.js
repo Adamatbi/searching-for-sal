@@ -293,7 +293,7 @@ export function lineWays(p, feet, h, roofY) {
   return (
     passage(p, feet, h, [parapet.x, ladderZ, top()], [-3.27, ladderZ, deck.y], 'Down the fire escape', 'Up the fire escape', 0.12) ??
     passage(p, feet, h, [rail.x, A.z, rail.y], [-2.74, A.z, deck.y], 'Down the railing', 'Climb the railing', 0.12) ??
-    passage(p, feet, h, [B.x - 0.004, B.z, B.y + cord], [15.08, B.z + 0.06, sill.y], 'Up onto the pulley', 'Down onto the sill', 0.1)
+    passage(p, feet, h, [B.x - 0.004, B.z, B.y + cord], [15.08, B.z + 0.06, sill.y], 'Down onto the sill', 'Up onto the pulley', 0.1)
   );
 }
 
