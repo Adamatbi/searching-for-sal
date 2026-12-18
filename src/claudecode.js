@@ -12,7 +12,9 @@
 // so a broken detail must be found and fixed, not skipped.
 
 import { alarmClock } from './cc-alarm-clock.js';
+import { tuningFork } from './cc-tuning-fork.js';
 
 export function claudecode() {
   alarmClock();
+  tuningFork();
 }
