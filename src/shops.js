@@ -94,7 +94,7 @@ function crate(x, y, z, k) {
       0.32,
       0.142,
       0xffefd3,
-      label('cost' + k, ['MACOUN $2', 'PEARS  $1', 'PUMPKINS'][k], '#dec398', '#281d10', 'Georgia', 2.4),
+      label('cost' + k, ['MACOUN $2', 'PEARS  $1', 'PUMPKINS'][k], '#dec398', '#281d10', 'hand:benny at the deli counter:felt', 2.4),
       pi / 2,
       0,
       -0.04,
@@ -532,7 +532,7 @@ function burrow() {
       h = 0.14 + 0.057 * (0.5 + 0.5 * Math.cos(i * 1.2));
     volume(i, x, 0, -0.618, 0.0315, h, 0.14 + 0.01 * Math.cos(i * 3));
   }
-  // A bookshop hold slip on the wall beside the two teacups.
+  // The Association's notice to quit, nailed up beside the two teacups.
   group(-1.503, 0.105, -0.44, pi / 2, () => {
     box(0, 0, 0, 0.355, 0.177, 0.015, 0x734623, 'wood');
     plane(
@@ -544,7 +544,7 @@ function burrow() {
       cream,
       label(
         'hold',
-        'LENOX BOOKS   •   ON HOLD|Mrs. Frisby and the Rats of NIMH|For Min   /   collect after closing',
+        'SHORT LEASE TENANTS’ ASSOCIATION|This bay to be cleared by 1 November.|Minutes of 14 October, item 3.   O. Pell, Sec.',
         '#ffe8b7',
         '#312017',
         'Georgia',

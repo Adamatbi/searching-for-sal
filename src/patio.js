@@ -241,7 +241,7 @@ function play() {
         0.705,
         0.392,
         cream,
-        label('rocket', 'MISSION  3|O T I S    TO   MARS|Crew needed!', '#f3c369', '#772114', 'Arial', 1.85),
+        label('rocket', 'MISSION  3|PILOT ROBIN    ENGINEER LOU|LAUNCH SAT. 10 A.M.', '#f3c369', '#772114', 'Arial', 1.85),
         0,
         0,
         0,

@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import { pendulum, pedals } from './homes/afterwork.js';
 import { seamKit } from './homes/family.js';
 import { schooner } from './homes/river.js';
@@ -48,12 +49,12 @@ function letter(id) {
     c.arc(421, 60, 34, 0, 7);
     c.stroke();
     c.fillStyle = '#283148';
-    c.font = 'italic 28px Georgia';
+    c.font = hand('sal', 30);
     c.rotate(-0.04);
     c.fillText('Dear ' + name + ',', 26, 101);
     c.fillText(a, 24, 156, 440);
     c.fillText(b, 25, 198, 440);
-    c.font = 'italic bold 38px Georgia';
+    c.font = hand('sal', 40);
     c.fillText('Sal', 337, 279);
   });
 }
@@ -177,7 +178,7 @@ function portrait() {
       c.fillStyle = j % 2 ? '#faf5de12' : '#2a193418';
       c.fillRect((j * 257) % 447, (j * j * 439) % 551, 9, 4);
     }
-    c.font = 'italic 25px Georgia';
+    c.font = hand('iris', 25, 'felt');
     c.fillStyle = '#feeba4';
     c.fillText('Iris', 359, 506);
   });
@@ -211,10 +212,11 @@ function entry(id, accent) {
       c.fillStyle = '#243432';
       c.fillRect(0, 0, w, h);
       c.fillStyle = '#ffe697';
-      c.font = 'bold 34px Georgia';
+      const who = ['ruth', 'lou', 'iris', 'sol', 'mina', 'june', 'artie', 'ed'][id];
+      c.font = hand(who, 34, 'chalk');
       c.fillText(titles[id], 26, 58, 332);
       c.fillRect(22, 76, 337, 2);
-      c.font = 'italic 29px Georgia';
+      c.font = hand(who, 29, 'chalk');
       jobs[id].forEach((s, k) => {
         c.fillStyle = k === 2 ? '#e8aa84' : '#f4e9c8';
         c.fillText(s, 54, 129 + k * 54, 298);

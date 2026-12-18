@@ -31,19 +31,19 @@ import {
 } from './render.js';
 import { brass, iron, cream, red, glow, steam, label } from './block.js';
 export const streetHides = [
-  ['With the little basil pot in the tree bed near the café', 1.168, -10.518],
-  ['With the daffodil bulbs near the record shop', 1.081, 13.122],
-  ['Among the bundle straps at the tree by the newsstand', 10.49, 2.581],
-  ['By the fallen sparrow’s nest on the clock shop side', 10.711, -16.477],
-  ['Beside the tiny pumpkins across from the coffee shop', 10.484, -6.765],
-  ['By the paper boat across from the record shop', 10.767, 9.547],
-  ['By the snail garden at the tree past the bicycle', 0.491, -0.46],
-  ['Behind the loose slat on the pumpkin crate by the record shop', 0.745, 10.75],
-  ['On the violet vault lights by the toy shop', 12.407, 9.553],
-  ['By the broken string of pearls below the red coupe', ...nextTo('cherry', -0.425, 0.655)],
-  ['By the loose film under the wagon with luggage on top', ...nextTo('unit', -0.22, 0.413)],
-  ['Beside the oil pan on the dark car ahead of the cab', ...nextTo('estate', 0.24, -1.18)],
-  ['Next to the spilled letters by the southern hydrant', 1.18, 6.299],
+  ['By the basil pot in the tree bed north of Village Coffee', 1.168, -10.518],
+  ['Among the daffodil bulbs in the tree bed outside Side B', 1.081, 13.122],
+  ['Among the bundle straps in the tree bed by the newsstand', 10.49, 2.581],
+  ['By the fallen sparrow’s nest outside Brass & Bell', 10.711, -16.477],
+  ['By the pumpkins in the tree bed across from Village Coffee', 10.484, -6.765],
+  ['By the paper boat in the tree bed outside Tiny Town', 10.767, 9.547],
+  ['Among the snails in the tree bed north of the bicycle', 0.491, -0.46],
+  ['Behind the loose slat of the pumpkin crate outside Side B', 0.745, 10.75],
+  ['On the glass vault lights in the sidewalk outside 45', 12.407, 9.553],
+  ['By the broken string of pearls under the red coupe', ...nextTo('cherry', -0.425, 0.655)],
+  ['By the dropped film under the film unit’s wagon', ...nextTo('unit', -0.22, 0.413)],
+  ['Under the oil pan of the dark car parked ahead of his cab', ...nextTo('estate', 0.24, -1.18)],
+  ['In the spilled mail by the hydrant toward Charles Street', 1.18, 6.299],
 ];
 const black = 0x1a1a19,
   nickel = 0xb5b1aa;
@@ -256,7 +256,7 @@ function hydrant(x, z) {
       0,
       -0.12,
     );
-    plane(0, 0.263, 0.16, 0.134, 0.04, cream, label('water', 'WATER • 1934', null, '#f8c374', 'Arial', 4.8));
+    plane(0, 0.263, 0.16, 0.134, 0.04, cream, label('water', 'A.P. SMITH • 1934', null, '#f8c374', 'Arial', 4.8));
   });
 }
 

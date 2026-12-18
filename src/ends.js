@@ -172,7 +172,7 @@ function shoot() {
         'NIGHT FARE   /   16 MM|SCENE 37B     TAKE 6|SAL LEAVES THE METER ON',
         '#151617',
         cream,
-        'Arial',
+        'hand:script supervisor:chalk',
         1.75,
       ),
       0,
