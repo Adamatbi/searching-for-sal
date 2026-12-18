@@ -87,6 +87,7 @@ import { squirrelBank } from "./duet-squirrel-bank.js";
 import { piePulley } from "./duet-pie-pulley.js";
 import { snowGlobe } from "./duet-snow-globe.js";
 import { walkDance } from "./duet-walk-dance.js";
+import { grateMuseum } from "./duet-grate-museum.js";
 
 export function duet() {
   mailboxGarden();
@@ -175,4 +176,5 @@ export function duet() {
   piePulley();
   snowGlobe();
   walkDance();
+  grateMuseum();
 }
