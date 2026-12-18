@@ -73,7 +73,7 @@ cell('pan400', 1.5, (c, w, h) => lines(c, w, h, print, ['PAN 400', ['36 EXP   â€
 // The deli man's grease pencil on butcher paper: what, how much, the sum.
 const deli = (key, what, lb, per) =>
   cell('deli-' + key, 1.5, (c, w, h) =>
-    lines(c, w, h, hand('benny at the deli counter', '#', 'bold'), [what, lb + ' lb   ' + (parseFloat(lb) * per).toFixed(2)]),
+    lines(c, w, h, hand('benny at the deli counter', '#', 'grease'), [what, lb + ' lb   ' + (parseFloat(lb) * per).toFixed(2)]),
   );
 deli('turkey', 'turkey roll', '.52', 13.99);
 deli('ham', 'boiled ham', '.50', 11.49);

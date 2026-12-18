@@ -3,9 +3,12 @@
 import { canvas, textures, plane, box, group, pi, line, ring, pole, ball, add } from '../render.js';
 import { variation } from '../street-trees.js';
 import { stains, ellipse } from '../printshop.js';
+import { hand, typed, whose } from '../handwriting.js';
 export const leaf = -pi / 2;
 const shade = ['#fbedd2', '#faecc8', '#f9f6e8', '#f7df9a', '#d1e1de', '#eee6d6', '#e1ded1', '#faebdf'];
-export function sheet(key, header, copy, style = 0, draw) {
+// Styles 1, 2 and 5 are typed or printed; the others are written in the
+// hand of `who` (a key as for hand()), or of whoever whose() finds.
+export function sheet(key, header, copy, style = 0, draw, who) {
   const name = 'folio-' + key;
   if (textures[name]) return name;
   const seed = [...key].reduce((v, c) => (v * 31 + c.charCodeAt(0)) | 0, 19);
@@ -17,7 +20,8 @@ export function sheet(key, header, copy, style = 0, draw) {
     (c, w, h) => {
       const r = variation(seed),
         print = style === 1 || style === 2 || style === 5,
-        ink = ['#2c4458', '#392d27', '#162c43', '#273041', '#162b42', '#2b2721', '#443c42', '#59273d'][style];
+        ink = ['#2c4458', '#392d27', '#162c43', '#273041', '#162b42', '#2b2721', '#443c42', '#59273d'][style],
+        writer = who ?? whose(key, copy);
       c.fillStyle = shade[style];
       c.fillRect(0, 0, w, h);
       const washed = c.createLinearGradient(0, 0, w * 0.771, h);
@@ -43,16 +47,12 @@ export function sheet(key, header, copy, style = 0, draw) {
         c.strokeRect(21, 21, w - 42, h - 42);
       }
       c.fillStyle = style === 2 || style === 5 ? '#fff7d8' : print ? '#8b3325' : ink;
-      c.font = print ? 'bold 49px Georgia' : style === 6 ? 'bold 42px Courier' : 'italic bold 48px Georgia';
+      c.font = print ? 'bold 49px Georgia' : style === 6 ? typed(42) : hand(writer, 50);
       c.fillText(header, 49, 74, 620);
       const dy = Math.min(72, 407 / lines.length);
       c.fillStyle = ink;
       let size = Math.min(dy * 0.79, 54);
-      c.font =
-        (print ? 'bold ' : 'italic ') +
-        size +
-        'px ' +
-        (style === 1 ? 'Courier' : style === 2 ? 'Arial' : 'Georgia');
+      c.font = style === 1 ? typed(size) : print ? 'bold ' + size + 'px ' + (style === 2 ? 'Arial' : 'Georgia') : hand(writer, size);
       lines.forEach((line, i) => {
         c.save();
         c.translate(56 + (print ? 0 : r(-8, 10)), 123 + dy * (i + 0.61));
@@ -97,12 +97,12 @@ export function sheet(key, header, copy, style = 0, draw) {
   );
   return name;
 }
-export function note(key, x, y, z, w, ry, header, copy, style = 0, draw) {
+export function note(key, x, y, z, w, ry, header, copy, style = 0, draw, who) {
   const h = w * 0.783;
   box(x, y + 0.0006, z, w, 0.0012, h, 0xe7d6b8, 'white', ry);
-  plane(x, y + 0.00128, z, w, h, 0xffffff, sheet(key, header, copy, style, draw), ry, leaf, 0, 'sign');
+  plane(x, y + 0.00128, z, w, h, 0xffffff, sheet(key, header, copy, style, draw, who), ry, leaf, 0, 'sign');
 }
-export function pinned(key, x, y, z, w, yaw, header, copy, style = 0, angle = 0, draw) {
+export function pinned(key, x, y, z, w, yaw, header, copy, style = 0, angle = 0, draw, who) {
   group(
     x,
     y,
@@ -110,7 +110,7 @@ export function pinned(key, x, y, z, w, yaw, header, copy, style = 0, angle = 0,
     yaw,
     () => {
       box(0, 0, 0, w, w * 0.783, 0.0014, 0xead7b4);
-      plane(0, 0, 0.00078, w, w * 0.783, 0xffffff, sheet(key, header, copy, style, draw), 0, 0, 0, 'sign');
+      plane(0, 0, 0.00078, w, w * 0.783, 0xffffff, sheet(key, header, copy, style, draw, who), 0, 0, 0, 'sign');
       line(0, w * 0.349, 0, 0, w * 0.349, 0.006, 0.0031, 0x888c89);
       ball(0, w * 0.35, 0.006, 0.009, 0.01, 0.008, 0xc35238);
     },
@@ -129,7 +129,7 @@ export function envelope(x, y, z, yaw, to, color = 0xf1dcb4) {
       canvas(id, 574, 291, (c, w, h) => {
         c.fillStyle = '#f2e1bc';
         c.fillRect(0, 0, w, h);
-        c.font = 'italic 34px Georgia';
+        c.font = hand('letter to ' + to, 34);
         c.fillStyle = '#34475a';
         c.fillText(to, 85, 156, 383);
         c.font = '21px Courier';

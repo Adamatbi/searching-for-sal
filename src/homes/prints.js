@@ -1,3 +1,4 @@
+import { hand } from '../handwriting.js';
 // Iris hangs the five impressions to dry above the paint box. Dee
 // takes the same walk with a camera and sees five quite different things.
 import * as T from 'three';
@@ -44,18 +45,18 @@ function edition(i, x, y, z, w) {
     (c, W, H) => {
       c.fillStyle = '#ede4ce';
       c.fillRect(0, 0, W, H);
-      ink(c, '#514c43', 'italic 23px Georgia', '2 / 5', 9, 47, 56);
+      ink(c, '#514c43', hand('iris', 23, 'pencil'), '2 / 5', 9, 47, 56);
       ink(
         c,
         '#393c36',
-        'italic 23px Georgia',
+        hand('iris', 23, 'pencil'),
         ['Last Show', 'North River', 'Soho', 'Stars', 'Garment'][i],
         90,
         48,
         153,
       );
       c.rotate(-0.043);
-      ink(c, '#4b4c41', 'italic 25px cursive', 'I. Mora', 260, 64, 119);
+      ink(c, '#4b4c41', hand('iris', 25, 'pencil'), 'I. Mora', 260, 64, 119);
     },
     false,
     29900,
@@ -98,7 +99,7 @@ function back(w, h, i) {
     0.029,
     '#d3a96e',
     '#413329',
-    'cursive',
+    'hand:iris:pencil',
   );
 }
 export function iris() {

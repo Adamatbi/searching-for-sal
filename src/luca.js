@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 // Wood fire, eight cuts. The dough rises at the rim and pulls back
 // at each cut. The same radial sections hold cheese, sauce and crust.
 import * as T from 'three';
@@ -525,7 +526,7 @@ export function makeLine() {
         0.06,
         '#ffebc6',
         '#1e2d31',
-        'Courier',
+        'hand:luca:felt',
         0,
         -0.041,
       );
@@ -555,7 +556,7 @@ export function wallMemories() {
       () => {
         box(0, 0, 0, 0.269, 0.319, 0.009, porcelain);
         photograph([15, 6, 7, 8, 13, 10][i], 0, 0.021, 0.006, 0.245);
-        sign('lucaSigned' + i, guests[i], 0, -0.124, 0.006, 0.243, 0.047, '#fff3de', '#362927', 'cursive');
+        sign('lucaSigned' + i, guests[i], 0, -0.124, 0.006, 0.243, 0.047, '#fff3de', '#362927', 'hand:' + guests[i]);
         pole(0, 0.141, 0.01, 0.006, 0.011, brass);
       },
       1,
@@ -666,16 +667,16 @@ export function pizzaBoard() {
       c.strokeRect(36, 34, W - 72, H - 68);
       c.textBaseline = 'alphabetic';
       c.textAlign = 'left';
-      c.font = 'italic bold 96px Georgia';
+      c.font = hand('luca', 96, 'chalk');
       c.fillText('Luca’s', 78, 138);
-      c.font = 'bold 30px Georgia';
+      c.font = hand('luca', 30, 'chalk');
       c.fillText('P I Z Z E R I A', 402, 98);
-      c.font = 'italic 27px Georgia';
+      c.font = hand('luca', 27, 'chalk');
       c.fillText('wood fire since 1967  ·  47 Hudson Street', 402, 138);
       c.textAlign = 'right';
-      c.font = 'bold 34px Georgia';
+      c.font = hand('luca', 34, 'chalk');
       c.fillText('CASH ONLY', W - 80, 100);
-      c.font = 'italic 25px Georgia';
+      c.font = hand('luca', 25, 'chalk');
       c.fillText('pies to go, allow fifteen minutes', W - 80, 138);
       c.fillRect(78, 162, W - 156, 3);
       const wide = 348,
@@ -685,11 +686,11 @@ export function pizzaBoard() {
       const head = (title, note) => {
         y += 18;
         c.textAlign = 'left';
-        c.font = 'bold 31px Georgia';
+        c.font = hand('luca', 31, 'chalk');
         c.fillText(title, x, y);
         if (note) {
           c.textAlign = 'right';
-          c.font = 'italic 22px Georgia';
+          c.font = hand('luca', 22, 'chalk');
           c.fillText(note, x + wide, y);
         }
         c.fillRect(x, y + 10, wide, 2);
@@ -697,7 +698,7 @@ export function pizzaBoard() {
       };
       const row = (item, price, second) => {
         c.textAlign = 'left';
-        c.font = (item.startsWith(' ') ? 'italic 23px' : '26px') + ' Georgia';
+        c.font = hand('luca', item.startsWith(' ') ? 23 : 26, 'chalk');
         c.fillText(item, x, y);
         if (price) {
           const from = x + c.measureText(item).width + 10;
@@ -789,9 +790,9 @@ export function pizzaBoard() {
       c.lineWidth = 2;
       c.strokeRect(x - 10, y - 30, wide + 20, 278);
       c.textAlign = 'center';
-      c.font = 'bold 27px Georgia';
+      c.font = hand('mara', 27, 'chalk');
       c.fillText('THIS WEEK', x + wide / 2, y + 8);
-      c.font = 'italic 24px Georgia';
+      c.font = hand('mara', 24, 'chalk');
       [
         'Softball Thursday at Pier 40.',
         'Anybody in a Hudson jersey',
@@ -819,7 +820,7 @@ export function pizzaBoard() {
         c.stroke();
       }
       c.textAlign = 'left';
-      c.font = 'italic 23px Georgia';
+      c.font = hand('mara', 23, 'chalk');
       c.fillText('Telephone  CHelsea 2-0147', x - 4, y + 322);
       c.fillText('Ask for Mara.', x - 4, y + 354);
     },

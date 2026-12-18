@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import { pierMatch } from './pier-match.js';
 import { scarf } from './pavement-cafe.js';
 // Furthest chair faces down the block. The keyboard and seated rig share
@@ -185,13 +186,13 @@ function puzzleCorner() {
     c.textAlign = 'center';
     c.fillStyle = '#292225';
     c.rotate(-0.025);
-    c.font = 'italic bold 40px Georgia';
+    c.font = hand('manny', 40);
     c.fillText('Sleeping outside.', w / 2 - 6, 66);
-    c.font = 'bold 31px Arial';
+    c.font = hand('manny', 32);
     c.fillText('Know of a room for rent?', w / 2 - 3, 120);
     c.fillText('Please ask for Manny.', w / 2 - 3, 165);
     c.fillStyle = '#573528';
-    c.font = 'italic 26px Georgia';
+    c.font = hand('manny', 27);
     c.fillText('Thank you, neighbors.', w / 2 - 4, 218);
   });
   canvas('chessPage', 512, 356, (c, w, h) => {

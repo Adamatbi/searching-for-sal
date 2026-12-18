@@ -21,27 +21,27 @@
 //
 // docs/fonts.md names the faces, their designers and their licences.
 
-// Each face: the scale that brings its small letters to 0.48 em (less where
-// its loops are tall or its letters wide), whether its letters join, and a
-// stroke to add where the drawing is thin. Measured from the files in
-// art/fonts.
+// Each face: the scale that brings its small letters to about 0.48 em
+// (a little more for the thin, light hands, so they read; less where loops
+// are tall or letters wide), whether its letters join, and a stroke to add
+// where the drawing is thin. Measured from the files in art/fonts.
 const faces = {
-  ReenieBeanie: [1.33, 0, 0.006], // a fast ballpoint scrawl
-  NothingYouCouldDo: [1.05, 0, 0.004], // hurried, leaning hard
-  Zeyada: [1.25, 0, 0.006], // quick and educated, half joined
+  ReenieBeanie: [1.3, 0, 0.006], // a fast ballpoint scrawl
+  NothingYouCouldDo: [1.02, 0, 0.004], // hurried, leaning hard
+  Zeyada: [1.2, 0, 0.006], // quick and educated, half joined
   Kalam: [0.94, 0, 0], // an everyday pen, easy to read
-  ArchitectsDaughter: [1.07, 0, 0.004], // a draughtsman's lettering
-  CedarvilleCursive: [1.13, 1, 0.004], // a neat clerk's cursive
+  Caveat: [1.24, 0, 0], // a quick modern hand, half joined
+  ArchitectsDaughter: [1.04, 0, 0.004], // a draughtsman's lettering
+  CedarvilleCursive: [1.13, 1, 0.004], // a clerk's looped cursive
   PlaywriteUSTrad: [0.91, 1, 0], // school cursive of the Palmer kind
-  LaBelleAurore: [1.08, 1, 0.006], // an old looping letter hand
+  LaBelleAurore: [1.04, 1, 0.006], // an old looping letter hand
   PermanentMarker: [0.8, 0, 0], // a felt marker, capitals
   JustMeAgainDownHere: [1.39, 0, 0.004], // a tradesman's mixed capitals
-  Schoolbell: [1.1, 0, 0], // a child's printing
+  Schoolbell: [1.06, 0, 0], // a child's printing
   SquarePeg: [1.36, 0, 0.008], // tall, fine, sure of itself
-  Solitreo: [0.98, 0, 0], // a slanted pen with old figures
-  ShadowsIntoLight: [0.89, 0, 0.004], // tall tidy printing
-  Meddon: [0.87, 1, 0], // a steel nib of the 1880s
-  ZenKurenaido: [1.14, 0, 0.012], // careful separate letters
+  Solitreo: [1.02, 0, 0], // a slanted pen with old figures
+  ShadowsIntoLight: [0.98, 0, 0.004], // tall narrow printing
+  PatrickHand: [1.12, 0, 0], // careful separate letters
   SpecialElite: [0.98, 0, 0], // the typewriter
 };
 const keys = 'SpecialElite';
@@ -59,85 +59,120 @@ const tools = {
   crayon: [0.76, 0.05, 0.5, 0.045],
 };
 
-// The 36 residents: face, usual tool, size, lean (radians, forward is
-// positive), how unruly (0 a drawing office, 1 a child), and the letter C
-// for those who write in capitals.
+// The 36 residents (file names in docs/people): face, usual tool, size,
+// lean (radians, forward is positive), how unruly (0 a drawing office, 1
+// a child), and C for those who write in capitals. Chosen from the
+// portraits: age first (the oldest learned a school cursive, the children
+// print), then trade.
 const residents = {
   // 44
-  ruth: ['PlaywriteUSTrad', 'fountain', 0.94, 0.05, 0.3], // the oldest tenant: the cursive her school taught
-  architect: ['ArchitectsDaughter', 'pencil', 0.92, 0, 0.14, 'C'], // Clara letters as she does on a drawing
-  theo: ['ZenKurenaido', 'pencil', 0.9, 0.07, 0.42], // tide-pool counts in a field book
-  ken: ['ZenKurenaido', 'fountain', 0.86, 0, 0.12], // sets type by hand and writes like it
-  zoe: ['NothingYouCouldDo', 'pencil', 0.94, 0.04, 0.5], // an accompanist marking a score between auditions
+  ruth: ['PlaywriteUSTrad', 'fountain', 0.94, 0.06, 0.3], // the oldest tenant: the Palmer cursive her school drilled
+  architect: ['ArchitectsDaughter', 'pencil', 0.92, 0, 0.12, 'C'], // Clara letters as she does on a drawing
+  theo: ['Caveat', 'pencil', 0.98, 0.06, 0.42], // sound effects and cue sheets, fast
+  ken: ['PatrickHand', 'pen', 0.96, 0, 0.12], // sets type by hand and prints like it
+  zoe: ['NothingYouCouldDo', 'pencil', 0.94, 0.05, 0.5], // an audition pianist marking a score on the move
   // 45
-  lou: ['JustMeAgainDownHere', 'pencil', 1.08, 0, 0.5], // a rigger with a flat pencil
-  joe: ['ReenieBeanie', 'pen', 1, 0.03, 0.55], // a father with one hand free
-  sun: ['ShadowsIntoLight', 'pen', 0.96, 0.02, 0.3], // labels negatives and model parts
-  littlelou: ['Schoolbell', 'pencil', 1.2, -0.02, 0.95], // eight years old
-  robin: ['Schoolbell', 'felt', 1.06, -0.06, 0.62], // the twin who uses a ruler
-  park: ['ZenKurenaido', 'pen', 0.9, 0, 0.2], // every letter made separately and with care
+  lou: ['JustMeAgainDownHere', 'pencil', 1.04, 0.02, 0.46], // Lou Byrne: a working man's pencil, mixed capitals
+  joe: ['ReenieBeanie', 'pen', 1, 0.04, 0.55], // a father with a baby on one arm
+  sun: ['ShadowsIntoLight', 'pen', 0.96, 0.02, 0.3], // labels the backs of photographs
+  littlelou: ['Schoolbell', 'pencil', 1.16, -0.03, 0.95], // eight years old
+  robin: ['Schoolbell', 'felt', 1.08, -0.05, 0.66], // the other twin, who rules lines first
+  park: ['PatrickHand', 'pen', 1, 0.02, 0.24], // Mrs Park: every Latin letter made separately and with care
   // 46
-  iris: ['Zeyada', 'pencil', 1.1, 0.06, 0.5], // a painter signing in soft pencil
-  imani: ['SquarePeg', 'fountain', 1, 0.03, 0.1], // writes on cakes for a living
-  jules: ['ReenieBeanie', 'pen', 0.88, 0.1, 0.62], // a nurse charting at four in the morning
-  fern: ['Solitreo', 'fountain', 0.88, 0.02, 0.18], // captions under botanical plates
+  iris: ['Zeyada', 'pencil', 1.08, 0.06, 0.48], // a cover painter signing in soft pencil
+  imani: ['SquarePeg', 'fountain', 1, 0.03, 0.12], // writes names on cakes for a living
+  jules: ['ReenieBeanie', 'pen', 0.9, 0.1, 0.62], // a night nurse charting at four in the morning
+  fern: ['Solitreo', 'fountain', 0.9, 0.02, 0.16], // captions under botanical plates
   // 47
-  sol: ['Solitreo', 'pen', 0.84, -0.02, 0.2], // a watchmaker: small and exact
-  bea: ['ShadowsIntoLight', 'felt', 1.1, -0.03, 0.5], // a girl who signals with flags
-  otis: ['JustMeAgainDownHere', 'pen', 0.96, 0.05, 0.42], // boat repairs, written estimates
-  vera: ['LaBelleAurore', 'pen', 1, 0.08, 0.32], // retired from the ferry: charts and flags
+  sol: ['Solitreo', 'pen', 0.88, -0.02, 0.24], // an old cab driver with a watchmaker's patience
+  bea: ['ShadowsIntoLight', 'felt', 1.1, -0.04, 0.62], // a girl who signals with flags
+  otis: ['JustMeAgainDownHere', 'pencil', 0.98, 0.05, 0.4], // a boat carpenter's flat pencil
+  vera: ['LaBelleAurore', 'pen', 1, 0.09, 0.32], // retired from the ferry after forty years
   // 48
-  mina: ['LaBelleAurore', 'fountain', 0.9, 0.02, 0.22], // a tailor of the old school
-  ari: ['Kalam', 'pen', 1, 0.03, 0.36], // fingering and lesson times
+  mina: ['LaBelleAurore', 'fountain', 0.92, 0.03, 0.2], // an old tailor's letter hand
+  ari: ['Kalam', 'pen', 1, 0.03, 0.36], // a cake order, a set list
   luis: ['SquarePeg', 'pen', 1.04, 0.06, 0.34], // a cellist's long strokes
-  celeste: ['CedarvilleCursive', 'pencil', 0.96, 0.04, 0.3], // measurements at a fitting
+  celeste: ['CedarvilleCursive', 'pencil', 0.96, 0.04, 0.28], // measurements at a fitting
   // 49
   june: ['NothingYouCouldDo', 'pencil', 1, 0.07, 0.46], // lead sheets, fast
   kay: ['ArchitectsDaughter', 'felt', 0.94, 0, 0.2], // a printer's layout hand
   rosie: ['PermanentMarker', 'felt', 1, 0, 0.3, 'C'], // picket signs
-  hal: ['ReenieBeanie', 'pencil', 1.06, 0.05, 0.7], // a newspaperman's stub of yellow pencil
+  hal: ['Caveat', 'pencil', 1.02, 0.08, 0.6], // a copy desk's yellow pencil
   mel: ['Zeyada', 'fountain', 0.98, 0.08, 0.36], // the crossword, in ink
   // 50
-  artie: ['PlaywriteUSTrad', 'pen', 1.02, 0.09, 0.55], // trip sheets for forty years, then fiction
-  gia: ['CedarvilleCursive', 'pen', 1, 0, 0.26], // chess scores and letters to the editor
-  gita: ['Solitreo', 'pen', 1, 0.07, 0.4], // advice taken in writing
-  dee: ['NothingYouCouldDo', 'felt', 0.9, 0.02, 0.4], // captions on the backs of prints
+  artie: ['PlaywriteUSTrad', 'pen', 1.02, 0.09, 0.5], // trip sheets in the Checker days
+  gia: ['CedarvilleCursive', 'pen', 1, 0.02, 0.24], // an old chess teacher's letters to the editor
+  gita: ['Caveat', 'pen', 1, 0.05, 0.36], // advice taken in writing
+  dee: ['NothingYouCouldDo', 'felt', 0.92, 0.02, 0.4], // captions on the backs of prints
   // 51
-  ed: ['Kalam', 'pen', 0.92, 0, 0.18, 'C'], // train orders: capitals, nothing to misread
-  lights: ['PermanentMarker', 'felt', 0.84, -0.04, 0.42], // Dario, a lighting student, on tape
+  ed: ['Kalam', 'pen', 0.92, 0, 0.16, 'C'], // train orders: capitals, nothing to misread
+  lights: ['PermanentMarker', 'felt', 0.94, -0.04, 0.42], // Dario, a lighting student, on tape
   nina: ['ShadowsIntoLight', 'pen', 1, 0.07, 0.4], // counts and call times
-  asha: ['Kalam', 'fountain', 0.88, 0.02, 0.16], // an observing log
+  asha: ['Kalam', 'pencil', 0.9, 0.02, 0.18], // an observing log
 };
 // Other people whose writing turns up on the block, and other names for
 // the residents.
 const others = {
   sal: ['ReenieBeanie', 'pen', 1.04, 0.08, 0.5], // trip sheets on a clipboard
-  luca: ['CedarvilleCursive', 'chalk', 1, 0.03, 0.3],
+  luca: ['Kalam', 'chalk', 1.04, 0.02, 0.3], // the slate at 47
   manny: ['PermanentMarker', 'felt', 0.96, 0.03, 0.5],
   al: ['JustMeAgainDownHere', 'pen', 0.95, 0.03, 0.5],
   brannigan: ['JustMeAgainDownHere', 'pen', 1, 0, 0.36, 'C'], // the superintendent's log
   pell: ['CedarvilleCursive', 'fountain', 0.82, 0.05, 0.1], // O. Pell, Sec.
-  lantos: ['Meddon', 'fountain', 0.9, 0, 0.2], // Dr. Imre Lantos
-  carmody: ['Meddon', 'fountain', 1, 0.02, 0.26], // the builder, 1888
+  lantos: ['LaBelleAurore', 'fountain', 0.84, 0.02, 0.16], // Dr. Imre Lantos, clock repairs
+  carmody: ['PlaywriteUSTrad', 'fountain', 1, 0.04, 0.2], // the builder, 1888
   auerbach: ['PlaywriteUSTrad', 'pencil', 0.96, 0.06, 0.3],
   morales: ['PlaywriteUSTrad', 'pen', 0.9, 0.08, 0.3], // E. Morales, inspector, 1953
   frances: ['LaBelleAurore', 'pen', 1.04, 0.1, 0.44],
   eva: ['PlaywriteUSTrad', 'pen', 0.96, 0.04, 0.38],
   lucy: ['ArchitectsDaughter', 'felt', 1, 0.02, 0.3], // Sol's daughter paints scenery
   ellie: ['ShadowsIntoLight', 'pen', 1, 0.04, 0.4], // Hal's daughter, grown
+  dot: ['CedarvilleCursive', 'pen', 1, 0.07, 0.36], // Celeste's sister
+  'lost wallet': ['Caveat', 'felt', 1, 0.03, 0.4], // the reward bill on the lamp posts
+  'lost cat': ['PermanentMarker', 'felt', 0.96, 0.02, 0.45],
   clara: 'architect',
   dario: 'lights',
   'mrs park': 'park',
   halmoni: 'park',
+  grandma: 'park',
   'lou byrne': 'lou',
   'lou park': 'littlelou',
 };
+// Who wrote the notes of src/homes/post.js, by their key, where the paper
+// does not say. A note not named here is given to the resident whose name
+// it is signed with, or else a hand of its own.
+const notes = {
+  ruthEdit: 'ruth', missingPearl: 'mina', artieMemo: 'artie', solLost: 'sol', form19: 'ed', rosieP: 'rosie',
+  gambit: 'gia', sujeonggwa: 'park', bday: 'littlelou', parksRoof: 'robin', selvedge: 'park', rubberBand: 'lou',
+  cornerM: 'celeste', dearA: 'celeste', cityHallRain: 'ari', birdFriday: 'asha', docket: 'jules', order: 'imani',
+  proofEdit: 'hal', sixth: 'mel', green: 'hal', contact4: 'dee', exposures: 'gia', ferryKid: 'otis', snaps: 'bea',
+  rubato: 'nina', short1: 'lou', short2: 'eva', short3: 'sol', short4: 'dot', short7: 'ed senior', tides44: 'theo',
+  veraRest: 'vera', peas: 'lights', rehearse: 'nina', picketVote: 'rosie', pearls: 'dot',
+};
+// Signatures and salutations name the writer: the resident whose first
+// name stands alone at the end of a note.
+const firsts = {
+  clara: 'architect', theo: 'theo', ken: 'ken', zoe: 'zoe', joe: 'joe', sun: 'sun', robin: 'robin', iris: 'iris',
+  imani: 'imani', jules: 'jules', fern: 'fern', sol: 'sol', bea: 'bea', otis: 'otis', vera: 'vera', mina: 'mina',
+  ari: 'ari', luis: 'luis', celeste: 'celeste', june: 'june', kay: 'kay', rosie: 'rosie', hal: 'hal', mel: 'mel',
+  artie: 'artie', gia: 'gia', gita: 'gita', dee: 'dee', ed: 'ed', dario: 'lights', nina: 'nina', asha: 'asha',
+  ruth: 'ruth', lou: 'lou', sal: 'sal', luca: 'luca',
+};
+// The writer of a note: the table above, then a signature in the last
+// line, then the key itself (which hashes to a hand of its own).
+export function whose(key, text = '') {
+  if (notes[key]) return notes[key];
+  const last = String(text).split(/\||\n/).filter((l) => l.trim()).pop() || '';
+  const sig = last.match(/(?:^|\s{2,}|[—–-]\s*)([A-Z][a-z]+)(?:\s+[A-Z][a-z]+)?\.?\s*$/);
+  if (sig && firsts[sig[1].toLowerCase()]) return firsts[sig[1].toLowerCase()];
+  return 'note ' + key;
+}
 // Any other writer takes one of these, by what the key says about them:
 // a year, a trade, a child.
-const anyone = ['ReenieBeanie', 'NothingYouCouldDo', 'Zeyada', 'Kalam', 'CedarvilleCursive', 'Solitreo', 'ShadowsIntoLight', 'ZenKurenaido', 'SquarePeg', 'JustMeAgainDownHere', 'LaBelleAurore'];
-const longAgo = ['Meddon', 'PlaywriteUSTrad', 'LaBelleAurore', 'CedarvilleCursive'];
-const midCentury = ['PlaywriteUSTrad', 'LaBelleAurore', 'CedarvilleCursive', 'JustMeAgainDownHere', 'Solitreo'];
-const trades = ['JustMeAgainDownHere', 'ReenieBeanie', 'Kalam'];
+const anyone = ['ReenieBeanie', 'NothingYouCouldDo', 'Zeyada', 'Kalam', 'Caveat', 'CedarvilleCursive', 'Solitreo', 'ShadowsIntoLight', 'PatrickHand', 'SquarePeg', 'JustMeAgainDownHere', 'LaBelleAurore'];
+const longAgo = ['PlaywriteUSTrad', 'LaBelleAurore', 'CedarvilleCursive'];
+const midCentury = ['PlaywriteUSTrad', 'LaBelleAurore', 'CedarvilleCursive', 'JustMeAgainDownHere', 'Solitreo', 'PatrickHand'];
+const trades = ['JustMeAgainDownHere', 'ReenieBeanie', 'Kalam', 'Caveat'];
 
 function hash(text, h = 2166136261) {
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
@@ -189,32 +224,50 @@ const mark = (who) => String(who).trim().toLowerCase().replace(/[^a-z0-9 ]+/g, '
 // A CSS font for a writer. The two names after the face carry the writer
 // and the tool to the pen below. They match no font, so the browser passes
 // over them.
+// A size: px, or '#' for a template whose # is replaced by a size later
+// (font.replace('#', '14.5')): CSS calc() then applies the face's scale.
+const size = (px, k) => (px === '#' ? `calc(#px * ${number(k)})` : number(px * k) + 'px');
 export function hand(who, px, style = '') {
   const p = writer(who);
   let tool = '';
   style = String(style)
     .replace(/\b(pen|fountain|felt|pencil|chalk|grease|crayon)\b/g, (t) => ((tool = t), ''))
+    .replace(/\s+/g, ' ')
     .trim();
-  return `${style ? style + ' ' : ''}${number(px * faces[p[0]][0] * p[2])}px ${p[0]}, "by ${mark(who)}"${tool ? `, "in ${tool}"` : ''}, cursive`;
+  return `${style ? style + ' ' : ''}${size(px, faces[p[0]][0] * p[2])} ${p[0]}, "by ${mark(who)}"${tool ? `, "in ${tool}"` : ''}, cursive`;
 }
 export function typed(px, style = '') {
-  return `${style ? style + ' ' : ''}${number(px * faces[keys][0])}px ${keys}, "by typewriter", Courier, monospace`;
+  return `${style ? style + ' ' : ''}${size(px, faces[keys][0])} ${keys}, "by typewriter", Courier, monospace`;
 }
 // Wait for every face before anything is painted. A face that is missing
 // from the page (a build without art/fonts) leaves its writers with the
 // browser's own cursive.
+//
+// The faces arrive as @font-face rules. The browser forgets a face loaded
+// from a rule whenever the page's style sheets change, and a sheet painted
+// again later (readNearby() in prints.js repaints near ones at full size)
+// would then be set in a fallback. So each face is also added to the page
+// as a FontFace of its own, from the same data, which stays loaded.
 export async function inkwell() {
   if (typeof document === 'undefined' || !document.fonts) return [];
-  const missing = [];
+  const rules = [];
+  for (const sheet of document.styleSheets)
+    try {
+      for (const rule of sheet.cssRules) if (rule.type === 5) rules.push(rule);
+    } catch {}
   await Promise.all(
-    Object.keys(faces).map(async (face) => {
+    rules.map(async (rule) => {
+      const family = rule.style.getPropertyValue('font-family').replace(/["']/g, '').trim();
+      if (!faces[family] || [...document.fonts].some((f) => f.family === family && f.held)) return;
       try {
-        await document.fonts.load(`24px ${face}`, 'Hudson 0147');
+        const face = new FontFace(family, rule.style.getPropertyValue('src'));
+        await face.load();
+        face.held = true;
+        document.fonts.add(face);
       } catch {}
-      if (!document.fonts.check(`24px ${face}`, 'Hudson 0147') || ![...document.fonts].some((f) => f.family.replace(/["']/g, '') === face && f.status === 'loaded'))
-        missing.push(face);
     }),
   );
+  const missing = Object.keys(faces).filter((face) => ![...document.fonts].some((f) => f.family.replace(/["']/g, '') === face && f.status === 'loaded'));
   if (missing.length) console.warn('Handwriting faces not in this page: ' + missing.join(', '));
   return missing;
 }
@@ -294,7 +347,19 @@ function scribe(c, fill, stroke, text, x, y, max, f, outline) {
     [thin, weight, bite, speck] = f.tool;
   if (p[5]) text = text.toUpperCase();
   if (f.typing) text = struck(text);
-  const full = c.measureText(text).width;
+  // Words and the gaps between them. A hand leaves a fair gap between
+  // words whatever its space is drawn as (some faces' are a hair wide),
+  // and joined hands a little more, so loops do not run words together.
+  const em0 = f.px,
+    parts = text.match(/\s+|[✓→←↑↓]|[^\s✓→←↑↓]+/g) || [],
+    widths = parts.map((part) =>
+      drawn[part] && !f.typing
+        ? em0 * 0.62
+        : part.trim() || f.typing
+          ? c.measureText(part).width
+          : Math.max(c.measureText(part).width, em0 * 0.3 * part.length) + (f.face[1] ? em0 * 0.1 * part.length : 0),
+    ),
+    full = widths.reduce((a, b) => a + b, 0);
   if (!(full > 0)) return;
   const squeeze = max > 0 && full > max ? max / full : 1,
     wide = full * squeeze,
@@ -366,8 +431,8 @@ function scribe(c, fill, stroke, text, x, y, max, f, outline) {
   // The pen thins as it empties and is pressed afresh every few words.
   let u = 0,
     load = r(0.4, 1);
-  for (const part of text.match(/\s+|[✓→←↑↓]|[^\s✓→←↑↓]+/g)) {
-    const w = drawn[part] && !f.typing ? em * 0.62 : c.measureText(part).width;
+  for (const [k, part] of parts.entries()) {
+    const w = widths[k];
     if (part.trim()) {
       load -= r(0.05, 0.3);
       if (load < 0) load = r(0.7, 1);
@@ -434,6 +499,8 @@ export function pen(c) {
 }
 
 const list = (v) => (v == null ? [] : [].concat(v));
+// A word without the stop or comma after it, for strike, insert and underline.
+const bare = (word) => word.replace(/[.,;:!?]+$/, '');
 // A wavering stroke from one point to another.
 function drag(c, r, x0, y0, x1, y1, em, mess) {
   const n = Math.max(2, Math.round(Math.abs(x1 - x0) / (em * 0.9)));
@@ -481,14 +548,15 @@ export function write(c, text, x, y, options = {}) {
   c.textAlign = 'left';
   const em = f.px,
     measure = (s) => c.measureText(p[5] ? s.toUpperCase() : s).width,
-    space = measure(' '),
+    // The gap the pen leaves between words (see scribe).
+    space = f.typing ? measure(' ') : Math.max(measure(' '), em * 0.3) + (f.face[1] ? em * 0.1 : 0),
     added = list(options.insert),
     rows = [];
   for (const paragraph of String(text).split(/\n|\|/)) {
     let row = [],
       used = 0;
     for (const word of paragraph.split(/ /)) {
-      const gap = added.includes(word),
+      const gap = added.includes(bare(word)),
         w = gap ? 0 : measure(word);
       if (width && row.length && used + space + w > width) {
         rows.push(row);
@@ -496,7 +564,7 @@ export function write(c, text, x, y, options = {}) {
         used = 0;
       }
       row.push([word, row.length ? used + space : 0, w, gap]);
-      if (!gap || !row.length) used += (row.length > 1 ? space : 0) + w;
+      used += (row.length > 1 ? space : 0) + w;
     }
     rows.push(row);
   }
@@ -506,11 +574,9 @@ export function write(c, text, x, y, options = {}) {
   const creep = r(-0.04, 0.1) * mess * em;
   let widest = 0;
   rows.forEach((row, i) => {
-    const line = row
-        .filter((w) => !w[3])
-        .map((w) => w[0])
-        .join(' '),
-      long = measure(line),
+    // A word to be added later leaves a second space, where the caret goes.
+    const line = row.map((w) => (w[3] ? '' : w[0])).join(' '),
+      long = line ? line.split(' ').reduce((sum, word, k) => sum + measure(word) + (k ? space : 0), 0) : 0,
       left = x + (align === 'center' ? ((width ?? long) - long) / 2 : align === 'right' ? (width ?? long) - long : 0) + creep * i + r(-1, 1) * 0.1 * em * mess,
       base = y + i * leading;
     widest = Math.max(widest, long);
@@ -528,26 +594,27 @@ export function write(c, text, x, y, options = {}) {
       if (gap) {
         const up = em * 0.62;
         c.beginPath();
-        c.moveTo(here - space * 0.9, base + em * 0.12);
-        c.lineTo(here - space * 0.45, base - em * 0.22);
-        c.lineTo(here, base + em * 0.12);
+        c.moveTo(here - space * 0.45, base + em * 0.12);
+        c.lineTo(here, base - em * 0.22);
+        c.lineTo(here + space * 0.45, base + em * 0.12);
         c.stroke();
         c.save();
         c.font = options.typed ? typed(px * 0.8, style) : hand(who, px * 0.8, (style + ' ' + tool).trim());
-        c.translate(here - space * 0.5, base - up);
+        c.translate(here, base - up);
         c.rotate(r(-0.07, -0.01));
         c.textAlign = 'center';
         if (fill) scribe(c, fill, raw().strokeText, word, 0, 0, undefined, reading(c.font), false);
         else c.fillText(word, 0, 0);
         c.restore();
+        at += space;
         continue;
       }
-      if (list(options.strike).includes(word)) {
+      if (list(options.strike).includes(bare(word))) {
         const lift = em * r(0.2, 0.3);
         drag(c, r, here - em * 0.08, base - lift, here + w + em * 0.08, base - lift + r(-1, 1) * em * 0.06, em, mess);
         if (mess > 0.45) drag(c, r, here + w + em * 0.04, base - lift - em * 0.08, here - em * 0.05, base - lift + em * 0.07, em, mess);
       }
-      if (list(options.underline).includes(word)) drag(c, r, here - em * 0.04, base + em * 0.16, here + w + em * 0.04, base + em * 0.14, em, mess);
+      if (list(options.underline).includes(bare(word))) drag(c, r, here - em * 0.04, base + em * 0.16, here + w + em * 0.04, base + em * 0.14, em, mess);
       at += w + space;
     }
   });
