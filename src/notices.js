@@ -102,8 +102,8 @@ function pick(id, j, number) {
   if (id === 3 && j === 1) return parcel();
   return [heat, parade, traps, null, null, music, water, water][id]?.();
 }
-// Called from flatDoor() with the door's own frame: the hall is toward -z,
-// the hinge on the side of `hinge`. Taped to the top panel of the leaf,
+// Called from flatDoor() with the door's own frame: the hall is toward +z,
+// the knob on the side of -`hinge`. Taped to the top panel of the leaf,
 // under the viewer, so it goes with the door when it opens.
 export function notices(id, j, number, hinge) {
   const key = pick(id, j, number);
@@ -111,10 +111,10 @@ export function notices(id, j, number, hinge) {
   const small = key === 'notice-bell',
     w = small ? 0.15 : 0.19,
     h = small ? 0.125 : 0.24,
-    x = small ? -hinge * 0.16 : 0,
+    x = small ? hinge * 0.16 : 0,
     y = small ? 1.38 : 1.3,
     lean = ((id * 7 + j * 3 + number) % 5) * 0.012 - 0.024;
-  print(x, y, -0.0652, w, h, key, pi, 0, lean);
+  print(x, y, 0.0652, w, h, key, 0, 0, lean);
   // Two strips of tape at the top corners.
-  for (const s of [-1, 1]) box(x + s * (w / 2 - 0.02), y + h / 2 - 0.004, -0.0655, 0.05, 0.018, 0.0008, 0xe8dfc4);
+  for (const s of [-1, 1]) box(x + s * (w / 2 - 0.02), y + h / 2 - 0.004, 0.0655, 0.05, 0.018, 0.0008, 0xe8dfc4);
 }
