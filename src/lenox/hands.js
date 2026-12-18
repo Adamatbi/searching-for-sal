@@ -7,6 +7,7 @@ import * as T from 'three';
 import { add, animateParts, ball, box, canvas, group, line, pi, plane, point, pole, ring, shapes, solid, wall } from '../render.js';
 import { lightSwitch, mover, slide, worked } from '../works.js';
 import { touch } from '../touch.js';
+import { scope } from '../peephole.js';
 import { brass, iron } from '../block.js';
 import { slip, tag } from './sheet.js';
 import { card, drawers, pulls } from './words.js';
@@ -301,6 +302,21 @@ function desk() {
     );
     typewriter();
     underCounter();
+    // A reading glass left on the order book.
+    group(-0.56, 0.851, 0.4, 0.5, () => {
+      ring(0, 0.006, 0, 0.034, 0.004, brass, pi / 2, 0, 'metal');
+      line(0.036, 0.006, 0, 0.12, 0.006, 0, 0.006, 0x2a1a12);
+    });
+    scope(-0.56, 0.86, 0.4, {
+      title: ['Look through the reading glass', 'Put it down'],
+      kind: 'lens',
+      at: [-0.79, 1.06, 0.36],
+      toward: [-0.79, 0.886, 0.25],
+      fov: 24,
+      box: [0.1, 0.04, 0.1],
+      reach: 1.4,
+      id: 'lenox-glass',
+    });
   });
 }
 
