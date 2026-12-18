@@ -6,7 +6,7 @@ Use them; do not contradict them. Day: Thursday 29 October 2026.
 ## The outside world (in the papers)
 
 - Weather: clear Thursday night, low 48 °F; rain by noon Friday, high 57.
-  Sunset 5:53 p.m. High water at the Battery 7:41 p.m. Clocks go back
+  Sunset 5:56 p.m. High water at the Battery 5:11 p.m. Clocks go back
   Sunday 1 November, 2 a.m. Halloween is Saturday 31 October.
 - BQE: state says the triple-cantilever repair runs to 2029 (rusted rebar
   found in the middle deck in August); Queens-bound night closures from
@@ -62,14 +62,14 @@ Use them; do not contradict them. Day: Thursday 29 October 2026.
 five) • 0124 June Lee's machine • 0131 Side B (Theo, till seven) • 0141 the
 Charles St. room, held for Mr Ortiz till seven • 0147 Luca's (CHelsea
 2-0147) • 0158 the Night Owl (Vic; the upright is free if you carry it) •
-0163 owner of the lost silver cufflink, at 51 • 0169 the lost cat • 0172
+0163 owner of the lost silver cufflink, Sol Bell, at 47 • 0169 the lost cat • 0172
 Pratt Bros. movers • 0176 Bank St. sublet • 0186 Pimentel Express • 0193
 P.S. 3 office recording.
 
 ## Shops
 
 - Side B (44): owner/clerk Theo; record cleaning $2 a side.
-- Hudson Market (46): sugar pumpkins $3; cards $10 minimum; Sal's ticket
+- Hudson Market (46): sugar pumpkins 3 for $10; cards $10 minimum; Sal's ticket
   reads "Benedetto / cab", ham & Swiss on a roll, pick up 4:30.
 - Luca's (47): opened 1967 by Luca and Mara; boxes print CHELSEA 2-0147.
   Signed photos: Zio Carlo (Bari, '69), Tony B., Lions Club '74, opening
@@ -99,7 +99,7 @@ P.S. 3 office recording.
   take 6, 29 Oct 2026. Lustig & Brandt, lawyers, 1-800-555-0199 (subway).
 - Manny Ortiz wants a room, up to $1,150, reference Lenox Books; teaches
   chess at $15 an hour.
-- Jules A. Marchetti (46, third floor) has the jury summons; the surname
-  is mine.
+- Jules A. Moss (46, third floor) has the jury summons (see
+  facts-continuity.md).
 - The laptop at the café is a magazine draft about taxi medallion debt
   (medallions-draft4.doc, 1,842 words).
