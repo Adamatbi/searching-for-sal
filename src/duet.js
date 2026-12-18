@@ -46,6 +46,7 @@ import { raccoon } from './duet-raccoon.js';
 import { cicadaShell } from './duet-cicada-shell.js';
 import { waitingDog } from './duet-waiting-dog.js';
 import { brickStash } from './duet-brick-stash.js';
+import { loveLock } from './duet-love-lock.js';
 
 export function duet() {
   mailboxGarden();
@@ -93,4 +94,5 @@ export function duet() {
   cicadaShell();
   waitingDog();
   brickStash();
+  loveLock();
 }
