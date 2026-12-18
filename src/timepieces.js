@@ -1,4 +1,6 @@
 import { touch } from './touch.js';
+import { swing } from './works.js';
+import { write } from './handwriting.js';
 import * as T from 'three';
 import {
   add,
@@ -281,7 +283,23 @@ function rail(clock) {
   });
 }
 
+function beatCard() {
+  canvas(
+    'bbBeat',
+    220,
+    144,
+    (c, w, h) => {
+      c.fillStyle = '#e9dcb8';
+      c.fillRect(0, 0, w, h);
+      c.fillStyle = '#2b2420';
+      write(c, 'Regulator — 3 Oct|+1½ min / wk|nut ½ turn up = −20 s/day|do not move the case', 10, 26, { who: 'brass and bell bench', px: 20, width: w - 16, tool: 'pencil' });
+    },
+    false,
+    16000,
+  );
+}
 function regulator(clock) {
+  beatCard();
   // Single Vienna movement in an ebonised rectangular case.
   box(0, 1.824, 0.035, 0.682, 1.898, 0.087, old, 'wood');
   for (let s of sides) {
@@ -308,7 +326,33 @@ function regulator(clock) {
       ring(0, 1.344, 0.156, 0.104, 0.008, brass);
     },
   );
-  plane(0, 1.852, 0.319, 0.578, 1.757, 0xbddbec, 'white', 0, 0, 0, 'vitrine');
+  // The glazed door swings on its left stile. Inside on a hook: the crank
+  // key, and the beat card the regulator is set by.
+  swing(
+    -0.3,
+    1.852,
+    0.322,
+    -1.9,
+    {
+      title: ['Open the regulator', 'Close the regulator'],
+      sound: 'cupboard',
+      time: 0.7,
+      reach: 1.6,
+      range: 8,
+      hit: [0, 1.852, 0.37, 0.62, 1.78, 0.03],
+    },
+    () => {
+      plane(0.3, 0, 0, 0.578, 1.757, 0xbddbec, 'white', 0, 0, 0, 'vitrine');
+      for (const s of sides) box(0.3 + 0.296 * s, 0, 0.004, 0.022, 1.79, 0.02, rose, 'wood');
+      for (const s of sides) box(0.3, 0.885 * s, 0.004, 0.6, 0.022, 0.02, rose, 'wood');
+      ball(0.57, 0.05, 0.02, 0.022, 0.03, 0.022, brass, 'white', 'metal');
+    },
+  );
+  pole(0.2, 1.3, 0.05, 0.004, 0.03, brass);
+  line(0.2, 1.29, 0.08, 0.2, 1.2, 0.08, 0.005, brass);
+  add('pole', 0.2, 1.16, 0.08, 0.02, 0.06, 0.02, ink, 'white', pi / 2);
+  line(0.2, 1.16, 0.08, 0.26, 1.16, 0.08, 0.004, brass);
+  plane(-0.17, 1.12, 0.081, 0.13, 0.085, 0xffffff, 'bbBeat', 0, 0, 0.06);
   for (let j = -1; j <= 1; j++) {
     pole(j * 0.286, 2.862, 0.202, 0.031, 0.16, ink);
     ball(j * 0.286, 2.952, 0.202, 0.091, 0.117, 0.089, old, 'wood');

@@ -5,7 +5,7 @@
 // on the back wall. Everything here is built in the shop's own frame
 // (origin at the middle of the shopfront, +z toward the street).
 import { add, box, ball, pole, line, ring, plane, solid, wall, group, point, canvas, animateParts, pi } from '../render.js';
-import { brass, cream, iron, glow } from '../block.js';
+import { brass, cream, iron, glow, steam } from '../block.js';
 import { slide, swing, worked } from '../works.js';
 import { touch, touchKey } from '../touch.js';
 import { scope } from '../peephole.js';
@@ -13,6 +13,7 @@ import { hand, write } from '../handwriting.js';
 import { timeOfDay } from '../time.js';
 import { bench } from './strikes.js';
 import { runningWatch } from './escapement.js';
+import { kneehole } from './kneehole.js';
 
 const { sin, cos, floor } = Math;
 const walnut = 0x5b2f1d,
@@ -538,7 +539,16 @@ function barberClock() {
   });
 }
 
+// The cup the watchmaker left on the bench's right pedestal, lid on, and
+// the tweezers put down across the mat's edge.
+function leftOff() {
+  pole(-1.42, 0.938 + 0.055, -2.42, 0.036, 0.11, 0xf2efe6, 'white', 'porcelain');
+  pole(-1.42, 0.938 + 0.06, -2.42, 0.0375, 0.045, 0x8a5a32, 'white', 'velvet');
+  pole(-1.42, 0.938 + 0.113, -2.42, 0.039, 0.008, 0xf6f3ea, 'white', 'porcelain');
+  steam.push([point(-1.41, 1.06, -2.43), 0.05]);
+}
 export function brassAndBell() {
+  leftOff();
   drawerBank();
   keyTouch();
   floorSafe();
@@ -547,6 +557,7 @@ export function brassAndBell() {
   shortwave();
   counterLamp();
   barberClock();
+  kneehole();
   // The running watch on the bench mat, back off, with a loupe beside it.
   runningWatch(-2.585, 0.93826, -1.92);
 }
