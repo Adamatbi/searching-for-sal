@@ -74,3 +74,32 @@ writers: keep to these, or say where you differ.
   copy of "Arlene & Howie, June 14" (Super 8, 50 ft), $42.
 - Dario (51/3): showcase Tues Nov 3, 7:30, six cues; holds the house for
   late seating in row K.
+
+## The Hall watch, as the papers have it
+
+- Brass & Bell, 51 Hudson, CHelsea 2-6620. Ticket 314, Mrs E. Hall: one
+  18K minute repeater, engraved E. H. / MAY 1922, out to S. Bell at 47 for
+  repair, 4:10 p.m. Oct 14, carried by K.S.; "rec'd by" left blank. The
+  docket lies beside the watch in the type-specimen box at 44.
+- Sixth Precinct, 233 W 10th St: Oct 14, 1653 hrs, rear of 51 Hudson,
+  grand larceny, value $14,000, complainant Hall, E., no arrest.
+- Mercantile Mutual claim 26-0331 (Sol's desk). Ken Sato, 44/4B: Carmody
+  arrears $1,450 due Oct 15, extension declined; 650 in checking + 220;
+  Bowery Loan & Pawn, 92 Bowery, ticket 60231, Oct 15: his Speed Graphic
+  4x5 for $220, redeem by Jan 15, 2027.
+- The Gazette's Thursday galley 14 runs the story with no name; Hal's crop
+  slip: no name till he's charged. Hal's news budget for Thu Oct 29 holds
+  it on page 3. Ken's proof of Caslon Old Style 36 pt: one 'e' cast wrong.
+- Hal's 1984 classified: St. Christopher medal lost through the curb grate
+  at Hudson and Perry, Oct 15, 1984; Gazette phone (212) 555-0190.
+
+## Fourth floor and 46/3
+
+- Zoe (44/4): December juries at 122nd St: Esther (Haydn D), Paul R.
+  (Elgar), Mira S. (Saint-Saens 1), the Liang twins (Bach double); $60, $80.
+- Imani (46/3): La Margarita Bake Shop, 210 Bleecker St, order 2208:
+  Ari & Luis's three-tier buckwheat honey cake, Sat Oct 31, 5 p.m.,
+  "TWO YEARS", $140, deposit 40; her honey-cake card.
+- Jules (46/3), surname Moss: nights on 6 North at St. Clare's; jury summons
+  juror 0473, group 19, Mon Nov 2, Room 452, 60 Centre St.
+- Mel (49/4): her mother in Sunnyside sends puzzles on graph paper.

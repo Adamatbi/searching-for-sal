@@ -39,7 +39,7 @@ These are optional stories. Their clues stay in place even if Sal is hiding else
 <details>
 <summary>The Hall watch</summary>
 
-Start with Jules at 46 and the notice at Brass & Bell. Compare the printer’s proof in 44 with the apology. Hal’s photograph and Mel’s instructions tell you why the paper would hold back a name. The debt, the refused appraisal and the inscription inside the case give you different reasons to believe the witnesses.
+Start with the notice at Brass & Bell and the insurer’s letter on the desk at 47. The shop’s courier docket for ticket 314 went out at 4:10 and was never signed for: look for where it is now. At 44 a notice of arrears and a pawn ticket add up to the same sum. Hal’s precinct sheet and the crop slip at 49 tell you why the paper would hold back a name. The inscription inside the case is the owner’s.
 
 </details>
 

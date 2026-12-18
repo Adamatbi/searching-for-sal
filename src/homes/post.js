@@ -353,7 +353,8 @@ const stocks = {
     right: 30,
     paint(c, w, h, head = '') {
       const [name, ...more] = head.split('|');
-      if (name) print(c, 'bold 28px Georgia', name, 30, 48);
+      c.font = 'bold 28px Georgia';
+      if (name) print(c, `bold ${Math.floor(Math.min(28, (28 * (w - 60)) / c.measureText(name).width))}px Georgia`, name, 30, 48);
       more.forEach((s, i) => print(c, '16px Georgia', s, 30, 72 + i * 19));
       rule(c, 18, w - 18, 72 + more.length * 19 - 8, 0.9, 2);
     },
