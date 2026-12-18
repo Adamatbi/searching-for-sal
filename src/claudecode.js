@@ -36,6 +36,7 @@ import { moonLog } from './cc-moon-log.js';
 import { salAnts } from './cc-sal-ants.js';
 import { perryTransfer } from './cc-perry-transfer.js';
 import { rustStreaks } from './cc-rust-streaks.js';
+import { wiperLeaf } from './cc-wiper-leaf.js';
 
 export function claudecode() {
   alarmClock();
@@ -63,4 +64,5 @@ export function claudecode() {
   salAnts();
   perryTransfer();
   rustStreaks();
+  wiperLeaf();
 }
