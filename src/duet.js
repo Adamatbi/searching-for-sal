@@ -55,6 +55,7 @@ import { honestyFlowers } from './duet-honesty-flowers.js';
 import { stencil } from './duet-stencil.js';
 import { ballgameRadio } from './duet-ballgame-radio.js';
 import { eddy } from './duet-eddy.js';
+import { tinCanPhone } from './duet-tin-can-phone.js';
 
 export function duet() {
   mailboxGarden();
@@ -111,4 +112,5 @@ export function duet() {
   stencil();
   ballgameRadio();
   eddy();
+  tinCanPhone();
 }
