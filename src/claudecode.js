@@ -28,6 +28,7 @@ import { louTooth } from './cc-lou-tooth.js';
 import { kaySort } from './cc-kay-sort.js';
 import { salRoll } from './cc-sal-roll.js';
 import { shipsBell } from './cc-ships-bell.js';
+import { printWash } from './cc-print-wash.js';
 
 export function claudecode() {
   alarmClock();
@@ -47,4 +48,5 @@ export function claudecode() {
   kaySort();
   salRoll();
   shipsBell();
+  printWash();
 }
