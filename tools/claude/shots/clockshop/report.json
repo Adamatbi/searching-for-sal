@@ -1,0 +1,200 @@
+[
+ {
+  "name": "alarm-front",
+  "file": "tools/claude/shots/clockshop/alarm-front.png",
+  "ms": 13341,
+  "xyz": [
+   21.98,
+   1.29,
+   -15.09
+  ],
+  "yaw": -1.571,
+  "pitch": -0.234,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.325,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.91,
+   "depth": 6.629999999999997
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4797,
+   "pixelRatio": 1,
+   "heapMB": 142.9
+  },
+  "errors": []
+ },
+ {
+  "name": "alarm-three-quarter-left",
+  "file": "tools/claude/shots/clockshop/alarm-three-quarter-left.png",
+  "ms": 17077,
+  "xyz": [
+   22.1,
+   1.29,
+   -15.39
+  ],
+  "yaw": -2.356,
+  "pitch": -0.231,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.325,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.6099999999999994,
+   "depth": 6.749999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4797,
+   "pixelRatio": 1,
+   "heapMB": 142.9
+  },
+  "errors": []
+ },
+ {
+  "name": "alarm-three-quarter-right",
+  "file": "tools/claude/shots/clockshop/alarm-three-quarter-right.png",
+  "ms": 12768,
+  "xyz": [
+   22.1,
+   1.29,
+   -14.79
+  ],
+  "yaw": -0.785,
+  "pitch": -0.231,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.325,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.210000000000001,
+   "depth": 6.749999999999998
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4797,
+   "pixelRatio": 1,
+   "heapMB": 142.8
+  },
+  "errors": []
+ },
+ {
+  "name": "alarm-side-profile",
+  "file": "tools/claude/shots/clockshop/alarm-side-profile.png",
+  "ms": 13561,
+  "xyz": [
+   22.4,
+   1.25,
+   -14.69
+  ],
+  "yaw": 0,
+  "pitch": -0.149,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.365,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 3.3100000000000023,
+   "depth": 7.049999999999999
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4797,
+   "pixelRatio": 1,
+   "heapMB": 143.3
+  },
+  "errors": []
+ },
+ {
+  "name": "alarm-from-above",
+  "file": "tools/claude/shots/clockshop/alarm-from-above.png",
+  "ms": 7057,
+  "xyz": [
+   22.25,
+   1.59,
+   -15.09
+  ],
+  "yaw": -1.571,
+  "pitch": -1.212,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.025,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.91,
+   "depth": 6.9
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 879,
+   "textures": 1417,
+   "programs": 98,
+   "children": 4797,
+   "pixelRatio": 1,
+   "heapMB": 142.5
+  },
+  "errors": []
+ },
+ {
+  "name": "alarm-back-left",
+  "file": "tools/claude/shots/clockshop/alarm-back-left.png",
+  "ms": 25566,
+  "xyz": [
+   22.52,
+   1.29,
+   -15.39
+  ],
+  "yaw": 2.761,
+  "pitch": -0.3,
+  "size": 0,
+  "stature": 1.75,
+  "feet": -0.325,
+  "here": {
+   "left": false,
+   "i": 2,
+   "center": -18,
+   "u": 2.6099999999999994,
+   "depth": 7.17
+  },
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "geometries": 951,
+   "textures": 1424,
+   "programs": 100,
+   "children": 4797,
+   "pixelRatio": 1,
+   "heapMB": 144.6
+  },
+  "errors": []
+ }
+]
