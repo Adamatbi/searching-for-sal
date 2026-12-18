@@ -217,12 +217,12 @@ function racks() {
         const id = j + (s < 0 ? 0 : 3),
           x = -0.784 + j * 0.739;
         const words = [
-          'A dance floor filler|Ask for the B side',
+          'Blue Note 4003, mono, ear in wax|$140 firm',
           'MINT MONO|no holds',
-          'June Lee Trio|Track 3 — Night Owl',
-          'Sal played this song|at his wedding',
-          'Local pressing|only 200 copies',
-          'Sounds better loud|ask us for headphones',
+          'Signed by June Lee, 2019|$22',
+          'Blue Train, 1957. Side 2 ticks|through Lazy Bird.  $85',
+          'Bocas, Live at the Gaslight|private press, 1971.  $60',
+          'Japanese press, obi intact|play it at the desk first',
         ][id];
         box(x, 1.007, 0.291, 0.291, 0.137, 0.007, 0xefd66a, 'white', 0, 0, 0.034);
         sign('staffLP' + id, words, x, 1.011, 0.295, 0.256, 0.107, null, '#1c2333', 'Georgia', 0, 0.034);
@@ -594,7 +594,7 @@ export function sideB() {
     }
     sign(
       'tradeIn',
-      'WE BUY RECORDS   •   ASK FOR JUNE',
+      'WE BUY RECORDS   •   ASK FOR THEO',
       0,
       0.841,
       0.34,

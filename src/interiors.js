@@ -511,7 +511,7 @@ function records() {
     speaker(x, 0, -6.72);
     solid(x, 0.65, -6.72, 0.64, 1.3, 0.53);
   }
-  print(0, 3.009, -7.82, 3.3, 0.435, type('S I D E   B   •   S T E R E O', '#1d3541', '#ffdaa1', 7));
+  print(0, 3.009, -7.82, 3.3, 0.435, type('C L E A N I N G   $ 2   A   S I D E   •   N E E D L E S   •   R E P A I R S', '#1d3541', '#ffdaa1', 7));
 }
 
 // Ceramic café counter, lever machine, hand chalked prices and chessboard.
@@ -915,7 +915,7 @@ function jazz() {
     -3.57,
     3.793,
     1.112,
-    type('THE NIGHT OWL|Live jazz   •   every night', '#160f1f', '#ffd994', 3.41),
+    type('Two-drink minimum at the tables|No talking during the ballads, please', '#160f1f', '#ffd994', 3.41),
     pi / 2,
   );
   wall(2.217, 0.536, -4.243, 0.696, 1.072, 4.335, 0xca8c54, 'wood');
@@ -1093,7 +1093,7 @@ function clocks() {
     -7.716,
     2.944,
     0.963,
-    type('BRASS & BELL|Fine watches    ·    Repairs', '#282422', '#efc56e', 3.04),
+    type('We do not fit batteries or repair quartz|Estimates $25, credited to the work', '#282422', '#efc56e', 3.04),
   );
   for (let row = 0; row < 3; row++) {
     const x = -3.721 + row * 0.727;
@@ -1108,7 +1108,7 @@ function clocks() {
 // Screen prints in the restaurants are drawn with a reduced ink palette.
 // The bridge, the Hudson and the coast change with the printing plate.
 function travelPosters() {
-  ['BROOKLYN', 'CATSKILLS', 'HUDSON', '', '', 'NAPOLI'].forEach((title, i) => {
+  ['BROOKLYN 1883–1983', 'HUDSON RIVER DAY LINE', 'NEW YORK CENTRAL', '', '', 'NAPOLI  •  E.N.I.T.'].forEach((title, i) => {
     if (!title) return;
     canvas('travel' + i, 352, 448, (c, w, h) => {
       const warm = i > 2;
