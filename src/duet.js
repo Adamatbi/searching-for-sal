@@ -71,6 +71,7 @@ import { pigeonCoop } from "./duet-pigeon-coop.js";
 import { geocache } from "./duet-geocache.js";
 import { snailRace } from "./duet-snail-race.js";
 import { treeKite } from "./duet-tree-kite.js";
+import { gerbilEngine } from "./duet-gerbil-engine.js";
 
 export function duet() {
   mailboxGarden();
@@ -143,4 +144,5 @@ export function duet() {
   geocache();
   snailRace();
   treeKite();
+  gerbilEngine();
 }
