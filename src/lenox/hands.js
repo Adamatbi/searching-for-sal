@@ -171,7 +171,8 @@ export function lenoxShelf(n, j, k, end, h) {
       kind: 'book',
       time: 0.5,
       reach: 1.6,
-      hit: [at, h + 0.032 + l / 2, dd - 0.059, 0.06, l, 0.05],
+      // In front of the case's solid, which would hide it.
+      hit: [at, h + 0.032 + l / 2, 0.25, 0.06, l, 0.04],
       then: (open, audio, notify) => {
         audio.books?.('book', open);
         if (open) notify(words, 9000);
