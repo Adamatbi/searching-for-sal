@@ -27,7 +27,7 @@ import { variation } from '../street-trees.js';
 import { eased } from '../edges.js';
 import { ink, photograph, framed, ellipse, flat, paperOnWall, stains } from '../printshop.js';
 import { second, artFor, keepsake } from './editions.js';
-import { pinned, envelope, cup, note, pencil } from './post.js';
+import { pinned, envelope, cup, note, pencil, jot, tack } from './post.js';
 import { wallBooks, stack, books, armchair, carpet, standardLamp, plaid } from './interiors.js';
 import { hearth } from './fortyeight.js';
 const half = pi / 2,
@@ -101,31 +101,48 @@ function spectacles(x, z, yaw) {
     line(-0.01, 0.006, 0, 0.01, 0.006, 0, 0.0015, brass);
   });
 }
+// What lies on each low table: [stock, what is written, options], and
+// the envelope it came in, if it came by post.
 const clubMail = [
-  ['', '', ''],
-  ['Frances,', 'No white gloves on the boat.|Bring the wool ones.   L.|PIER 46    •   DAY SAIL   06:10', 7],
+  null,
   [
-    'Please return the tray',
-    'Bring the cards on Sunday.|Your father cheats and I’m|tired of losing to him.    Eva',
-    0,
-  ],
-  ['Lucille,', 'The first cab is too long.|Can you get a hacksaw up here?|Don’t let Mr. Bell see.   S.', 3],
-  [
-    'The little red purse',
-    'Check the lining. Sometimes the|pearls roll through a hole in it.|I’ll bring a torch.    D.',
-    7,
+    'pad',
+    'SV Margaret D.   slip C-14|Replace main halyard, 3/8 x 110 ft|Two snap shackles, bronze|Whip both ends|Labor 4 1/2 hrs @ 62.00\t>279.00|Parts\t>88.40|@pier office|Owner to sign before she goes out|Sat. 7 am',
+    { head: 'PIER 46 MARINA|Hudson River Park  •  Charles St at West St|WORK ORDER', number: '0917', who: 'lou', pen: 'pencil', wide: 0.17 },
+    ['Mr. L. Byrne|45 Hudson St, Apt 2|New York NY 10014', { from: 'Hudson River Park Trust|Pier 40, 353 West St|New York NY 10014', typed: true }],
   ],
   [
-    'THE NIGHT OWL',
-    'Guest list   /   THU 29|June Lee Trio   •   S. + 1|No charge for a driver in uniform',
-    1,
+    'pad',
+    'Iris —|Gin rummy Sunday at 4.|You owe me $11.40 from the last time.|Papa says $9. He is wrong.|Bring the good cards,|not the Fifth Ave. ones.|Ma',
+    { head: 'TRATTORIA ZITA|61 West Tenth Street  •  CHelsea 3-5528', who: 'eva', pen: 'blue', wide: 0.17 },
   ],
   [
-    'READER’S REPORT',
-    'I can tell when he’s lying.|Listen to the sentence with|the kitchen clock.  It’s too long.|Please send seven again.   M.',
-    4,
+    'pad',
+    'Dad —|Six cabs: 3 done, 3 in primer.|The yellow is Rosco 5371,|not the Benjamin Moore. Don’t touch it.|Windows Friday if my eyes hold.|The twenty is in the sugar bowl.|Lu',
+    { head: 'ATLANTIC SCENIC|Bldg 92, Brooklyn Navy Yard  •  (718) 555-0192', who: 'lucy', pen: 'felt', wide: 0.17 },
+    ['Mr. S. Bell|47 Hudson Street, Apt 2|New York NY 10014', { from: 'Feldman Watch Material Co.|36 West 47th Street, Rm 1104|New York NY 10036', typed: true }],
   ],
-  ['From Dad', 'Ed, I’ve marked the seat.|You take the aisle.|I won’t be getting up this time.', 6],
+  [
+    'card',
+    'Green coat|Dinah  1979–81   red|Paulie Russo  81–82   red|Ana Ferraz  ’82   red|the Kaplan boy  ’83   purple (Thanksgiving to Jan.)|Gold: Beth, Ruthie, Sam, the Kim girl|Teddy & Jo (cleaners) alternate days|Tess  2026   pink, T-E-S-S, 1/4 in.',
+    { who: 'mina', pen: 'blue', pitch: 30 },
+  ],
+  [
+    'bond',
+    ':THE NIGHT OWL  —  GUEST LIST|:Thursday, October 29|:June Lee Trio, 9 and 11|:|:June Lee + 2|:   Mrs. H. Lee|:   Mr. & Mrs. S. Benedetto|:E. Marsh (bass) + 1|:F. Ortega (drums) + 1|:WKCR, two at the door|:No more than ten comps a set.   M.D.',
+    { who: 'june', pen: 'black' },
+  ],
+  [
+    'form',
+    ':A. North|:Readers’ reports, September|:   The Salt Marsh (Kerrigan)\t>85.00|:   Nine Winters (Oduya)\t>85.00|:   untitled, 612 pp. (Bass)\t>85.00|:\t>255.00|:Check no. 4417, enclosed|Thank you. More coming. — R.C.',
+    { head: 'FRONT STREET BOOKS|22 Front Street, Brooklyn NY 11201|REMITTANCE', who: 'clay front street', pen: 'black' },
+    ['Mr. Arthur North|50 Hudson Street, 2|New York NY 10014', { from: 'Front Street Books|22 Front Street|Brooklyn NY 11201', typed: true }],
+  ],
+  [
+    'envelope',
+    'Ed,|I’ve marked the seat.|You take the aisle.|I won’t be getting up this time.|Dad',
+    { head: 'NEW YORK METS  •  TICKET OFFICE|41 Seaver Way, Flushing NY 11368', who: 'ed senior', pen: 'blue', pitch: 32 },
+  ],
 ];
 export function teaTable(id, tint) {
   const base = [0, wood, green, blue, wood, inkBlack, birch, 0x874736][id];
@@ -197,21 +214,10 @@ export function teaTable(id, tint) {
     }
   }
   group(0, h, 0, 0, () => {
-    let [a, b, c] = clubMail[id];
+    const [stock, words, opts, post] = clubMail[id];
     let x = circular ? -0.148 : -0.24;
-    if (id === 3 || id === 6 || id === 1)
-      envelope(x, 0.001, 0.018, 0.124, ['', 'F. Perez', '', 'Lucy', '', '', 'Artie'][id]);
-    note(
-      'short' + id,
-      x,
-      id === 3 || id === 6 || id === 1 ? 0.005 : 0.001,
-      0.016,
-      0.236,
-      0.021 * sin(id) - 0.057,
-      a,
-      b,
-      c,
-    );
+    if (post) envelope(x, 0.001, 0.018, 0.124, post[0], 0xf1dcb4, post[1]);
+    jot('short' + id, x, post ? 0.005 : 0.001, 0.016, 0.236, 0.021 * sin(id) - 0.057, stock, words, opts);
     if (id === 1) {
       kettle(0.333, -0.036);
       pencil(-0.432, 0.002, 0.071, 0.94);

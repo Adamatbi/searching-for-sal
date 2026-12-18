@@ -149,7 +149,7 @@ const stocks = {
   },
   // A sheet off a shop's order pad: the shop's name, a number, columns.
   pad: {
-    ratio: 1.28,
+    ratio: 1.15,
     paper: '#fbf8ef',
     ink: '#2f6a4b',
     top: 176,
@@ -159,7 +159,7 @@ const stocks = {
     paint(c, w, h, head = '', number = '') {
       const [name, ...more] = head.split('|');
       print(c, 'bold 34px Georgia', name, w / 2, 52, 'center');
-      more.forEach((s, i) => print(c, '17px Georgia', s, w / 2, 80 + i * 21, 'center'));
+      more.forEach((s, i) => print(c, '21px Georgia', s, w / 2, 82 + i * 22, 'center'));
       if (number) print(c, 'bold 21px Courier', 'No. ' + number, w - 28, 30, 'right', 0.85);
       rule(c, 18, w - 18, 128, 0.8, 2);
       for (let y = 176 + 9; y < h - 12; y += 38) rule(c, 18, w - 18, y, 0.3);
@@ -262,6 +262,28 @@ const stocks = {
       if (!name) return;
       print(c, 'bold 24px Georgia', name, w / 2, 40, 'center');
       print(c, '14px Georgia', more.join('   •   '), w / 2, 60, 'center', 0.85);
+    },
+  },
+  // A printed postcard, address side: the message to the left of the
+  // rule, the address to the right (after a tab).
+  postcard: {
+    ratio: 0.63,
+    paper: '#f5ecd6',
+    ink: '#5a4636',
+    top: 74,
+    pitch: 34,
+    left: 24,
+    right: 20,
+    tabs: [24, 352],
+    paint(c, w, h, head = '') {
+      c.globalAlpha = 0.7;
+      c.fillRect(334, 40, 1.6, h - 64);
+      c.strokeRect(w - 92, 16, 72, 84);
+      c.globalAlpha = 1;
+      for (const y of [176, 216, 256, 296]) rule(c, 352, w - 24, y, 0.45);
+      const [name, ...more] = head.split('|');
+      print(c, 'bold 17px Georgia', name || 'POST CARD', 24, 30);
+      more.forEach((s, i) => print(c, '13px Arial', s, 24, 50 + i * 16));
     },
   },
   // Plain card or the inside of a greeting card.
@@ -436,10 +458,21 @@ export function sheet(key, stock, text, opts = {}) {
   if (!stocks[stock]) stock = 'plain';
   const { s, h, rows, px } = layout(stock, text, opts);
   if (!textures[name]) {
-    const smallest = Math.min(
-      ...rows.filter(printed).map((r) => charWidth(fontFor(r, px))),
-      Infinity,
-    );
+    // The smallest printed character, in design units: the stock's own
+    // printing and any printed lines, measured on a scratch canvas.
+    probe ??= document.createElement('canvas').getContext('2d');
+    let smallest = Infinity;
+    probe.save();
+    probe.fillText = function (t, x, y, max) {
+      const str = String(t);
+      if (str.trim().length < 3) return;
+      const m = this.getTransform();
+      smallest = Math.min(smallest, (Math.min(this.measureText(str).width, max ?? Infinity) * Math.hypot(m.a, m.b)) / str.length);
+    };
+    s.paint(probe, W, h, opts.head, opts.number);
+    rows.filter(printed).forEach((r) => ink(probe, r, px, s, W, opts));
+    delete probe.fillText;
+    probe.restore();
     // The stock's printing needs no more texels than its own type asks.
     lettering(
       name,
@@ -452,7 +485,7 @@ export function sheet(key, stock, text, opts = {}) {
         rows.filter(printed).forEach((r) => ink(c, r, px, s, w, opts));
         opts.draw?.(c, w, hh, false);
       },
-      smallest < Infinity ? (W * h * (2.9 / smallest) ** 2) : W * h * 0.3,
+      smallest < Infinity ? W * h * Math.min(1, 2.4 / smallest) ** 2 : W * h * 0.3,
     );
     const finest = Math.min(...rows.filter((r) => !printed(r)).map((r) => charWidth(fontFor(r, px)) * (r.kind === '^' ? 1.25 : 1)), Infinity);
     lettering(
@@ -468,7 +501,7 @@ export function sheet(key, stock, text, opts = {}) {
       // Start the writing short of the texels it needs and let the canvas
       // grow it to them (render.js: lettering is grown to twelve texels a
       // character, by at most three and a half).
-      finest < Infinity ? W * h * Math.min(1, 2.9 / finest) ** 2 : W * h * 0.05,
+      finest < Infinity ? W * h * Math.min(1, 2.8 / finest) ** 2 : W * h * 0.05,
     );
   }
   return [name, name + '+', h / W, opts.paper ?? s.paper];
@@ -477,6 +510,7 @@ const hex = (c) => parseInt(c.slice(1), 16);
 // Lying flat on a table, a bed, the floor. The foot of the page is to +z
 // before the turn ry.
 export function jot(key, x, y, z, w, ry, stock, text, opts = {}) {
+  w = opts.wide ?? w;
   const [a, b, ratio, paper] = sheet(key, stock, text, opts),
     d = w * ratio;
   box(x, y + 0.0006, z, w, 0.0012, d, hex(paper), 'white', ry);
@@ -485,6 +519,7 @@ export function jot(key, x, y, z, w, ry, stock, text, opts = {}) {
 }
 // Pinned upright to a board or a wall that faces +z, with a pin at the head.
 export function tack(key, x, y, z, w, yaw, stock, text, opts = {}, angle = 0) {
+  w = opts.wide ?? w;
   const [a, b, ratio, paper] = sheet(key, stock, text, opts),
     d = w * ratio;
   group(
