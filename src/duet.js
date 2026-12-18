@@ -54,6 +54,7 @@ import { buzzerNote } from './duet-buzzer-note.js';
 import { honestyFlowers } from './duet-honesty-flowers.js';
 import { stencil } from './duet-stencil.js';
 import { ballgameRadio } from './duet-ballgame-radio.js';
+import { eddy } from './duet-eddy.js';
 
 export function duet() {
   mailboxGarden();
@@ -109,4 +110,5 @@ export function duet() {
   honestyFlowers();
   stencil();
   ballgameRadio();
+  eddy();
 }
