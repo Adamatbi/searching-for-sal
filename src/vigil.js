@@ -1,4 +1,3 @@
-import { hand } from './handwriting.js';
 import * as T from 'three';
 import {
   box,
@@ -13,11 +12,13 @@ import {
   shapes,
   add,
   canvas,
+  lettering,
   animateParts,
   pi,
 } from './render.js';
 import { surge, shrineZ } from './survey.js';
 import { flat, print, paperOnWall as sign, stains } from './printshop.js';
+import { write } from './handwriting.js';
 import { variation } from './street-trees.js';
 const half = pi / 2,
   gold = 0xe7bf68,
@@ -176,28 +177,43 @@ function votives() {
     });
   }
 }
+// The keeper's board at the back of the Slate: what is held, from which
+// grate, since when. Each keeper wrote in their own hand. Things are held
+// seven years and then go to the Exchange; the medal has been kept.
 function card() {
-  canvas('slipped', 752, 402, (c, w, h) => {
-    const r = variation(2009);
-    c.fillStyle = '#e6cc98';
-    c.fillRect(0, 0, w, h);
-    c.strokeStyle = '#b18150';
+  // One ink on the board's own paint, one byte a texel.
+  lettering('slipped', 752, 402, '#e6cc98', '#2c2240', (c, w, h) => {
+    c.strokeStyle = '#9a9a9a';
     c.lineWidth = 2.7;
     c.strokeRect(18, 18, 716, 366);
+    c.fillStyle = '#fff';
     c.textAlign = 'center';
-    c.fillStyle = '#342232';
-    c.translate(374, 88);
-    c.rotate(-0.027);
-    c.font = hand('pell', 60);
+    c.font = 'bold 30px Georgia';
+    c.fillText('LOST PROPERTY  ·  HUDSON GRATES', w / 2, 58, 680);
+    c.font = 'italic 19px Georgia';
+    c.fillText('Held seven years from the day found, then to the Exchange. Ask the keeper.', w / 2, 86, 680);
+    c.textAlign = 'left';
+    c.font = 'bold 16px Georgia';
+    const cols = [36, 122, 238, 296];
+    ['No.', 'Found', 'Grate', 'Article'].forEach((s, i) => c.fillText(s, cols[i], 116));
+    c.fillRect(32, 124, 688, 1.5);
     const rows = [
-      'For everything that slips',
-      'through the grates —',
-      'keys, coins, promises,',
-      'last trains.',
+      ['84/31', '17 Oct. 84', '01', 'St Christopher, silver. Owner known. Kept.', 'keeper 1984'],
+      ['91/07', '3 Feb. 91', '02', 'Token, one fare.', 'keeper 1984'],
+      ['19/22', '30 Aug. 19', '01', 'Bell, brass, on its wire.', 'A. Marsh, keeper'],
+      ['26/198', 'Oct.', '03', 'Cents, six, 1968 to 2024.', 'A. Marsh, keeper'],
+      ['26/207', '22 Oct.', '01', 'Cup, gold band, lip chipped.', 'A. Marsh, keeper'],
+      ['26/211', '27 Oct.', '02', 'Silk, navy, 18 in., gold edge.', 'A. Marsh, keeper'],
+      ['', 'seen 27th', '—', 'Cuff link, S.B., gutter at 47. After rain.', 'A. Marsh, keeper'],
     ];
-    for (let i = 0; i < 4; i++) c.fillText(rows[i], 0, 78 * i, 669);
-    c.translate(-374, -88);
-    stains(c, r, 6573, w, h);
+    rows.forEach((row, i) => {
+      const y = 158 + i * 33;
+      for (let j = 0; j < 4; j++)
+        write(c, row[j], cols[j], y, { who: row[4], px: j === 3 ? 18 : 17, color: i < 2 ? '#dcdcdc' : '#fff' });
+      c.fillStyle = '#8a8a8a';
+      c.fillRect(32, y + 10, 688, 0.8);
+      c.fillStyle = '#fff';
+    });
   });
   group(
     -0.061,
@@ -221,58 +237,39 @@ function card() {
   );
 }
 
-function cranes() {
-  // Common crease pattern, three printed papers. Wings run in opposite
-  // directions from a raised spine. The beak folds down once more.
-  const v = [],
-    uv = [];
-  function fold(...p) {
-    for (const a of p) {
-      v.push(...a);
-      uv.push(0.5 + a[0] * 0.439, 0.49 + (a[2] + 0.346 * a[1]) * 0.606);
-    }
-  }
-  for (let s of [-1, 1]) {
-    fold([0, 0.36, -0.242], [s * 0.15, 0.14, -0.2], [0, 0.47, 0.098]);
-    fold([0, 0.36, -0.242], [s * 0.16, 0.01, 0.014], [s * 0.15, 0.14, -0.2]);
-    fold([s * 0.15, 0.14, -0.2], [s * 0.16, 0.01, 0.014], [s * 0.132, 0.13, 0.308]);
-    fold([s * 0.15, 0.14, -0.2], [s * 0.132, 0.13, 0.308], [0, 0.47, 0.098]);
-    fold([s * 0.146, 0.135, -0.21], [s * 1, 0.602, -0.144], [s * 0.317, 0.276, 0.141]);
-    fold([s * 0.135, 0.134, 0.302], [s * 1, 0.602, -0.144], [s * 0.317, 0.276, 0.141]);
-    fold([s * 0.166, 0.015, 0.029], [0, 0.547, -0.796], [0, 0.354, -0.243]);
-    fold([s * 0.131, 0.13, 0.307], [0, 0.47, 0.098], [0.019, 0.688, 0.531]);
-    fold([s * 0.131, 0.13, 0.307], [0.019, 0.688, 0.531], [0.016, 0.631, 0.626]);
-    fold([0.019, 0.688, 0.531], [0.016, 0.631, 0.626], [s * 0.017, 0.552, 0.791]);
-  }
-  const g = (shapes.paperBird = new T.BufferGeometry());
-  g.setAttribute('position', new T.Float32BufferAttribute(v, 3));
-  g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
-  g.computeVertexNormals();
-  for (let j = 0; j < 3; j++) {
-    const key = 'paperBird' + j;
-    canvas(key, 331, 331, (c) => {
-      c.fillStyle = ['#f5cb28', '#c4e1e8', '#efac71'][j];
-      c.fillRect(0, 0, 331, 331);
-      c.fillStyle = ['#24376e', '#1b4974', '#71382c'][j];
-      c.fillRect(0, 0, 331, 36);
-      c.font = 'bold italic 33px Georgia';
-      c.fillText(['MetroCard', '8G47     FARE', 'B I J O U'][j], 16, 127);
-      c.font = 'bold 30px Courier';
-      c.fillText(['$1.50', '16:12', 'ROW M   16'][j], 87, 187);
-      for (let i = 0; i < 6; i++) c.fillRect(0, 270 + 6 * i, 331, 2);
+// The keeper's tags on three of the articles, each tied on with thread.
+function tags() {
+  const held = [
+    ['26/207', '22 Oct.  ·  Grate 01', -0.128, 0.668, 0.34, [-0.172, 0.04, 0.566]],
+    ['84/31', '17 Oct. 84  ·  Grate 01', 0.046, 0.716, -0.22, [0.09, 0.001, 0.634]],
+    ['26/211', '27 Oct.  ·  Grate 02', 0.236, 0.596, 0.12, [0.25, 0.0001, 0.66]],
+  ];
+  held.forEach(([no, when, x, z, yaw, to], j) => {
+    const key = 'slateTag' + j;
+    canvas(key, 240, 150, (c, w, h) => {
+      c.fillStyle = '#d8b679';
+      c.fillRect(0, 0, w, h);
+      c.fillStyle = '#b8935a';
+      c.beginPath();
+      c.arc(26, h / 2, 15, 0, 2 * pi);
+      c.fill();
+      c.fillStyle = '#2b241c';
+      c.beginPath();
+      c.arc(26, h / 2, 7, 0, 2 * pi);
+      c.fill();
+      c.textAlign = 'left';
+      c.font = 'bold 15px Georgia';
+      c.fillText('S.L.T.A.  LOST PROPERTY', 54, 30, 178);
+      c.fillRect(54, 38, 176, 1.2);
+      write(c, 'No. ' + no, 56, 78, { who: j === 1 ? 'keeper 1984' : 'A. Marsh, keeper', px: 30, color: '#1f2b52' });
+      write(c, when, 56, 120, { who: j === 1 ? 'keeper 1984' : 'A. Marsh, keeper', px: 19, color: '#1f2b52' });
     });
-    const x = 0.105 + j * 0.096,
-      z = 0.578 + 0.045 * sin(j * 4);
-    add('paperBird', x, 0.0001, z, 0.044, 0.044, 0.044, 0xffffff, key, 0, -0.58 - j * 0.21);
-    group(x, 0, z, -0.58 - j * 0.21, () => {
-      solid(0, 0.008, 0, 0.02, 0.016, 0.024);
-      for (let s of [-1, 1])
-        for (let j = 0; j < 5; j++)
-          solid(s * (0.012 + 0.007 * j), 0.008 + 0.0037 * j, -j * 0.001, 0.009, 0.007, 0.019 - 0.003 * j);
-      solid(0, 0.019, -0.019, 0.009, 0.012, 0.031);
-      solid(0, 0.02, 0.019, 0.011, 0.02, 0.021);
+    group(x, 0.0006, z, yaw, () => {
+      box(0, -0.0002, 0, 0.05, 0.0004, 0.031, 0xd8b679);
+      print(0, 0.0001, 0, 0.05, 0.031, key, 0, -half);
     });
-  }
+    line(x - 0.022 * cos(yaw), 0.0008, z + 0.022 * sin(yaw), ...to, 0.0006, 0xefe6cf);
+  });
 }
 function christopher() {
   group(-0.058, 0.0007, 0.623, 0.307, () => {
@@ -453,7 +450,7 @@ export function vigil() {
     porcelain();
     votives();
     card();
-    cranes();
+    tags();
     christopher();
     token();
     toll();
