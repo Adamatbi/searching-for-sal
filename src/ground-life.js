@@ -21,7 +21,7 @@ const oak = 1,
 // that whatever walks there can go round it: [x, z, radius, top].
 const lumps = new Map(),
   lumpKey = (x, z) => floor(x * 10) * 4096 + floor(z * 10);
-const notLumps = /^(cupped|rolled|mulch|trunk|devonian|plane)$/;
+const notLumps = /^(cupped|rolled|mulch|trunk|devonian|plane|(maple|fan)(Dome|Tent))$/;
 function lump(kind, map, mode, e) {
   const X = e[12],
     Y = e[13],
