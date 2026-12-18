@@ -23,13 +23,13 @@ const tau = 2 * pi,
   oxide = 0x803c1f,
   bronze = 0xa77e47;
 const dates = [
-  ['Marmalade', 'ANSWERS TO A CAN OPENER', 'TORTOISESHELL • 212 555 0169'],
-  ['CURB NOTICE', 'KEEP THE MAIN CLEAR', 'PERRY STREET CREW'],
-  ['Reward $50', 'GREEN WALLET • ID INSIDE', 'Leave at Hudson Market'],
+  ['LOST CAT', 'TORTOISESHELL • 9 YRS', 'Yards 46–50 • 212 555 0169'],
+  ['WATER OFF', 'FRI 10 PM – SAT 4 AM', '44–51 HUDSON  •  DEP'],
+  ['LOST WALLET', 'Brown, Hudson & Charles', 'Keep the cash. Mail the ID.'],
   ['PRESS CHECK', 'SAT. 11 AM • 49 HUDSON', 'Bring your own type'],
-  ['BOATS WANTED', 'Early morning crossing', 'Pier 46    •    Ask for Lou'],
+  ['CREW WANTED', 'SAT. 7 AM • PIER 40', 'Ask for Lou, 45 Hudson'],
   ['Night Fare', 'BACKGROUND CALL 5 PM', 'Enter from Charles'],
-  ['HALLOWEEN', 'Stitch a swan with Celeste', 'FRIDAY   /   48 HUDSON'],
+  ['MARSHALS', 'PARADE SAT. • 5 PM', 'Sign in at Sixth & Canal'],
 ];
 function frescoes() {
   lettering('cityIron', 351, 211, '#423729', '#e6c989', (c) => {
@@ -67,7 +67,7 @@ function frescoes() {
     c.font = 'bold 32px Georgia';
     c.fillText('48 HUDSON  •  3F', 15, 355, 283);
     c.font = 'italic 26px Georgia';
-    c.fillText('Beginners welcome', 22, 396);
+    c.fillText('$60 the hour  •  from age 6', 22, 396, 280);
   });
   canvas('trioFoil', 341, 147, (c, w, h) => {
     const g = c.createLinearGradient(0, 0, w, h);
@@ -80,9 +80,9 @@ function frescoes() {
     c.fillRect(13, 11, w - 26, h - 22);
     c.fillStyle = g;
     c.font = 'bold 51px Georgia';
-    c.fillText('PARK ROW TRIO', 19, 73, 301);
+    c.fillText('JUNE LEE TRIO', 19, 73, 301);
     c.font = 'bold 29px Arial';
-    c.fillText('WED   8 PM  •  NIGHT OWL', 21, 113, 296);
+    c.fillText('THURSDAYS  9 PM  •  NIGHT OWL', 21, 113, 296);
   });
   dates.forEach(([title, what, contact], j) =>
     canvas(
@@ -135,7 +135,7 @@ function frescoes() {
           c.fillText('HAVE YOU SEEN HER?', 147, 288);
         } else {
           c.font = made ? made(142) : 'bold 142px Georgia';
-          c.fillText(['', '!', '$', '¶', '⚓', '37 B', '31'][j], 146, 237, 227);
+          c.fillText(['', 'DEP', '$', '¶', '⚓', '37 B', '31'][j], 146, 237, 227);
         }
         c.font = made ? made(27) : 'bold 27px Arial';
         c.fillText(what, 147, 322, 251);

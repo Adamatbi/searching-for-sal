@@ -1,6 +1,7 @@
 // Face-out editions, a desk full of holds and a shoebox with one
 // missing end. The lost and found is curated by the bookseller.
-import { add, box, plane, pole, ball, group, wall, point, solid, pi, ring, line, canvas } from './render.js';
+import { add, box, plane, pole, ball, group, wall, point, solid, pi, ring, line, canvas, lettering, textures } from './render.js';
+import { write } from './handwriting.js';
 import { iron, brass, cream } from './block.js';
 import {
   flat,
@@ -26,22 +27,22 @@ const ivory = 0xffe8c4,
 // The first shelf contains named backlist titles. Small-press editions
 // at the till are imaginary local books. The same stock fills the windows.
 const specials = [
-  ['Autumn on Hudson', 'June Lee'],
-  ['The Light on Perry', 'Iris Mora'],
-  ['The Fare', 'A. Levin'],
   ['Tenement', 'Lenox Editions'],
-  ['The Eighth Avenue Local', 'M. Ortiz'],
-  ['Watches in Winter', 'Sol Bell'],
-  ['Seven Cheap Seats', 'R. Ellison'],
-  ['Tide Tables', 'L. Byrne'],
-  ['The Flowers of 48', 'Ruth Ellison'],
-  ['A History of Buttons', 'C. Lee'],
-  ['The Night Set', 'V. Moon'],
-  ['Field Notes', 'Rose Young'],
-  ['Two Seats at the Back', 'The Night Owl'],
-  ['Opening Night', 'Park Row'],
-  ['The Last Customer', 'E. Vega'],
-  ['Birds of the Piers', 'Lee & Park'],
+  ['The Hudson River Piers, 1900–1960', 'J. Coyle'],
+  ['Hudson Street Directory, 1922', 'facsimile'],
+  ['Notes of a Stationary Engineer', 'Wm. Kerrigan'],
+  ['Ten Walks Below Fourteenth Street', 'Rosa Delmonte'],
+  ['The Lever Escapement: A Bench Manual', 'Imre Lantos'],
+  ['West Village Soups', 'P.S. 3 Parents'],
+  ['The Bijou Programs, 1931–1977', 'Bijou Cinema Society'],
+  ['Night Train to Rhinecliff', 'D. Ferrante'],
+  ['Hydrants of Lower Manhattan', 'T. Ruggiero'],
+  ['Harbor Tide Tables 2027', 'Sandy Hook to Throgs Neck'],
+  ['Sixty Years of Local 802', 'pamphlet'],
+  ['Common Mosses of Manhattan', 'N.Y. Bryological Soc.'],
+  ['Cast Iron on Hudson Street', 'Lenox Editions'],
+  ['Pier 46: A Chess Record', 'Manuel Ortiz'],
+  ['The Sixth Precinct, 1898–1998', 'retired members'],
 ];
 const colors = [
   '#f0dcba',
@@ -189,10 +190,10 @@ export function topLights(n, w) {
   const names = { 6: 'ESSAYS      /      FICTION', 5: 'ART   •   NEW YORK', 3: 'POETRY', 2: 'SMALL PRESS' };
   sign('lenoxBay' + n, names[n], 0, 3.029, 0.334, 1.568, 0.204, '#624020', '#ffe7bd');
   const lines = {
-    6: 'Ask me about the last line.   — Gita',
-    5: 'This is what the river used to look like.',
-    3: 'June reads here on Wednesdays at six.',
-    2: 'A new printing, sewn by hand on 11th.',
+    6: 'Hardwick, Sleepless Nights. 151 pages. Read it twice.  Gita',
+    5: 'Abbott, Changing New York: Dover, $24.95. The 1939 first is in the case.',
+    3: 'Readings Wednesdays at 7. Five minutes each. Sign up at the desk.',
+    2: 'Tenement, second printing, sewn on West 11th St. $18.',
   };
   sign(
     'staffpick' + n,
@@ -279,7 +280,7 @@ function parcel() {
     for (let x of [-0.103, 0.103]) box(x, 0.084, 0, 0.002, 0.001, 0.313, 0x743e26);
     flat(
       'minReserve',
-      'HOLD   M. RUSSELL|M Train    •   Patti Smith|PAID 10/27|7 Grove St., will call',
+      'HOLD   •   ELLISON  44|Brownlow  /  The Parade’s Gone By|PAID   29.95   10/22|called 10/28',
       0,
       0.085,
       0,
@@ -290,7 +291,7 @@ function parcel() {
       'Courier',
       0.068,
     );
-    sign('mtake', 'HOLD    •    RUSSELL   /   GROVE', 0, 0.045, 0.157, 0.222, 0.045, '#ffedd6', '#442921');
+    sign('mtake', 'ELLISON    /    44', 0, 0.045, 0.157, 0.222, 0.045, '#ffedd6', '#442921');
   });
   group(0.249, 0.85, 0.346, -0.234, () => {
     box(0, 0.021, 0, 0.19, 0.042, 0.248, 0x364650);
@@ -299,7 +300,7 @@ function parcel() {
     box(-0.063, 0.022, 0.15, 0.011, 0.003, 0.053, 0xa11c14);
     flat(
       'celesteLetter',
-      'C — You left your striped|umbrella at Side B after the|late set. I didn’t want to hand|it over in front of A.|Meet me on the 50 roof|at sunset? Bring the thermos.|— M',
+      'Celeste — your striped umbrella|is behind the counter at Side B.|June put your name on it.|Roof of 50 Saturday, after the|parade, 9-ish. I have the thermos,|you bring the cups.   Mina',
       0.151,
       0.0433,
       0,
@@ -313,21 +314,75 @@ function parcel() {
     ginkgo(0.098, 0.044, 0.092, 0.681, 0.754);
   });
 }
+// The special-order book, open at the last two weeks of October. Gita
+// writes most of it; the owner's entries are the upright ones.
+function orderBook() {
+  if (textures.lenoxOrders) return;
+  lettering('lenoxOrders', 820, 510, '#f6ead0', '#23304a', (c, w, h) => {
+    const head = ['DATE', 'CUSTOMER', 'TITLE  •  AUTHOR  •  PUB.', 'DEP.', 'IN', 'CALLED'],
+      at = [4, 46, 130, 300, 328, 362];
+    const rows = [
+      ['10/19', 'Petrocelli', 'Hagstrom 5 Boroughs atlas, spiral', '10', '10/23', 'picked up', 'gita'],
+      ['10/20', 'Mrs. Park 45-4', 'Christie, large print, any 3 not read', '—', '10/22', 'msg', 'gita'],
+      ['10/21', 'Gita (staff)', 'Nimzowitsch, My System. o.p. try Strand', '—', '', '', 'gita'],
+      ['10/22', 'R. Ellison 44', 'Brownlow, The Parade’s Gone By. U. Calif.', 'pd', '10/28', 'yes', 'gita'],
+      ['10/22', 'L. Byrne 45', 'Eldridge Tide & Pilot 2027. out Dec.', '5', '', '', 'lenox owner'],
+      ['10/23', 'Hector (Bleecker)', 'Joy of Cooking, 1975 ed., used', '—', '10/27', 'yes', 'gita'],
+      ['10/24', 'E. Vega 51', 'Ballon, NY’s Pennsylvania Stations', '15', '10/28', 'msg', 'gita'],
+      ['10/24', 'P.S. 3, Ms. Ocasio', 'Charlotte’s Web pb × 28, tax exempt', 'PO', '', '', 'lenox owner'],
+      ['10/26', 'D. Ruiz 50', 'Ansel Adams, The Print. Little, Brown', '10', '10/29', '', 'gita'],
+    ];
+    const rows2 = [
+      ['10/26', 'Celeste 48', 'Vogue Sewing, rev. ed.', '—', '', '', 'gita'],
+      ['10/27', 'S.L.T.A. (Pell)', 'Robert’s Rules, 12th ed. under desk', 'acct', '', '', 'lenox owner'],
+      ['10/27', 'Frank P.', 'returned atlas — wrong one. credit', '', '', '', 'gita'],
+      ['10/28', 'Ari 48-3', 'Bach cello suites, Bärenreiter urtext', '20', '', '', 'gita'],
+      ['10/28', 'Kowalski fam.', 'Local 3 history, any. “Dad is in it”', '—', '', 'msg', 'lenox owner'],
+      ['10/29', 'Manny O.', 'Winning Endings (his copy) — rebind', 'n/c', '', '', 'gita'],
+      ['10/29', 'walk-in', 'Here Is New York × 2 (gift wrap)', 'pd', '', '', 'gita'],
+    ];
+    // Printed rules, pale; then the columns and the writing.
+    for (const ox of [0, 420]) {
+      c.fillStyle = 'rgba(255,255,255,.22)';
+      for (let k = 0; k < 18; k++) c.fillRect(ox + 8, 70 + k * 24.5, 392, 1.2);
+      for (const x of at.slice(1)) c.fillRect(ox + x * 1.0, 50, 1.2, 440);
+      c.fillStyle = 'rgba(255,255,255,.6)';
+      c.font = 'bold 11px Arial';
+      head.forEach((t, k) => c.fillText(t, ox + at[k] + 3, 62, (at[k + 1] ?? 400) - at[k] - 4));
+    }
+    c.fillStyle = '#fff';
+    write(c, 'Special orders  —  Oct.', 12, 34, { who: 'gita', px: 22 });
+    write(c, '(cont.)', 432, 34, { who: 'gita', px: 18 });
+    for (const [page, list] of [
+      [0, rows],
+      [420, rows2],
+    ])
+      list.forEach((r, i) => {
+        const y = 88 + i * 24.5 * 1.86;
+        r.slice(0, 6).forEach((t, k) => {
+          if (!t) return;
+          const span = (at[k + 1] ?? 404) - at[k] - 6;
+          write(c, t, page + at[k] + 3, y, { who: r[6], px: k === 1 || k === 2 ? 15 : 13, width: span, leading: 22 });
+        });
+      });
+  });
+}
 function checkout() {
   group(2.54, 0, -2.119, 0, () => {
     handhold('Lenox desk', point(0, 0, 0), point(1, 0, 0), 2.262, 1.153, 0.85, false, -0.268);
-    till(-0.709, 0.851, -0.171, 0.912);
+    till(-0.709, 0.851, -0.171, 0.912, undefined, '29.18');
     banker(0.869, 0.852, -0.213, 0.879);
     parcel();
     group(-0.794, 0.85, 0.277, -0.074, () => {
       box(0, 0.008, 0, 0.417, 0.016, 0.267, forest);
       for (let s of [-1, 1]) {
         box(0.104 * s, 0.024, 0, 0.197, 0.021, 0.251, ivory);
-        for (let i = 0; i < 17; i++) box(0.104 * s, 0.0347, -0.091 + i * 0.011, 0.156, 0.0005, 0.0006, black);
         ring(0.035 * s, 0.045, 0, 0.03, 0.00151, iron, pi / 2);
         line(0.068 * s, 0.045, 0, 0.039 * s, 0.036, -0.117, 0.002, iron);
       }
       line(-0.009, 0.045, 0, 0.009, 0.045, 0, 0.002, iron);
+      orderBook();
+      print(0, 0.0349, 0, 0.404, 0.251, 'lenoxOrders', 0, -pi / 2);
     });
     pole(-0.399, 0.869, 0.14, 0.079, 0.037, black);
     ball(-0.399, 0.892, 0.14, 0.147, 0.091, 0.147, brass);
@@ -513,7 +568,7 @@ function atlas() {
         box(0, -0.00087, 0, 0.06, 0.00173, 0.11, ivory);
         flat(
           'bijouOne',
-          'THE BIJOU|NIGHT  FARE|29 OCT    2026|RUTH   /   7 PM|CIRCLE    A  6',
+          'THE BIJOU|ADMIT  ONE|SAT  12  MAR  1977|EVE.   $2.50|CIRCLE    A  6',
           0,
           0,
           0,

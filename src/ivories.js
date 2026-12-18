@@ -37,9 +37,9 @@ export function chart() {
       c.fillRect(0, 0, w, h);
       const black = '#2f211f',
         red = '#8e2e22';
-      ink(c, black, hand('june', 32), 'Autumn on Hudson', 67, 51, 298);
+      ink(c, black, hand('june', 32), 'Three Down', 67, 51, 298);
       ink(c, red, hand('june', 24, 'pencil'), 'J. Lee', 535, 61, 139);
-      ink(c, black, hand('june', 17), 'Swing    ♩ = 111', 24, 77, 154);
+      ink(c, black, hand('june', 17), 'Med. swing  ♩ = 112', 24, 77, 154);
       c.fillStyle = '#d6bc9a';
       c.fillRect(w / 2 - 4, 0, 7, h);
       for (let i = 0; i < 8; i++) {
@@ -71,8 +71,8 @@ export function chart() {
       c.strokeStyle = red;
       c.lineWidth = 2;
       c.strokeRect(262, 280, 69, 92);
-      ink(c, red, hand('june', 24, 'pencil'), 'let it ring here!', 107, 403, 193);
-      ink(c, red, hand('june', 20, 'pencil'), 'two seats   /   reprise', 497, 517, 232);
+      ink(c, red, hand('june', 24, 'pencil'), 'hold — bass alone', 107, 403, 193);
+      ink(c, red, hand('june', 20, 'pencil'), 'D.C. al Coda — out on the vamp', 497, 517, 232);
       stains(c, r, 3588, w, h);
     },
     false,
@@ -223,7 +223,7 @@ export function upright() {
   group(-0.633, 0.001, -0.046, 0.319, () => {
     flat(
       'juneSet',
-      'OCT 29     /     SET I|1. Two seats at the back|2. Autumn on Hudson|3. Red door   (in F)|M. on bass at nine',
+      'OCT 29     /     SET I|1. Sunday Coat   (B♭)|2. The Next Train   (F)|3. Blue Hour   (A♭)|4. Three Down   (C)',
       0,
       0,
       0,

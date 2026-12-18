@@ -57,8 +57,11 @@ export function withinReach(camera, u = 0, v = 0) {
     if (o.bounds) {
       if (!ray.intersectBox(o.bounds, contact)) continue;
       score = contact.distanceToSquared(camera.position);
-      if (score >= best) continue;
       limit = Math.sqrt(score) - 0.003;
+      // A small control set in a larger thing (a keyhole in a door) is
+      // found before the thing it is set in, by 'fine' metres.
+      if (o.fine) score = Math.max(0, Math.sqrt(score) - o.fine) ** 2;
+      if (score >= best) continue;
     } else {
       const r = o.radius;
       if (ray.distanceSqToPoint(o.at) > r * r) continue;

@@ -25,7 +25,7 @@ function writing(id, rows, background, ink, face = 'Georgia') {
   });
 }
 // A torn string where the passenger stepped out. Only one end of the
-// clasp is here. The initials match the order slip in Mina's work room.
+// clasp is here. The monogram matches the order slip in Mina's work room.
 function pearls() {
   const thread = (t) => [Math.sin(4.3 * t) * 0.039, 0.004, 0.11 * t - 0.048];
   let p = thread(0);
@@ -53,7 +53,7 @@ function pearls() {
       'metal',
     );
   }
-  writing('monogram', ['D   +   N'], '#cc9844', '#412919');
+  writing('monogram', ['D  ·  N'], '#cc9844', '#412919');
   plane(0, 0.00352, -0.059, 0.004, 0.002, cream, 'monogram', pi / 2, -pi / 2);
 }
 

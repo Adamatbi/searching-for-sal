@@ -131,12 +131,12 @@ function art() {
         '',
         'CORTADO        4.25',
         'CARDAMOM BUN   5.00',
+        'TAX             .82',
+        'TOTAL         10.07',
+        'CASH          20.00',
+        'CHANGE         9.93',
         '',
-        'CASH          10.00',
-        'CHANGE          .75',
-        '',
-        'Thank you, Sal!',
-        'Saturday chess at 10',
+        'SERVER DANA   TBL 3',
       ].forEach((s, j) => c.fillText(s, 181, 203 + j * 36, 309));
       for (let j = 0; j < 63; j++) c.fillRect(46 + 4.1 * j, 560, ((j * 431) % 31) / 11 + 0.478, 39);
     },
@@ -193,7 +193,7 @@ function art() {
       c.fillText('Chess by the Pier', 17, 98, 391);
       c.font = '20px Georgia';
       [
-        '“The water was the colour of a pawn',
+        '“The water was the color of a pawn',
         'we’d dropped in the mud on move six.”',
         'A gust had taken the white queen and',
         'two of Lou’s tournament score sheets.',
@@ -201,13 +201,13 @@ function art() {
         'The match went on without the queen.',
       ].forEach((l, k) => c.fillText(l, 19, 136 + 28 * k, 375));
       c.font = 'italic 21px Georgia';
-      c.fillText('October 18, 2026     •     Continued on 4', 21, 328, 373);
+      c.fillText('October 15, 2026     •     Continued on 4', 21, 328, 373);
     },
     98362,
   );
   lettering('scrawl', 328, 95, null, '#492c19', (c) => {
     c.font = hand('carved at the cafe table', 72);
-    c.fillText('A + L ’21', 9, 74, 313);
+    c.fillText('TONY B. ’88', 9, 74, 313);
   });
   for (const cold of [0, 1]) {
     canvas(

@@ -22,7 +22,7 @@ import { eased } from '../edges.js';
 import { framed, flat, photograph, paperOnWall } from '../printshop.js';
 import { variation } from '../street-trees.js';
 import { handhold } from '../perches.js';
-import { note, cup, pencil } from './post.js';
+import { jot, cup, pencil } from './post.js';
 import { carpet, armchair, standardLamp, stack } from './interiors.js';
 const iron = 0x202224,
   ox = 0x9b4631,
@@ -396,27 +396,41 @@ export function bijou() {
     cup(0.471, 0.48, 0.097, 0xc5d8d8, 0.67);
     cup(0.339, 0.48, -0.074, 0xf3dfb4);
     box(-0.106, 0.501, 0.043, 0.478, 0.042, 0.348, 0x493120, 'wood', 0.062);
-    note(
+    // Her report from the booth, and a message taken at the box office.
+    jot(
       'bijou1',
       -0.221,
       0.523,
       0.041,
       0.202,
       0.062,
-      'BIJOU   •   Oct 29',
-      'Matinee    26 + 2|The turnstile sticks.|Ask Dot about the reel.|Call the boy on Perry.',
-      1,
+      'form',
+      ':Thu. Oct. 29   Projectionist R. Ellison|:2:00   paid 26, passes 2|:7:00   paid 41, passes 2|:Reel 2, splice at 1,410 ft — holding|:Changeover to reel 3 late, 3 sec.|:Turnstile sticking again. Told mgr.',
+      { head: 'BIJOU THEATRE|Projection booth|NIGHTLY REPORT' },
     );
-    note(
+    jot(
       'bijou2',
       0.009,
       0.523,
       0.037,
       0.213,
       0.063,
-      'Tonight   •   7 pm',
-      '16 mm     The other end|R. Ellison, at the booth.|Two seats held.  DOT + SAL|Let them in after the titles.',
-      0,
+      'phone',
+      '\tRuth (booth)|\t10/28\t4:15 p.m.|\tDot — your mother|\tthe chair place|\t—|\tsix programmes for|Mrs. Ferrante. She’ll sit up|front Sat. No need to call.|Gus',
+      {
+        who: 'gus, bijou box office',
+        pen: 'ballpoint',
+        draw: (c, w, h, writing) => {
+          if (!writing) return;
+          c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(30, 305);
+          c.lineTo(44, 319);
+          c.moveTo(44, 305);
+          c.lineTo(30, 319);
+          c.stroke();
+        },
+      },
     );
     pencil(0.173, 0.481, 0.041, 1.71);
     ball(-0.494, 0.092 + 0.48, 0, 0.169, 0.211, 0.161, 0xa54c19, 'white', 'porcelain');
