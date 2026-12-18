@@ -29,6 +29,7 @@ import { mantis } from './duet-mantis.js';
 import { fireEscapeGarden } from './duet-fire-escape-garden.js';
 import { signNest } from './duet-sign-nest.js';
 import { stoopBook } from './duet-stoop-book.js';
+import { crossword } from './duet-crossword.js';
 
 export function duet() {
   mailboxGarden();
@@ -59,4 +60,5 @@ export function duet() {
   fireEscapeGarden();
   signNest();
   stoopBook();
+  crossword();
 }
