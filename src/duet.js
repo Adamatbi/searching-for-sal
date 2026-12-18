@@ -83,6 +83,7 @@ import { earring } from "./duet-earring.js";
 import { fireflySpare } from "./duet-firefly-spare.js";
 import { timeCapsule } from "./duet-time-capsule.js";
 import { duckArmada } from "./duet-duck-armada.js";
+import { squirrelBank } from "./duet-squirrel-bank.js";
 
 export function duet() {
   mailboxGarden();
@@ -167,4 +168,5 @@ export function duet() {
   fireflySpare();
   timeCapsule();
   duckArmada();
+  squirrelBank();
 }
