@@ -46,7 +46,7 @@ Start with the notice at Brass & Bell and the insurer’s letter on the desk at 
 <details>
 <summary>The late set</summary>
 
-Start with the name sewn into the umbrella at Side B. A leaf marks the page in a book at Lenox. Compare the initials there with the handwriting upstairs and look for two seats on the roof of 50.
+Start with the name sewn into the umbrella at Side B. A leaf marks the page in a book at Lenox. In the loft at 48 a bar check from the late set is signed for a table of three, and an almanac has one sunset ringed. Look for two seats on the roof of 50.
 
 </details>
 

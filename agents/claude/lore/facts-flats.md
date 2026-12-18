@@ -103,3 +103,18 @@ writers: keep to these, or say where you differ.
 - Jules (46/3), surname Moss: nights on 6 North at St. Clare's; jury summons
   juror 0473, group 19, Mon Nov 2, Room 452, 60 Centre St.
 - Mel (49/4): her mother in Sunnyside sends puzzles on graph paper.
+
+## 48 Hudson, upstairs (Celeste, Ari & Luis) and Mina's pearls
+
+- Celeste Lewis: Harbor Cleaners ticket 812, ivory silk bodice, $14, no
+  steam. Night Owl bar check 0731: Thu 10/22, table 9, three guests, late
+  set cover x 3 $45, four Manhattans and a club soda, $104, signed
+  C. Lewis 12:48. Almanac page: Tue Oct 27 ringed (sunset 5:59), "50, up
+  top". Mina gave her the 18 in. of navy silk left from the Novak lining.
+- Mrs D. Novak, 61 Jane St: Adler Alterations ticket 2214, restring, 47
+  pearls received of 49, silk No. 4, one half of the clasp (D + N), $85,
+  paid 40, ready Thu 29th; tag 355, navy coat, shorten 1 1/2 in.
+- Ari & Luis: at home Sat Oct 31 at six (Bach Prelude, Faure Apres un reve,
+  Blue Danube for two); married at City Hall two years ago, Sal drove and
+  would not take the fare (their card to Sal, the household's one Sal text);
+  Luis's French cello c. 1890 at the luthier (Kowal), $420, ready Wed 10/28.
