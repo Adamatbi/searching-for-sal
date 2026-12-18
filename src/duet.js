@@ -12,6 +12,7 @@ import { gumPainting } from './duet-gum-painting.js';
 import { squirrel } from './duet-squirrel.js';
 import { purslane } from './duet-purslane.js';
 import { balloons } from './duet-balloons.js';
+import { drawbridge } from './duet-drawbridge.js';
 
 export function duet() {
   mailboxGarden();
@@ -25,4 +26,5 @@ export function duet() {
   squirrel();
   purslane();
   balloons();
+  drawbridge();
 }
