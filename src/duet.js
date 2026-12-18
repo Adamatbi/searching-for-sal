@@ -30,6 +30,7 @@ import { mantis } from './duet-mantis.js';
 import { fireEscapeGarden } from './duet-fire-escape-garden.js';
 import { signNest } from './duet-sign-nest.js';
 import { stoopBook } from './duet-stoop-book.js';
+import { fairyDoor } from './duet-fairy-door.js';
 import { crossword } from './duet-crossword.js';
 import { sneakers } from './duet-sneakers.js';
 import { goldfish } from './duet-goldfish.js';
@@ -68,6 +69,7 @@ export function duet() {
   fireEscapeGarden();
   signNest();
   stoopBook();
+  fairyDoor();
   crossword();
   sneakers();
   goldfish();
