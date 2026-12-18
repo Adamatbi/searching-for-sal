@@ -17,6 +17,7 @@ import { tapeMarks } from './cc-tape-marks.js';
 import { sparrows } from './cc-sparrows.js';
 import { diamondScratches } from './cc-diamond-scratches.js';
 import { windowCat } from './cc-window-cat.js';
+import { wagonDog } from './cc-wagon-dog.js';
 
 export function claudecode() {
   alarmClock();
@@ -25,4 +26,5 @@ export function claudecode() {
   sparrows();
   diamondScratches();
   windowCat();
+  wagonDog();
 }
