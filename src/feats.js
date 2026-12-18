@@ -166,7 +166,7 @@ export function featsTick(s) {
     mark('arrive', { place, previous, from: lastHigh, ...s });
   }
   if (s.feet > -0.4) lastHigh = [s.x, s.z, s.feet];
-  if (s.h < 0.01)
+  if (s.h < 0.08)
     for (const spot of haunts)
       if (Math.hypot(s.x - spot[1], s.z - spot[2]) < 0.12 && Math.abs(s.feet - (spot.floor ?? 0)) < 1.2 && !haunted.has(spot[0])) {
         haunted.add(spot[0]);
@@ -493,7 +493,7 @@ function finding() {
   define('quick', 'find', 'Under two minutes', 'Found Sal in less than two minutes.', 'Be quick about it.');
   define('unprompted', 'find', 'Without asking', 'Found Sal on Hard without a hint.', 'Leave the neighbors out of it.');
   define('regular', 'find', 'Five times', 'Found Sal five times in one visit.', 'Keep looking.');
-  define('haunts', 'find', 'His haunts', 'Stood at 8 mm in three of Sal’s hardest hiding places.', 'Sal keeps a few very small places. Go and stand in them.');
+  define('haunts', 'find', 'His haunts', 'Stood in three of Sal’s hardest hiding places, at his size.', 'Sal keeps a few very small places. Go and stand in them.');
   define('smaller', 'find', 'Smaller than Sal', 'Tagged Sal at 8 mm.', '?');
   let finds = 0;
   on('found', ({ difficulty, seconds, hints, size }) => {

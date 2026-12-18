@@ -185,7 +185,7 @@ function indexBlock() {
   additionalHides(hides);
   hides.forEach((a, d) => pairWithWitnesses(a.slice(offset[d]), beyondWitnesses[d]));
   for (const [d, choices] of hides.entries()) for (const spot of choices) spot.clearance = heights[d];
-  hidingPlaces(hides[3]);
+  hidingPlaces(hides[2]);
 }
 let notePlace;
 function notify(text, ms = 4000) {
