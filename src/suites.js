@@ -9,12 +9,16 @@ import { caseDesk, halls, kitchenPost, ovenGap } from './homes/hall.js';
 import { friday, supper, gouge } from './homes/friday.js';
 import { handhold } from './perches.js';
 import { point } from './render.js';
+import { swing, lightSwitch } from './works.js';
 import { tv, parkTea } from './homes/channel.js';
 import { bathroom, bathtub } from './homes/plumbing.js';
 import { suiteWashroom } from './homes/washroom.js';
 import { linen } from './homes/linen.js';
 import { diningWall } from './homes/dining.js';
 import { pantry, rack, sharedMeal } from './homes/supper.js';
+import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fixtures.js';
+import { carcass, drawer, lost, pencilled } from './homes/handy.js';
+import { larder, stand } from './homes/larder.js';
 import { household, upper, artFor, keepsake } from './homes/editions.js';
 // Full floors use metres, +Z towards Hudson Street and the windows.
 // Entries are grouped by building. See docs/residents.md for the design notes.
@@ -233,7 +237,40 @@ function sketch(title, c) {
 
 // Panels are cut into solids at real openings. The baseboard and casing follow
 // the edges, avoiding decorative doors that have no room behind them.
-function partition(x, z, angle, length, c, opening) {
+// A plain four-panel door hung in an opening of width w centred on local
+// x = 0, face across z = 0. It starts open, swung through 'into' (+1 or -1:
+// which side of the wall) against the jamb at -x.
+function hungDoor(w, h, c, into, knob = brass) {
+  const leaf = w - 0.006,
+    X = -w / 2;
+  swing(
+    X,
+    0,
+    0,
+    -into * 1.55,
+    {
+      open: true,
+      title: ['Open the door', 'Close the door'],
+      kind: 'door',
+      sound: 'door',
+      time: 0.6,
+      range: 12,
+      shut: [0, h / 2, 0, w, h, 0.05],
+    },
+    () => {
+      box(0, h / 2, 0, leaf, h, 0.038, c);
+      for (const f of sides) {
+        for (const [y, ph] of [
+          [h * 0.72, h * 0.36],
+          [h * 0.27, h * 0.34],
+        ])
+          for (const a of sides) box(a * leaf * 0.22, y, f * 0.021, leaf * 0.34, ph, 0.006, c);
+        rod(w / 2 - 0.075, 1.0, f * 0.035, 0.026, 0.03, knob, half);
+      }
+    },
+  );
+}
+function partition(x, z, angle, length, c, opening, door = 0) {
   group(x, 0, z, angle, () => {
     function panel(a, b) {
       const w = b - a,
@@ -251,6 +288,7 @@ function partition(x, z, angle, length, c, opening) {
     wall(opening, 2.637, 0, 1.18, 0.726, 0.117, c);
     for (const X of [a, b]) wall(X, 1.136, 0, 0.063, 2.272, 0.154, walnut, 'wood');
     box(opening, 2.277, 0, 1.265, 0.068, 0.167, walnut, 'wood');
+    if (door) group(opening, 0, 0, 0, () => hungDoor(1.115, 2.24, c === 0xe3d0b5 ? 0xf1e6d2 : c, door));
   });
 }
 function supports(x, z, w, d, h, c = walnut) {
@@ -320,14 +358,25 @@ function roller(x, y, z, s, c) {
 function bath(s, c) {
   const X = s * 3.655;
   partition(X, -5.418, 0, 2.436, 0xe3d0b5);
-  partition(s * 2.44, -6.645, half, 2.468, 0xe3d0b5, -0.154);
+  partition(s * 2.44, -6.645, half, 2.468, 0xe3d0b5, -0.154, s);
+  lightSwitch(s * 2.5, 1.32, -7.27, (s * pi) / 2, { into: 1.0, within: 1.4 });
   const tub = s * 4.343;
   // Hollow enamel tub, soap tray, mixer taps and riser.
   bathtub(tub, -6.609, s, 1.984, 2, residence);
   rod(tub, 0.993, -7.689, 0.021, 1.926, steel);
   rod(tub, 1.941, -7.543, 0.017, 0.321, steel, half);
   rod(tub, 1.877, -7.391, 0.078, 0.095, steel);
-  for (const t of sides) disc(tub + t * 0.088, 0.644, -7.641, 0.043, 0.117, steel);
+  // A short spout between the two mixer handles, which turn.
+  rod(tub, 0.6, -7.66, 0.016, 0.07, steel, half);
+  taps(
+    tub,
+    0.592,
+    -7.622,
+    0.42,
+    sides.map((t) => [tub + t * 0.088, 0.644, -7.641, () => disc(tub + t * 0.088, 0.644, -7.641, 0.043, 0.117, steel), t * s < 0 ? 'hot tap' : 'cold tap', 1.6, 'z']),
+    'bath',
+    0.011,
+  );
   box(tub, 0.483, -6.621, 0.887, 0.024, 0.187, walnut, 'wood');
   round(tub, 0.522, -6.62, 0.113, 0.051, 0.088, tea);
   // Sink and tiled medicine cabinet.
@@ -346,40 +395,104 @@ function kitchen(width, accent, n, occupant = 0) {
   const w = width / 5,
     k = n % 2 ? -1 : 1;
   group(w * k * 0.5, 0, 0, 0, () => rack(n, width * 0.79));
+  const key = occupant ? household(residence, occupant)[0] : residence;
+  // A panel and a bar handle on every front, drawn with the front so they
+  // go with it when it opens.
+  const pull = (px, py, pz, door, f) => {
+    box(f.x, f.y - 0.01, f.z + 0.008, f.fw * 0.83, Math.min(f.h * 0.6, f.h - 0.06), 0.017, accent);
+    if (door) box(px, py, pz + 0.03, 0.024, 0.12, 0.034, brass);
+    else box(f.x, py, pz + 0.03, f.fw * 0.46, 0.022, 0.034, brass);
+  };
   for (let j = -2; j <= 2; j++) {
     const x = j * w * k;
     if (j === -2) {
       solid(x, 1.001, 0, w - 0.024, 1.961, 0.661);
       for (let a of sides)
         for (let b of sides) rod(x + a * (w * 0.5 - 0.074), 0.014, b * 0.236, 0.016, 0.028, steel);
-      box(x, 0.993, -0.028, w - 0.036, 1.955, 0.618, 0x535555);
-      for (const [y, h] of [
-        [0.732, 1.424],
-        [1.719, 0.498],
-      ]) {
-        add('appliance', x, y, 0, w - 0.024, h, 0.666, n % 3 === 1 ? enamel : steel);
-        rod(x - w * 0.339, y, 0.36, 0.017, h * 0.387, ink);
-      }
-      for (let i = 0; i < 3; i++) {
-        const X = x + w * (i - 1) * 0.189,
-          y = 1.013 + 0.066 * (i % 2);
-        box(X, y, 0.338, 0.102, 0.151, 0.007, i === 1 ? paper : porcelain, 'white', 0, 0, i * 0.11 - 0.12);
-        disc(X, y + 0.064, 0.349, 0.019, 0.016, color());
-      }
+      const body = n % 3 === 1 ? enamel : steel,
+        notes = [0, 1, 2].map(() => color());
+      icebox(
+        key,
+        x,
+        0,
+        w - 0.024,
+        0.666,
+        1,
+        body,
+        [
+          [0.732, 1.424],
+          [1.719, 0.498],
+        ],
+        (d, front) => {
+          const [y, h] = d ? [1.719, 0.498] : [0.732, 1.424];
+          add('appliance', x, y, front + 0.024, w - 0.024, h - 0.012, 0.05, body);
+          rod(x - w * 0.339, y, front + 0.06, 0.017, h * 0.387, ink);
+          if (d) return;
+          for (let i = 0; i < 3; i++) {
+            const X = x + w * (i - 1) * 0.189,
+              y = 1.013 + 0.066 * (i % 2);
+            box(X, y, front + 0.054, 0.102, 0.151, 0.007, i === 1 ? paper : porcelain, 'white', 0, 0, i * 0.11 - 0.12);
+            disc(X, y + 0.064, front + 0.065, 0.019, 0.016, notes[i]);
+          }
+        },
+        1.45,
+        residence * 3 + occupant + 2,
+      );
       continue;
     }
     const opening = residence === 4 && occupant > 0 && j === 1 ? 0.11 : 0;
     if (opening) group(x, 0, 0, 0, () => ovenGap(w));
     if (j === -1) {
       // The bowl hangs inside this cabinet, so its carcass stops beneath it.
-      box(x, 0.38, 0, w, 0.76, 0.611, ink);
       solid(x, 0.454, 0, w, 0.908, 0.611);
-    } else wall(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink);
-    box(x, 0.473 + opening * 0.5, 0.307, w - 0.019, 0.809 - opening, 0.024, j === 1 ? steel : accent);
+      baseUnit(key, 'sink', x, 0.38, 0, w, 0.76, 0.611, ink, 'white', 0.295, 0.069, 0.878, w - 0.019, accent, -k, pull, residence * 5 + occupant);
+    } else if (j === 1) {
+      solid(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611);
+      carcass(x, 0.454 + opening * 0.5, 0, w, 0.908 - opening, 0.611, ink, 'white');
+      // A strip of knobs over the door, and the frame round it.
+      box(x, 0.819, 0.307, w - 0.019, 0.118, 0.024, steel);
+      box(x, 0.074 + opening * 0.5, 0.307, w - 0.019, 0.03 + opening, 0.024, steel);
+      for (const a of sides) box(x + a * (w / 2 - 0.035), 0.42, 0.307, 0.05, 0.68, 0.024, steel);
+      range(
+        key,
+        x,
+        0.454 + opening * 0.5,
+        0,
+        w,
+        0.908 - opening,
+        0.611,
+        0.319,
+        0.09 + opening,
+        0.758,
+        [
+          [x - 0.136, 0.141],
+          [x + 0.136, 0.141],
+          [x + 0.136, -0.141],
+        ],
+        0.969,
+        [
+          [x - 0.145, 0.811],
+          [x + 0.145, 0.811],
+          [x, 0.811],
+        ],
+        (f) => {
+          box(x, 0.424 + opening / 2, f - 0.012, w * 0.86, 0.668 - opening, 0.024, steel);
+          box(x, 0.43 + opening / 2, f + 0.006, w * 0.822, 0.46 - opening, 0.02, ink);
+          box(x, 0.438 + opening / 2, f + 0.023, w * 0.708, 0.29 - opening, 0.017, 0x465050);
+          box(x, 0.7, f + 0.04, w * 0.46, 0.029, 0.036, brass);
+        },
+        (kx, ky, f) => {
+          disc(kx, ky, f + 0.019, 0.033, 0.058, ink);
+          box(kx, ky + 0.02, f + 0.05, 0.006, 0.022, 0.004, porcelain);
+        },
+        kettleSteam(x - 0.096, 1.21, 0.086),
+        residence * 2 + occupant,
+      );
+    } else {
+      solid(x, 0.454, 0, w, 0.908, 0.611);
+      baseUnit(key, j === 0 ? 'mixed' : 'drawers', x, 0.454, 0, w, 0.908, 0.611, ink, 'white', 0.295, 0.069, 0.878, w - 0.019, accent, k, pull, residence * 7 + j + occupant);
+    }
     if (j === 1) {
-      box(x, 0.469, 0.325, w * 0.822, 0.497, 0.02, ink);
-      box(x, 0.477, 0.342, w * 0.708, 0.307, 0.017, 0x465050);
-      for (let i = -1; i <= 1; i++) disc(x + i * 0.145, 0.811, 0.338, 0.033, 0.058, ink);
       box(x, 0.919, 0, w, 0.035, 0.623, steel);
       for (const a of sides)
         for (const b of sides) {
@@ -392,7 +505,6 @@ function kitchen(width, accent, n, occupant = 0) {
     } else {
       if (j === -1) group(x, 0, 0, 0, () => kitchenSink(w, n));
       else box(x, 0.909, 0, w, 0.074, 0.665, enamel, 'stone');
-      box(x, 0.451, 0.321, w * 0.833, 0.486, 0.017, accent);
       if (j === -1) {
         // Nothing else stands on the sink's worktop.
       } else if (j === 2) {
@@ -409,18 +521,32 @@ function kitchen(width, accent, n, occupant = 0) {
           round(x + (i - 1) * 0.119, 1.026, 0.056, 0.105, 0.1, 0.106, i % 2 ? tea : scarlet);
       }
     }
-    box(x, 0.721, 0.371, w * 0.46, 0.029, 0.036, brass);
     if (j === 0) {
       for (let i = 0; i < 2; i++) {
         const y = 1.59 + i * 0.346;
         box(x, y, -0.125, w, 0.036, 0.341, birch, 'wood');
         for (let t = -1; t <= 1; t++) rod(x + 0.166 * t, y + 0.11, -0.086, 0.051, 0.184, color());
       }
-    } else {
-      box(x, 1.986, -0.137, w - 0.01, 0.808, 0.381, accent);
-      box(x, 1.989, 0.061, w - 0.05, 0.701, 0.034, j === 1 ? steel : accent);
-      rod(x, 1.781, 0.091, 0.018, 0.119, brass);
-    }
+    } else
+      wallUnit(
+        key,
+        j < 0 ? 'dishes' : 'dry',
+        x,
+        1.986,
+        -0.137,
+        w - 0.01,
+        0.808,
+        0.381,
+        accent,
+        'white',
+        0.044,
+        w - 0.05,
+        0.701,
+        j === 1 ? steel : accent,
+        j < 0 ? -k : k,
+        (kx, ky, kz) => rod(kx, ky + 0.03, kz + 0.01, 0.018, 0.119, brass),
+        residence * 11 + j + occupant,
+      );
   }
 }
 // A bowl let into the worktop. The stone is laid as four pieces round
@@ -469,8 +595,19 @@ function kitchenSink(w, n) {
   add('swanNeck', 0, top + 0.22, tap + 0.1, 0.1, 0.1, 0.1, steel, 'white', 0, half);
   rod(0, top + 0.195, tap + 0.2, 0.0115, 0.05, steel);
   rod(0, top + 0.166, tap + 0.2, 0.0145, 0.014, steel);
-  line(0.02, top + 0.03, tap, 0.075, top + 0.062, tap + 0.012, 0.0055, steel, 'tenon');
-  round(0.078, top + 0.064, tap + 0.013, 0.016, 0.016, 0.016, steel);
+  taps(0, top + 0.16, tap + 0.2, top + 0.16 - floor, [
+    [
+      0.02,
+      top + 0.03,
+      tap,
+      () => {
+        line(0.02, top + 0.03, tap, 0.075, top + 0.062, tap + 0.012, 0.0055, steel, 'tenon');
+        round(0.078, top + 0.064, tap + 0.013, 0.016, 0.016, 0.016, steel);
+      },
+      'tap',
+      0.9,
+    ],
+  ]);
   // What was left by the tap says who lives here.
   const soap = [0x3f8f6c, 0xd9a13b, 0x5b79b8][n % 3];
   rod(-bw / 2 + 0.035, top + 0.062, tap + 0.004, 0.021, 0.124, soap);
@@ -511,6 +648,9 @@ function bed(x, z, s, w, c, n, bunk = false) {
   group(x, 0, z, -s * half, () => {
     supports(0, 0, w, 2.134, 0.321);
     solid(0, 0.418, 0, w, 0.316, 2.123);
+    // Under the bed: what rolled there, and the joiner's pencil overhead.
+    lost(0, -0.45, w * 0.7, 0.9, residence * 31 + n * 7 + s, 3);
+    pencilled(w * 0.2, 0.2565, 0.3, 0.2, residence + n + (s > 0 ? 1 : 0));
     box(0, 0.621, -1.046, w + 0.1, 1.216, 0.094, walnut, 'wood');
     for (let j = 0; j < 1 + Number(bunk); j++) {
       const y = j * 1.288;
@@ -542,19 +682,36 @@ function bed(x, z, s, w, c, n, bunk = false) {
 }
 function sideboard(x, z, r, c, n) {
   group(x, 0, z, r, () => {
-    wall(0, 0.458, 0, 1.182, 0.916, 0.433, walnut, 'wood');
-    for (let j = 0; j < 3; j++) {
-      box(0, 0.176 + 0.292 * j, 0.227, 1.127, 0.263, 0.042, c);
-      for (const t of sides) disc(t * 0.334, 0.176 + 0.292 * j, 0.264, 0.029, 0.043, brass);
-    }
+    solid(0, 0.458, 0, 1.182, 0.916, 0.433);
+    carcass(0, 0.458, 0, 1.182, 0.916, 0.433, walnut, 'wood');
+    const stock = larder(n).board;
+    for (let j = 0; j < 3; j++)
+      drawer(
+        0,
+        0.176 + 0.292 * j,
+        0.206,
+        1.127,
+        0.263,
+        0.4,
+        c,
+        'white',
+        { kind: 'drawer', title: ['Open the drawer', 'Close the drawer'], front: 0.042 },
+        (w, d) => stand(stock[2 - j] ?? [], w, d, n * 7 + j),
+        (px, py, pz) => {
+          for (const t of sides) disc(t * 0.334, py, pz + 0.0215, 0.029, 0.043, brass);
+        },
+      );
     books(-0.488, 0.921, 0.036, 9);
     lamp(0.291, 0.926, 0.023, brass);
+    // Down the back, against the skirting.
+    lost(0, -0.27, 1.0, 0.04, n * 11 + 5, 2);
   });
 }
 function sofa(x, z, s, c) {
   group(x, 0, z, s * half, () => {
     supports(0, 0, 2.44, 0.78, 0.26);
     solid(0, 0.443, 0, 2.476, 0.448, 0.862);
+    lost(0, 0.05, 2.0, 0.5, residence * 17 + Math.round(x * 13 + z * 7), 3);
     pad(0, 0.377, 0, 2.475, 0.317, 0.841, c);
     pad(0, 0.77, -0.328, 2.421, 0.76, 0.233, c, 0, -0.106);
     for (const t of sides) {
