@@ -21,6 +21,7 @@ import { umbrella } from './duet-umbrella.js';
 import { sugarTower } from './duet-sugar-tower.js';
 import { teaParty } from './duet-tea-party.js';
 import { spaldeen } from './duet-spaldeen.js';
+import { washMe } from './duet-wash-me.js';
 
 export function duet() {
   mailboxGarden();
@@ -43,4 +44,5 @@ export function duet() {
   sugarTower();
   teaParty();
   spaldeen();
+  washMe();
 }
