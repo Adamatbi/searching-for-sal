@@ -78,6 +78,7 @@ import { treeSign } from "./duet-tree-sign.js";
 import { loneSock } from "./duet-lone-sock.js";
 import { dishNest } from "./duet-dish-nest.js";
 import { chalkWhale } from "./duet-chalk-whale.js";
+import { crossingGuard } from "./duet-crossing-guard.js";
 
 export function duet() {
   mailboxGarden();
@@ -157,4 +158,5 @@ export function duet() {
   loneSock();
   dishNest();
   chalkWhale();
+  crossingGuard();
 }
