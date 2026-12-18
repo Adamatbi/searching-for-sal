@@ -140,3 +140,10 @@ writers: keep to these, or say where you differ.
   at grate DEP 03; register searched, not entered; held seven years. O. Pell.
 - Harbor Cleaners 812 (Celeste's bodice) picked up 10/28; two seed pearls
   found in the lining.
+- Bijou nightly report, Thu Oct 29 (R. Ellison): 2:00 paid 26, 7:00 paid 41;
+  splice on reel 2 at 1,410 ft. Gus at the box office took Dot's call 10/28:
+  six programmes for Mrs. Ferrante.
+- Fern: plane tree at Hudson and Perry, week 8; ginkgo No. 41 (male), tree
+  pit north of Perry, a little brass boat in the gutter, Oct 27.
+- Dee: roll 27, Tri-X, frame 7 for Gia; Gia's print order, one to
+  Mrs. Ortiz, Lenox Ave.
