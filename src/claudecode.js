@@ -1,0 +1,14 @@
+// Small details added on the claude-code branch. Each detail lives in its
+// own cc-*.js module and is built from here, so the branch touches only two
+// lines of an existing file (an import and one call in main.js) and merges
+// cleanly with upstream and with the claude-duet branch.
+//
+// To add a detail: write src/cc-<name>.js exporting one function, then add
+// its import and its call below, in the order they were added.
+// notes/claude-code.md explains the rules and how to check a detail.
+//
+// Errors are not caught here on purpose: a detail that throws part way
+// through a group() or section() leaves the engine's transform stack wrong,
+// so a broken detail must be found and fixed, not skipped.
+
+export function claudecode() {}

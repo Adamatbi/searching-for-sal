@@ -40,6 +40,7 @@ import { underways } from './underways.js';
 import { greetManny } from './sidewalk.js';
 import { furnishSidewalk } from './characters.js';
 import { pigeons } from './pigeons.js';
+import { claudecode } from './claudecode.js';
 import { streetScale } from './grains.js';
 import * as T from 'three';
 import { scene, eye, renderer, preload, finish, warm, draw, solids, reflections } from './render.js';
@@ -1128,6 +1129,7 @@ async function init() {
       () => {
         underways();
         stationWorks();
+        claudecode();
         indexBlock();
       },
     ],
