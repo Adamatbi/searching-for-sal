@@ -99,6 +99,7 @@ import { dollLaundry } from "./duet-doll-laundry.js";
 import { reservedPigeon } from "./duet-reserved-pigeon.js";
 import { swallowedToy } from "./duet-swallowed-toy.js";
 import { spyKit } from "./duet-spy-kit.js";
+import { doormatNest } from "./duet-doormat-nest.js";
 
 export function duet() {
   mailboxGarden();
@@ -199,4 +200,5 @@ export function duet() {
   reservedPigeon();
   swallowedToy();
   spyKit();
+  doormatNest();
 }
