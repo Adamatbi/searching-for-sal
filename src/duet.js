@@ -27,6 +27,7 @@ import { windChime } from './duet-wind-chime.js';
 import { paperGhost } from './duet-paper-ghost.js';
 import { mantis } from './duet-mantis.js';
 import { fireEscapeGarden } from './duet-fire-escape-garden.js';
+import { signNest } from './duet-sign-nest.js';
 
 export function duet() {
   mailboxGarden();
@@ -55,4 +56,5 @@ export function duet() {
   paperGhost();
   mantis();
   fireEscapeGarden();
+  signNest();
 }
