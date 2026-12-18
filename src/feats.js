@@ -20,8 +20,8 @@
 // line-start, line-cross, line-fall.
 import { worked } from './works.js';
 import { lamps } from './illumination.js';
-import { address, building, floorIndex } from './geography.js';
-import { ladders } from './climb.js';
+import { address, building, floorIndex, world, roof as roofLine } from './geography.js';
+import { tanks as tankSites } from './eaves.js';
 import { grates } from './survey.js';
 import { hatchX, crossing } from './conduit.js';
 
@@ -93,6 +93,13 @@ export function nook(id, name, line, box, { size = 1.8, hint = '?', family = 'pl
     max: [Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)],
   });
 }
+// Things to read that only a visitor of 'size' or smaller is close enough
+// to: points in world metres, 'within' metres of the eye and in front of it.
+const texts = [];
+export function legible(id, name, line, hint, points, { size = 0.012, within = 0.06 } = {}) {
+  define(id, 'read', name, line, hint);
+  texts.push({ id, points, size, within });
+}
 // Doors a small visitor can pass under, from the landings: the plane of the
 // leaf, the way into the flat, the way along it, the leaf, and whether it is
 // bolted. Filled by flatDoor() in landings.js.
@@ -163,6 +170,20 @@ export function featsTick(s) {
       s.z < n.max[2]
     )
       feat(n.id);
+  }
+  if (s.pitch != null) {
+    const c = Math.cos(s.pitch),
+      look = [-Math.sin(s.yaw) * c, Math.sin(s.pitch), -Math.cos(s.yaw) * c];
+    for (const t of texts) {
+      if (s.h > t.size || all.get(t.id).at) continue;
+      for (const [x, y, z] of t.points) {
+        const dx = x - s.x,
+          dy = y - s.eye,
+          dz = z - s.z,
+          d = Math.hypot(dx, dy, dz);
+        if (d < t.within && (dx * look[0] + dy * look[1] + dz * look[2]) / Math.max(d, 1e-4) > 0.5) feat(t.id);
+      }
+    }
   }
   // A door is passed under when the visitor crosses its plane within its
   // width while it is shut. Only the flat side counts as in.
@@ -278,7 +299,7 @@ function places() {
       }
     }
     if (s.feet > 13.9)
-      for (const site of ladders)
+      for (const site of tankTops())
         if (Math.abs(s.feet - site.top) < 0.35 && Math.hypot(s.x - site.x, s.z - site.z) < 1.6) {
           feat('tank');
           tanks.add(site.id);
@@ -305,6 +326,23 @@ function places() {
   });
 }
 
+function reading() {
+  legible('inscription', 'Inside the case', 'Read the inscription inside the case of the watch at 44.', 'Some things can only be read at 8 mm.', [[-6.622, 10.44, 8.423]], { within: 0.05 });
+  legible('cent', 'Wheat cent', 'Read the date on a cent on the floor of Village Coffee.', 'Some things can only be read at 8 mm.', [[-10.458, 0.002, -12.103]], { within: 0.04 });
+  legible('damaskeen', 'Damaskeening', 'Read the engraving on a movement on the bench at Brass & Bell.', 'Some things can only be read at 8 mm.', [[17.134, 0.948, -20.42]], { within: 0.05 });
+  legible(
+    'foundry',
+    'Face down',
+    'Read the foundry’s stamp under a clawfoot bath.',
+    'Look under the baths.',
+    [
+      [-10.609, 10.527, -2.343], [-10.609, 10.527, -22.343], [-10.609, 10.527, 16.343], [-10.609, 10.527, 7.657],
+      [-10.609, 7.377, -12.343], [-10.609, 7.377, 7.657], [-10.74, 4.227, -22.34], [-10.787, 4.227, 7.66],
+      [-10.842, 4.227, -2.34], [22.021, 4.227, 7.66], [22.162, 4.227, -12.34],
+    ],
+    { size: 0.071, within: 0.22 },
+  );
+}
 function hands() {
   define('lights-out', 'hand', 'Lights out', 'Switched off every lamp in a home.', 'Every lamp is its own switch.');
   define('doors', 'hand', 'Twelve doors', 'Opened twelve different doors.', 'Doors open.');
@@ -396,6 +434,15 @@ function hands() {
   on('ant', () => feat('ants'));
   for (const kind of ['train-ride', 'train-circuit']) on(kind, () => offer('train'));
 }
+// The tops of the roof tanks, worked out as their ladders are in climb.js.
+let tops = null;
+function tankTops() {
+  return (tops ??= Object.entries(tankSites).map(([n, [u, v, r, h, t]]) => {
+    const id = +n,
+      [x, z] = world(Math.floor(id / 2) - 1, id % 2 === 0, u, r + 0.235 - v);
+    return { id, x, z, top: roofLine + h + t - 0.16 };
+  }));
+}
 // Every lamp of one home off: a building storey above the shops.
 function lightsOut() {
   const rows = new Map();
@@ -426,6 +473,7 @@ function finding() {
 }
 
 places();
+reading();
 hands();
 finding();
 hearWorks();

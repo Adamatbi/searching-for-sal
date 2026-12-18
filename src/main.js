@@ -57,6 +57,7 @@ import { soundscape } from './sound.js';
 import { cityRate } from './time.js';
 import { icon } from './icons.js';
 import { fieldNotes } from './report.js';
+import { washLine, lineFloor, lineTick, lineSetup, lineReset, falling, fall } from './washline.js';
 import { featsTick, featsUI, featsPage, tally, touched, listenTo, mark } from './feats.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -199,6 +200,7 @@ function notify(text, ms = 4000) {
   notification = setTimeout(() => ($('#note').hidden = true), ms);
 }
 function reset() {
+  lineReset();
   lens.cut = true;
   zoomStep = -1;
   $('#aim').classList.remove('zoomed');
@@ -289,6 +291,7 @@ function newRound(d, forced) {
 // footprint and a height interval. Resolve the two axes separately to slide.
 function floorAt(x, z, from, h) {
   const base =
+    lineFloor(x, z, from, h) ??
     excavation(x, z, from, h) ??
     basementFloor(x, z, from, h) ??
     underfoot(x, z, from, h) ??
@@ -329,7 +332,7 @@ function fits(x, z, h, from = 0) {
 }
 function resizeBody(step) {
   if (!ready || won || paused) return;
-  if (climb.active) {
+  if (climb.active || falling()) {
     notify('Finish climbing to change size.', 1450);
     return;
   }
@@ -413,6 +416,12 @@ function move(dt) {
   }
   stature += (h - stature) * (1 - Math.exp(-dt * 10));
   if (Math.abs(h - stature) < 0.001) stature = h;
+  if (falling()) {
+    strideMotion.cancel();
+    feet = fall(p, dt);
+    p.y = feet + stature * 0.923;
+    return;
+  }
   const turn = +keys.has('ArrowRight') - keys.has('ArrowLeft'),
     tilt = +keys.has('ArrowDown') - keys.has('ArrowUp');
   if (turn || tilt) look(dt * turn * 1.94, dt * tilt * 1.59);
@@ -485,6 +494,7 @@ function move(dt) {
     stride += (dist * 6.6) / stature;
     playing = true;
   }
+  feet = lineTick(p, feet, cm, dt, clock) ?? feet;
   const bob = moving && !reduced ? 0.009 * Math.sin(stride) : 0;
   p.y = strideMotion.tick(p, dt, feet, stature) + stature * (0.923 + bob);
   eye.near = Math.min(0.078, stature * 0.113);
@@ -742,7 +752,7 @@ function frame(now) {
         attempt('movement', () => move(dt));
         attempt('the guide', updateGuide);
         attempt('achievements', () =>
-          featsTick({ x: eye.position.x, z: eye.position.z, feet, size, h: heights[size], place: $('h1').textContent, yaw, clock }),
+          featsTick({ x: eye.position.x, z: eye.position.z, eye: eye.position.y, feet, size, h: heights[size], place: $('h1').textContent, yaw, pitch, clock }),
         );
       } else if (now > celebrateUntil) show('win');
       // Simulated street time and perceived time separate as you shrink.
@@ -1065,6 +1075,7 @@ const buildTimes = [];
 async function init() {
   $('.avatar img').src = art.sal;
   listenTo(audio);
+  lineSetup({ fits, footing, audio, notify });
   featsUI(document, audio);
   buildTimes.push(['Unpacking', Math.round(performance.now())]);
   const stages = [
@@ -1079,6 +1090,7 @@ async function init() {
         litter();
         pigeons();
         furnishSidewalk();
+        washLine();
       },
     ],
     [
