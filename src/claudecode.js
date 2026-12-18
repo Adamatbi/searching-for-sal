@@ -30,6 +30,7 @@ import { salRoll } from './cc-sal-roll.js';
 import { shipsBell } from './cc-ships-bell.js';
 import { printWash } from './cc-print-wash.js';
 import { irisSketch } from './cc-iris-sketch.js';
+import { zoeRug } from './cc-zoe-rug.js';
 
 export function claudecode() {
   alarmClock();
@@ -51,4 +52,5 @@ export function claudecode() {
   shipsBell();
   printWash();
   irisSketch();
+  zoeRug();
 }
