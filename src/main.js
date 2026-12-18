@@ -52,6 +52,7 @@ import { storeInfo, shopHides } from './interiors.js';
 import { atmosphere } from './skyline.js';
 import { animateStreet, person, litter, setGlint } from './life.js';
 import { wire } from './works.js';
+import { peep } from './peephole.js';
 import { soundscape } from './sound.js';
 import { inkwell } from './handwriting.js';
 import { cityRate } from './time.js';
@@ -391,6 +392,8 @@ function easeZoom(dt) {
   lens.reading = ray.ray.at(Math.min(far, 9), sight);
 }
 function look(dx, dy) {
+  // An eye at a door viewer sees what the viewer shows.
+  if (peep.on) return;
   // The same sweep of the hand covers less of a magnified picture.
   dx /= lens.zoom;
   dy /= lens.zoom;
@@ -758,7 +761,9 @@ function frame(now) {
       attempt('street life', () => updateStreet(clock, characterTime, streetMotion));
       lens.height = stature;
       lens.quality = quality;
+      const stepBack = peep.on && peep.aim();
       draw(clock);
+      if (stepBack) stepBack();
       // Resolution reduction only after sustained slow frames, not during shader startup.
       if (playing && quality > 0.64) {
         slow = Math.max(0, slow + (now - last > 39 ? 1 : -2));
@@ -918,6 +923,8 @@ addEventListener('keydown', (e) => {
   if (/^(Key[WASDQEFH]|Arrow)/.test(e.code)) unlock();
   keys.add(e.code);
   if (e.repeat) return;
+  // Walking off, changing size or reaching for the zoom leaves a door viewer.
+  if (peep.on && /^(Key[WASDQEZR]|Arrow)/.test(e.code)) peep.on = null;
   if (e.code === 'KeyV') document.body.classList.toggle('unframed');
   if (e.code === 'KeyZ') zoom(zoomStep < 0 ? 0 : -1);
   if (e.code === 'KeyQ') resizeBody(1);

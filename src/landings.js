@@ -3,6 +3,7 @@ import { touch } from './touch.js';
 import { saddle, leafEdge } from './saddles.js';
 import { canvas, box, wall, ball, plane, line, group, pi, add, pole, capture, tintPart, point, eye } from './render.js';
 import { swing, lightSwitch } from './works.js';
+import { viewer } from './peephole.js';
 import { iron, brass, cream, label, glow } from './block.js';
 import {
   floors,
@@ -315,6 +316,7 @@ function flatDoor(id, j, e, number, names) {
       return 'Locked, maybe there’s another way in…';
     },
   });
+  viewer(1.6, leaf);
   // Keep doormats flush so even the smallest camera can read the fibres.
   plane(0, 0.0006, -0.329, 0.937, 0.493, 0xc09c78, 'woven' + ((id + j + number) % 8), 0, -pi / 2);
 }
