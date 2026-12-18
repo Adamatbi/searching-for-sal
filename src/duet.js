@@ -33,6 +33,7 @@ import { crossword } from './duet-crossword.js';
 import { sneakers } from './duet-sneakers.js';
 import { goldfish } from './duet-goldfish.js';
 import { yarnBomb } from './duet-yarn-bomb.js';
+import { monarch } from './duet-monarch.js';
 
 export function duet() {
   mailboxGarden();
@@ -67,4 +68,5 @@ export function duet() {
   sneakers();
   goldfish();
   yarnBomb();
+  monarch();
 }
