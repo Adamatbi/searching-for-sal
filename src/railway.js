@@ -8,7 +8,7 @@
 // Everything is built in the shop's own frame (x along the street, z into
 // the shop is negative). World x = 15.35 - z, world z = 12 + x.
 import * as T from 'three';
-import { add, box, pole, line, ball, group, animateParts, capture, tintPart } from './render.js';
+import { add, box, pole, line, ball, solid, animateParts, capture, tintPart } from './render.js';
 import { mover, worked } from './works.js';
 
 const { sin, cos, atan2, hypot, abs, min, max, sqrt, PI: pi } = Math;
@@ -121,8 +121,7 @@ function track() {
     const [yaw, grade] = frame(s);
     const high = q[1] > 0.05;
     box(q[0], q[1] - 0.015, q[2], 0.022, 0.006, 0.15, tie, 'wood', yaw, 0, grade);
-    if (high && Math.round(s / 0.06) % 2 === 0)
-      box(q[0], q[1] - 0.027, q[2], 0.125, 0.018, 0.21, plank, 'wood', yaw, 0, grade);
+    if (high) box(q[0], q[1] - 0.027, q[2], 0.064, 0.018, 0.2, plank, 'wood', yaw, 0, grade);
   }
   // Two rails, laid in 12 cm lengths so they follow the spirals.
   const a = [0, 0, 0],
@@ -408,7 +407,7 @@ function advance(dt) {
 let bellAt = -1;
 function crossing() {
   // The crossing bell at the door rings while the engine is within a metre of it.
-  const near = abs(ahead(mark.halt, train.s) - 2.3);
+  const near = abs(ahead(mark.halt, train.s) - 1.45);
   if (near < 1 && train.v > 0.05 && performance.now() - bellAt > 2100) {
     bellAt = performance.now();
     sound('bell');
@@ -583,6 +582,134 @@ export function trainStep(p, feet, h, dt, fits, footing, sounds) {
   return undefined;
 }
 
+
+// ---------------------------------------------------------------- scenery
+function scenery() {
+  // The tunnel: the line runs inside a long display of the layout's
+  // mountains along the west wall, stone portals at each end.
+  const tx = -4.4,
+    za = -3.62,
+    zb = -1.02,
+    zm = (za + zb) / 2,
+    len = zb - za;
+  for (const s of [-1, 1]) box(tx + s * 0.11, 0.14, zm, 0.04, 0.28, len, 0x3b3530, 'stone');
+  box(tx, 0.3, zm, 0.36, 0.04, len, 0x4a5a3a, 'stone');
+  solid(tx, 0.27, zm, 0.4, 0.1, len);
+  for (const z of [za, zb]) {
+    const d = z < zm ? -1 : 1;
+    for (const s of [-1, 1]) box(tx + s * 0.105, 0.13, z + d * 0.01, 0.05, 0.26, 0.03, 0x8a8278, 'stone');
+    box(tx, 0.255, z + d * 0.01, 0.26, 0.05, 0.03, 0x8a8278, 'stone');
+    box(tx, 0.235, z + d * 0.026, 0.1, 0.018, 0.004, 0x2d2a26);
+  }
+  // On top, the mountains: rock, a snowfield, pines.
+  for (let k = 0; k < 9; k++) {
+    const z = za + 0.15 + k * 0.29,
+      h = 0.18 + 0.12 * abs(sin(k * 1.7));
+    ball(tx + 0.03 * sin(k * 2.3), 0.32 + h / 2, z, 0.34, h, 0.36, k % 3 ? 0x6b6458 : 0x7a7466, 'stone');
+    if (k % 3 === 1) ball(tx, 0.32 + h * 0.92, z, 0.12, 0.05, 0.13, 0xf2efe8);
+    else add('twig', tx + 0.14 * (k % 2 ? 1 : -1), 0.38, z + 0.1, 0.05, 0.12, 0.05, 0x31553a);
+  }
+  // Halfway through, in the dark, the lamp-man's refuge: a niche with a
+  // lantern and his tally of lamps trimmed, and across its corner a web.
+  const nz = zm + 0.1;
+  box(tx - 0.125, 0.09, nz, 0.012, 0.12, 0.07, 0x1c1a18);
+  ball(tx - 0.112, 0.06, nz, 0.012, 0.016, 0.012, 0xffb860, 'white', 'glow');
+  pole(tx - 0.112, 0.046, nz, 0.006, 0.012, 0x2a2826, 'white', 'metal');
+  for (let k = 0; k < 7; k++) box(tx - 0.118, 0.1 + 0.008 * (k % 2), nz - 0.03 + k * 0.009, 0.001, 0.012, 0.002, 0xe8dcc0);
+  for (let k = 0; k < 9; k++) {
+    const a = (k * pi) / 16;
+    line(tx - 0.12, 0.148, nz + 0.034, tx - 0.12 + 0, 0.148 - 0.04 * cos(a), nz + 0.034 - 0.04 * sin(a), 0.00012, 0xf2e8d0, 'rod', 'white', 'gossamer');
+  }
+  for (let r = 0.01; r < 0.04; r += 0.007)
+    for (let k = 0; k < 8; k++) {
+      const a = (k * pi) / 16,
+        b = ((k + 1) * pi) / 16;
+      line(tx - 0.12, 0.148 - r * cos(a), nz + 0.034 - r * sin(a), tx - 0.12, 0.148 - r * cos(b), nz + 0.034 - r * sin(b), 0.0001, 0xf2e8d0, 'rod', 'white', 'gossamer');
+    }
+
+  // The low girder bridge behind the table, stepped over at full size.
+  for (const s of [-1, 1]) {
+    box(-0.58, 0.016, -4.15 + s * 0.085, 0.66, 0.03, 0.008, 0x5d6a6e, 'white', 0, 0, 0, 'metal');
+    for (let k = 0; k < 6; k++) line(-0.88 + k * 0.12, 0.003, -4.15 + s * 0.085, -0.82 + k * 0.12, 0.029, -4.15 + s * 0.085, 0.002, 0x5d6a6e, 'pole', 'white', 'metal');
+  }
+
+  // The siding behind the table, with a goods van waiting at the stops.
+  const sa = [-0.95, -4.15],
+    sb = [-2.25, -4.55];
+  const syaw = atan2(-(sb[1] - sa[1]), sb[0] - sa[0]);
+  for (let k = 0; k <= 22; k++) {
+    const t = k / 22,
+      x = sa[0] + (sb[0] - sa[0]) * t,
+      z = sa[1] + (sb[1] - sa[1]) * t;
+    box(x, 0.003, z, 0.022, 0.006, 0.15, tie, 'wood', syaw);
+  }
+  for (const k of [-1, 1]) {
+    const lx = sin(syaw) * 0.045 * k,
+      lz = cos(syaw) * 0.045 * k;
+    line(sa[0] + lx, 0.012, sa[1] + lz, sb[0] + lx, 0.012, sb[1] + lz, 0.0042, steel, 'box', 'white', 'alloy');
+  }
+  box(sb[0] - 0.03, 0.03, sb[1] - 0.01, 0.03, 0.04, 0.12, 0x7b2f24, 'wood', syaw);
+  {
+    const x = sb[0] + 0.2 * cos(syaw),
+      z = sb[1] - 0.2 * sin(syaw);
+    box(x, 0.075, z, 0.2, 0.08, 0.104, 0x6a7b5a, 'wood', syaw);
+    add('cap', x, 0.12, z, 0.21, 0.02, 0.11, 0x2a2622, 'white', 0, syaw);
+    for (const u of [-0.06, 0.06])
+      for (const v of [-1, 1])
+        add('pole', x + u * cos(syaw) + v * 0.045 * sin(syaw), 0.022, z - u * sin(syaw) + v * 0.045 * cos(syaw), 0.044, 0.008, 0.044, iron, 'white', pi / 2, syaw);
+  }
+  // The point blades swing over with the RETURN toggle.
+  let blade = 0;
+  animateParts(
+    sa[0],
+    0.012,
+    sa[1],
+    (m) => {
+      blade += ((points.siding ? 1 : 0) - blade) * 0.1;
+      m.makeRotationY(-0.12 * blade);
+    },
+    () => {
+      for (const k of [-1, 1]) line(sa[0], 0.012, sa[1] + 0.04 * k, sa[0] - 0.3, 0.012, sa[1] + 0.04 * k, 0.003, 0xb8bec4, 'box', 'white', 'alloy');
+    },
+    6,
+  );
+
+  // The home signal before the halt: its arm drops as the train comes up
+  // to it and rises once the last van is past.
+  const sx = 0.85,
+    sz = -0.72;
+  pole(sx, 0.2, sz, 0.006, 0.4, 0xe8e2d4, 'white', 'metal');
+  ball(sx, 0.405, sz, 0.012, 0.012, 0.012, 0xe8e2d4, 'white', 'metal');
+  box(sx, 0.006, sz, 0.05, 0.012, 0.05, 0x3a3a38);
+  const signalAt = ahead(0, mark.upBottom) - 0.9;
+  let drop = 0;
+  animateParts(
+    sx,
+    0.36,
+    sz,
+    (m) => {
+      const g = ahead(train.s - 1.7, signalAt),
+        clear = g > L - 3.2 || g < 1.5;
+      drop += ((clear ? 1 : 0) - drop) * 0.06;
+      m.makeRotationZ(-0.7 * drop);
+    },
+    () => {
+      box(sx - 0.07, 0.36, sz + 0.01, 0.13, 0.022, 0.004, 0xb02a22);
+      box(sx - 0.1, 0.36, sz + 0.012, 0.012, 0.024, 0.001, 0xf0e8d8);
+      ball(sx + 0.012, 0.35, sz + 0.012, 0.01, 0.01, 0.006, 0xff6a3a, 'white', 'glow');
+    },
+    6,
+  );
+
+  // The level crossing at the door: planks between the rails, two posts.
+  for (let k = 0; k < 12; k++) box(-0.3 + (k - 5.5) * 0.12, 0.016, -0.5, 0.11, 0.004, 0.08, 0x8a6a4a, 'wood');
+  for (const x of [-1.24, 0.64]) {
+    pole(x, 0.1, -0.62, 0.004, 0.2, 0xe8e2d4, 'white', 'metal');
+    for (const s of [-1, 1]) box(x, 0.18, -0.62, 0.07, 0.01, 0.003, 0xe8e2d4, 'white', 0, 0, s * 0.6);
+    ball(x, 0.205, -0.62, 0.016, 0.014, 0.016, 0xc8a050, 'white', 'metal');
+  }
+}
+
 // ---------------------------------------------------------------- controls
 const points = { siding: false };
 const town = [];
@@ -626,6 +753,7 @@ export function railControl(k, x, y, z, lamp) {
 export function railway() {
   track();
   stations();
+  scenery();
   rollingStock();
   consist.forEach((_, i) => pose(i));
   ready = true;
