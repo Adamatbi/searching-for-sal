@@ -82,6 +82,10 @@ door is shut by aiming at the leaf against the wall. In the test harness a
 frame takes seconds and the swing advances at most 0.05 s a frame, so
 `claude.play` must run about 20 frames before the leaf settles.
 
+Tried in the game (1.75 m, F on the leaf, walking through with the game's
+own controls): all eight doors open, pass a walker, and the six shut ones
+stop 1.75 m and 34 cm and pass 7 cm at the door line.
+
 ## What `?check` asks of every yard (`tests/probe.js`, `rooms()`)
 
 With the doors in their starting state:
@@ -113,6 +117,10 @@ everything for your yard there; you should not need to touch `yards.js`.
 - Build in the yard frame as described; `group(x, 0, z, yaw, fn)` for a
   piece of furniture.
 - Own generator: `variation(seed)` from `street-trees.js`. Never `rand()`.
+- Pots in numbers: `pot(r, x, z, size, kind, y, saucer)` from
+  `yards/yard-44.js` (clay pot with geranium, rosemary, thyme, succulent,
+  grass, spent tomato, bulbs or a cutting; a solid only above 20 cm; the
+  saucer is a warped record from Side B). Pass your own `variation()`.
 - Plants: `blade`, `creeper`, `fern`, `potPlant` from `vines.js`
   (`potPlant` adds a full-size solid per pot). Washing: `laundry` from
   `drying.js`.
