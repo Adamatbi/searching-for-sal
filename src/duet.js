@@ -60,6 +60,7 @@ import { mosaicCrack } from './duet-mosaic-crack.js';
 import { beehives } from "./duet-beehives.js";
 import { potholeGarden } from "./duet-pothole-garden.js";
 import { keystoneFace } from "./duet-keystone-face.js";
+import { backSoon } from "./duet-back-soon.js";
 
 export function duet() {
   mailboxGarden();
@@ -121,4 +122,5 @@ export function duet() {
   beehives();
   potholeGarden();
   keystoneFace();
+  backSoon();
 }
