@@ -4,6 +4,7 @@ import { upright } from './ivories.js';
 import { machine, pastry, bentwood, drinks, seam, board } from './espresso.js';
 import { pie, woodbox, makeLine, wallMemories, pizzaBoard, condiment } from './luca.js';
 import { tinyTown } from './toyroom.js';
+import { railTown } from './railway.js';
 import { sideB } from './side-b.js';
 import { cuckoo } from './timepieces.js';
 import { clockRoom } from './horology.js';
@@ -19,6 +20,7 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {
   animateParts,
+  capture,
   ring,
   group,
   wall,
@@ -732,30 +734,19 @@ function toys() {
   const bright = [tomato, 0x338379, gilt, 0x3379aa, 0xed7a39];
   group(cx, 0.866, cz, 0, () => {
     box(0, 0.007, 0, 3.053, 0.014, 2.351, 0x376445);
-    for (let i = 0; i < 64; i++) {
-      const t = (i * pi) / 32;
-      const r = Math.atan2(0.892 * Math.cos(t), 1.247 * Math.sin(t));
-      box(1.247 * Math.cos(t), 0.019, 0.892 * Math.sin(t), 0.031, 0.016, 0.197, walnut, 'white', r - pi / 2);
-      for (const k of [-1, 1])
-        metal(
-          (1.247 + k * 0.069) * Math.cos(t),
-          0.034,
-          (0.892 + k * 0.069) * Math.sin(t),
-          0.142,
-          0.014,
-          0.017,
-          pewter,
-          r,
-        );
-    }
+    // The oval that ran here is gone: the line now runs round the whole shop (railway.js).
     for (let j = 0; j < 14; j++) {
       const x = rand(-0.79, 0.79),
         z = rand(-0.6, -0.39);
       rod(x, 0.103, z, 0.02, 0.184, walnut);
       add('twig', x, rand(0.26, 0.35), z, 0.238, 0.378, 0.238, pick([pine, 0x557e3a, 0x31663f]));
     }
-    for (let j = 0; j < 4; j++)
-      house(-0.672 + j * 0.395, 0.089, 0.273, 0.017, pick([milk, 0xf7b47f]), pick(bright));
+    railTown(
+      capture(() => {
+        for (let j = 0; j < 4; j++)
+          house(-0.672 + j * 0.395, 0.089, 0.273, 0.017, pick([milk, 0xf7b47f]), pick(bright));
+      }),
+    );
   });
   // Wooden Ferris wheel with two outer rims, spokes, little gondolas.
   group(1.91, 0.006, -5.89, -0.34, () => {
