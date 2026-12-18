@@ -34,6 +34,7 @@ import { sneakers } from './duet-sneakers.js';
 import { goldfish } from './duet-goldfish.js';
 import { yarnBomb } from './duet-yarn-bomb.js';
 import { monarch } from './duet-monarch.js';
+import { postcard } from './duet-postcard.js';
 
 export function duet() {
   mailboxGarden();
@@ -69,4 +70,5 @@ export function duet() {
   goldfish();
   yarnBomb();
   monarch();
+  postcard();
 }
