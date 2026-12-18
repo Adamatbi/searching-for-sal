@@ -130,3 +130,13 @@ writers: keep to these, or say where you differ.
   NY 146, 36 in. class, owner L. Byrne, wild card; bus Sat 8:15.
 - Clara Lin, 44/3F: RTP-8 renewal from Dec 1, 2026, $2,416, back by Nov 15.
 - Theo: tides at the Battery, Thu 29 low 11:06 a.m.
+
+## 45 Hudson upstairs (the Parks) and the cup
+
+- P.S. 3, 490 Hudson St: grade 3, Room 214, Ms. Alvarez; trip to Pier 46
+  Thu Nov 5, 9:15 to 1; Sun Park chaperones; Robin and Lou are twins.
+- Grandma Park's silk: lot 53, madder red, 4 m, Seomun Market, Daegu, 1979.
+- Short Lease Tenants' Assn claim 2611: Mrs. Park's teacup, gold rim, lost
+  at grate DEP 03; register searched, not entered; held seven years. O. Pell.
+- Harbor Cleaners 812 (Celeste's bodice) picked up 10/28; two seed pearls
+  found in the lining.

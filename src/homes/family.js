@@ -24,7 +24,7 @@ import { variation } from '../street-trees.js';
 import { handhold } from '../perches.js';
 import { flat, photograph, framed, ink, ellipse, paperOnWall, stains } from '../printshop.js';
 import { eased } from '../edges.js';
-import { note, pinned, cup, pencil } from './post.js';
+import { note, pinned, cup, pencil, jot, tack } from './post.js';
 import { books, stack, wallBooks, standardLamp } from './interiors.js';
 const { cos, sin, abs } = Math,
   half = pi / 2,
@@ -123,16 +123,16 @@ export function twins() {
   });
   group(-2.267, 0, -5.592, 0, () => {
     handhold('the twins’ table', point(0, 0, 0), point(1, 0, 0), 1.23, 0.802, 0.786, false, 0.383);
-    note(
+    jot(
       'parksTrip',
       0.436,
       0.787,
       0.209,
       0.216,
       0.097,
-      'P.S. 3    /    GROUP   B',
-      'Class outing    Pier 46|I can chaperone   ✓|Two children.   No allergies.|Signed    Sun Park',
-      2,
+      'form',
+      ':Grade 3, Room 214, Ms. Alvarez|:Trip: Pier 46, Hudson River Park, Thurs. Nov. 5|:Leave 9:15, back by 1. Bring a lunch.||Robin and Lou Park — yes. Two.|I can chaperone.   Sun Park',
+      { who: 'sun', pen: 'blue', head: 'P.S. 3 MANHATTAN|490 Hudson Street|PERMISSION FOR CLASS TRIP' },
     );
     note(
       'bday',
@@ -176,6 +176,8 @@ export function twins() {
     'Robin   /    roof|Lou    /    subway|Grandma    /    both',
     3,
     0.14,
+    undefined,
+    'robin',
   );
 }
 function swatch(x, z, y, a) {
@@ -296,16 +298,17 @@ function frozenGeese() {
     }
   line(2.64, 2.448, -5.313, 2.703, 2.066, -5.296, 0.002, ivory);
   box(2.717, 1.917, -5.312, 0.129, 0.253, 0.012, 0x385454, 'pinetwill', 0, 0, 0.18);
-  pinned(
+  // The dyer's tag still on the bolt, and her own line under it.
+  tack(
     'selvedge',
     3.025,
     1.171,
     -5.314,
     0.242,
     0,
-    'Lot 53',
-    'The red from Daegu.|For Robin when she’s 18.|If I give it to her now|she’ll make a tent.',
-    0,
+    'kraft',
+    'Lot 53   silk, madder red, 4 m|Seomun Market, Daegu, 1979|@park|for Robin at 18. Not before (tent).',
+    { who: 'daegu dyer', pen: 'brown', head: '서문시장|DAEGU' },
     -0.086,
   );
 }
@@ -327,30 +330,31 @@ export function pedalThread() {
 }
 export function dayMail(n, s) {
   if (n === 3) {
-    note(
+    // The short lease's lost-property office writes back about the cup.
+    jot(
       'rubberBand',
       0.47,
       0.803,
       0.177,
       0.229,
       0.103,
-      'To my good Mrs Park',
-      'If you are still missing a cup|there is a man at the grate.|I saw him fishing there|with a bent spoon.   Lou',
-      4,
+      'card',
+      'Claim No. 2611   Mrs. Park, 45 Hudson|1 teacup, gold rim, no saucer|lost at the grate, DEP 03, Hudson St.|Register searched: not entered.|Held seven years. Will advise.  O. Pell, Sec.',
+      { who: 'pell', pen: 'black' },
     );
     return true;
   }
   if (n === 9) {
-    note(
+    jot(
       'bodice',
       0.503,
       0.802,
       0.163,
       0.216,
       -0.216,
-      'HARBOR CLEANERS',
-      'No. 812    /    IVORY BODICE|Picked up  10/28|Sleeves released    x  2|Two loose seed pearls',
-      1,
+      'kraft',
+      'No. 812   ivory bodice|picked up 10/28|sleeves let out x 2|found in lining: 2 seed pearls (env.)',
+      { who: 'harbor cleaners counter', pen: 'ballpoint', head: 'HARBOR CLEANERS|Hudson St.' },
     );
     return true;
   }
