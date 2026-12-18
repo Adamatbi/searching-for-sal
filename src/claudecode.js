@@ -13,8 +13,10 @@
 
 import { alarmClock } from './cc-alarm-clock.js';
 import { tuningFork } from './cc-tuning-fork.js';
+import { tapeMarks } from './cc-tape-marks.js';
 
 export function claudecode() {
   alarmClock();
   tuningFork();
+  tapeMarks();
 }
