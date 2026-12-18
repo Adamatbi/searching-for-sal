@@ -101,6 +101,7 @@ import { swallowedToy } from "./duet-swallowed-toy.js";
 import { spyKit } from "./duet-spy-kit.js";
 import { doormatNest } from "./duet-doormat-nest.js";
 import { crookedPicture } from "./duet-crooked-picture.js";
+import { seedLibrary } from "./duet-seed-library.js";
 
 export function duet() {
   mailboxGarden();
@@ -203,4 +204,5 @@ export function duet() {
   spyKit();
   doormatNest();
   crookedPicture();
+  seedLibrary();
 }
