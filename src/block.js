@@ -101,7 +101,7 @@ export function prepare() {
       '—  ✦  —',
       'FALL PRODUCE',
       'Macouns   $2 / lb',
-      'Sugar pumpkins',
+      'Sugar pumpkins  3 for $10',
       'Cider • hot or cold',
       'Mums   2 for $9',
       '~ From Red Hook ~',

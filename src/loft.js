@@ -206,7 +206,7 @@ function loft() {
       1.591,
       0.18,
       cream,
-      label('homing', 'WEST VILLAGE  •  HOMING CLUB', '#214138', '#f8d288', 'Georgia', 9),
+      label('homing', 'DO NOT SHUT THE TRAP  •  BIRDS OUT TILL DARK', '#214138', '#f8d288', 'Georgia', 9),
       0,
       0,
       0,
