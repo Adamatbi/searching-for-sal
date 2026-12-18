@@ -377,6 +377,21 @@ function market() {
           'GENOA',
           'HAM',
         ][j + 3 + layer * 6];
+        // Same prices as the grease-pencil wrappers in the flats' fridges.
+        const cards = {
+          EDAM: 'EDAM|$10.99 / lb',
+          CHEDDAR: 'VERMONT CHEDDAR|$11.99 / lb',
+          BRIE: 'BRIE|$16.99 / lb',
+          GOUDA: 'AGED GOUDA|$12.99 / lb',
+          ASIAGO: 'ASIAGO|$14.99 / lb',
+          FONTINA: 'FONTINA|$15.99 / lb',
+          SALAMI: 'FELINO|$21.99 / lb',
+          TURKEY: 'TURKEY ROLL|$13.99 / lb',
+          CAPICOLA: 'HOT CAPICOLA|$17.99 / lb',
+          ROAST: 'ROAST BEEF|$16.99 / lb',
+          GENOA: 'GENOA|$13.99 / lb',
+          HAM: 'BOILED HAM|$11.49 / lb',
+        };
         box(x, y + 0.066, -0.149, 0.24, 0.118, 0.018, brass);
         plane(
           x,
@@ -385,7 +400,7 @@ function market() {
           0.223,
           0.097,
           cream,
-          label(text, text + '|$' + (7 + ((j + 4) % 5)) + '.99 / lb', '#fff0ca', '#3f2615', 'Georgia', 2.26),
+          label(text, cards[text], '#fff0ca', '#3f2615', 'Georgia', 2.26),
           0,
           0,
           0,
