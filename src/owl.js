@@ -218,7 +218,7 @@ function cocktail(x, y, z, note = false) {
       box(0, 0, 0, 0.117, 0.003, 0.109, 0xc19d6f);
       flat(
         'owlnine',
-        'Vic — 2nd set|Theo sits in on 3|June takes 2nd chorus|on NEXT TRAIN|ask re: Sat. money — A',
+        '2nd set|Theo sits in on 3|June takes 2nd chorus|on NEXT TRAIN|ask Vic re: Sat. money',
         0,
         0.0016,
         0,
