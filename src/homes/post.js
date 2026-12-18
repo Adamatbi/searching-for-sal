@@ -221,11 +221,11 @@ const stocks = {
     paint(c, w, h, head = '') {
       const [day, week] = head.split('|');
       print(c, 'bold 30px Georgia', day || '', 24, 52);
-      if (week) print(c, '15px Georgia', week, w - 22, 52, 'right', 0.8);
+      if (week) print(c, '18px Georgia', week, w - 22, 52, 'right', 0.8);
       rule(c, 18, w - 18, 70, 0.9, 2.4);
       for (let k = 0, y = 128 + 9; y < h - 8; k++, y += 40) {
         rule(c, 18, w - 18, y, 0.28);
-        if (k % 2 === 0 && k < 26) print(c, '15px Georgia', String(((7 + k / 2 - 1) % 12) + 1), 50, y - 12, 'right', 0.75);
+        if (k % 2 === 0 && k < 26) print(c, '18px Georgia', String(((7 + k / 2 - 1) % 12) + 1), 50, y - 12, 'right', 0.75);
       }
     },
   },
@@ -371,6 +371,7 @@ function charWidth(font) {
 // start with:
 //   :  typed           !  typed, struck twice      ^  the hand, larger
 //   .  printed, small  =  printed, centred         #  printed, bold
+//   ;  printed, set from the left
 //   @name  a different writer from here on (and the line is not drawn)
 //   (empty)  half a line of space
 // A tab sets the rest of the line in the stock's next column; a segment
@@ -397,7 +398,7 @@ function layout(stock, text, opts) {
       y += pitch * 0.5;
       continue;
     }
-    const kind = ':!^.=#'.includes(l[0]) ? l[0] : '';
+    const kind = ':!^.=#;'.includes(l[0]) ? l[0] : '';
     if (kind) l = l.slice(1);
     y = s.rows ? s.rows[k] ?? y + pitch : y + pitch;
     k++;
@@ -409,7 +410,7 @@ function fontFor(row, px) {
   if (row.kind === ':') return typed(px * 0.72);
   if (row.kind === '!') return typed(px * 0.72, 'bold');
   if (row.kind === '.') return Math.round(px * 0.5) + 'px Arial';
-  if (row.kind === '=') return Math.round(px * 0.6) + 'px Georgia';
+  if (row.kind === '=' || row.kind === ';') return Math.round(px * 0.6) + 'px Georgia';
   if (row.kind === '#') return 'bold ' + Math.round(px * 0.72) + 'px Georgia';
   return hand(row.who, row.kind === '^' ? px * 1.25 : px);
 }
@@ -473,7 +474,7 @@ export function sheet(key, stock, text, opts = {}) {
   const { s, h, rows, px } = layout(stock, text, opts);
   if (!textures[name]) {
     const typeset = opts.typeset ?? machine.includes(stock),
-      printed = (row) => row.kind && ('.=#'.includes(row.kind) || (typeset && ':!'.includes(row.kind)));
+      printed = (row) => row.kind && ('.=#;'.includes(row.kind) || (typeset && ':!'.includes(row.kind)));
     // The smallest printed character, in design units: the stock's own
     // printing and any printed lines, measured on a scratch canvas.
     probe ??= document.createElement('canvas').getContext('2d');
@@ -597,13 +598,15 @@ export function envelope(x, y, z, yaw, to, color = 0xf1dcb4, { from = '', when =
         c.globalCompositeOperation = 'source-over';
         c.globalAlpha = 0.7;
         c.lineWidth = 2;
+        // Not posted yet: a stamp on it and no cancel.
+        if (when === null) c.globalAlpha = 0;
         c.beginPath();
         c.arc(424, 58, 40, 0, 7);
         c.stroke();
         c.font = '13px Arial';
         c.fillText('NEW YORK NY', 424, 46);
         c.fillText('100', 424, 62);
-        c.fillText(when, 424, 78);
+        c.fillText(when ?? '', 424, 78);
         for (let j = 0; j < 5; j++) {
           c.beginPath();
           c.moveTo(470, 36 + j * 13);

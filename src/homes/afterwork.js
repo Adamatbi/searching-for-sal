@@ -395,16 +395,17 @@ export function homeDesk(id) {
       }
       line(-0.637, 0.116, 0.103, -0.467, 0.128, 0.176, 0.009, inkBlack);
       ring(-0.411, 0.135, 0.192, 0.061, 0.009, inkBlack, half);
-      note(
+      // Her own short, frame by frame, on graph paper: the dope sheet.
+      jot(
         'ruthEdit',
         -0.815,
         0.002,
         0.327,
         0.276,
         -0.179,
-        'Rough cut  /  2:10',
-        'The pianist’s hand comes down.|Cut to the boy making the move.|Stay on the mother’s face.',
-        4,
+        'graph',
+        'CANARY, UPTOWN, reel 1 — cutting list|sc. 4  cab at the light\t>14 ft|sc. 5  bird cage, close\t>~9~ 6 ft|sc. 6  driver’s hands\t>11 ft|sc. 7  park, long\t>22 ft|sc. 8  the window — HOLD\t>16 ft|total 69 ft = 46 sec. at 24|ask Dot about the splicer',
+        { who: 'ruth', pen: 'pencil', loose: 1.3 },
       );
       cup(0.459, 0.001, -0.274, 0xd8a05e);
     }
@@ -462,16 +463,17 @@ export function homeDesk(id) {
       group(-0.312, 0, -0.081, 0.062, () => {
         box(0, 0.033, 0, 0.624, 0.064, 0.545, wood, 'wood');
         box(0, 0.071, 0, 0.573, 0.018, 0.502, 0x425346);
-        note(
+        // The appointment book, open at this week.
+        jot(
           'missingPearl',
           0,
           0.081,
           0,
           0.313,
           0.046,
-          'D —',
-          'The clasp let go in the cab.|I have counted 48 pearls.|Can you put them back the|way they were?    M.',
-          7,
+          'diary',
+          'Tess — green coat, 1st fitting|Celeste, 2 bodices, take in|Mr. Vega, cuffs (2 shirts)|Mrs. Novak — pearls, bal. $45|called Lehrman re 18s — Mon.||light the candle — Papa',
+          { who: 'mina', pen: 'blue', head: 'THURSDAY 29|October 2026 • week 44' },
         );
         pencil(0.231, 0.082, -0.016, 1.557);
       });
@@ -489,18 +491,19 @@ export function homeDesk(id) {
       cup(0.529, 0, -0.141, green, 0.218);
     }
     if (id === 6) {
-      envelope(0.051, 0.001, 0.143, 0.416, 'M. Russell,  7 Grove Street');
-      envelope(0.124, 0.004, 0.171, 0.184, 'EDITOR  /   The Gazette');
-      note(
+      envelope(0.051, 0.001, 0.143, 0.416, 'Miss Maureen Russell|7 Grove Street|New York NY 10014', 0xf1dcb4, { who: 'artie', when: null });
+      envelope(0.124, 0.004, 0.171, 0.184, 'Letters to the Editor|The Village Gazette|30 Christopher Street|New York NY 10014', 0xf6efe0, { who: 'artie', when: null });
+      // A letter to the paper, in its third draft.
+      jot(
         'artieMemo',
         -0.081,
         0.008,
         0.016,
         0.323,
         -0.143,
-        'Draft  /  for Lenox',
-        'Dear Manny,|I owe you two books and my life.|Tell your mother the man in|chapter seven is nobody she knows.',
-        0,
+        'legal',
+        'To the Editor:|Your story on the Perry Street water main|(Oct. 22) says the pipe went in in 1910.|It went in in ~1898~ 1897. I drove over the|trench every night for a month in 1981,|when they last had it open, and the year|is cast on the bell of every length.|Somebody at the D.E.P. could look.|        Arthur North, Hudson Street',
+        { who: 'artie', pen: 'ballpoint' },
       );
       brushes(0.644, 0.011, 0.077, 7);
       photograph(13, 0.617, 0.001, 0.296, 0.21, 0.238, -half);
@@ -564,7 +567,7 @@ function repair() {
   linkAt(0.307, 0.0293, 0.227);
   flat(
     'solWorks',
-    '32   19   37   16   24   18   /   LUCY + SOL',
+    '32   19   37   16   24   18     =  16 : 9',
     -0.201,
     0.03,
     -0.243,
@@ -574,16 +577,17 @@ function repair() {
     '#52432d',
     'Courier',
   );
-  note(
+  // The shop downstairs sends him its outside work, on a manila tag.
+  jot(
     'chime',
     -0.937,
     0.001,
     -0.124,
     0.228,
     0.095,
-    'B & B   //   bench 2',
-    'Quarter train, bush third arbor.|8 lb shell with Sol.|Will strike but won’t chime|till Friday.',
-    6,
+    'kraft',
+    'No. 3318   Okada, bracket clock|Winterhalder, 8-day, quarter chime|bush 3rd arbor, quarter train|strikes, won’t chime. By Fri.|@sol|done Weds. 5 1/2 hrs.  S.B.',
+    { who: 'brass and bell bench', head: 'BRASS & BELL|51 Hudson St. • outside work', pen: 'pencil' },
   );
   pencil(0.047, 0.032, 0.239, 0.117);
 }
@@ -692,16 +696,16 @@ function weights() {
         );
       }
     });
-    note(
+    jot(
       'benchTag',
       0.223,
       0.001,
       -0.057,
       0.364,
       0.169,
-      'BRASS & BELL    /    51',
-      'Tall case    •   Hudson showroom|Three weights, only two to wind.|Return chime weight to Eli.|No oil on the new carpet.',
-      6,
+      'form',
+      'No. 3290   S. Bell, 47 Hudson, 2nd fl.|Tall case, Herschede, 3 wt., Westminster|clean, bush, new chime cable|chime wt. (8 lb) out to rebalance — E.|Est. $380.   Dep. rec’d $100|Promised Nov. 6',
+      { who: 'brass and bell bench', head: 'BRASS & BELL|51 Hudson Street • CHelsea 2-6620|REPAIR DOCKET', pen: 'ballpoint', wide: 0.3 },
     );
     for (let i = 0; i < 39; i++) {
       const x = -0.057 - 0.006 * i,
@@ -721,16 +725,16 @@ function weights() {
       [16, 18, 74, 16, 66, 21, 25, 79, 5, 29, 40, 52, 54, 77, 93, 23, 19, 92, 67, 21, 33, 90, 61, 34],
     );
     framed(10, -0.671, 1.451, -0.134, 0.437);
-    pinned(
+    tack(
       'solLost',
       0.182,
       1.633,
       -0.159,
       0.246,
       0,
-      'Lucy —',
-      'You know your dad’s silver links?|One fell out hailing a taxi.|I heard it hit the curb.|Don’t tell him yet.    S.',
-      3,
+      'form',
+      ':Inquiry no. 26-88412|:Item: cuff link, silver, oval, engr. S.B.|:Lost: Oct 26, abt. 7:40 a.m., Hudson at Perry|:Medallion: not known|:Status: NOT FOUND IN VEHICLE||called again 10/28 — nothing.  L.',
+      { who: 'lucy', head: 'TAXI & LIMOUSINE COMMISSION|Lost Property Unit • City of New York|INQUIRY RECEIPT', pen: 'felt' },
       0.02,
     );
     framed(9, 0.603, 1.417, -0.127, 0.462, 0, wood, -0.062);
@@ -861,16 +865,17 @@ function artie() {
     );
     framed(13, 0.494, 1.618, -0.164, 0.671, 0, wood);
     framed(15, -0.241, 1.676, -0.164, 0.561, 0, wood, -0.027);
-    pinned(
+    // Cut from the paper in March 2017 and never taken down.
+    tack(
       'artieClip',
       -0.887,
       1.726,
       -0.163,
-      0.391,
+      0.25,
       0,
-      'HERE COMES THE 7',
-      'Every evening the apartment|goes dark for a moment.|Then seven hundred people|go past in a yellow light.|One always has a book open.',
-      5,
+      'plain',
+      '#SABO—Victor J., 71, printer, of|;Hudson Street, on March 3. For forty|;years proprietor of Sabo & Son,|;wedding stationers, Lexington Avenue.|;Husband of Arthur North. A Mets fan.|;Service private. No flowers, please.',
+      { paper: '#ebe5d3', print: '#2a2724', loose: 0.8, px: 34 },
     );
   });
   standardLamp(-4.156, -0.631, 1.558);
@@ -914,7 +919,7 @@ function ed() {
       box(-0.04, 0.419 + 0.011 * j, 0.002, 0.376, 0.008, 0.236, j % 2 ? cream : 0xcaa873, 'white', j * 0.021);
     paperOnWall(
       'railName',
-      'E.  ROONEY     /    EASTERN   DIV.',
+      'E.  VEGA     /     240  ST.  YARD',
       0,
       0.232,
       0.173,
@@ -927,23 +932,17 @@ function ed() {
     line(-0.307, 0.022, -0.11, -0.312, 0.022, 0.122, 0.012, brass);
     line(0.308, 0.022, -0.11, 0.311, 0.022, 0.116, 0.012, brass);
     for (let j = 0; j < 64; j++) box(-0.292 + j * 0.0092, 0.073, 0.172, 0.005, 0.0016, 0.002, 0xd99a71);
-    note(
+    // The line-up from his last summer of nights, kept in the bag.
+    jot(
       'form19',
       -0.134,
       0.00071,
       -0.326,
       0.26,
       pi + 0.069,
-      'TRAIN ORDER  •  19',
-      'No. 23    /   MOTT HAVEN|Extra 201 east has right over|No. 17 Hudson to Spuyten Duyvil.|Complete   3.24 pm    SGT|Copied   E. R.',
-      4,
-      (c, r) => {
-        c.fillStyle = '#1e385728';
-        for (let i = 0; i < 1089; i++) c.fillRect(r(22, 660), r(133, 541), r(1, 5), 1);
-        c.strokeStyle = '#315078';
-        c.lineWidth = 3;
-        c.strokeRect(28, 365, 642, 129);
-      },
+      'form',
+      ':Sat. Aug. 15     Job T/O 1-08|:Report 11:52 p.m.     Clear 8:04 a.m.|:Line 1, 242 St.-South Ferry, 4 round trips|:Equipment R62A, cars 2101-2110|:Relief at 137 St., 3:40 a.m.||NO DELAYS.   E.V.',
+      { who: 'ed', head: 'NEW YORK CITY TRANSIT|Rapid Transit Operations • 240th Street Yard|TRAIN OPERATOR LINE-UP', pen: 'blue' },
     );
     for (let i = 0; i < 3; i++) {
       let x = -0.206 + 0.072 * i;
@@ -991,16 +990,39 @@ function posterBoards() {
       add('twig', x, 0.012, z, 0.0017, 0.0031, 0.0017, steel);
     }
   });
-  pinned(
+  // The onion skin she worked the slogan out on, the chair's duck traced in.
+  tack(
     'rosieP',
     0.33,
     1.222,
     -2.866,
     0.268,
     half,
-    'ONE VOTE EACH',
-    'No more standing all day.|Put a chair at every till.|Let the night boys sit, too.',
-    3,
+    'plain',
+    '~ONE CHAIR AT EVERY TILL~|~LET US SIT~|^LET|^THE CASHIER|^SIT DOWN|cream on red, 22 x 28|a thumb each side, line 2',
+    {
+      who: 'rosie',
+      pen: 'pencil',
+      paper: '#eeebe2',
+      draw: (c, w, h, writing) => {
+        if (!writing) return;
+        c.save();
+        c.globalAlpha = 0.8;
+        c.lineWidth = 2.5;
+        c.strokeStyle = '#fff';
+        c.beginPath();
+        c.ellipse(470, 250, 62, 34, 0, 0, 7);
+        c.moveTo(540, 196);
+        c.arc(520, 196, 20, 0, 7);
+        c.moveTo(538, 190);
+        c.lineTo(568, 196);
+        c.lineTo(538, 204);
+        c.moveTo(430, 236);
+        c.quadraticCurveTo(470, 214, 505, 246);
+        c.stroke();
+        c.restore();
+      },
+    },
     0.041,
   );
   group(-4.631, 0, -2.651, half, () =>
@@ -1034,16 +1056,16 @@ function gambit() {
     });
   });
   // The carbon is still here. The addressed card will turn up elsewhere.
-  note(
+  jot(
     'gambit',
     1.622,
     0.47,
     -3.609,
     0.213,
     0.138,
-    'POSTCARD    /    COPY',
-    'Manny Ortiz|34. Rd8+     Your move, old friend.|Come up for soup when it’s cold.|G.  +  G.',
-    4,
+    'carbon',
+    'To M. Ortiz, Lenox Ave.|Your 15. ... Nxd7 rec’d Oct. 19|My 16. Qb8+|Sent Oct. 24.  Days used: 5 (total 41)|Soup at ours the 7th?   G.',
+    { who: 'gia', pen: '#3d2f7a', head: 'CORRESPONDENCE CHESS — COPY|Game 7. G. Bose (White) v. M. Ortiz (Black)' },
   );
   group(2.695, 0.47, -3.709, 0.158, () => {
     eased(0, 0.062, 0, 0.262, 0.119, 0.069, wood);
