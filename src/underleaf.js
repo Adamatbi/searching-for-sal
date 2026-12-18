@@ -219,7 +219,7 @@ function underOne(b, i, eye, clock) {
   const pools = spots.slice(0, 4).map((s, j) => {
     const [X, Z] = W(s),
       R = l[3] * r(0.03, 0.06) * (j ? 0.7 : 1);
-    b.wet.put(R, 0, 0, 0, 0.00008, 0, 0, 0, R, X, ground + 0.00004, Z, 0x9a958a);
+    b.wet.put(R, 0, 0, 0, 0.00008, 0, 0, 0, R, X, ground + 0.00004, Z, 0x3a3631);
     return [X, Z, R];
   });
   // Drops on the underside, along the creases.
