@@ -34,6 +34,7 @@ import { zoeRug } from './cc-zoe-rug.js';
 import { beansNose } from './cc-beans-nose.js';
 import { moonLog } from './cc-moon-log.js';
 import { salAnts } from './cc-sal-ants.js';
+import { perryTransfer } from './cc-perry-transfer.js';
 
 export function claudecode() {
   alarmClock();
@@ -59,4 +60,5 @@ export function claudecode() {
   beansNose();
   moonLog();
   salAnts();
+  perryTransfer();
 }
