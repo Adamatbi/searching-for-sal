@@ -1064,7 +1064,7 @@ function gambit() {
     0.213,
     0.138,
     'carbon',
-    'To M. Ortiz, Lenox Ave.|Your 15. ... Nxd7 rec’d Oct. 19|My 16. Qb8+|Sent Oct. 24.  Days used: 5 (total 41)|Soup at ours the 7th?   G.',
+    'To M. Ortiz, Lenox Ave.|Your 15. ... Nxd7 rec’d Oct. 19|My 16. Qb8+|Sent Oct. 24.  Days used: 5 (total 41)|Soup at ours the 7th?   Gia',
     { who: 'gia', pen: '#3d2f7a', head: 'CORRESPONDENCE CHESS — COPY|Game 7. G. Bose (White) v. M. Ortiz (Black)' },
   );
   group(2.695, 0.47, -3.709, 0.158, () => {

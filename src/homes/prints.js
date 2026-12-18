@@ -522,8 +522,8 @@ export function proofMail(n, s) {
       0.226,
       0.09,
       'kraft',
-      'G. Bose — Sunday at the river|2 prints, 5x7, neg. 9|one to go to Mrs. Ortiz, Lenox Ave.|paid   — G.',
-      { who: 'gia', pen: 'blue', head: 'PRINT ORDER|Dee, 51 Hudson' },
+      'G. Bose: Sunday at the river|roll 27, frame 7. Two 5x7, matte|one to Mrs. Ortiz, Lenox Ave.|paid $12',
+      { who: 'gia', pen: 'blue', head: 'PRINT ORDER|D. Ruiz, 50 Hudson, 4th fl.' },
     );
     return true;
   }
