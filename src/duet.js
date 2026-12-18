@@ -30,6 +30,7 @@ import { fireEscapeGarden } from './duet-fire-escape-garden.js';
 import { signNest } from './duet-sign-nest.js';
 import { stoopBook } from './duet-stoop-book.js';
 import { crossword } from './duet-crossword.js';
+import { sneakers } from './duet-sneakers.js';
 
 export function duet() {
   mailboxGarden();
@@ -61,4 +62,5 @@ export function duet() {
   signNest();
   stoopBook();
   crossword();
+  sneakers();
 }
