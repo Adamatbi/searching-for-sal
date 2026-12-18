@@ -95,7 +95,7 @@ function frescoes() {
         c.textAlign = 'center';
         c.fillStyle = j === 2 ? '#8f1c19' : '#27202a';
         // The lost cat and the lost wallet are home-made, in felt marker.
-        const made = j === 0 || j === 2 ? (px) => hand(j ? 'reward notice' : 'marmalade owner', px, 'felt') : null;
+        const made = j === 0 || j === 2 ? (px) => hand(j ? 'lost wallet' : 'lost cat', px, 'felt') : null;
         c.font = made ? made(58) : 'bold 55px Georgia';
         c.fillText(title, 146, 78, 273);
         c.lineWidth = 2;

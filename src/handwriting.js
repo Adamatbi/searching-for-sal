@@ -128,6 +128,8 @@ const others = {
   lucy: ['ArchitectsDaughter', 'felt', 1, 0.02, 0.3], // Sol's daughter paints scenery
   ellie: ['ShadowsIntoLight', 'pen', 1, 0.04, 0.4], // Hal's daughter, grown
   dot: ['CedarvilleCursive', 'pen', 1, 0.07, 0.36], // Celeste's sister
+  'lost wallet': ['Caveat', 'felt', 1, 0.03, 0.4], // the reward bill on the lamp posts
+  'lost cat': ['PermanentMarker', 'felt', 0.96, 0.02, 0.45],
   clara: 'architect',
   dario: 'lights',
   'mrs park': 'park',
