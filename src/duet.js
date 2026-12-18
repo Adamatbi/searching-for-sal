@@ -18,6 +18,7 @@ import { fortune } from './duet-fortune.js';
 import { moths } from './duet-moths.js';
 import { pawprints } from './duet-pawprints.js';
 import { umbrella } from './duet-umbrella.js';
+import { sugarTower } from './duet-sugar-tower.js';
 
 export function duet() {
   mailboxGarden();
@@ -37,4 +38,5 @@ export function duet() {
   moths();
   pawprints();
   umbrella();
+  sugarTower();
 }
