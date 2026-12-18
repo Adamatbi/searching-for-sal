@@ -20,6 +20,7 @@ import { windowCat } from './cc-window-cat.js';
 import { wagonDog } from './cc-wagon-dog.js';
 import { payStationCup } from './cc-pay-station-cup.js';
 import { trickOrTreat } from './cc-trick-or-treat.js';
+import { rainGauge } from './cc-rain-gauge.js';
 
 export function claudecode() {
   alarmClock();
@@ -31,4 +32,5 @@ export function claudecode() {
   wagonDog();
   payStationCup();
   trickOrTreat();
+  rainGauge();
 }
