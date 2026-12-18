@@ -91,6 +91,7 @@ import { grateMuseum } from "./duet-grate-museum.js";
 import { cellarKnock } from "./duet-cellar-knock.js";
 import { weatherStation } from "./duet-weather-station.js";
 import { bottleLighthouse } from "./duet-bottle-lighthouse.js";
+import { knotholeGarden } from "./duet-knothole-garden.js";
 
 export function duet() {
   mailboxGarden();
@@ -183,4 +184,5 @@ export function duet() {
   cellarKnock();
   weatherStation();
   bottleLighthouse();
+  knotholeGarden();
 }
