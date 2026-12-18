@@ -57,7 +57,7 @@ const labels = [
     'Pear',
     'Peach',
   ],
-  ['Dark Roast', 'Assam', 'Espresso', 'Ginger', 'Café', 'Jasmine', 'Chai', 'Tea', 'Cocoa', 'Chicory'],
+  ['Dark Roast', 'Assam', 'Espresso', 'Ginger', 'Decaf', 'Jasmine', 'Chai', 'Irish Breakfast', 'Cocoa', 'Chicory'],
   [
     'Oat Bran',
     'Rice Crisps',
@@ -92,9 +92,9 @@ const labels = [
     'Anchovies',
     'Chickpeas',
     'Black Beans',
-    'Hearts',
+    'Artichokes',
   ],
-  ['Ginger Ale', 'Birch', 'Cola', 'Fizz', 'Arancia', 'Soda', 'Coffee', 'Lime', 'Sour', 'Lemon'],
+  ['Ginger Ale', 'Birch Beer', 'Cola', 'Cream Soda', 'Arancia', 'Seltzer', 'Coffee Soda', 'Lime', 'Celery Tonic', 'Lemon'],
 ];
 const cities = ['MOLINO', 'SHADY LANE', 'RAVEN', 'DAYLIGHT', 'FIORINO', 'Bella Casa', 'PIER 5'];
 const hues = [
@@ -177,7 +177,7 @@ function artwork(c, i, r) {
     c,
     '#fffce4',
     'bold 16px Arial',
-    ['IMPORTED', '12 OZ', 'FAMILY RECIPE', 'NEW YORK'][a % 4],
+    ['NET WT 16 OZ (454 g)', 'PRODUCT OF ITALY', 'STORE IN A COOL PLACE', 'PACKED IN BROOKLYN'][a % 4],
     120,
     221,
     160,
