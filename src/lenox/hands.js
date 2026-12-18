@@ -41,6 +41,7 @@ export function ladder() {
       kind: 'ladder',
       time: 1.7,
       reach: 1.8,
+      hit: [x - 0.03, 1.3, z, 0.5, 1.6, 0.72],
       shut: body,
       ajar: [x, 1.39, z + run, 0.776, 2.81, 0.743],
       then: (open, audio) => audio.books?.('ladder', open),
@@ -88,6 +89,7 @@ function catalogue() {
         sound: 'none',
         time: 0.42,
         reach: 1.5,
+        hit: [x, y, front + 0.012, 0.25, 0.145, 0.03],
         then: (open, audio, notify) => {
           audio.books?.('card', open);
           if (open) notify(words, 7200);
@@ -169,6 +171,7 @@ export function lenoxShelf(n, j, k, end, h) {
       kind: 'book',
       time: 0.5,
       reach: 1.6,
+      hit: [at, h + 0.032 + l / 2, dd - 0.059, 0.06, l, 0.05],
       then: (open, audio, notify) => {
         audio.books?.('book', open);
         if (open) notify(words, 9000);
@@ -281,6 +284,7 @@ function desk() {
             kind: 'till',
             time: 0.22,
             reach: 1.4,
+            hit: [0, 0.045, 0.222, 0.44, 0.09, 0.03],
             then: (open, audio, notify) => {
               audio.books?.('till', open);
               if (open) notify('No sale. The drawer holds $212 in notes, a roll of quarters, and three call slips under the tray.', 5200);
@@ -392,7 +396,7 @@ function globe() {
     tilt = 0.41;
   const state = { a: 0.4, v: 0, last: 0, motion: null, spins: 0 };
   group(x, 0, z, 0.3, () => {
-    solid(0, 0.55, 0, 0.5, 1.1, 0.5);
+    solid(0, 0.32, 0, 0.5, 0.64, 0.5);
     for (let k = 0; k < 3; k++) {
       const a = (k * 2 * pi) / 3;
       line(0.24 * Math.sin(a), 0.0, 0.24 * Math.cos(a), 0.05 * Math.sin(a), 0.5, 0.05 * Math.cos(a), 0.016, 0x5b3720);
@@ -441,6 +445,6 @@ export function lenoxHands() {
   globe();
   directory();
   stock();
-  // By the door, on the end of the lobby wall: the ceiling globes.
-  lightSwitch(-3.474, 1.32, -0.36, pi / 2, { into: 3.5, within: 4.5 });
+  // By the door, on the end of the fiction case: the ceiling globes.
+  lightSwitch(-3.126, 1.32, -0.684, 0, { into: 3.5, within: 4.5 });
 }
