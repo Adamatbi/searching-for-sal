@@ -73,6 +73,7 @@ import { snailRace } from "./duet-snail-race.js";
 import { treeKite } from "./duet-tree-kite.js";
 import { gerbilEngine } from "./duet-gerbil-engine.js";
 import { roofGlasses } from "./duet-roof-glasses.js";
+import { cricketParcel } from "./duet-cricket-parcel.js";
 
 export function duet() {
   mailboxGarden();
@@ -147,4 +148,5 @@ export function duet() {
   treeKite();
   gerbilEngine();
   roofGlasses();
+  cricketParcel();
 }
