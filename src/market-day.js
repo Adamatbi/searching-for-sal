@@ -114,7 +114,7 @@ export function delivery() {
       0.249,
       0.144,
       0xffffff,
-      label('pumpkinLot', 'SUGAR PIE  •  KINDERHOOK|3 for $10', '#efdfa7', '#713119', 'Georgia', 1.76),
+      label('pumpkinLot', 'SUGAR PIE  •  KINDERHOOK|3 for $10', '#efdfa7', '#713119', 'hand:farm stand:felt', 1.76),
       0,
       0,
       0.013,

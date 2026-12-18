@@ -516,7 +516,7 @@ function walnutWall(clock) {
           0.128,
           0.057,
           0xffffff,
-          label('watchPrice' + x, '$' + Math.round(r(69, 426)), '#f1dcc1', '#412918', 'Courier', 2.21),
+          label('watchPrice' + x, '$' + Math.round(r(69, 426)), '#f1dcc1', '#412918', 'hand:brass and bell bench', 2.21),
           0,
           0,
           0.142,

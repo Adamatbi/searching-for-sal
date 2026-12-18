@@ -454,7 +454,7 @@ export function makeLine() {
         0.064,
         '#fff1cc',
         '#962519',
-        'Georgia',
+        'hand:luca:felt',
       );
     for (let k = 0; k < 8; k++)
       group(-1.694, 1.1965 + 0.066 * k, 0.058, 0.031 * sin(k * 4.41), () => {
