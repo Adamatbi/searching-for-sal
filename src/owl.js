@@ -218,7 +218,7 @@ function cocktail(x, y, z, note = false) {
       box(0, 0, 0, 0.117, 0.003, 0.109, 0xc19d6f);
       flat(
         'owlnine',
-        'Watched you walk|out at 9:15.|Tell him I|already knew.|— A',
+        'Vic — 2nd set|Theo sits in on 3|June takes 2nd chorus|on NEXT TRAIN|ask re: Sat. money — A',
         0,
         0.0016,
         0,
@@ -243,22 +243,22 @@ function rack() {
       c.lineWidth = 4;
       c.strokeRect(10, 10, 220, 220);
       ellipse(c, 120, 62, r(20, 43), 31, fg);
-      ink(c, bg, 'bold italic 33px Georgia', String(1864 + i), 120, 71, 65, 'center');
+      ink(c, bg, 'bold italic 33px Georgia', String(2014 + ((i * 7 + Math.floor(i / 10) * 3) % 10)), 120, 71, 65, 'center');
       ink(
         c,
         fg,
         i % 2 ? 'bold 43px Georgia' : 'italic 39px Georgia',
         [
-          'FERRY',
-          'Moore',
-          'EL CAPITÁN',
-          'PARK ROW',
-          'ARGOS',
-          'R O S E',
-          'N. SEAS',
-          'Baron',
-          'FONTANA',
-          'KING',
+          'BARBERA',
+          'Rioja',
+          'CÔTES DU RHÔNE',
+          'CHIANTI',
+          'MALBEC',
+          'R O S A T O',
+          'RIESLING',
+          'Sancerre',
+          'NERO D’AVOLA',
+          'CABERNET',
         ][i % 10],
         120,
         145,
@@ -269,7 +269,7 @@ function rack() {
         c,
         fg,
         '24px Arial',
-        ['HUDSON', 'TRENTON', 'LONDON', 'PARIS', 'LEÓN', 'ROMA'][Math.floor(i / 10) % 6],
+        ['PIEMONTE', 'CRIANZA', 'RHÔNE', 'TOSCANA', 'MENDOZA', 'ABRUZZO', 'FINGER LAKES', 'LOIRE', 'SICILIA', 'NORTH FORK'][i % 10],
         120,
         193,
         206,
@@ -626,7 +626,7 @@ export function traps() {
   box(0.491, 0.006, -0.577, 0.011, 0.011, 0.012, 0x9899a1);
   flat(
     'owlSet',
-    'PARK ROW   /   TWO SETS|1     SUNDAY COAT    Bb|2    THE NEXT TRAIN   F|3     BLUE HOUR    Ab|4     THREE DOWN   C|       June on piano',
+    'JUNE LEE TRIO   /   TWO SETS|1     SUNDAY COAT    Bb|2    THE NEXT TRAIN   F|3     BLUE HOUR    Ab|4     THREE DOWN   C|       June on piano',
     -0.313,
     0.0012,
     -0.514,
