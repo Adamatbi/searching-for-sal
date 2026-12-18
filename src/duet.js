@@ -3,8 +3,10 @@
 // one line of an existing file (the call in main.js) and merges cleanly.
 import { mailboxGarden } from './duet-mailbox-garden.js';
 import { airliner } from './duet-airliner.js';
+import { cafeChange } from './duet-cafe-change.js';
 
 export function duet() {
   mailboxGarden();
   airliner();
+  cafeChange();
 }
