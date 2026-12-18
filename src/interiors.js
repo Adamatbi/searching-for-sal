@@ -936,7 +936,7 @@ function jazz() {
 
 // Eli sets every working movement to the same broadcast time.
 function clock(x, y, z, r, kind = 0) {
-  const face = ['romanDial', 'tram', 'starburst', 'kitchen', 'diver', 'deco', 'blackforest'][kind];
+  const face = ['romanDial', 'tram', 'starburst', 'kitchen', 'diver', 'deco', 'blackforest', 'alarmDial'][kind];
   if (kind === 1) {
     box(x, y, z - 0.02, r * 2.14, r * 2.14, 0.112, greenDial);
     for (const s of [-1, 1]) box(x, y + r * 1.032 * s, z + 0.041, r * 2.2, 0.035, 0.025, pewter);
@@ -1036,6 +1036,7 @@ function clocks() {
     ['diver', '#173a51', '#d7eddd', 'NORTH RIVER'],
     ['deco', '#14211e', '#ffcb72', 'MERCURY'],
     ['blackforest', '#edd39d', '#4f271a', 'Wald'],
+    ['alarmDial', '#f2ecdc', '#1d1b19', 'WAKE-RITE'],
   ].entries())
     canvas(key, 300, 300, (c) => {
       c.translate(150, 150);
