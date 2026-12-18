@@ -41,6 +41,7 @@ import { postcard } from './duet-postcard.js';
 import { dripMoss } from './duet-drip-moss.js';
 import { prism } from './duet-prism.js';
 import { hawk } from './duet-hawk.js';
+import { bat } from './duet-bat.js';
 
 export function duet() {
   mailboxGarden();
@@ -83,4 +84,5 @@ export function duet() {
   dripMoss();
   prism();
   hawk();
+  bat();
 }
