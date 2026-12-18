@@ -97,6 +97,7 @@ import { ceilingStars } from "./duet-ceiling-stars.js";
 import { stoopCarvings } from "./duet-stoop-carvings.js";
 import { dollLaundry } from "./duet-doll-laundry.js";
 import { reservedPigeon } from "./duet-reserved-pigeon.js";
+import { swallowedToy } from "./duet-swallowed-toy.js";
 
 export function duet() {
   mailboxGarden();
@@ -195,4 +196,5 @@ export function duet() {
   stoopCarvings();
   dollLaundry();
   reservedPigeon();
+  swallowedToy();
 }
