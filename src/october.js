@@ -158,7 +158,7 @@ export function pot() {
       0.0538,
       0.0288,
       0xffffff,
-      label('basilSign', 'BASIL|sweet • May 11', '#e9dcc6', '#594f40', 'Georgia', 1.84),
+      label('basilSign', 'BASIL|sweet • May 11', '#e9dcc6', '#594f40', 'hand:village coffee counter:felt', 1.84),
     );
     box(-0.015, 0.075, 0.00142, 0.011, 0.00074, 0.0002, 0xe3d7b9, 'white', 0, 0, -0.218);
   });
@@ -230,7 +230,7 @@ export function bulbs() {
       0.119,
       0.058,
       0xffffff,
-      label('planted', 'BULBS • OCT 28|please don’t dig!|Ruth, 2F', '#ece6c5', '#464028', 'Courier', 2),
+      label('planted', 'BULBS • OCT 28|please don’t dig!|Ruth, 2F', '#ece6c5', '#464028', 'hand:ruth:felt', 2),
     );
     for (let z of [0.13, 0.168]) ball(0, z, 0.0076, 0.004, 0.003, 0.001, 0x8a7261, 'white', 'metal');
   });

@@ -1,3 +1,4 @@
+import { hand } from '../handwriting.js';
 import { terrain } from '../perches.js';
 // Mrs Park is two flights up from the toy shop. Robin traces her quilt
 // pattern onto a birthday card. Lou has turned it into a station roof.
@@ -89,7 +90,7 @@ function card(c, r) {
         c.stroke();
       }
     }
-  ink(c, '#b92129', 'bold 43px Chalkboard', 'LOU   +    ROBIN', 181, 294, 341);
+  ink(c, '#b92129', hand('robin', 43, 'crayon'), 'LOU   +    ROBIN', 181, 294, 341);
   c.restore();
 }
 export function twins() {
@@ -118,7 +119,7 @@ export function twins() {
     for (let i = 0; i < 27; i++) {
       box(i % 2 ? 0.026 : -0.013, 0.182 + i * 0.033, 0.009, 0.052, 0.003, 0.002, i % 2 ? 0xf6c658 : 0xdcdad9);
     }
-    paperOnWall('heights', 'L   |   R', 0, 1.117, 0.01, 0.108, 0.048, '#e0d4a5', '#422b23', 'Courier');
+    paperOnWall('heights', 'L   |   R', 0, 1.117, 0.01, 0.108, 0.048, '#e0d4a5', '#422b23', 'hand:joe:pencil');
   });
   group(-2.267, 0, -5.592, 0, () => {
     handhold('the twins’ table', point(0, 0, 0), point(1, 0, 0), 1.23, 0.802, 0.786, false, 0.383);

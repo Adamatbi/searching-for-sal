@@ -52,7 +52,9 @@ import { storeInfo, shopHides } from './interiors.js';
 import { atmosphere } from './skyline.js';
 import { animateStreet, person, litter, setGlint } from './life.js';
 import { wire } from './works.js';
+import { peep } from './peephole.js';
 import { soundscape } from './sound.js';
+import { inkwell } from './handwriting.js';
 import { cityRate } from './time.js';
 import { icon } from './icons.js';
 import { fieldNotes } from './report.js';
@@ -390,6 +392,8 @@ function easeZoom(dt) {
   lens.reading = ray.ray.at(Math.min(far, 9), sight);
 }
 function look(dx, dy) {
+  // An eye at a door viewer sees what the viewer shows.
+  if (peep.on) return;
   // The same sweep of the hand covers less of a magnified picture.
   dx /= lens.zoom;
   dy /= lens.zoom;
@@ -488,20 +492,23 @@ function move(dt) {
   eye.updateProjectionMatrix();
   climb.approach(p, feet, yaw, cm, fits, withinReach(eye)?.title);
   const { depth, i, left, u } = address(p.x, p.z);
-  // The heading is for finding your way and nothing else: the address and
-  // the floor as the super would enter them in his log, then the name on
-  // the bell. Below ground it uses the names of the people who work there.
-  const house = 46 + 2 * i + Number(!left) + ' Hudson, ';
+  // The heading is for finding your way and nothing else. It gives what
+  // the view cannot: which house, which floor, whose door, the way you would
+  // say it on the phone ("outside 48", "behind 47", "44, 2nd floor,
+  // Ellison"). It never names the thing you are standing in. Below ground
+  // it uses the names of the people who work there.
+  const number = 46 + 2 * i + Number(!left),
+    house = number + ' Hudson, ';
   const name = inLocal(feet)
     ? platformName(p.x, p.z, feet)
     : inCellar(feet)
-      ? '45 Hudson, bakery vault'
+      ? 'Under 45 Hudson'
       : below(p.x, feet)
         ? feet < -0.157
           ? 'The Pneumatic, Cross Post'
-          : 'The Pneumatic, under ' + (46 + 2 * i + Number(!left))
+          : 'The Pneumatic, under ' + number
         : depth > 11.02 && feet < 0.25
-          ? house + 'yard'
+          ? 'Behind ' + number + ' Hudson'
           : inHall({ depth, i, left, u }, feet)
             ? house + storeys[floorIndex(feet)]
             : depth > 0
@@ -510,7 +517,13 @@ function move(dt) {
                 : feet > 3
                   ? apartmentName(i, left, u, depth, feet)
                   : storeInfo(i, left).name
-              : 'Hudson Street';
+              : p.z > 17.2
+                ? 'Hudson at Charles Street'
+                : p.z < -23.2
+                  ? 'Hudson at Perry Street'
+                  : depth > -5.3
+                    ? 'Outside ' + number + ' Hudson'
+                    : 'Hudson Street';
   if ($('h1').textContent !== name) $('h1').textContent = name;
   if (notePlace && notePlace !== name + floorIndex(feet)) {
     $('#note').hidden = true;
@@ -757,7 +770,9 @@ function frame(now) {
       attempt('street life', () => updateStreet(clock, characterTime, streetMotion));
       lens.height = stature;
       lens.quality = quality;
+      const stepBack = peep.on && peep.aim();
       draw(clock);
+      if (stepBack) stepBack();
       // Resolution reduction only after sustained slow frames, not during shader startup.
       if (playing && quality > 0.64) {
         slow = Math.max(0, slow + (now - last > 39 ? 1 : -2));
@@ -917,6 +932,8 @@ addEventListener('keydown', (e) => {
   if (/^(Key[WASDQEFH]|Arrow)/.test(e.code)) unlock();
   keys.add(e.code);
   if (e.repeat) return;
+  // Walking off, changing size or reaching for the zoom leaves a door viewer.
+  if (peep.on && /^(Key[WASDQEZR]|Arrow)/.test(e.code)) peep.on = null;
   if (e.code === 'KeyV') document.body.classList.toggle('unframed');
   if (e.code === 'KeyZ') zoom(zoomStep < 0 ? 0 : -1);
   if (e.code === 'KeyQ') resizeBody(1);
@@ -1051,7 +1068,9 @@ async function init() {
   $('.avatar img').src = art.sal;
   buildTimes.push(['Unpacking', Math.round(performance.now())]);
   const stages = [
-    ['Paint and paper', 1, preload],
+    // Every handwriting face is loaded before the first canvas is painted:
+    // a sheet drawn before its face arrives keeps the fallback for good.
+    ['Paint and paper', 1, async () => (await inkwell(), preload())],
     ['Brick, glass and eight front doors', 12, (part) => block(part)],
     ['The shops', 1, shops],
     [

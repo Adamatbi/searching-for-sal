@@ -1,6 +1,7 @@
 import { build } from 'esbuild';
 import { readFileSync as read, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
+import { fontFaces, fontWait, fontLicences } from './tools/fonts.mjs';
 const test = process.argv.includes('--test');
 if (test) mkdirSync('.local', { recursive: true });
 // Keep the manuscripts out of the game. Only the five physical design
@@ -57,14 +58,15 @@ window.addEventListener('error',e=>{const el=document.querySelector('#loading');
 window.art=${data(images)};
 window.field=${data(sounds)};
 (async()=>{try{
+${fontWait}
 const bytes = Uint8Array.from(atob(${chunks(code)}), c=>c.charCodeAt(0));
 const source=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
 const script=document.createElement('script');script.textContent=source;document.body.append(script)
 }catch(err){document.querySelector('#loading').textContent=err.message;console.error(err)}})()`;
 const html = read('src/page.html', 'utf8')
-  .replace('/*styles*/', () => read('src/style.css', 'utf8'))
+  .replace('/*styles*/', () => fontFaces() + read('src/style.css', 'utf8'))
   .replace('/*game*/', () => js)
-  .replace('</body>', () => `<!--${read('node_modules/three/LICENSE', 'utf8')}-->\n</body>`);
+  .replace('</body>', () => `<!--${read('node_modules/three/LICENSE', 'utf8')}-->\n<!--${fontLicences()}-->\n</body>`);
 writeFileSync(test ? '.local/test.html' : 'index.html', html);
 console.log(
   'Code (gzip + base64)',

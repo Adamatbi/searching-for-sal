@@ -46,7 +46,7 @@ const homes = [
   // and no name in common. The tenant's name is the one on their door plate.
   [shared, 'Clara and Theo', 0x346777, 'Clara', 'Canal Street model', 'Theo', 'Tide pool'],
   [studios, '', 0x955041, 'Zoe', 'String recital', 'Ken', 'Type specimens'],
-  [twins, 'Park', 0x984729, 'Sun and Joe', 'Our house', 'the twins', 'Block castle'],
+  [twins, 'Park', 0x984729, 'Sun and Joe', 'Our house', 'Lou and Robin', 'Block castle'],
   [flat, 'Mrs. Park', 0x477260, 'Mrs Park', 'Patchwork'],
   [studios, '', 0x466569, 'Jules', 'Night shift', 'Imani', 'Birthday cake'],
   [loft, 'Dalton', 0x3c6b47, 'Fern', 'Herbarium'],
@@ -58,7 +58,7 @@ const homes = [
   [studios, '', 0x534771, 'Hal', 'Press pass', 'Mel', 'Late edition'],
   [flat, 'Gia and Gita', 0x485736, 'Gia & Gita', 'Endgame'],
   [loft, 'Ruiz', 0x453b39, 'Dee', 'Contact sheet'],
-  [shared, 'Evans and Cole', 0x8e4b42, 'Evans', 'Little stage', 'Cole', 'Spotlights'],
+  [shared, 'Evans and Cole', 0x8e4b42, 'Nina', 'Little stage', 'Dario', 'Spotlights'],
   [loft, 'Rao', 0x2a645f, 'Asha', 'Night sky'],
 ];
 const get = (id, level) => homes[2 * id + level - 1];

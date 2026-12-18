@@ -3,13 +3,13 @@ import { entryPaths, stairsPath } from './route.js';
 
 export function additionalHides(hides) {
   const sites = [
-    [0, 6, 1.243, 2.988, true, 'At the lookout above Lenox Books'],
-    [0, 4, -1.013, 14.779, false, 'In the grape arbor behind Village Coffee'],
-    [1, 2, 2.961, 1.333, true, 'Beside the marigolds on the market roof'],
+    [0, 6, 1.243, 2.988, true, 'At the front of the roof at 50'],
+    [0, 4, -1.013, 14.779, false, 'Under the grape arbor behind Village Coffee'],
+    [1, 2, 2.961, 1.333, true, 'By the marigolds on the roof at 46'],
     [1, 1, -1.901, 16.638, false, 'By the bicycle behind Tiny Town'],
     [2, 1, 1.913, 3.246, true, 'At the laundry basket on the roof at 45'],
-    [2, 7, 4.041, 2.642, true, 'By the sparrow’s nest on the watchmaker’s roof'],
-    [2, 3, 3.785, 13.489, false, 'In the narrow brick shaft behind Luca’s'],
+    [2, 7, 4.041, 2.642, true, 'By the sparrows’ nest under the bench on the roof at 51'],
+    [2, 3, 3.785, 13.489, false, 'In the air shaft behind Luca’s'],
   ];
   for (const [d, id, x, z, top, title] of sites) {
     const i = Math.floor(id / 2) - 1,

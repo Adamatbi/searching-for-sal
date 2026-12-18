@@ -94,8 +94,6 @@ function firstLap() {
       yellow,
       0.032,
     );
-  trace(0.598, -16.013, [0, 0, 0.036, -0.053, 0.121, -0.067, 0.176, 0.021], chalkPink);
-  for (const x of [0.459, 0.572]) chalk(x, -15.974, x + 0.002, -15.936, 0x888eef, 0.032);
   // A worn stick, ground down obliquely on one side.
   group(-0.82, 0.012, -16.743, -0.557, () => {
     const g = (shapes.shortChalk = new T.CylinderGeometry(0.0117, 0.012, 0.066, 25));
@@ -557,7 +555,7 @@ function shelter() {
         cream,
         label(
           'fed',
-          'THURS   /   4:30|Otis ate. Water changed.|Back at 8.   — A.',
+          'Thurs. 4.30|Dutch fed, water changed.|Back at 8.   Asha',
           '#e4d3ad',
           '#313633',
           'Georgia',

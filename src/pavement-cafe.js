@@ -1,3 +1,4 @@
+import { hand } from './handwriting.js';
 import * as T from 'three';
 import { handhold } from './perches.js';
 import {
@@ -168,7 +169,7 @@ function art() {
       c.fillStyle = '#654b2332';
       for (let k = 0; k < 424; k++) c.fillRect((k * k) % 611, (k * 81) % 421, 1.4, 4);
       c.fillStyle = '#173962';
-      c.font = 'italic 58px Georgia';
+      c.font = hand('r at the cafe', 58);
       c.rotate(-0.065);
       ['Don’t bring the cello', 'Thursday if he’s', 'sitting at the bar.'].forEach((l, j) =>
         c.fillText(l, 53 - 4 * j, 149 + 73 * j, 495),
@@ -205,7 +206,7 @@ function art() {
     98362,
   );
   lettering('scrawl', 328, 95, null, '#492c19', (c) => {
-    c.font = 'italic 72px Georgia';
+    c.font = hand('carved at the cafe table', 72);
     c.fillText('A + L ’21', 9, 74, 313);
   });
   for (const cold of [0, 1]) {
