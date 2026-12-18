@@ -59,6 +59,7 @@ import { tinCanPhone } from './duet-tin-can-phone.js';
 import { mosaicCrack } from './duet-mosaic-crack.js';
 import { beehives } from "./duet-beehives.js";
 import { potholeGarden } from "./duet-pothole-garden.js";
+import { keystoneFace } from "./duet-keystone-face.js";
 
 export function duet() {
   mailboxGarden();
@@ -119,4 +120,5 @@ export function duet() {
   mosaicCrack();
   beehives();
   potholeGarden();
+  keystoneFace();
 }
