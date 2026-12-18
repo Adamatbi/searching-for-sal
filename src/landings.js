@@ -18,6 +18,7 @@ import {
   studioLobby,
   stairPortal,
 } from './geography.js';
+import { doorways } from './feats.js';
 
 const paint = [0x614131, 0x41604d, 0x1c5149, 0x47575c, 0x713425, 0x39455d, 0x452d2a, 0x264b43];
 const wood = [0xc78753, 0xdebb84, 0xbc976b, 0x997249];
@@ -324,6 +325,7 @@ function flatDoor(id, j, e, number, names) {
     },
   });
   viewer(1.6, leaf);
+  doorways.push({ origin, inward, across: point(1, 0, 0).sub(origin), leaf, bolted: () => bolted });
   // From the hall the keyhole gives a narrow piece of the room, at the
   // height of the lock. It is the only look a bolted door allows.
   scope(-hinge * 0.396, 0.845, -0.066, {

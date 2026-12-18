@@ -755,3 +755,96 @@ body.unframed :is(header, footer, #aim, #guide, #note, #climb) {
     bottom: 76px;
   }
 }
+
+/* Achievements: a quiet line at the right edge, and their page in the menu. */
+#feat {
+  position: absolute;
+  right: var(--pad);
+  top: calc(max(var(--pad), env(safe-area-inset-top)) + var(--round) + 16px);
+  max-width: min(290px, 64vw);
+  padding: 10px 16px 12px;
+  border-left: 2px solid var(--gold);
+  border-radius: 4px 12px 12px 4px;
+  background: rgba(22, 20, 16, 0.82);
+  box-shadow: 0 3px 12px #0004;
+  pointer-events: none;
+  transition:
+    opacity 0.8s,
+    transform 0.8s;
+}
+#feat.gone {
+  opacity: 0;
+  transform: translateX(10px);
+}
+#feat b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+#feat span {
+  font:
+    15px/1.32 Georgia,
+    serif;
+  color: #f1ece1;
+  text-wrap: pretty;
+}
+body.unframed #feat {
+  display: none;
+}
+.feats-count {
+  margin: -10px 0 10px;
+  font-size: 13px;
+  color: #b9b3a7;
+}
+.feats {
+  max-height: min(56dvh, 520px);
+  overflow-y: auto;
+  margin: 0 -10px;
+  padding: 0 10px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.feats h3 {
+  margin: 16px 0 4px;
+  font-size: 11px;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  color: #9c968a;
+}
+.feat {
+  padding: 8px 0 9px;
+  border-top: 1px solid #ffffff12;
+}
+.feat b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #aaa499;
+}
+.feat small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #8f897e;
+}
+.feat.won b {
+  color: var(--gold);
+}
+.feat.won small {
+  color: #e6e1d8;
+}
+@media (max-height: 520px) {
+  #feat {
+    top: calc(max(var(--pad), env(safe-area-inset-top)) + var(--round) + 8px);
+    padding: 7px 12px 8px;
+  }
+  #feat span {
+    font-size: 13px;
+  }
+}
