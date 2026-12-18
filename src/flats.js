@@ -4,7 +4,8 @@ import { galleyDetails, headboard } from './homes/supper.js';
 import { second } from './homes/editions.js';
 import { box, wall, add, plane, pole, ring, line, group, pi, ball, canvas, solid } from './render.js';
 import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fixtures.js';
-import { carcass } from './homes/handy.js';
+import { carcass, spot } from './homes/handy.js';
+import { mover } from './works.js';
 import { brass, iron, cream, label, glow, green } from './block.js';
 import { volume } from './reading.js';
 
@@ -57,19 +58,53 @@ function galley(id, s, accent) {
   line(tubX, 0.47, -7.77, tubX, 2.211, -7.77, 0.014, tin);
   line(tubX, 2.211, -7.77, tubX, 2.211, -7.458, 0.014, tin);
   add('cap', tubX, 2.166, -7.431, 0.19, 0.088, 0.19, tin, 'white', -0.301);
-  for (const a of [-1, 1]) {
-    line(tubX + s * a * 0.161, 0.717, -7.83, tubX + s * a * 0.161, 0.717, -7.689, 0.023, tin);
-    for (let j = 0; j < 2; j++)
-      box(tubX + s * a * 0.161, 0.717, -7.668, j ? 0.016 : 0.092, j ? 0.092 : 0.016, 0.032, china);
-    ball(tubX + s * a * 0.161, 0.717, -7.648, 0.021, 0.021, 0.022, a < 0 ? 0x9a3429 : blue);
-  }
+  for (const a of [-1, 1]) line(tubX + s * a * 0.161, 0.717, -7.83, tubX + s * a * 0.161, 0.717, -7.689, 0.023, tin);
+  taps(
+    tubX,
+    0.585,
+    -7.556,
+    0.45,
+    [-1, 1].map((a) => [
+      tubX + s * a * 0.161,
+      0.717,
+      -7.668,
+      () => {
+        for (let j = 0; j < 2; j++)
+          box(tubX + s * a * 0.161, 0.717, -7.668, j ? 0.016 : 0.092, j ? 0.092 : 0.016, 0.032, china);
+        ball(tubX + s * a * 0.161, 0.717, -7.648, 0.021, 0.021, 0.022, a < 0 ? 0x9a3429 : blue);
+      },
+      a * s < 0 ? 'hot tap' : 'cold tap',
+      1.6,
+      'z',
+    ]),
+    'bath',
+    0.011,
+  );
   line(tubX, 0.59, -7.764, tubX, 0.59, -7.549, 0.024, tin);
   bathtub(tubX, z - d / 2, s, d - 0.277, 1, id);
-  for (let k = 0; k < 9; k++) {
-    const u = 0.187 + k * 0.059;
-    add('drape', tubX - s * 0.454, 1.433, z - u, 0.19, 1.965, 0.102, accent, 'velvet', 0, half);
-    ring(tubX - s * 0.454, 2.421, z - u, 0.044, 0.006, tin, 0, 0);
-  }
+  // The curtain runs the length of the bath on its rings.
+  const rail = spot(tubX - s * 0.454, 2.42, z - d / 2);
+  mover(
+    tubX - s * 0.454,
+    1.433,
+    z - 0.15,
+    (m, k) => m.makeScale(1, 1, 1 + k * ((d - 0.42) / 0.53 - 1)),
+    {
+      title: ['Draw the curtain', 'Pull the curtain back'],
+      kind: 'curtain',
+      sound: 'cloth',
+      time: 0.7,
+      range: 9,
+      then: (on, audio) => audio.fixture('rings', on, rail),
+    },
+    () => {
+      for (let k = 0; k < 9; k++) {
+        const u = 0.187 + k * 0.059;
+        add('drape', tubX - s * 0.454, 1.433, z - u, 0.19, 1.965, 0.102, accent, 'velvet', 0, half);
+        ring(tubX - s * 0.454, 2.421, z - u, 0.044, 0.006, tin, 0, 0);
+      }
+    },
+  );
   line(tubX - s * 0.454, 2.44, z, tubX - s * 0.454, 2.44, -7.87, 0.023, brass);
   for (let k = 0; k < 3; k++) {
     const h = 0.166 + 0.072 * Math.cos(k * 5);

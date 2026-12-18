@@ -21,6 +21,9 @@ import { brass, cream } from '../block.js';
 import { eased } from '../edges.js';
 import { flat, plate, editions, ellipse, stains } from '../printshop.js';
 import { lookingGlass } from '../mirrors.js';
+import { swing } from '../works.js';
+import { press, spot, carcass } from './handy.js';
+import { taps } from './fixtures.js';
 const { sin, cos, abs, sign, pow } = Math;
 const bone = 0xf9ead0,
   snow = 0xfff8ea,
@@ -208,6 +211,20 @@ function bowl(which, color, seat, lid, suspended) {
   else surface(cover, 0, h + 0.041 + d * 0.499, -d * 0.485, seat, 'porcelain', -pi * 0.5 - 0.022);
   return h;
 }
+// Pulling the chain, pressing the lever or the button flushes: the
+// cistern empties and fills again.
+function flusher(x, y, z, pose, build, hit) {
+  const at = spot(x, y, z);
+  press(
+    x,
+    y,
+    z,
+    pose,
+    { title: ['Flush'], kind: 'flush', sound: 'none', reach: 1.9, hit, then: (audio) => audio.fixture('flush', true, at) },
+    build,
+    420,
+  );
+}
 function flush(i, type, h, china, metal, s) {
   const high = type === 'high',
     step = type === 'step',
@@ -216,8 +233,10 @@ function flush(i, type, h, china, metal, s) {
   if (type === 'inwall') {
     eased(0, 0.633, z, 0.429, 1.257, 0.123, china);
     box(0, 0.96, z + 0.068, 0.223, 0.154, 0.014, metal, 'white', 0, 0, 0, 'alloy');
-    for (let j of [-1, 1])
-      line(0.054 * j, 0.96, z + 0.074, 0.054 * j, 0.96, z + 0.093, j < 0 ? 0.04 : 0.029, ink);
+    flusher(0, 0.96, z + 0.074, (m, k) => m.makeTranslation(0, 0, -0.008 * k), () => {
+      for (let j of [-1, 1])
+        line(0.054 * j, 0.96, z + 0.074, 0.054 * j, 0.96, z + 0.093, j < 0 ? 0.04 : 0.029, ink);
+    });
     return;
   }
   if (type === 'pressure') {
@@ -225,7 +244,9 @@ function flush(i, type, h, china, metal, s) {
     for (let y of [0.531, 0.761, 0.827, 0.945]) pole(0, y, -0.335, 0.041, 0.019, metal, 'white', 'alloy');
     pole(0, 0.879, -0.335, 0.065, 0.128, metal, 'white', 'alloy');
     line(0, 1.042, -0.335, 0, 1.042, -0.449, 0.033, chrome);
-    line(0, 0.87, -0.331, s * 0.168, 0.891, -0.331, 0.018, chrome);
+    flusher(0, 0.87, -0.331, (m, k) => m.makeRotationZ(-0.45 * s * k), () =>
+      line(0, 0.87, -0.331, s * 0.168, 0.891, -0.331, 0.018, chrome),
+    );
     ball(0, 0.955, -0.335, 0.122, 0.053, 0.122, metal);
     return;
   }
@@ -260,35 +281,26 @@ function flush(i, type, h, china, metal, s) {
   eased(0, top + 0.02, z, w + 0.025, 0.043, d + 0.029, china, 0, 0, 0, 'porcelain');
   if (high) {
     line(-s * 0.166, top - 0.112, z, -s * 0.296, top - 0.062, z, 0.011, metal);
-    for (let j = 0; j < 30; j++)
-      ring(
-        -s * 0.283,
-        top - 0.061 - j * 0.027,
-        z + (0.007 * j) / 30,
-        0.016,
-        0.0021,
-        metal,
-        0,
-        ((j % 2) * pi) / 2,
-      );
-    add('cap', -s * 0.283, top - 0.915, z, 0.052, 0.091, 0.052, wood, 'white', pi);
+    flusher(
+      -s * 0.283,
+      top - 0.061,
+      z,
+      (m, k) => m.makeTranslation(0, -0.07 * k, 0),
+      () => {
+        for (let j = 0; j < 30; j++)
+          ring(-s * 0.283, top - 0.061 - j * 0.027, z + (0.007 * j) / 30, 0.016, 0.0021, metal, 0, ((j % 2) * pi) / 2);
+        add('cap', -s * 0.283, top - 0.915, z, 0.052, 0.091, 0.052, wood, 'white', pi);
+      },
+      [-s * 0.283, top - 0.915, z, 0.12, 0.2, 0.12],
+    );
   } else if (i % 3 === 2) {
-    for (let t of [-1, 1]) pole(t * 0.017, top + 0.047, z, 0.016, 0.012, metal);
+    flusher(0, top + 0.047, z, (m, k) => m.makeTranslation(0, -0.006 * k, 0), () => {
+      for (let t of [-1, 1]) pole(t * 0.017, top + 0.047, z, 0.016, 0.012, metal);
+    });
   } else {
     line(-0.151 * s, top - 0.053, z + d * 0.5, -0.151 * s, top - 0.053, z + d * 0.5 + 0.022, 0.017, metal);
-    box(
-      -0.118 * s,
-      top - 0.054,
-      z + d * 0.5 + 0.019,
-      0.082,
-      0.017,
-      0.014,
-      metal,
-      'white',
-      0,
-      0,
-      0.104 * s,
-      'alloy',
+    flusher(-0.151 * s, top - 0.053, z + d * 0.5 + 0.019, (m, k) => m.makeRotationZ(-0.5 * s * k), () =>
+      box(-0.118 * s, top - 0.054, z + d * 0.5 + 0.019, 0.082, 0.017, 0.014, metal, 'white', 0, 0, 0.104 * s, 'alloy'),
     );
   }
   if (!high && (type === 'low' || step) && i % 3 !== 2) {
@@ -306,6 +318,68 @@ function flush(i, type, h, china, metal, s) {
       );
   }
 }
+// What stands on the shelves of a medicine cabinet: each tenant keeps a
+// different few things, and the top shelf has what they hardly use.
+const pharmacy = 0x6b3a1a,
+  label = 0xf2ecd9;
+const shelfThings = {
+  brown: (x, s) => {
+    pole(x, 0.045 * s, 0, 0.019 * s, 0.09 * s, pharmacy, 'white', 'glass');
+    pole(x, 0.093 * s, 0, 0.011, 0.014, ink);
+    box(x, 0.04 * s, 0.017 * s, 0.026 * s, 0.035 * s, 0.003, label);
+  },
+  blue: (x) => {
+    pole(x, 0.04, 0, 0.018, 0.08, 0x2c4f8a, 'white', 'glass');
+    pole(x, 0.084, 0, 0.009, 0.01, label);
+  },
+  jar: (x) => {
+    pole(x, 0.025, 0, 0.027, 0.05, 0xf4efe6, 'white', 'porcelain');
+    pole(x, 0.054, 0, 0.028, 0.01, 0x7a8a96);
+  },
+  tin: (x) => box(x, 0.012, 0, 0.07, 0.022, 0.045, 0xb3261c, 'white', 0.1, 0, 0, 'metal'),
+  tube: (x) => {
+    box(x, 0.012, 0, 0.11, 0.022, 0.03, 0xe8e4dc, 'white', 0.3);
+    pole(x + 0.06, 0.012, -0.015, 0.008, 0.012, 0x2f5d8c);
+  },
+  glass: (x) => {
+    pole(x, 0.045, 0, 0.024, 0.09, 0xd8e6e8, 'white', 'glass');
+    for (const [a, c] of [
+      [-0.006, 0xc23b2e],
+      [0.007, 0x2f6e9c],
+    ])
+      line(x + a, 0.03, 0, x + a * 3, 0.15, 0.004, 0.0035, c);
+  },
+  razor: (x) => {
+    box(x, 0.006, 0, 0.1, 0.01, 0.014, 0x2a2a2a);
+    box(x + 0.055, 0.012, 0, 0.012, 0.022, 0.04, steel, 'white', 0, 0, 0, 'metal');
+  },
+  comb: (x) => box(x, 0.003, 0.005, 0.12, 0.005, 0.025, 0x3a2418, 'white', 0.15),
+  box: (x) => box(x, 0.03, 0, 0.055, 0.06, 0.04, 0xeef0f4),
+  powder: (x) => {
+    pole(x, 0.04, 0, 0.026, 0.08, 0xe9c9c0);
+    pole(x, 0.083, 0, 0.022, 0.006, steel);
+  },
+  green: (x) => {
+    pole(x, 0.05, 0, 0.02, 0.1, 0x2f6b3c, 'white', 'glass');
+    pole(x, 0.105, 0, 0.012, 0.01, ink);
+  },
+};
+const cabinetLists = [
+  ['glass', 'tube', 'razor', 'comb', 'brown', 'jar', 'tin', 'box'],
+  ['jar', 'powder', 'tin', 'brown', 'blue', 'comb', 'glass', 'tube'],
+  ['brown', 'brown', 'green', 'box', 'tube', 'glass', 'razor', 'jar'],
+  ['blue', 'tin', 'jar', 'comb', 'glass', 'box', 'brown', 'green'],
+];
+function cabinetShelf(key, k, w) {
+  const i = order.indexOf(key),
+    list = cabinetLists[(i + k) % 4],
+    n = k === 2 ? 3 : 5,
+    from = (i * 3 + k * 2) % (list.length - n + 1);
+  for (let j = 0; j < n; j++) {
+    const x = (j - (n - 1) / 2) * (w / (n + 0.4)) + 0.02 * sin(i * 3.1 + j + k);
+    shelfThings[list[from + j]](x, 1.25);
+  }
+}
 function medicine(kind, x, metal, key, i, chain) {
   const open = kind === 'legs',
     round = kind === 'pedestal';
@@ -313,8 +387,29 @@ function medicine(kind, x, metal, key, i, chain) {
     h = round ? w : 0.794 + (i % 4) * 0.048;
   group(x, 1.626, -7.71, 0, () => {
     const frame = chain ? wood : metal;
-    if (!round) box(0, 0, -0.027, w + 0.043, h + 0.054, 0.072, frame);
+    const cabinet = !round && !chain;
+    if (cabinet) {
+      // A shallow cupboard behind the glass, with what the tenant keeps.
+      carcass(0, 0, -0.027, w + 0.043, h + 0.054, 0.072, frame, 'white', [h * 0.36, h * 0.68], 0.014, 0xf1ece0);
+      [0.014, h * 0.36 + 0.007, h * 0.68 + 0.007].forEach((at, k) =>
+        group(0, -h / 2 - 0.027 + at, -0.03, 0, () => cabinetShelf(key, k, w - 0.02)),
+      );
+    } else if (!round) box(0, 0, -0.027, w + 0.043, h + 0.054, 0.072, frame);
     else add('round', 0, 0, -0.027, w + 0.066, 0.074, w + 0.066, frame, 'white', pi / 2);
+    const glass = (build) =>
+      cabinet
+        ? swing(
+            -w / 2 - 0.021,
+            0,
+            0.013,
+            -1.75,
+            { title: ['Open the cabinet', 'Close the cabinet'], kind: 'cupboard', sound: 'cupboard', time: 0.45, range: 9 },
+            () => {
+              box(0, 0, 0.012, w + 0.043, h + 0.054, 0.012, frame);
+              build();
+            },
+          )
+        : build();
     if (chain)
       for (let s of [-1, 1]) {
         line(s * w * 0.449, h * 0.48, 0.001, s * w * 0.449, 1.354, 0.001, 0.006, metal);
@@ -324,11 +419,12 @@ function medicine(kind, x, metal, key, i, chain) {
       shapes.shaveMirror ??= new T.CircleGeometry(0.5, 48);
       add('shaveMirror', 0, 0, 0.013, w, h, 1, 0xffffff, 'white', 0, 0, 0, 'silvered');
       ring(0, 0, 0.014, w * 0.498, 0.009, metal);
-    } else {
-      plane(0, 0, 0.013, w, h, 0xffffff, 'white', 0, 0, 0, 'silvered');
-      if (kind === 'flute') for (let s of [-1, 1]) box(s * 0.143, 0, 0.018, 0.008, h, 0.008, metal);
-    }
-    const center = point(0, 0, 0.013);
+    } else
+      glass(() => {
+        plane(0, 0, cabinet ? 0.019 : 0.013, w, h, 0xffffff, 'white', 0, 0, 0, 'silvered');
+        if (kind === 'flute') for (let s of [-1, 1]) box(s * 0.143, 0, 0.024, 0.008, h, 0.008, metal);
+      });
+    const center = point(0, 0, cabinet ? 0.019 : 0.013);
     lookingGlass(center, point(0, 0, 1).sub(point(0, 0, 0)), w, h, 2.711);
     if (i % 2 || chain) {
       for (let a of [-1, 1]) {
@@ -448,12 +544,27 @@ function vanity(x, kind, metal, color, tile, i, flat) {
     line(0, 0, -0.182, 0, 0.192, -0.182, 0.017, metal);
     line(0, 0.192, -0.182, 0, 0.192, -0.032, 0.015, metal);
     line(0, 0.195, -0.032, 0, 0.154, -0.032, 0.017, metal);
-    for (let t of [-1, 1]) {
-      pole(t * 0.133, 0.044, -0.183, 0.022, 0.09, metal);
-      for (let j = 0; j < 2; j++)
-        box(t * 0.133, 0.086, -0.183, j ? 0.017 : 0.093, 0.017, j ? 0.093 : 0.017, metal);
-      pole(t * 0.133, 0.098, -0.183, 0.011, 0.007, t < 0 ? 0xb54421 : 0x225684);
-    }
+    for (let t of [-1, 1]) pole(t * 0.133, 0.044, -0.183, 0.022, 0.09, metal);
+    taps(
+      0,
+      0.152,
+      -0.032,
+      0.24,
+      [-1, 1].map((t) => [
+        t * 0.133,
+        0.086,
+        -0.183,
+        () => {
+          for (let j = 0; j < 2; j++)
+            box(t * 0.133, 0.086, -0.183, j ? 0.017 : 0.093, 0.017, j ? 0.093 : 0.017, metal);
+          pole(t * 0.133, 0.098, -0.183, 0.011, 0.007, t < 0 ? 0xb54421 : 0x225684);
+        },
+        t < 0 ? 'hot tap' : 'cold tap',
+        1.6,
+      ]),
+      'tap',
+      0.006,
+    );
   });
 }
 

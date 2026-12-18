@@ -15,7 +15,7 @@ import { suiteWashroom } from './homes/washroom.js';
 import { linen } from './homes/linen.js';
 import { diningWall } from './homes/dining.js';
 import { pantry, rack, sharedMeal } from './homes/supper.js';
-import { baseUnit, icebox, kettleSteam, range, wallUnit } from './homes/fixtures.js';
+import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fixtures.js';
 import { carcass } from './homes/handy.js';
 import { household, upper, artFor, keepsake } from './homes/editions.js';
 // Full floors use metres, +Z towards Hudson Street and the windows.
@@ -329,7 +329,17 @@ function bath(s, c) {
   rod(tub, 0.993, -7.689, 0.021, 1.926, steel);
   rod(tub, 1.941, -7.543, 0.017, 0.321, steel, half);
   rod(tub, 1.877, -7.391, 0.078, 0.095, steel);
-  for (const t of sides) disc(tub + t * 0.088, 0.644, -7.641, 0.043, 0.117, steel);
+  // A short spout between the two mixer handles, which turn.
+  rod(tub, 0.6, -7.66, 0.016, 0.07, steel, half);
+  taps(
+    tub,
+    0.592,
+    -7.622,
+    0.42,
+    sides.map((t) => [tub + t * 0.088, 0.644, -7.641, () => disc(tub + t * 0.088, 0.644, -7.641, 0.043, 0.117, steel), t * s < 0 ? 'hot tap' : 'cold tap', 1.6, 'z']),
+    'bath',
+    0.011,
+  );
   box(tub, 0.483, -6.621, 0.887, 0.024, 0.187, walnut, 'wood');
   round(tub, 0.522, -6.62, 0.113, 0.051, 0.088, tea);
   // Sink and tiled medicine cabinet.
@@ -548,8 +558,19 @@ function kitchenSink(w, n) {
   add('swanNeck', 0, top + 0.22, tap + 0.1, 0.1, 0.1, 0.1, steel, 'white', 0, half);
   rod(0, top + 0.195, tap + 0.2, 0.0115, 0.05, steel);
   rod(0, top + 0.166, tap + 0.2, 0.0145, 0.014, steel);
-  line(0.02, top + 0.03, tap, 0.075, top + 0.062, tap + 0.012, 0.0055, steel, 'tenon');
-  round(0.078, top + 0.064, tap + 0.013, 0.016, 0.016, 0.016, steel);
+  taps(0, top + 0.16, tap + 0.2, top + 0.16 - floor, [
+    [
+      0.02,
+      top + 0.03,
+      tap,
+      () => {
+        line(0.02, top + 0.03, tap, 0.075, top + 0.062, tap + 0.012, 0.0055, steel, 'tenon');
+        round(0.078, top + 0.064, tap + 0.013, 0.016, 0.016, 0.016, steel);
+      },
+      'tap',
+      0.9,
+    ],
+  ]);
   // What was left by the tap says who lives here.
   const soap = [0x3f8f6c, 0xd9a13b, 0x5b79b8][n % 3];
   rod(-bw / 2 + 0.035, top + 0.062, tap + 0.004, 0.021, 0.124, soap);
