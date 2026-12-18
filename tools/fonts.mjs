@@ -2,7 +2,8 @@
 //
 // Every .woff2 in art/fonts becomes a base64 @font-face rule named for its
 // file, so the game needs no font from the player's machine and no network.
-// build.mjs and tools/claude/build-review.mjs both call this. docs/fonts.md
+// build.mjs, tools/claude/build-review.mjs and tools/claude/sheets.mjs
+// call this. docs/fonts.md
 // names each face, its designer and its licence.
 import { readFileSync as read, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -14,10 +15,10 @@ a subset. Under the SIL Open Font License 1.1 (https://openfontlicense.org):
 Reenie Beanie (c) 2010 Typeco. Nothing You Could Do, Zeyada, Architects
 Daughter, Cedarville Cursive, La Belle Aurore, Shadows Into Light (c) 2010
 and Just Me Again Down Here (c) 2011 Kimberly Geswein. Kalam (c) 2014 Indian
-Type Foundry. Playwrite US Trad (c) 2023 The Playwrite Project Authors.
-Square Peg (c) 1995-2021 The Square Peg Project Authors. Solitreo (c) 2019
-The Solitreo Project Authors. Meddon (c) 2011 Vernon Adams. Zen Kurenaido
-(c) 2021 The Zen Kurenaido Project Authors. Under the Apache License 2.0
+Type Foundry. Caveat (c) 2014 The Caveat Project Authors. Playwrite US Trad
+(c) 2023 The Playwrite Project Authors. Square Peg (c) 1995-2021 The Square
+Peg Project Authors. Solitreo (c) 2019 The Solitreo Project Authors. Patrick
+Hand (c) 2012 Patrick Wagesreiter. Under the Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0): Permanent Marker and
 Schoolbell (c) 2010 Font Diner, Inc. Special Elite (c) 2010 Brian J.
 Bonislawsky DBA Astigmatic. Both licences are at the end of this file. */
