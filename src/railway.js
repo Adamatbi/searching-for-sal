@@ -748,7 +748,7 @@ export function railControl(k, x, y, z, lamp) {
         if (k === 2) for (const part of town) tintPart(part, on ? 0.08 : 1);
         for (const part of lamp) tintPart(part, (k === 1 ? on : !on) ? 1 : 0.15);
       },
-      hit: [0, 0.012, 0.02, 0.06, 0.06, 0.05],
+      hit: [x, y + 0.012, z + 0.01, 0.07, 0.07, 0.06],
     },
     () => line(0, 0, 0, 0, 0.025, 0.036, 0.0085, iron),
   );
