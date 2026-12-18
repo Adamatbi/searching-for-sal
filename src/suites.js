@@ -20,7 +20,7 @@ import { baseUnit, icebox, kettleSteam, range, taps, wallUnit } from './homes/fi
 import { carcass, drawer, lost, pencilled } from './homes/handy.js';
 import { larder, stand } from './homes/larder.js';
 import { household, upper, artFor, keepsake } from './homes/editions.js';
-import { hang } from './art/hanging.js';
+import { hang, lean } from './art/hanging.js';
 // Full floors use metres, +Z towards Hudson Street and the windows.
 // Entries are grouped by building. See docs/residents.md for the design notes.
 import * as T from 'three';
@@ -711,6 +711,7 @@ function sideboard(x, z, r, c, n) {
       );
     books(-0.488, 0.921, 0.036, 9);
     lamp(0.291, 0.926, 0.023, brass);
+    lean(residence + ':sideboard' + Math.round(x), -0.1, 0.917, -0.17);
     // Down the back, against the skirting.
     lost(0, -0.27, 1.0, 0.04, n * 11 + 5, 2);
   });

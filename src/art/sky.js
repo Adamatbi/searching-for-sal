@@ -110,7 +110,7 @@ piece('stars', {
   family: 'math',
   w: 1000,
   h: 1200,
-  px: 300000,
+  px: 160000,
   paint(g, w, h, r) {
     g.fillStyle = '#e9e2cc';
     g.fillRect(0, 0, w, h);
@@ -254,7 +254,7 @@ piece('tide', {
   family: 'math',
   w: 1300,
   h: 900,
-  px: 240000,
+  px: 140000,
   paint(g, w, h, r) {
     paper(g, w, h, '#f3f1e6', r, 0.5);
     const x0 = w * 0.08,

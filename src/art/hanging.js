@@ -19,6 +19,7 @@ import './math.js';
 import './sky.js';
 import './pixel.js';
 import { frame, ghost } from './frames.js';
+import { group } from '../render.js';
 
 export const plan = {
   // 44, third floor: Clara surveys, Theo records the river.
@@ -53,6 +54,7 @@ export const plan = {
   '12:bedroom': { piece: 'sphere', frame: 'black', mat: 0.09, why: 'Gita: a plotter study, all line and no tone' },
   // 51, third floor: Dario lights the stage.
   '14:room1': { piece: 'moire', frame: 'metal', mat: 0.05, why: 'Dario: interference, the same edition as Bea’s; they met at the fair' },
+  '12:sideboard-3': { piece: 'harmonograph', frame: 'oak', mat: 0.04, nail: false, why: 'Gia: the same edition as Zoe’s, never hung, leaning on the sideboard' },
   // 51, fourth floor: Asha watches the sky.
   '15:bed1': { piece: 'stars', frame: 'black', mat: 0.05, light: true, why: 'Asha: tonight’s sky, drawn for the roof of 51' },
 };
@@ -63,4 +65,12 @@ export function hang(key, w, h) {
   if (!row) return false;
   if (row.ghost) return ghost(row, w, h);
   return frame(row, w, h);
+}
+// A framed piece standing on a shelf or a sideboard and leaning on the
+// wall behind it: (x, y, z) is the middle of its bottom edge.
+export function lean(key, x, y, z, w = 0.34, h = 0.44) {
+  const row = plan[key];
+  if (!row || row.ghost) return false;
+  group(x, y, z, 0, () => group(0, h / 2 - 0.01, 0.017, 0, () => frame({ nail: false, ...row }, w, h)), 1, -(row.lean ?? 0.14));
+  return true;
 }
