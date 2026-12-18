@@ -919,7 +919,7 @@ function ed() {
       box(-0.04, 0.419 + 0.011 * j, 0.002, 0.376, 0.008, 0.236, j % 2 ? cream : 0xcaa873, 'white', j * 0.021);
     paperOnWall(
       'railName',
-      'E.  VEGA     /     240  ST.  YARD',
+      'E.  VEGA     /     HUDSON   LINE',
       0,
       0.232,
       0.173,
@@ -932,7 +932,7 @@ function ed() {
     line(-0.307, 0.022, -0.11, -0.312, 0.022, 0.122, 0.012, brass);
     line(0.308, 0.022, -0.11, 0.311, 0.022, 0.116, 0.012, brass);
     for (let j = 0; j < 64; j++) box(-0.292 + j * 0.0092, 0.073, 0.172, 0.005, 0.0016, 0.002, 0xd99a71);
-    // The line-up from his last summer of nights, kept in the bag.
+    // A train order he issued, the operator's copy, kept in the bag.
     jot(
       'form19',
       -0.134,
@@ -941,8 +941,8 @@ function ed() {
       0.26,
       pi + 0.069,
       'form',
-      ':Sat. Aug. 15     Job T/O 1-08|:Report 11:52 p.m.     Clear 8:04 a.m.|:Line 1, 242 St.-South Ferry, 4 round trips|:Equipment R62A, cars 2101-2110|:Relief at 137 St., 3:40 a.m.||NO DELAYS.   E.V.',
-      { who: 'ed', head: 'NEW YORK CITY TRANSIT|Rapid Transit Operations • 240th Street Yard|TRAIN OPERATOR LINE-UP', pen: 'blue' },
+      'To C & E Extra 201 East, at Spuyten Duyvil|Extra 201 East has right over No. 17|Spuyten Duyvil to Mott Haven.|Complete 3:24 a.m.   E. VEGA, Dispatcher|Operator   S.G.T.',
+      { who: 'ed', pen: 'blue', head: 'METRO-NORTH RAILROAD|Hudson Line • Train Dispatcher, Grand Central|FORM 19 — TRAIN ORDER No. 23' },
     );
     for (let i = 0; i < 3; i++) {
       let x = -0.206 + 0.072 * i;
@@ -1170,7 +1170,7 @@ export function nightMail(n, s) {
         ? [
             'admitChair',
             'card',
-            'Job 26-114   Hudson St. Tenants’ Assn.|Notice of meeting, Mon. Nov. 2, 7 p.m.|400 copies, 8 1/2 x 11, canary, 1 side|copy from O. Pell, Sec. — proof Thurs.|run Fri. a.m.   No charge',
+            'Job 26-114   Short Lease Tenants’ Assn.|Notice of meeting, Mon. Nov. 2, 7 p.m.|400 copies, 8 1/2 x 11, canary, 1 side|copy from O. Pell, Sec. — proof Thurs.|run Fri. a.m.   No charge',
             { who: 'kay', pen: 'felt' },
           ]
         : [

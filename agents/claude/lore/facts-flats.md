@@ -59,14 +59,15 @@ writers: keep to these, or say where you differ.
   tall case (chime weight out to "E."), est. $380, promised Nov 6.
   TLC lost-property inquiry 26-88412: silver oval cuff link engraved S.B.,
   lost Oct 26 about 7:40 a.m., Hudson at Perry; Lucy called again 10/28.
-- Ed Vega drove the 1 train out of the 240th Street Yard: line-up job
-  T/O 1-08, R62A cars 2101-2110, relief at 137 St.
+- Ed Vega, train dispatcher, Metro-North Hudson Line: his Form 19 order
+  No. 23, Extra 201 East over No. 17, Spuyten Duyvil to Mott Haven, made
+  complete 3:24 a.m., operator S.G.T.; his bag reads E. VEGA / HUDSON LINE.
 - Gia Bose plays Manny Ortiz (Lenox Ave) by post: game 7, the Opera Game
   line; her 16. Qb8+ sent Oct 24.
 
 ## Third floor
 
-- Kay (49/3): job 26-114, Hudson St. Tenants' Assn. notice of meeting
+- Kay (49/3): job 26-114, Short Lease Tenants' Assn. notice of meeting
   Mon Nov 2, 7 p.m., 400 copies canary; association secretary O. Pell.
 - Rosie (49/3): thank-you from Danny (nights), Olympia Coffee Shop,
   Eighth Ave at 37th St, guest check 41187.
@@ -118,3 +119,14 @@ writers: keep to these, or say where you differ.
   Blue Danube for two); married at City Hall two years ago, Sal drove and
   would not take the fare (their card to Sal, the household's one Sal text);
   Luis's French cello c. 1890 at the luthier (Kowal), $420, ready Wed 10/28.
+
+## 47 Hudson (Otis, Bea, Vera) and 44/3 (Clara, Theo)
+
+- Vera: Staten Island Ferry 1982-2014, employee 40417, deckhand, mate from
+  1996; plaque: 76,104 crossings. Her code book: B W R / R W B for snaps and
+  the tin. Weekday schedule from Whitehall; the 5:10 is Dolly's boat.
+- Bea: ginger snaps, makes 30, 8 to Vera.
+- Otis: Conservatory Water fall regatta Sat Oct 31, 10 a.m.: FRANCES B.,
+  NY 146, 36 in. class, owner L. Byrne, wild card; bus Sat 8:15.
+- Clara Lin, 44/3F: RTP-8 renewal from Dec 1, 2026, $2,416, back by Nov 15.
+- Theo: tides at the Battery, Thu 29 low 11:06 a.m.
