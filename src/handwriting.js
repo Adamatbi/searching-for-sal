@@ -39,9 +39,9 @@ const faces = {
   JustMeAgainDownHere: [1.39, 0, 0.004], // a tradesman's mixed capitals
   Schoolbell: [1.06, 0, 0], // a child's printing
   SquarePeg: [1.36, 0, 0.008], // tall, fine, sure of itself
-  Solitreo: [0.98, 0, 0], // a slanted pen with old figures
-  ShadowsIntoLight: [0.86, 0, 0.004], // tall narrow printing
-  PatrickHand: [1.0, 0, 0], // careful separate letters
+  Solitreo: [1.02, 0, 0], // a slanted pen with old figures
+  ShadowsIntoLight: [0.98, 0, 0.004], // tall narrow printing
+  PatrickHand: [1.12, 0, 0], // careful separate letters
   SpecialElite: [0.98, 0, 0], // the typewriter
 };
 const keys = 'SpecialElite';
@@ -69,7 +69,7 @@ const residents = {
   ruth: ['PlaywriteUSTrad', 'fountain', 0.94, 0.06, 0.3], // the oldest tenant: the Palmer cursive her school drilled
   architect: ['ArchitectsDaughter', 'pencil', 0.92, 0, 0.12, 'C'], // Clara letters as she does on a drawing
   theo: ['Caveat', 'pencil', 0.98, 0.06, 0.42], // sound effects and cue sheets, fast
-  ken: ['PatrickHand', 'pen', 0.9, 0, 0.12], // sets type by hand and prints like it
+  ken: ['PatrickHand', 'pen', 0.96, 0, 0.12], // sets type by hand and prints like it
   zoe: ['NothingYouCouldDo', 'pencil', 0.94, 0.05, 0.5], // an audition pianist marking a score on the move
   // 45
   lou: ['JustMeAgainDownHere', 'pencil', 1.04, 0.02, 0.46], // Lou Byrne: a working man's pencil, mixed capitals
@@ -77,7 +77,7 @@ const residents = {
   sun: ['ShadowsIntoLight', 'pen', 0.96, 0.02, 0.3], // labels the backs of photographs
   littlelou: ['Schoolbell', 'pencil', 1.16, -0.03, 0.95], // eight years old
   robin: ['Schoolbell', 'felt', 1.08, -0.05, 0.66], // the other twin, who rules lines first
-  park: ['PatrickHand', 'pen', 0.94, 0.02, 0.24], // Mrs Park: every Latin letter made separately and with care
+  park: ['PatrickHand', 'pen', 1, 0.02, 0.24], // Mrs Park: every Latin letter made separately and with care
   // 46
   iris: ['Zeyada', 'pencil', 1.08, 0.06, 0.48], // a cover painter signing in soft pencil
   imani: ['SquarePeg', 'fountain', 1, 0.03, 0.12], // writes names on cakes for a living
@@ -106,7 +106,7 @@ const residents = {
   dee: ['NothingYouCouldDo', 'felt', 0.92, 0.02, 0.4], // captions on the backs of prints
   // 51
   ed: ['Kalam', 'pen', 0.92, 0, 0.16, 'C'], // train orders: capitals, nothing to misread
-  lights: ['PermanentMarker', 'felt', 0.84, -0.04, 0.42], // Dario, a lighting student, on tape
+  lights: ['PermanentMarker', 'felt', 0.94, -0.04, 0.42], // Dario, a lighting student, on tape
   nina: ['ShadowsIntoLight', 'pen', 1, 0.07, 0.4], // counts and call times
   asha: ['Kalam', 'pencil', 0.9, 0.02, 0.18], // an observing log
 };
@@ -331,7 +331,19 @@ function scribe(c, fill, stroke, text, x, y, max, f, outline) {
     [thin, weight, bite, speck] = f.tool;
   if (p[5]) text = text.toUpperCase();
   if (f.typing) text = struck(text);
-  const full = c.measureText(text).width;
+  // Words and the gaps between them. A hand leaves a fair gap between
+  // words whatever its space is drawn as (some faces' are a hair wide),
+  // and joined hands a little more, so loops do not run words together.
+  const em0 = f.px,
+    parts = text.match(/\s+|[✓→←↑↓]|[^\s✓→←↑↓]+/g) || [],
+    widths = parts.map((part) =>
+      drawn[part] && !f.typing
+        ? em0 * 0.62
+        : part.trim() || f.typing
+          ? c.measureText(part).width
+          : Math.max(c.measureText(part).width, em0 * 0.3 * part.length) + (f.face[1] ? em0 * 0.1 * part.length : 0),
+    ),
+    full = widths.reduce((a, b) => a + b, 0);
   if (!(full > 0)) return;
   const squeeze = max > 0 && full > max ? max / full : 1,
     wide = full * squeeze,
@@ -403,8 +415,8 @@ function scribe(c, fill, stroke, text, x, y, max, f, outline) {
   // The pen thins as it empties and is pressed afresh every few words.
   let u = 0,
     load = r(0.4, 1);
-  for (const part of text.match(/\s+|[✓→←↑↓]|[^\s✓→←↑↓]+/g)) {
-    const w = drawn[part] && !f.typing ? em * 0.62 : c.measureText(part).width;
+  for (const [k, part] of parts.entries()) {
+    const w = widths[k];
     if (part.trim()) {
       load -= r(0.05, 0.3);
       if (load < 0) load = r(0.7, 1);
@@ -432,9 +444,7 @@ function scribe(c, fill, stroke, text, x, y, max, f, outline) {
         }
       }
     }
-    // Joined hands run their loops into the next word without a little
-    // more room between words.
-    u += part.trim() ? w : w + (joined ? em * 0.1 * part.length : 0);
+    u += w;
   }
   if (t !== c) {
     const w = Math.ceil((wide + side * 2) * scale),
@@ -473,6 +483,8 @@ export function pen(c) {
 }
 
 const list = (v) => (v == null ? [] : [].concat(v));
+// A word without the stop or comma after it, for strike, insert and underline.
+const bare = (word) => word.replace(/[.,;:!?]+$/, '');
 // A wavering stroke from one point to another.
 function drag(c, r, x0, y0, x1, y1, em, mess) {
   const n = Math.max(2, Math.round(Math.abs(x1 - x0) / (em * 0.9)));
@@ -520,14 +532,15 @@ export function write(c, text, x, y, options = {}) {
   c.textAlign = 'left';
   const em = f.px,
     measure = (s) => c.measureText(p[5] ? s.toUpperCase() : s).width,
-    space = measure(' '),
+    // The gap the pen leaves between words (see scribe).
+    space = f.typing ? measure(' ') : Math.max(measure(' '), em * 0.3) + (f.face[1] ? em * 0.1 : 0),
     added = list(options.insert),
     rows = [];
   for (const paragraph of String(text).split(/\n|\|/)) {
     let row = [],
       used = 0;
     for (const word of paragraph.split(/ /)) {
-      const gap = added.includes(word),
+      const gap = added.includes(bare(word)),
         w = gap ? 0 : measure(word);
       if (width && row.length && used + space + w > width) {
         rows.push(row);
@@ -535,7 +548,7 @@ export function write(c, text, x, y, options = {}) {
         used = 0;
       }
       row.push([word, row.length ? used + space : 0, w, gap]);
-      if (!gap || !row.length) used += (row.length > 1 ? space : 0) + w;
+      used += (row.length > 1 ? space : 0) + w;
     }
     rows.push(row);
   }
@@ -545,11 +558,9 @@ export function write(c, text, x, y, options = {}) {
   const creep = r(-0.04, 0.1) * mess * em;
   let widest = 0;
   rows.forEach((row, i) => {
-    const line = row
-        .filter((w) => !w[3])
-        .map((w) => w[0])
-        .join(' '),
-      long = measure(line),
+    // A word to be added later leaves a second space, where the caret goes.
+    const line = row.map((w) => (w[3] ? '' : w[0])).join(' '),
+      long = line ? line.split(' ').reduce((sum, word, k) => sum + measure(word) + (k ? space : 0), 0) : 0,
       left = x + (align === 'center' ? ((width ?? long) - long) / 2 : align === 'right' ? (width ?? long) - long : 0) + creep * i + r(-1, 1) * 0.1 * em * mess,
       base = y + i * leading;
     widest = Math.max(widest, long);
@@ -567,26 +578,27 @@ export function write(c, text, x, y, options = {}) {
       if (gap) {
         const up = em * 0.62;
         c.beginPath();
-        c.moveTo(here - space * 0.9, base + em * 0.12);
-        c.lineTo(here - space * 0.45, base - em * 0.22);
-        c.lineTo(here, base + em * 0.12);
+        c.moveTo(here - space * 0.45, base + em * 0.12);
+        c.lineTo(here, base - em * 0.22);
+        c.lineTo(here + space * 0.45, base + em * 0.12);
         c.stroke();
         c.save();
         c.font = options.typed ? typed(px * 0.8, style) : hand(who, px * 0.8, (style + ' ' + tool).trim());
-        c.translate(here - space * 0.5, base - up);
+        c.translate(here, base - up);
         c.rotate(r(-0.07, -0.01));
         c.textAlign = 'center';
         if (fill) scribe(c, fill, raw().strokeText, word, 0, 0, undefined, reading(c.font), false);
         else c.fillText(word, 0, 0);
         c.restore();
+        at += space;
         continue;
       }
-      if (list(options.strike).includes(word)) {
+      if (list(options.strike).includes(bare(word))) {
         const lift = em * r(0.2, 0.3);
         drag(c, r, here - em * 0.08, base - lift, here + w + em * 0.08, base - lift + r(-1, 1) * em * 0.06, em, mess);
         if (mess > 0.45) drag(c, r, here + w + em * 0.04, base - lift - em * 0.08, here - em * 0.05, base - lift + em * 0.07, em, mess);
       }
-      if (list(options.underline).includes(word)) drag(c, r, here - em * 0.04, base + em * 0.16, here + w + em * 0.04, base + em * 0.14, em, mess);
+      if (list(options.underline).includes(bare(word))) drag(c, r, here - em * 0.04, base + em * 0.16, here + w + em * 0.04, base + em * 0.14, em, mess);
       at += w + space;
     }
   });
