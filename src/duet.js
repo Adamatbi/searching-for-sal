@@ -15,6 +15,7 @@ import { balloons } from './duet-balloons.js';
 import { drawbridge } from './duet-drawbridge.js';
 import { canary } from './duet-canary.js';
 import { fortune } from './duet-fortune.js';
+import { moths } from './duet-moths.js';
 
 export function duet() {
   mailboxGarden();
@@ -31,4 +32,5 @@ export function duet() {
   drawbridge();
   canary();
   fortune();
+  moths();
 }
