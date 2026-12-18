@@ -14,6 +14,7 @@ import { timeOfDay } from '../time.js';
 import { bench } from './strikes.js';
 import { runningWatch } from './escapement.js';
 import { kneehole } from './kneehole.js';
+import { timeTaken } from './timetaken.js';
 
 const { sin, cos, floor } = Math;
 const walnut = 0x5b2f1d,
@@ -66,7 +67,7 @@ function labels() {
         c.fillStyle = '#2a2220';
         c.textBaseline = 'middle';
         c.textAlign = 'center';
-        c.font = hand(i === 35 ? 'imre lantos' : writer, i === 35 ? 30 : 26, 'pen');
+        c.font = hand(writer, 26, 'pen');
         c.fillText(text, w / 2, h / 2 + 2, w - 12);
       },
       false,
@@ -165,6 +166,11 @@ function drawerBank() {
           time: 0.38,
           reach: 1.6,
           range: 6,
+          then:
+            kind === 'lantos'
+              ? (open) =>
+                  open && egg('bb-lantos', 'Kept as he left it', 'Opened the drawer at Brass & Bell that nobody has emptied since Dr. Lantos.')
+              : undefined,
         },
         () => {
           box(0, 0, 0, 0.662, 0.167, 0.063, oak, 'wood');
@@ -558,6 +564,7 @@ export function brassAndBell() {
   counterLamp();
   barberClock();
   kneehole();
+  timeTaken();
   // The running watch on the bench mat, back off, with a loupe beside it.
   runningWatch(-2.585, 0.93826, -1.92);
 }
