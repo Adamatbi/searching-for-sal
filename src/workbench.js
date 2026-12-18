@@ -236,7 +236,7 @@ function velvet() {
     289,
     -0.344,
     0.409,
-    'Sal   •   Cab  8G47',
+    'Benedetto   •   Cab  8G47',
     'Waltham 1938',
     'Regulated|Ready for pickup',
     0.226,

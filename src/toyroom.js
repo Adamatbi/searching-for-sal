@@ -389,7 +389,7 @@ function letters() {
     till(0.324, 0.821, -0.053, 0.888, 0x394e49);
     for (let i = 0; i < 6; i++) {
       const x = -0.482 + i * 0.188;
-      const letter = 'HUDSON'[i];
+      const letter = 'ABC123'[i];
       eased(x, 0.428, 0.381, 0.174, 0.184, 0.052, toys[i], 0, 0, 0.084 * sin(i));
       sign(
         'ABC' + letter,

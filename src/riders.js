@@ -128,16 +128,43 @@ function printRun() {
       c.fillRect(0, 0, 240, 240);
       c.fillStyle = [2, 3, 4, 6, 7, 8, 11, 12, 13, 17, 19].includes(i) ? '#281811' : '#fce5c3';
       c.textAlign = 'center';
-      c.font = 'bold 33px Georgia';
-      c.fillText(t.toUpperCase(), 120, 52, 215);
-      if (t === 'Crossword')
-        for (let j = 0; j < 14; j++)
-          for (let k = 0; k < 14; k++) c.fillRect(22 + k * 14, 68 + j * 11, r() < 0.22 ? 13 : 1.5, 10);
-      else if (t === 'Nocturnes')
-        for (let j = 0; j < 3; j++) {
-          for (let k = 0; k < 5; k++) c.fillRect(19, 82 + j * 49 + 5 * k, 200, 1.6);
-          for (let k = 0; k < 11; k++) c.fillRect(28 + k * 17, 80 + j * 49 + r() * 19, 6, 7);
-        }
+      // Each cover as printed: the head, the lines under it, the foot.
+      const [head, under = [], foot = ''] = {
+        'Power Broker': ['THE POWER|BROKER', ['Robert Moses and the', 'Fall of New York'], 'ROBERT A. CARO'],
+        Austerlitz: ['AUSTERLITZ', ['Uncorrected proof', 'Not for sale'], 'W. G. SEBALD'],
+        Nocturnes: ['CHOPIN', ['NOCTURNES', 'Urtext'], 'G. HENLE VERLAG'],
+        Crossword: ['THURSDAY', [], 'Ledger  •  C8'],
+        Oggi: ['OGGI', ['settimanale', 'n. 43  •  € 2,50'], 'Speciale Halloween'],
+        'Here Is New York': ['HERE IS|NEW YORK', ['Introduction by', 'Roger Angell'], 'E. B. WHITE'],
+        'Night Fare': ['NIGHT FARE', ['Shooting script', 'Blue rev. 10/27/26', 'Do not remove from set'], 'Perry Street Films'],
+        Notes: ['COMPOSITION', ['100 sheets', 'wide ruled'], 'Choir, Thurs. 8 pm'],
+        'The Lonely City': ['THE LONELY|CITY', ['Adventures in the Art', 'of Being Alone'], 'OLIVIA LAING'],
+        Breviary: ['LITURGY OF|THE HOURS', ['Volume IV', 'Ordinary Time, Weeks 18–34'], 'Catholic Book Publishing'],
+        Metamorphosis: ['THE META-|MORPHOSIS', ['Franz Kafka', 'translated by', 'Susan Bernofsky'], 'Norton'],
+        Playbill: ['PLAYBILL', ['Booth Theatre', 'Wednesday Matinee'], 'October 2026'],
+        Map: ['HAGSTROM', ['New York City, Five Boroughs'], '1961 edition'],
+        Cornice: ['A-7', ['Cornice detail, 12 Perry St.', 'Scale 1 1/2" = 1\'-0"'], 'For Landmarks review'],
+        'Lunch Poems': ['LUNCH|POEMS', ['Frank O’Hara'], 'Pocket Poets Number 19'],
+        'The Mezzanine': ['THE|MEZZANINE', ['a novel'], 'NICHOLSON BAKER'],
+        'Age of Innocence': ['THE AGE OF|INNOCENCE', ['a novel'], 'EDITH WHARTON'],
+        Produce: ['HUNTS POINT', ['Thu Oct 29  •  sheet 2', 'Macoun 40 lb  38.00', 'Bosc 45 lb  41.50', 'Sugar pumpkin bin  210'], 'Row C, stall 14'],
+        'Brass & Bell': ['BRASS & BELL', ['51 Hudson Street', 'Repair ticket inside', 'Keep this envelope'], 'Watches  •  Clocks'],
+        'Side B': ['SIDE B', [], 'RECORDS'],
+      }[t];
+      const heads = head.split('|');
+      c.font = 'bold ' + (heads.length > 1 ? 31 : 33) + 'px Georgia';
+      heads.forEach((line, k) => c.fillText(line, 120, 46 + k * 31, 215));
+      if (t === 'Crossword') {
+        const grid = ['....#...#....', '....#...#....', '.........#...', '...#...#.....', '###...#...###', '.....#.......', '..#.......#..', '.......#.....', '###...#...###', '.....#...#...', '...#.........', '....#...#....', '....#...#....'];
+        grid.forEach((row, j) =>
+          [...row].forEach((ch, k) => {
+            c.fillRect(30 + k * 14, 64 + j * 11.5, 14.5, 12);
+            c.fillStyle = a;
+            if (ch === '.') c.fillRect(31 + k * 14, 65 + j * 11.5, 12.5, 10);
+            c.fillStyle = '#281811';
+          }),
+        );
+      }
       else if (i === 19) {
         c.fillStyle = '#7d2116';
         c.beginPath();
@@ -150,39 +177,15 @@ function printRun() {
         for (let k = 0; k < 9; k++) {
           c.strokeStyle = t === 'Map' ? ['#944633', '#154991', '#4f7325'][k % 3] : '#244555';
           c.lineWidth = t === 'Map' ? 5 : 1;
-          c.strokeRect(21 + k * 13, 74 + r() * 54, 56, 91);
+          c.strokeRect(21 + k * 13, 140 + r() * 14, 56, 54);
         }
-      else {
-        for (let j = 0; j < 13; j++) c.fillRect(19, 76 + j * 9, 66 + 131 * r(), 3);
-        c.font = 'italic 22px Georgia';
-        c.fillText(
-          [
-            'CARO',
-            'GALLEY',
-            'Chopin',
-            'SUNDAY',
-            'AMERICA',
-            'E. B. WHITE',
-            'REV. 4',
-            '8 pm',
-            'Olivia Laing',
-            'Roma',
-            'Kafka',
-            'MATINEE',
-            '1961',
-            'HUDSON ST',
-            'FRANK O’HARA',
-            'N. Baker',
-            'Wharton',
-            'HUNTS POINT',
-            'WATCHES',
-            'RECORDS',
-          ][i],
-          120,
-          219,
-          214,
-        );
+      if (i !== 19 && t !== 'Crossword') {
+        c.font = (t === 'Produce' ? '' : 'italic ') + '20px Georgia';
+        const top = 46 + heads.length * 31 + 14;
+        under.forEach((line, k) => c.fillText(line, 120, top + k * 24, 214));
       }
+      c.font = 'italic 22px Georgia';
+      c.fillText(foot, 120, 222, 214);
     },
     88,
     covers.length,
