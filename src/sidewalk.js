@@ -1,5 +1,6 @@
 import { hand } from './handwriting.js';
 import { pierMatch } from './pier-match.js';
+import { mannyCamp } from './duet-manny.js';
 import { scarf } from './pavement-cafe.js';
 // Furthest chair faces down the block. The keyboard and seated rig share
 // one reference point so the writer's fingers actually meet the keycaps.
@@ -169,34 +170,12 @@ export function paperMesh(chess = false) {
   return paper;
 }
 
-// Manny sets out his puzzle here while the light lasts. Players hesitate
-// at the opening between the two barriers, even if they could squeeze past.
+// Manny sits in the gap between the two barriers with his camp around him.
+// He, his lines and his yelling live in duet-manny.js, which is the model of
+// how he looks and acts; do not soften him.
 export const manny = [-1.21, 16.44];
-let saidHello = false;
-export function greetManny(x, z) {
-  const d = Math.abs(x - manny[0]);
-  if (d > 2.5 || z < 13.3) saidHello = false;
-  if (!saidHello && d < 1.04 && z > 15.27) {
-    saidHello = true;
-    return '“White to move. Mate in one.” Manny nods at the board by his feet.';
-  }
-}
+export function greetManny() {}
 function puzzleCorner() {
-  canvas('mannyNote', 448, 244, (c, w, h) => {
-    c.fillStyle = '#c89964';
-    c.fillRect(0, 0, w, h);
-    c.textAlign = 'center';
-    c.fillStyle = '#292225';
-    c.rotate(-0.025);
-    c.font = hand('manny', 40);
-    c.fillText('Room wanted, near here.', w / 2 - 6, 66, w - 30);
-    c.font = hand('manny', 32);
-    c.fillText('Can pay up to $1,150.', w / 2 - 3, 120);
-    c.fillText('Reference: Lenox Books.', w / 2 - 3, 165);
-    c.fillStyle = '#573528';
-    c.font = hand('manny', 27);
-    c.fillText('Manny Ortiz', w / 2 - 4, 218);
-  });
   canvas('chessPage', 512, 356, (c, w, h) => {
     c.fillStyle = '#efe5ca';
     c.fillRect(0, 0, w, h);
@@ -255,30 +234,6 @@ function puzzleCorner() {
       for (let j = 0; j < 6; j++) box(0, 0.045 + 0.063 * j, a * 0.175, 0.417, 0.019, 0.031, crate);
       for (let j = 0; j < 5; j++) box(0.069 * j - 0.138, 0.207, a * 0.18, 0.021, 0.412, 0.028, crate);
     }
-    // Sage canvas duffel, rolled quilt, leather compression straps.
-    const sage = 0x8d8c61;
-    box(-0.536, 0.151, 0.023, 0.49, 0.294, 0.351, sage);
-    solid(-0.536, 0.234, 0.023, 0.5, 0.48, 0.36);
-    for (let j = 0; j < 4; j++)
-      line(
-        -0.794 - j * 0.001,
-        0.389,
-        0.024,
-        -0.276 + j * 0.001,
-        0.389,
-        0.024,
-        0.123 - j * 0.017,
-        j % 2 ? 0x936342 : 0xa6774a,
-      );
-    for (const x of [-0.682, -0.391]) {
-      line(x, 0.389, 0.024, x + 0.031, 0.389, 0.024, 0.128, 0x563522);
-      box(x + 0.013, 0.161, 0.199, 0.031, 0.317, 0.014, 0x563522);
-      box(x + 0.013, 0.206, 0.211, 0.044, 0.05, 0.011, 0xd2ae6e);
-    }
-    group(0.59, 0.16, 0.179, -0.095, () => {
-      box(0, 0, 0, 0.528, 0.299, 0.015, 0x81583d, 'white', 0, -0.211);
-      plane(0, 0, 0.01, 0.522, 0.287, 0xfff7ee, 'mannyNote', 0, -0.211, 0, 'sign');
-      solid(0, 0, 0, 0.52, 0.312, 0.096);
-    });
+    mannyCamp();
   });
 }

@@ -309,17 +309,24 @@ function spectacles(b, s, f) {
   b.tube(edge(PI + 0.14), [s * 11, -7, 89], 0.749, wire, 0.839, 6, 11);
   b.ell(s * 11, -8, 91, 1.7, 4.98, 3.19, 0xb19773, -s * 0.37, 10);
 }
-export function portrait(b, id, skin, hair) {
+// bare: face, eyes and ears only (no glasses, no groom); duet-manny.js
+// grows its own hair and beard.
+export function portrait(b, id, skin, hair, bare = false) {
   const f = sitter(id);
   const at = (x, y) => front(x, y, f);
   faceShell(b, f, skin, hair);
   for (const s of [-1, 1]) {
     eye(b, f, s);
     ear(b, s, f, skin);
-    if (id === 0 || id === 7) spectacles(b, s, f);
+    if ((id === 0 || id === 7) && !bare) spectacles(b, s, f);
     // Sink each naris into the underside of its wing.
     const x = s * 10.36 * f.aw;
     b.ell(x, -39.92, at(x, -39.92) - 0.26, 3.42 * f.aw, 1.42, 1.83, 0x391e17, 0.386 * s, 10);
   }
-  groom(b, f, hair, at, (y) => skull(y, f));
+  if (!bare) groom(b, f, hair, at, (y) => skull(y, f));
+}
+// The face surface and skull sections of one sitter, for hair grown elsewhere.
+export function headSurface(id) {
+  const f = sitter(id);
+  return { f, at: (x, y) => front(x, y, f), skull: (y) => skull(y, f) };
 }

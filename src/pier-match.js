@@ -23,6 +23,7 @@ import { ledge } from './perches.js';
 import { profiledSurface } from './contact.js';
 import { steam } from './block.js';
 import { touch } from './touch.js';
+import { mannyCalm } from './duet-manny.js';
 const cream = 0xffdfac,
   black = 0x312625,
   sage = 0x355348,
@@ -155,7 +156,8 @@ function board() {
     'Move knight',
     (a, tell) => {
       pick = false;
-      tell('“A fine knight,” Manny says. “Can’t get there in one, though.”', 3450);
+      mannyCalm();
+      tell('“Knight goes in an L, genius,” Manny snarls without looking up. “Can’t get there in one.”', 3450);
     },
     ready,
   );
@@ -168,7 +170,8 @@ function board() {
     'Move king',
     (a, tell) => {
       pick = false;
-      tell('“Your king’s safe. Look for a line to mine.”', 2800);
+      mannyCalm();
+      tell('“Your king’s fine. FINE. Look for a line to mine,” Manny mutters.', 2800);
     },
     ready,
   );
@@ -181,6 +184,7 @@ function board() {
     'Move rook',
     (a, tell) => {
       pick = !pick;
+      mannyCalm();
       tell(pick ? 'Pick a square for the rook.' : 'Rook back on e2.', 2600);
     },
     ready,
@@ -198,7 +202,8 @@ function board() {
         'Rook to ' + target,
         (a, tell) => {
           if (target !== 'e8') {
-            tell('“' + target + '? Then I get another move.”', 2150);
+            mannyCalm();
+            tell('“' + target + '? Then I get another move,” Manny mutters. “Stupid.”', 2150);
             return;
           }
           if (eye.position.y < 0.112 && Math.abs(eye.position.x - goal.getCenter(point(0, 0, 0)).x) < 0.026) {
@@ -208,7 +213,8 @@ function board() {
           moving = true;
           start = performance.now();
           pick = false;
-          tell('“Mate. Took Sal two tries.” Manny grins. “We played down on Pier 46.”', 5750);
+          mannyCalm();
+          tell('“Mate.” Manny stops rocking. “Took Sal two tries. We played down on Pier 46… before.”', 5750);
         },
         () => pick,
       );
