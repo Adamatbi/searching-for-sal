@@ -17,7 +17,19 @@
 // they fall into step, the way real ones do on a summer lawn, until they
 // all flash together. At night, with the lamp lit above them, they flash
 // bright and steady, standing by. In daylight they try anyway, faintly.
-import { add, line, plane, group, canvas, animateParts, pi } from "./render.js";
+import * as T from "three";
+import {
+  add,
+  line,
+  plane,
+  group,
+  canvas,
+  animateParts,
+  point,
+  material,
+  scene,
+  pi,
+} from "./render.js";
 import { touch } from "./touch.js";
 import { worked } from "./works.js";
 import { hand } from "./handwriting.js";
@@ -166,21 +178,23 @@ function fly(i, r) {
       const u = f.phase / tau;
       const flash = u < 0.16 ? sin((u / 0.16) * PI) : 0;
       const night = lampPower.value > 0.3;
-      const peak = state.open ? (night ? 1.6 : 0.95) : 1;
-      const s = 0.3 + flash * peak;
+      // Between flashes a firefly still glows faintly; the flash swells it.
+      const peak = state.open ? (night ? 1.5 : 1.1) : 0.9;
+      const s = 0.62 + flash * peak;
       m.makeScale(s, s, s).setPosition(x, y, z);
       return false;
     },
     () => {
+      // The lantern: the pale green-gold tail, lit from inside.
       add(
         "ball",
         JAR.x,
         JAR.y,
         JAR.z,
-        0.0032,
-        0.0026,
-        0.0045,
-        0xd9ff6e,
+        0.0042,
+        0.0036,
+        0.0058,
+        0xeaff7a,
         "white",
         0,
         0,
@@ -208,7 +222,7 @@ function jar(r) {
     0,
     0,
     0,
-    "glass",
+    "bottleglass",
   );
   add(
     "pole",
@@ -292,20 +306,28 @@ function jar(r) {
     0.0008,
     0x6b4a2e,
   );
-  // The tape label, facing out of the box.
-  plane(
-    x,
-    y + 0.03,
-    z + R + 0.0008,
-    0.03,
-    0.0112,
-    0xffffff,
-    "duetFireflyTape",
-    0,
-    0,
-    0,
-    "label",
+  // The tape label, wrapped round the glass on the side facing out of the
+  // box. A strip of cylinder just proud of the glass, so it curves with it.
+  const o = point(0, 0, 0),
+    basis = new T.Matrix4()
+      .makeBasis(
+        point(1, 0, 0).sub(o),
+        point(0, 1, 0).sub(o),
+        point(0, 0, 1).sub(o),
+      )
+      .setPosition(o),
+    tr = R + 0.0007,
+    arc = 0.03 / tr;
+  const tape = new T.Mesh(
+    new T.CylinderGeometry(tr, tr, 0.0112, 24, 1, true, -arc / 2, arc),
+    material("duetFireflyTape", "label"),
   );
+  tape.matrixAutoUpdate = false;
+  tape.matrix
+    .copy(basis)
+    .multiply(new T.Matrix4().makeTranslation(x, y + 0.03, z));
+  tape.name = "duet / firefly tape";
+  scene.add(tape);
 }
 
 function box(r) {
